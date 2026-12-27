@@ -185,13 +185,17 @@ $$
 $$
 [Нормальная форма](Septic/RationalNormal.lean) включает случаи $ac=0$. После двух квадратичных присоединений обе стрелки используют максимум по одному квадрату. Дробно-линейные замены сохраняют форму, а гипотеза теоремы сохраняет признак нуля при возведении в квадрат. Для исходного корня форма ненулевая, значит она ненулевая и для $y$.
 
-## Кубика из примера о точности границы
+## Две стрелки требуют степени три
+
+[Предложение 8 записки 41](Septic/SharpBound.lean) доказано в обеих частях. Пусть $x$ — любой из семи корней, $y=x^4+x^3+1$. Если над конечным расширением $B/K$ сохраняется группа и две неконстантные дроби степени не выше двух удовлетворяют $R(x)=S(y)$, то $3\mid[B:K]$. Теорема `degree_attained` строит допустимый шаг степени ровно три с теми же условиями. Оценка относится к двум дробям с общим значением. Минимум для произвольных цепочек замен из неё не следует.
+
+[Умножение на знаменатели](Septic/RationalRelation.lean) даёт ненулевую особую матрицу связи между $x^iy^j$ при $0\le i,j\le2$. [Редукция по септике](Septic/SharpRows.lean) и [базис ядра](Septic/SharpPencil.lean) получены до специализации. Векторы базиса умножены на $b+c$, поэтому их координаты полиномиальны. При $a=b=0$ [определитель](Septic/SharpDet.lean) равен произведению $c^2$ на однородную кубику из записки.
 
 В §12 записки 41 обозначим коэффициенты выписанной кубики через $A,B,C,D$ в порядке убывания степеней $t$. Для поля $k$ характеристики нуль [проверено](Septic/SharpCubic.lean), что $r^3+Br^2+CAr+DA^2=0$ не имеет корня в $k[c]$. Подстановка $r=At$ делает уравнение моническим. Сравнение степеней даёт $\deg r=3$ и $\deg(r+B)\le2$. Единственный возможный кандидат
 $$
 r_0=-3c^3-\frac{44}{3}c^2+\frac{154}{9}c+\frac{3161}{243}
 $$
-даёт ненулевой остаток степени пять. Для любого другого кандидата разность значений кратна $r-r_0$ с частным степени шесть. [Аргумент по степеням](Septic/CubicAtInfinity.lean) исключает такой корень. [Специализация](Septic/SharpSpecialization.lean) формализована для целозамкнутой области. Это часть доказательства предложения 8. Связь со всей матрицей общего случая пока не установлена.
+даёт ненулевой остаток степени пять. Для любого другого кандидата разность значений кратна $r-r_0$ с частным степени шесть. [Аргумент по степеням](Septic/CubicAtInfinity.lean) исключает такой корень. [Специализация](Septic/SharpSpecialization.lean) формализована для целозамкнутой области. [Применение к кольцу независимых коэффициентов](Septic/SharpField.lean) даёт кратность трём над $k(a,b,c)$. [Ориентация](Septic/SharpOrientation.lean) имеет степень не выше двух и сохраняет эту кратность. [Отдельно проверены](Septic/SharpCertificate.lean) и данные сертификата из записки, включая примитивность, гладкость точки и отсутствие корня по модулю 17.
 
 ## Семь копий геометрического общего слоя
 
@@ -299,6 +303,9 @@ python3 tools/check.py
 | 41 §§8–9 | [MobiusArrow](Septic/MobiusArrow.lean), [OneSquare](Septic/OneSquare.lean), [QuadraticNormal](Septic/QuadraticNormal.lean), [RationalNormal](Septic/RationalNormal.lean) | Композиция дробно-линейных преобразований, нормальная форма с одним квадратом. |
 | 41 §9 | [OrbitTransfer](Septic/OrbitTransfer.lean), [OrbitArrow](Septic/OrbitArrow.lean), [CommonOrbit](Septic/CommonOrbit.lean), [TwoSquareRoots](Septic/TwoSquareRoots.lean), [SquareCriterion](Septic/SquareCriterion.lean) | Совместный перенос двух орбит, приведение обеих стрелок, теорема 6 для исходной септики. |
 | 41 §12 | [CubicAtInfinity](Septic/CubicAtInfinity.lean), [SharpCubic](Septic/SharpCubic.lean), [SharpSpecialization](Septic/SharpSpecialization.lean) | Сравнение степеней, остаток приближения, специализация целого корня и делимость степени. |
+| 41 §12 | [SharpRows](Septic/SharpRows.lean), [SharpPencil](Septic/SharpPencil.lean), [SharpDet](Septic/SharpDet.lean), [SharpCertificate](Septic/SharpCertificate.lean) | Семь уравнений, независимость первых семи столбцов, ядро, определитель и данные специализации. |
+| 41 §12 | [SharpScale](Septic/SharpScale.lean), [SharpSingular](Septic/SharpSingular.lean), [SharpObstruction](Septic/SharpObstruction.lean), [RationalRelation](Septic/RationalRelation.lean) | Переход от дробей к корню кубики, в том числе проверка точки на бесконечности. |
+| 41 §12 | [SharpField](Septic/SharpField.lean), [SharpOrientation](Septic/SharpOrientation.lean), [StageDegree](Septic/StageDegree.lean), [SharpPair](Septic/SharpPair.lean), [SharpBound](Septic/SharpBound.lean) | Специализация, ориентация, степень корня и точная оценка для двух стрелок. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

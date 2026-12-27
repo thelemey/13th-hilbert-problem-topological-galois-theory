@@ -196,3 +196,16 @@ import Septic.SquareCriterion
 import Septic.CubicAtInfinity
 import Septic.SharpCubic
 import Septic.SharpSpecialization
+import Septic.SharpRows
+import Septic.SharpPencil
+import Septic.SharpDet
+import Septic.SharpScale
+import Septic.SharpSingular
+import Septic.SharpObstruction
+import Septic.RationalRelation
+import Septic.SharpField
+import Septic.SharpOrientation
+import Septic.StageDegree
+import Septic.SharpPair
+import Septic.SharpBound
+import Septic.SharpCertificate
