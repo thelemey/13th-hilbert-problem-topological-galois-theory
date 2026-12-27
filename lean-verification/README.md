@@ -312,7 +312,17 @@ $$ y_i^2=s\,\frac{t_i-p}{t_i-q},\qquad (y_i(t_i-q))^2=s(t_i-p)(t_i-q). $$
 $$ \prod_{\epsilon,\eta=\pm1} L(\epsilon x,\eta y,z)=
 s^2(a-b)^2(a-c)^2(b-c)^2(p-q)^2. $$
 
-В конечной локальной карте, где $s$ обратим, а $a,b,c$ различны по модулю максимального идеала, [нуля вне диагонали нет](Septic/SignSupport.lean). Если при совпадении $p,q$ ни одна из трёх меток не отмечена, у смешанных знаков [порядок нулевой](Septic/SignOrder.lean). Поэтому при общем знаке он равен $2\operatorname{ord}(p-q)$. Перенос на все точки кривой и глобальные оценки рода пока не завершены.
+В конечной локальной карте, где $s$ обратим, а $a,b,c$ различны по модулю максимального идеала, [нуля вне диагонали нет](Septic/SignSupport.lean). Если при совпадении $p,q$ ни одна из трёх меток не отмечена, у смешанных знаков [порядок нулевой](Septic/SignOrder.lean). Поэтому при общем знаке он равен $2\operatorname{ord}(p-q)$.
+
+Для [отмеченной точки](Septic/MarkedTriple.lean) можно обойтись без извлечения квадратного корня из $s$. Выберем опорную неотмеченную метку $j$. Положим $T(a)=2a-p-q$ и $D_\pm(a)=T(t_j)w_a\mp w_j T(a)$, где $w_a^2=s(a-p)(a-q)$. В Lean проверено тождество
+
+$$D_+(a)D_-(a)=(p-q)^2s(a-t_j)(a+t_j-p-q).$$
+
+На отмеченной метке получаются [два положительных порядка с суммой $2m$](Septic/MarkedOrders.lean). Для двух остальных меток одинакового знака порядок определителя равен соответствующему порядку $D_\pm$, для разных знаков он нулевой.
+
+Формулы [для высоты](Septic/FiberDegree.lean) и [суммы по 35 тройкам](Septic/TripleBalance.lean) доказаны при указанных в них равенствах для главных дивизоров. В [вычислении весов](Septic/SignProfile.lean) нет ограничения на кратность $m$. Для [орбит разбиений](Septic/SignOrbits.lean) достаточно существования переноса каждой перестановкой в отдельности. В случае $3+3$ учитываются 140 ориентированных вариантов, одна точка покрывает не более двух.
+
+[Границы рода 12 и 15](Septic/SignGenus.lean) пока **условные**. Для первой необходимы баланс, локальные веса и перенос разбиений. Для второй дополнительно исключается отмеченная точка типа $3+3$. Ещё предстоит вывести эти условия для геометрического общего слоя из исходных гипотез записки.
 
 ## Почему форма исходного корня ненулевая
 
@@ -517,6 +527,10 @@ python3 tools/check.py
 | 45 §§1–3 | [FiniteBranchFrame](Septic/FiniteBranchFrame.lean), [BranchFiber](Septic/BranchFiber.lean), [FiberRatio](Septic/FiberRatio.lean), [FiberBase](Septic/FiberBase.lean) | Конечные образы нуля и бесконечности, формула (1), семь квадратов и непостоянство хотя бы одной функции. |
 | 45 §§2–3 | [PlaceOrder](Septic/PlaceOrder.lean), [FiberSupport](Septic/FiberSupport.lean), [FiberParity](Septic/FiberParity.lean), [SevenFibers](Septic/SevenFibers.lean) | Целочисленные нормирования, чётности всех кратностей и вывод (2) из степеней слоёв и оценки ветвления. |
 | 45 §§3–4 | [SignDeterminant](Septic/SignDeterminant.lean), [OrderResidue](Septic/OrderResidue.lean), [SignResidue](Septic/SignResidue.lean), [SignOrder](Septic/SignOrder.lean), [SignSupport](Septic/SignSupport.lean) | Произведение четырёх определителей, редукции и доказательство леммы 3 в конечной карте. |
+| 45 §5 | [MarkedDeviation](Septic/MarkedDeviation.lean), [MarkedData](Septic/MarkedData.lean), [MarkedOrders](Septic/MarkedOrders.lean), [MarkedTriple](Septic/MarkedTriple.lean) | Полиномиальные тождества и точные порядки на отмеченной метке без локального извлечения квадратного корня. |
+| 45 §§2–4 | [PlacePole](Septic/PlacePole.lean), [FiberMinimum](Septic/FiberMinimum.lean), [FiberDegree](Septic/FiberDegree.lean), [TripleBalance](Septic/TripleBalance.lean) | Поправки на полюса, минимальный порядок координат, высота и суммирование по 35 тройкам. |
+| 45 §§5–6 | [MonoTriples](Septic/MonoTriples.lean), [SignProfile](Septic/SignProfile.lean), [SignBalance](Septic/SignBalance.lean) | Подсчёт одноцветных троек, обе таблицы весов, оценки при произвольной кратности и формула (6). |
+| 45 §6 | [SignTransitivity](Septic/SignTransitivity.lean), [SignOrbits](Septic/SignOrbits.lean), [OrbitCosts](Septic/OrbitCosts.lean), [SignGenus](Septic/SignGenus.lean) | Перенос чётными перестановками, нижние оценки числа точек и условные границы рода. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
