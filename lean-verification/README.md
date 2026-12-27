@@ -53,7 +53,20 @@ $$s_\delta=\dim_C\{z\in A\mid d z=0,\ \operatorname{Tr}_{A/E}(z)=0\}.$$
 - Если $D=C$, то $s_\delta=0$.
 - Если $D\ne C$, то $M=ED$, ограничение отождествляет группы Галуа $M/E$ и $D/C$, а $[A\cap D:C]=7$. След на константах сюръективен, откуда $s_\delta=6$.
 
-[Дихотомия](Septic/Directions.lean) использует только характеристику нуль и заданную группу Галуа $A_7$. При $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию направления с индексом шесть. [Критерий для башни](Septic/TowerDirections.lean) проверяет существование такого направления на некотором допустимом этапе с $E\cap L=K$ при $\operatorname{trdeg}_k K=3$. Здесь направление разрешено выбирать заново. Арифметическое ограничение на скачок при продолжении **фиксированного** направления в теореме 2 записки 42 требует отдельного доказательства.
+[Дихотомия](Septic/Directions.lean) использует только характеристику нуль и заданную группу Галуа $A_7$. При $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию направления с индексом шесть. [Критерий для башни](Septic/TowerDirections.lean) проверяет существование такого направления на некотором допустимом этапе с $E\cap L=K$ при $\operatorname{trdeg}_k K=3$. Здесь направление разрешено выбирать заново.
+
+## Смена базы в фиксированном направлении
+
+[`fixed_direction`](Septic/FixedDirection.lean) проверяет формулы (1) и (3) записки 42. Пусть $M/E$ имеет группу Галуа $A_7$, $F/E$ конечно, $F\cap M=E$ и $P=MF$. Эти поля заданы вложениями с условиями на пересечение и порождение. Из одного дифференцирования $\delta$ поля $E$ получаются согласованные продолжения на $M,F,P$. Для полей степени семь над $E$ и $F$ индексы либо равны, либо происходит скачок $0\to6$. Во втором случае для $C=E^\delta$, $C'=F^\delta$, $N$ нормального замыкания $F/E$ доказаны оба ограничения
+
+$$2520[C':C]\mid [F:E],\qquad M\subseteq N.$$
+
+У этих утверждений есть два коротких доказательства, не требующих выбора диагонали из §3.
+
+1. В конечном расширении дифференциальных полей степень расширения констант делит полную степень. В случае скачка $M^\delta=C$ и $[P^\delta:C']=2520$. Поэтому $2520[C':C]=[P^\delta:M^\delta]\mid[P:M]=[F:E]$.
+2. Пусть $\Omega$ — алгебраическое замыкание $P$ и $\bar C$ — алгебраическое замыкание $C$ в $\Omega$. Тогда $M\subseteq N\bar C$. Из регулярности $M/C$ каждый автоморфизм $M/E$ продолжается на $\Omega$ с тождественным действием на $\bar C$. Такое продолжение коммутирует на $N\bar C$ с любым автоморфизмом над $N$, поскольку оба сохраняют каждое из двух полей и на каждом поле один из них действует тождественно. Значит, действие над $N$ на $M$ лежит в центре $A_7$ и тривиально.
+
+В [`invariant_bad_iff`](Septic/BadDescent.lean) проверена формула (4) для нормального $F/E$. Прямая индекса шесть наверху инвариантна относительно $\operatorname{Gal}(F/E)$ тогда и только тогда, когда после умножения на ненулевой скаляр её представитель продолжает направление индекса шесть снизу. Это ограничение не запрещает новые направления без инвариантности.
 
 ## Семь копий геометрического общего слоя
 
@@ -122,6 +135,10 @@ python3 tools/check.py
 | 39 §§1–5 | [FiniteGeneration](Septic/FiniteGeneration.lean), [CurveModel](Septic/CurveModel.lean), [AffineCriterion](Septic/AffineCriterion.lean) | `Tower.fg`, `one_variable`, `surface_curve_model` и `tower_iff_curve`. Нормальная модель кривой над полем параметров и глобальный критерий при конечной порождённости исходного поля. |
 | 02, 39 §§2–3 | [TensorDescent](Septic/TensorDescent.lean), [SubfieldFG](Septic/SubfieldFG.lean) | `tensor_equalizer`, `subfield_fg` и `subfield_model`. Для промежуточного поля конечнопорождённого расширения получена аффинная модель конечного типа над основной базой. |
 | 39 §§2–5 | [Spread](Septic/Spread.lean), [SpreadCover](Septic/SpreadCover.lean), [SpreadModel](Septic/SpreadModel.lean), [SurfaceCriterion](Septic/SurfaceCriterion.lean) | `spread_model` и `tower_iff_surface_family`. Продолжение кривой и её конечного накрытия на модели над поверхностью. Для общего слоя проверены локализации, тензорные произведения и поля частных. |
+| 42 §§3–4 | [ConstantDegree](Septic/ConstantDegree.lean), [ConstantTower](Septic/ConstantTower.lean), [JumpDegree](Septic/JumpDegree.lean) | `minpoly_coeff`, `degree_dvd`, `tower_degree` и `jump_degree`. Степень расширения констант и делимость при скачке. |
+| 42 §§3–4 | [IndependentAction](Septic/IndependentAction.lean), [NormalDescent](Septic/NormalDescent.lean), [NormalGeneration](Septic/NormalGeneration.lean), [JumpNormal](Septic/JumpNormal.lean) | `independent_constants`, `normal_descent` и `jump_obstruction`. Включение в нормальное замыкание через тривиальность центра. |
+| 42 §§2–5 | [IndexChange](Septic/IndexChange.lean), [NormalIndex](Septic/NormalIndex.lean), [FixedDirection](Septic/FixedDirection.lean) | `index_change`, `index_eq_normal` и `fixed_direction`. Группа композита и согласованность продолжений выводятся из исходных условий. |
+| 42 §5 | [InvariantLine](Septic/InvariantLine.lean), [BadAt](Septic/BadAt.lean), [BadDescent](Septic/BadDescent.lean) | `invariant_line_iff` и `invariant_bad_iff`. Спуск инвариантных прямых дифференцирований и сохранение индекса шесть. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

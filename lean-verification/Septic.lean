@@ -63,3 +63,16 @@ import Septic.OrientedBase
 import Septic.SepticGroup
 import Septic.SepticCriterion
 import Septic.GenericSeptic
+import Septic.ConstantDegree
+import Septic.ConstantTower
+import Septic.JumpDegree
+import Septic.IndependentAction
+import Septic.NormalDescent
+import Septic.NormalGeneration
+import Septic.JumpNormal
+import Septic.IndexChange
+import Septic.NormalIndex
+import Septic.InvariantLine
+import Septic.BadAt
+import Septic.BadDescent
+import Septic.FixedDirection
