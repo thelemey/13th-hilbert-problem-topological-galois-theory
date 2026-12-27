@@ -32,6 +32,14 @@ $$dP(x_{i_1})\wedge dP(x_{i_2})\wedge dP(x_{i_3})=0 \quad\text{в}\quad \bigwedg
 
 В абстрактном критерии группа Галуа и её действие задаются в начале. Для септики эти данные даёт [`septic_group`](Septic/SepticGroup.lean). На промежуточных этапах они выводятся из условия о пересечении. В последнем случае к найденному этапу достаточно добавить один допустимый шаг, чтобы получить $EL$.
 
+## Двух значений достаточно
+
+В §5 записки 39 разрешается менять подготовительный этап. Для алгебраически замкнутого поля констант характеристики нуль [`septic_pair`](Septic/PairCriterion.lean) даёт ещё один критерий разрешимости. Достаточно найти на полном этапе многочлен степени от 1 до 6 с
+
+$$dP(x_1)\wedge dP(x_2)=0.$$
+
+Из решения [`tower_iff_curve_field`](Septic/CurveCriterion.lean) строит полный этап с устойчивым полем кривой и точным действием $A_7$. Там можно взять один многочлен сразу для всех пар. Обратно, зависимая пара входит в зависимую тройку, так что применяется прежний критерий. Доказательство через поле кривой обходит отдельную геометрическую конструкцию из записки 02.
+
 ## Полевой критерий из записки 39
 
 В [`drops_iff_polynomial`](Septic/OneStep.lean#L82) доказана эквивалентность для расширения Галуа $M/E$ с заданным изоморфизмом $A_7\simeq\operatorname{Gal}(M/E)$ и семью различными элементами $x_i$, переставляемыми согласно меткам. Поле $k$ лежит в $E$, а объемлющее поле $\Omega$ содержит $M$.
@@ -176,6 +184,14 @@ $$
 [Лемма 4](Septic/Theta.lean) доказана. Поле нормированной конфигурации имеет степень трансцендентности меньше трёх в точности при $\Theta_y=0$. Тогда это поле даёт сжатие. Из $\omega_y=0$ следует $\Theta_y=0$. При смене нормирующих точек используются однородные координаты, в том числе для точки $(1:0)$. Стабилизатор трёх меток может перевести любую пропущенную метку в седьмую, чего достаточно для проверки одной тройки. Для точности действия достаточно трёхцикла на оставшихся метках и простоты $A_7$.
 
 [`tower_iff_theta`](Septic/ThetaTower.lean) даёт ещё один критерий разрешимости. Достаточно и необходимо исчезновение $\Theta_y$ для некоторой инъективной семёрки на некотором допустимом этапе с полной группой. Получено прямое направление теоремы 6. При неразрешимости $\Theta_y$ и $\Theta_{y^2}$ одновременно ненулевые.
+
+## Переход от ранга один к рангу три
+
+[`septic_rank_rise`](Septic/RankRise.lean) доказывает равносильность пунктов 1 и 3 теоремы 1 записки 43. Разрешимость равносильна существованию полного этапа и семи различных сопряжённых $v_i$ с $\rho(v)=1$ и $\rho(v^2)=3$. Здесь $\rho$ есть степень трансцендентности поля двойных отношений.
+
+На этапе с полем кривой $D$ выбираются сопряжённые $t_i\in D$ и два элемента базы $p,q$, независимые над $D$. Для любой такой пары [`moving_ranks`](Septic/MovingRanks.lean) даёт требуемые ранги для $v_i=(t_i-p)/(t_i-q)$. При дифференцировании появляются столбцы с полюсами в $p,q$. Каждый последовательно исключается [линейным функционалом](Septic/PoleProjection.lean) над меньшим полем. Оставшаяся квадратичная скорость убивает двойные отношения $t_i$, а значит, всё поле кривой. Три различные метки затем дают $dp=dq=0$ для этого направления.
+
+[`solution_of_square_ranks`](Septic/RankOne.lean) доказывает также импликацию из пункта 2 в пункт 1. Для вывода пункта 2 из разрешимости предстоит проверить построение с квадратными корнями.
 
 ## Почему форма исходного корня ненулевая
 
@@ -332,6 +348,10 @@ python3 tools/check.py
 | 41 §12 | [SharpRows](Septic/SharpRows.lean), [SharpPencil](Septic/SharpPencil.lean), [SharpDet](Septic/SharpDet.lean), [SharpCertificate](Septic/SharpCertificate.lean) | Семь уравнений, независимость первых семи столбцов, ядро, определитель и данные специализации. |
 | 41 §12 | [SharpScale](Septic/SharpScale.lean), [SharpSingular](Septic/SharpSingular.lean), [SharpObstruction](Septic/SharpObstruction.lean), [RationalRelation](Septic/RationalRelation.lean) | Переход от дробей к корню кубики, в том числе проверка точки на бесконечности. |
 | 41 §12 | [SharpField](Septic/SharpField.lean), [SharpOrientation](Septic/SharpOrientation.lean), [StageDegree](Septic/StageDegree.lean), [SharpPair](Septic/SharpPair.lean), [SharpBound](Septic/SharpBound.lean) | Специализация, ориентация, степень корня и точная оценка для двух стрелок. |
+| 02, 39 §5 | [CurveCriterion](Septic/CurveCriterion.lean), [CurvePolynomial](Septic/CurvePolynomial.lean), [PairCriterion](Septic/PairCriterion.lean) | Критерии через кривую и через пару значений. |
+| 43 §§1–2 | [CrossRank](Septic/CrossRank.lean), [RankOne](Septic/RankOne.lean), [TwoExternal](Septic/TwoExternal.lean), [ExternalArguments](Septic/ExternalArguments.lean) | Положительность ранга, ранг один и два внешних параметра. |
+| 43 §§3–4 | [SimplePoles](Septic/SimplePoles.lean), [PoleProjection](Septic/PoleProjection.lean), [TwoPoles](Septic/TwoPoles.lean), [CurveVelocities](Septic/CurveVelocities.lean) | Исключение простых полюсов и одномерность скоростей на кривой. |
+| 43 §§2–4 | [MovingFraction](Septic/MovingFraction.lean), [QuadraticZero](Septic/QuadraticZero.lean), [MovingRigid](Septic/MovingRigid.lean), [MovingRanks](Septic/MovingRanks.lean), [RankRise](Septic/RankRise.lean) | Жёсткость и критерий через рост ранга с 1 до 3. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
