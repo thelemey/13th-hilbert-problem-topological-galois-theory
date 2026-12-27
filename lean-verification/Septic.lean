@@ -23,3 +23,11 @@ import Septic.FractionDerivation
 import Septic.AlgebraicDerivation
 import Septic.DifferentialCriterion
 import Septic.SepticWedge
+import Septic.Constants
+import Septic.FirstIntegral
+import Septic.RestrictGalois
+import Septic.InvariantFields
+import Septic.ConstantTrace
+import Septic.Directions
+import Septic.TwoParameters
+import Septic.TowerDirections

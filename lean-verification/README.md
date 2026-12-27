@@ -32,6 +32,19 @@ $$dP(x_{i_1})\wedge dP(x_{i_2})\wedge dP(x_{i_3})=0 \quad\text{в}\quad \bigwedg
 
 Изоморфизм группы Галуа и различность корней для самой септики требуют отдельного доказательства. Геометрическая связность слоя остаётся отдельной задачей в [плане](PLAN.md).
 
+## Первые интегралы и индекс направления
+
+Для записки 42 положим $C=E^\delta$, $D=M^d$, где $d$ продолжает ненулевое $k$-дифференцирование $\delta$ поля $E$. Выберем любое промежуточное поле $A/E$ степени семь, например $A=E(x_i)$. В [ConstantTrace](Septic/ConstantTrace.lean) определён индекс
+
+$$s_\delta=\dim_C\{z\in A\mid d z=0,\ \operatorname{Tr}_{A/E}(z)=0\}.$$
+
+В Lean сначала берётся $A\cap D$, затем ядро ограничения следа со значениями в $C$. Теорема `directionIndex_spec` проверяет равносильность этих двух описаний.
+
+- Если $D=C$, то $s_\delta=0$.
+- Если $D\ne C$, то $M=ED$, ограничение отождествляет группы Галуа $M/E$ и $D/C$, а $[A\cap D:C]=7$. След на константах сюръективен, откуда $s_\delta=6$.
+
+[Дихотомия](Septic/Directions.lean) использует только характеристику нуль и заданную группу Галуа $A_7$. При $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию направления с индексом шесть. [Критерий для башни](Septic/TowerDirections.lean) проверяет существование такого направления на некотором допустимом этапе с $E\cap L=K$ при $\operatorname{trdeg}_k K=3$. Здесь направление разрешено выбирать заново. Арифметическое ограничение на скачок при продолжении **фиксированного** направления в теореме 2 записки 42 требует отдельного доказательства.
+
 ## Как воспроизвести проверку
 
 Нужны Git, Lean с Lake (удобно через elan), Python 3.9+ без дополнительных пакетов и доступ к зависимостям при первом запуске. Запускать из клона репозитория.
@@ -63,6 +76,10 @@ python3 tools/check.py
 | 39 §4 | [Jacobian](Septic/Jacobian.lean) | `root_ne_zero`, `implicit_derivative` и `jacobian` дают точную формулу и ненулевой определитель при трёх различных простых корнях и заданных нормированных дифференцированиях. |
 | 39 §4, 40 §2, 41–42 | [Wedge](Septic/Wedge.lean), [FractionDerivation](Septic/FractionDerivation.lean), [AlgebraicDerivation](Septic/AlgebraicDerivation.lean), [DifferentialCriterion](Septic/DifferentialCriterion.lean) | `wedge_zero_iff_dependent` для любого конечного набора над полем характеристики нуль. Доказательство строит координатные дифференцирования, продолжает их на поле частных и на произвольное алгебраическое расширение. |
 | 39 §§4–5 | [SepticWedge](Septic/SepticWedge.lean) | `root_wedge`, `constant_polynomial_wedge`, `stage_iff_wedge` и `tower_iff_wedge`. Для исходной тройки различных корней достаточно независимости коэффициентов. Простота корней выводится из неё. |
+| 02, 39 §1 | [TwoParameters](Septic/TwoParameters.lean) | `step_iff_two_parameters` заменяет произвольное поле аргументов двумя элементами текущего поля. Допускаются повторения и константы. `Tower.trdeg` доказывает неизменность степени трансцендентности. |
+| 39 §5, 42 §§1–2 | [Constants](Septic/Constants.lean), [FirstIntegral](Septic/FirstIntegral.lean) | `unique_extension`, `trdeg_constants`, `compression_iff_root_integral`. Сжатие равносильно появлению первого интеграла вне $E$ в поле заранее выбранного корня. |
+| 39 §3, 42 §1 | [RestrictGalois](Septic/RestrictGalois.lean), [InvariantFields](Septic/InvariantFields.lean) | `restricted_galois` и `restricted_faithful` для устойчивого подполя. При изоморфизме групп ограничением `degree_intersection` доказывает сохранение степеней всех промежуточных полей. `constants_full` применяет это действие к новым константам. |
+| 42 §§1–2 | [ConstantTrace](Septic/ConstantTrace.lean), [Directions](Septic/Directions.lean), [TowerDirections](Septic/TowerDirections.lean) | `trace_derivation`, `directionIndex_dichotomy`, `directionIndex_smul`, `compression_iff_bad_direction` и `tower_iff_bad_stage`. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
