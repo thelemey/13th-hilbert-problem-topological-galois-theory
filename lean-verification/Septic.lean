@@ -226,3 +226,12 @@ import Septic.FiniteConstants
 import Septic.GeneratedStep
 import Septic.GeneratedTensor
 import Septic.CurveChoice
+import Septic.CurveWitness
+import Septic.CurveDiagonal
+import Septic.CurveInside
+import Septic.CurveStage
+import Septic.CurveTransport
+import Septic.CurveTransition
+import Septic.OrbitGenerators
+import Septic.CurveAfterDrop
+import Septic.SepticFixed

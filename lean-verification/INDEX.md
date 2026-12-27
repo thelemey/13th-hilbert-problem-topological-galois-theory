@@ -2,7 +2,7 @@
 
 См. [план и статус доказательств](PLAN.md). Указатель создаёт `python3 tools/index.py --write`.
 
-Записок — 49, нумерованных разделов — 367, без номера — 48, выделенных абзацев `\lead` — 594, из них с метками результатов или примеров — 213. Библиографических записей `\source` — 135. Вспомогательных программ — 17.
+Записок — 53, нумерованных разделов — 402, без номера — 52, выделенных абзацев `\lead` — 649, из них с метками результатов или примеров — 233. Библиографических записей `\source` — 140. Вспомогательных программ — 18.
 
 Ссылки ведут к строкам TeX. Отдельно показаны метки, начинающиеся со слов «Теорема», «Лемма», «Предложение», «Следствие», «Утверждение», «Критерий», «Обобщение», «Пример», «Контрпример». Некоторые результаты изложены внутри разделов без такой метки, особенно в 39. Число меток не измеряет полноту формализации.
 
@@ -666,6 +666,65 @@
 - §9 [Что препятствует сжатию](../notes/septic/49-quarter.tex#L166)
 - [Источники](../notes/septic/49-quarter.tex#L173)
 
+## 50 · Спуск нуля инварианта по паре критических точек
+
+[50-descent.tex](../notes/septic/50-descent.tex) · `\lead` × 9 · `\source` × 1
+
+- §1 [Две разные задачи при расширении поля](../notes/septic/50-descent.tex#L46)
+- §2 [Теорема о поле определения](../notes/septic/50-descent.tex#L65) — [Теорема 1](../notes/septic/50-descent.tex#L72)
+- §3 [Два разных источника общей семёрки](../notes/septic/50-descent.tex#L91) — [Лемма 2](../notes/septic/50-descent.tex#L94)
+- §4 [Если весь пучок состоит из особых матриц](../notes/septic/50-descent.tex#L109)
+- §5 [Шесть совпадающих меток и единственность](../notes/septic/50-descent.tex#L128) — [Лемма 3](../notes/septic/50-descent.tex#L133)
+- §6 [Спуск без извлечения квадратных корней](../notes/septic/50-descent.tex#L143)
+- §7 [Кубический и квадратичные шаги](../notes/septic/50-descent.tex#L155)
+- §8 [Сколько стоит нормировка](../notes/septic/50-descent.tex#L173)
+- [Зависимости](../notes/septic/50-descent.tex#L184)
+
+## 51 · Поля коэффициентов нуля и конечный тест для двух аргументов
+
+[51-poles.tex](../notes/septic/51-poles.tex) · `\lead` × 13 · `\source` × 1
+
+- §1 [Два утверждения](../notes/septic/51-poles.tex#L46) — [Теорема 1](../notes/septic/51-poles.tex#L53), [Теорема 2](../notes/septic/51-poles.tex#L60)
+- §2 [Фиксированная правая конфигурация](../notes/septic/51-poles.tex#L65) — [Лемма 3](../notes/septic/51-poles.tex#L68)
+- §3 [Сколько корней уходит на бесконечность](../notes/septic/51-poles.tex#L87)
+- §4 [Поправка от исключительной метки](../notes/septic/51-poles.tex#L107) — [Следствие для башни](../notes/septic/51-poles.tex#L116)
+- §5 [Как проверять фиксированную пару](../notes/septic/51-poles.tex#L118)
+- §6 [Чётные слои и исключительные значения](../notes/septic/51-poles.tex#L122)
+- §7 [Почему список конечен](../notes/septic/51-poles.tex#L150)
+- §8 [Что можно исключить до вычисления производных](../notes/septic/51-poles.tex#L170)
+- [Зависимости](../notes/septic/51-poles.tex#L187)
+
+## 52 · Минимальная степень сжатия на кривую для септики равна девяноста
+
+[52-ninety.tex](../notes/septic/52-ninety.tex) · `\lead` × 9 · `\source` × 2
+
+- §1 [Три разных степени](../notes/septic/52-ninety.tex#L45) — [Теорема 1](../notes/septic/52-ninety.tex#L48)
+- §2 [Явная кривая и её семилистный фактор](../notes/septic/52-ninety.tex#L63)
+- §3 [Расслоение и локальный расчёт](../notes/septic/52-ninety.tex#L92) — [Лемма 2](../notes/septic/52-ninety.tex#L109)
+- §4 [Выбор половины внешней степени](../notes/septic/52-ninety.tex#L118)
+- §5 [Существование сечений и точная степень](../notes/septic/52-ninety.tex#L138)
+- §6 [Один шаг над произвольным сжатием](../notes/septic/52-ninety.tex#L159)
+- §7 [Связь с нулём инварианта](../notes/septic/52-ninety.tex#L173)
+- §8 [Какую цель можно фиксировать заранее](../notes/septic/52-ninety.tex#L188) — [Следствие](../notes/septic/52-ninety.tex#L197)
+- [Источники и проверка](../notes/septic/52-ninety.tex#L205)
+
+## 53 · Первый нуль инварианта и спуск по преобразованиям ранга меньше 272
+
+[53-monodromy.tex](../notes/septic/53-monodromy.tex) · `\lead` × 24 · `\source` × 1
+
+- §1 [Условие на один переход](../notes/septic/53-monodromy.tex#L47)
+- §2 [Теорема о спуске](../notes/septic/53-monodromy.tex#L64) — [Теорема 1](../notes/septic/53-monodromy.tex#L65)
+- §3 [Вложение глобальных форм в конечную часть](../notes/septic/53-monodromy.tex#L89) — [Лемма 2](../notes/septic/53-monodromy.tex#L96)
+- §4 [Сколько стоит сдвинуть поле кривой](../notes/septic/53-monodromy.tex#L111) — [Лемма 3](../notes/septic/53-monodromy.tex#L114)
+- §5 [Спускаем кривую по малым рангам](../notes/septic/53-monodromy.tex#L131)
+- §6 [Спуск той же самой кривой](../notes/septic/53-monodromy.tex#L149) — [Лемма 4](../notes/septic/53-monodromy.tex#L152)
+- §7 [Цена восстановления конкретного нуля](../notes/septic/53-monodromy.tex#L172) — [Теорема 5](../notes/septic/53-monodromy.tex#L175)
+- §8 [Дважды транзитивный шаг](../notes/septic/53-monodromy.tex#L194) — [Теорема 6](../notes/septic/53-monodromy.tex#L197), [Пример](../notes/septic/53-monodromy.tex#L212)
+- §9 [Порог для сохранения конкретной карты](../notes/septic/53-monodromy.tex#L215) — [Теорема 7](../notes/septic/53-monodromy.tex#L218)
+- §10 [Геометрически несвязный слой](../notes/septic/53-monodromy.tex#L236) — [Теорема 8](../notes/septic/53-monodromy.tex#L250), [Следствие для чистых коэффициентов](../notes/septic/53-monodromy.tex#L260)
+- §11 [Доказательство на одном слое](../notes/septic/53-monodromy.tex#L263)
+- [Зависимости](../notes/septic/53-monodromy.tex#L277)
+
 ## Контрольные суммы исходников
 
 SHA-256 для файлов с переводом строк LF. PDF считаются представлениями тех же записок. При изменении исходника пересмотрите относящиеся к нему формулировки в плане и в Lean перед обновлением указателя.
@@ -721,10 +780,15 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [47-diagrams.tex](../notes/septic/47-diagrams.tex) | `c12198cd4fbb0cb63b30351fa89551611760a88e447845dd39cb3373f514cf26` |
 | [48-sign-test.tex](../notes/septic/48-sign-test.tex) | `e000440e45369da296cb9ccbf4e0d00fc8a6df82817cde6e29ebd6934532bff6` |
 | [49-quarter.tex](../notes/septic/49-quarter.tex) | `1bb9e6c5f879f800e5d6b3da135f590ffa63e87012291b262ce533eef484ae15` |
+| [50-descent.tex](../notes/septic/50-descent.tex) | `36cf65f042aa9a8aae2f5283be3290016d6441735b45936db8af1cd622a7fabe` |
+| [51-poles.tex](../notes/septic/51-poles.tex) | `adc6fe1a626565c552267e80505175bbdfeda4d21f765aebf4707f81897c5640` |
+| [52-ninety.tex](../notes/septic/52-ninety.tex) | `ac58def70a41f5fca1edb6139a1f730def7f63e486ae98e30874bafbd0fb8cb0` |
+| [53-monodromy.tex](../notes/septic/53-monodromy.tex) | `2989d1572c3713198e37ff7f7a2fde71d9096ac48c760d263e3c3b08455dbdf0` |
 | [threshold_product.cpp](../notes/septic/threshold_product.cpp) | `3802c6ad3aede76d4b4bb98b67e68a77a2cf4279332743725a08a9fe502e85a8` |
 | [verify.py](../notes/septic/verify.py) | `cea7cc67383ece6ee17fedeacde025f850279b490e0af70aa351dd07ddfa3164` |
 | [verify_cusps.py](../notes/septic/verify_cusps.py) | `6ff8fac8a6f2e4dfcf15cfc5b5b8139e923f7fbc8f3beb566d41743e656b7095` |
 | [verify_cyclic_targets.py](../notes/septic/verify_cyclic_targets.py) | `0f7fb1d20e5feb4c19422be72ab0bc41b443e48e0896bc4ebd70540bf33dcbed` |
+| [verify_descent.py](../notes/septic/verify_descent.py) | `3c04923c1d4b91c54b4fd0a6cf45f6c4f1bd3cc34c1742a1d22e520178bce5fd` |
 | [verify_diagram.py](../notes/septic/verify_diagram.py) | `30ccc759a38225de7311e992395b71c185c93fe15e81c1b7ddb5d9b764e4395e` |
 | [verify_elliptic.py](../notes/septic/verify_elliptic.py) | `0a8bb58a1ef5171e4a5d8baf339cb554249f028d15609f7bc25b83aed99782d7` |
 | [verify_genus_two.py](../notes/septic/verify_genus_two.py) | `e930350e33a41676e83662c8696a344bea5bca450ad4ef4c1b78160f1d66091f` |
