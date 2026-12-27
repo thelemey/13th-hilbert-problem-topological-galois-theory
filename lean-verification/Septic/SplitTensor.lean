@@ -68,7 +68,7 @@ theorem split_tensor (K : Type) [Field K] [Algebra C K] [IsAlgClosed K]
       (f := (tensorCoordinates σ).toLinearMap) he).mpr hs,hs⟩⟩
 
 open Algebra.TensorProduct in
-theorem split_after_descent {E A : Type} [Field E] [Field A]
+theorem split_after_descent {E A : Type} [CommRing E] [CommRing A]
     [Algebra C E] [Algebra C A] [Algebra E A] [IsScalarTower C E A]
     (K : Type) [Field K] [Algebra C K] [IsAlgClosed K] {n : ℕ}
     (h : finrank C B = n) (t : E ⊗[C] B ≃ₐ[E] A) :

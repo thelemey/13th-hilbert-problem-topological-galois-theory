@@ -38,3 +38,10 @@ import Septic.SplitTensor
 import Septic.SevenCopies
 import Septic.ConnectedFiber
 import Septic.GeometricCriterion
+import Septic.AffineFiber
+import Septic.TraceDescent
+import Septic.Normalize
+import Septic.AffineCopies
+import Septic.FiniteGeneration
+import Septic.CurveModel
+import Septic.AffineCriterion

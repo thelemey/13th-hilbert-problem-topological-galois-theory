@@ -56,7 +56,11 @@ $$s_\delta=\dim_C\{z\in A\mid d z=0,\ \operatorname{Tr}_{A/E}(z)=0\}.$$
 
 $$A\otimes_C\bar C \simeq \prod_{i=1}^{7}(E\otimes_C\bar C).$$
 
-Изоморфизм переводит каждый тензор $a\otimes b$ с $a\in E$ в постоянную семёрку с этим значением. Каждая копия справа является полем. В доказательстве учитываются произвольные алгебраические расширения констант в характеристике нуль. Критерий для всей башни записан в `tower_iff_fiber`. Эти теоремы относятся к спектрам после расширения констант в полях функций. Переход к открытым частям моделей требует дополнительной проверки.
+Изоморфизм переводит каждый тензор $a\otimes b$ с $a\in E$ в постоянную семёрку с этим значением. Каждая копия справа является полем. В доказательстве учитываются произвольные алгебраические расширения констант в характеристике нуль. Критерий для всей башни записан в `tower_iff_fiber`. Для конечнопорождённого $K/k$ теорема [`tower_iff_curve`](Septic/AffineCriterion.lean) даёт версию с нормальной аффинной кривой над $C$. В ходе доказательства выбирается трансцендентный $t\in E$ с $[E:C(t)]<\infty$ и строится нормализация прямой. Пусть $R$ — её координатное кольцо, $S$ — целое замыкание $R$ в $A$. Тогда $S$ конечно над $R$, а при геометрической связности базы несвязность $\operatorname{Spec}(S\otimes_C\bar C)$ равносильна разложению
+
+$$S\otimes_C\bar C \simeq \prod_{i=1}^{7}(R\otimes_C\bar C).$$
+
+Оно получено через двойственный по следу базис и справедливо для любой нормальной аффинной модели с этим полем функций. Распространение над открытой частью поверхности параметров остаётся отдельной задачей.
 
 ## Как воспроизвести проверку
 
@@ -96,6 +100,8 @@ python3 tools/check.py
 | 39 §§2–3 | [SurfaceBase](Septic/SurfaceBase.lean), [RelativeDegree](Septic/RelativeDegree.lean) | `surface_base`, `compression_iff_surface`, `relative_full`, `relative_degree` и `seven_or_one`. Выбор поля $C$ и вычисление относительных степеней. |
 | 39 §3 | [RegularTensor](Septic/RegularTensor.lean), [SplitTensor](Septic/SplitTensor.lean), [SevenCopies](Septic/SevenCopies.lean) | `regular_tensor_field`, `split_after_descent` и `seven_copies`. Интерполяция по вложениям и совместимость изоморфизма с отображением на базу. |
 | 39 §§2–5 | [ConnectedFiber](Septic/ConnectedFiber.lean), [GeometricCriterion](Septic/GeometricCriterion.lean) | `connected_iff_relative`, `compression_iff_fiber`, `disconnected_iff_copies` и `tower_iff_fiber`. Проверена топологическая связность через идемпотенты и спектр кольца. |
+| 39 §§2–3 | [AffineFiber](Septic/AffineFiber.lean), [TraceDescent](Septic/TraceDescent.lean), [Normalize](Septic/Normalize.lean), [AffineCopies](Septic/AffineCopies.lean) | `normal_affine_connected`, `trace_expansion`, `normalization_equiv` и `affine_seven_copies`. Перенос на координатные кольца и их целые замыкания. |
+| 39 §§1–5 | [FiniteGeneration](Septic/FiniteGeneration.lean), [CurveModel](Septic/CurveModel.lean), [AffineCriterion](Septic/AffineCriterion.lean) | `Tower.fg`, `one_variable`, `surface_curve_model` и `tower_iff_curve`. Нормальная модель кривой над полем параметров и глобальный критерий при конечной порождённости исходного поля. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

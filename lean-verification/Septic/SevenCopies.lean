@@ -7,7 +7,7 @@ namespace Septic
 open IntermediateField Module
 open scoped TensorProduct IntermediateField
 
-def Copies (C E A K : Type) [Field C] [Field E] [Field A] [Field K]
+def Copies (C E A K : Type) [Field C] [CommRing E] [CommRing A] [Field K]
     [Algebra C E] [Algebra C A] [Algebra C K] [Algebra E A] (n : ℕ) : Prop :=
   ∃ e : A ⊗[C] K ≃ₐ[C] (Fin n → E ⊗[C] K),
     ∀ a : E, ∀ b : K, e (algebraMap E A a ⊗ₜ[C] b) = fun _ => a ⊗ₜ[C] b
