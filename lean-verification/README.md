@@ -201,7 +201,15 @@ $$
 2. По [`finite_square_classes`](Septic/FiniteSquares.lean) лишь конечное число этих классов становится квадратами в $M$. Иначе их корни образовали бы бесконечную ортогональную систему с ненулевой диагональю для формы следа в конечном относительном алгебраическом замыкании $D(p)$ в $M$.
 3. Для второго сдвига учитываются все произведения из первой семёрки как фиксированные множители. [`finite_twisted_squares`](Septic/TwistedSquares.lean) позволяет брать эти множители из самого $M$.
 
-[`radical_stage`](Septic/RadicalStage.lean) получает всю конфигурацию из разрешимости. По [`radical_degree`](Septic/RadicalDegree.lean) поле всех радикалов имеет над $M$ степень $2^{14}$. [`six_degree` и `twelve_degree`](Septic/RatioDegree.lean) дают для полей отношений степени $64$ и $64^2$ **над $M$**. Спуск этих степеней на допустимые этапы над $E$ и проверка ранга после извлечения корней остаются отдельными задачами.
+[`radical_stage`](Septic/RadicalStage.lean) получает всю конфигурацию из разрешимости. По [`radical_degree`](Septic/RadicalDegree.lean) поле всех радикалов имеет над $M$ степень $2^{14}$. [`six_degree` и `twelve_degree`](Septic/RatioDegree.lean) дают для полей отношений степени $64$ и $64^2$ **над $M$**. Для спуска к $E$ используются следующие результаты.
+
+## Два шага степени 64
+
+[`ratio_action`](Septic/RatioAction.lean) продолжает действие на поле отношений $r_i=\xi_i/\xi_0$ по правилу $r_i\mapsto r_{gi}/r_{g0}$. Из независимости квадратных классов получается базис из произведений радикалов. На этом базисе проверены мультипликативность продолжения и его единственность. По следу $\sum r_i\ne0$, и деление на сумму превращает действие в обычные перестановки.
+
+[`ratio_diagonal`](Septic/RatioDiagonal.lean) вычисляет степень неподвижного поля над $E$ и даёт образующий, алгебраический над полем двух параметров. [`ratio_step`](Septic/RatioStep.lean) реализует его в $\Omega$. Смена знака одного радикала второй семёрки фиксирует поле отношений первой и [исключает зависимость](Septic/SecondBlock.lean) при втором присоединении.
+
+В [`extract_moving`](Septic/RatioQuotient.lean) из подготовленных данных получены два последовательных допустимых шага степени 64 с полной группой на каждом этапе. Сопряжённые $y_i$ на последнем этапе удовлетворяют $y_i^2=c(t_i-p)/(t_i-q)$ с общим ненулевым $c$. Отдельно требуется доказать ранг три для самих $y_i$.
 
 ## Почему форма исходного корня ненулевая
 
@@ -366,6 +374,11 @@ python3 tools/check.py
 | 43 §5 | [RadicalTrace](Septic/RadicalTrace.lean), [FiniteSquares](Septic/FiniteSquares.lean), [TwistedSquares](Septic/TwistedSquares.lean) | Ортогональность и конечность исключительных квадратных классов. |
 | 43 §§2, 5 | [GenericShift](Septic/GenericShift.lean), [DoubleShift](Septic/DoubleShift.lean), [Fourteen](Septic/Fourteen.lean), [RadicalStage](Septic/RadicalStage.lean) | Два сдвига и одновременная подготовка четырнадцати классов. |
 | 43 §§6–7 | [RadicalProducts](Septic/RadicalProducts.lean), [RadicalDegree](Septic/RadicalDegree.lean), [RatioClasses](Septic/RatioClasses.lean), [RatioDegree](Septic/RatioDegree.lean) | Независимые произведения и точные степени радикальных расширений. |
+| 43 §6 | [RadicalSubstitution](Septic/RadicalSubstitution.lean), [RadicalLift](Septic/RadicalLift.lean), [RatioAction](Septic/RatioAction.lean), [NormalizedRatios](Septic/NormalizedRatios.lean) | Продолжение автоморфизмов, групповое действие и нормировка по сумме. |
+| 43 §6 | [RatioField](Septic/RatioField.lean), [RatioParameters](Septic/RatioParameters.lean), [RatioDiagonal](Septic/RatioDiagonal.lean) | Порождающие отношений, поле параметров и неподвижное поле. |
+| 43 §6 | [OrbitEmbedding](Septic/OrbitEmbedding.lean), [RatioInside](Septic/RatioInside.lean), [RatioStep](Septic/RatioStep.lean) | Перенос орбиты, сохранение группы и шаг степени 64. |
+| 43 §§6–7 | [RadicalSigns](Septic/RadicalSigns.lean), [SecondBlock](Septic/SecondBlock.lean), [RankTransport](Septic/RankTransport.lean), [RatioReserve](Septic/RatioReserve.lean) | Смена одного знака и сохранение независимости второго блока. |
+| 43 §6 | [TwoRatioSteps](Septic/TwoRatioSteps.lean), [RatioQuotient](Septic/RatioQuotient.lean) | Два допустимых шага и сопряжённые квадратные корни с общей нормировкой. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
