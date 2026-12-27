@@ -249,6 +249,22 @@ $$t_i+\frac{e(p-t_0)}{t_i-t_0+e}.$$
 
 В [доказательстве сохранения гамильтоновости](Septic/TwoCharts.lean) достаточно кольца нормирования произвольного ранга. Ненулевая редукция нормированной гамильтоновой семёрки содержит хотя бы четыре различных значения. Если матрица выродилась, вне одной вертикали её график лежит на одной горизонтали. Две карты, которые совместно различают метки после редукции, не могут выродиться одновременно. В этом применении хватает одной карты с попарно различными вычетами.
 
+## Обратное направление и две стрелки
+
+[Обе строки теоремы 1](Septic/QuadraticExtension.lean) доказаны в произвольном общем расширении поля исходной септики. Если семь образов $t_i=R(x_i)$ различны и степень $R$ не выше двух, то $\rho(t)\ge 2$. Такой же вывод верен при $x_i=R(t_i)$. В [общей форме](Septic/HamiltonPreimage.lean) от $x$ достаточно гамильтоновости и ранга хотя бы три над алгебраически замкнутым объемлющим полем.
+
+Для первой строки ключевой шаг состоит в следующем. Из противного получаем независимые $p,q$ над полем двойных отношений $D$ нормированной семёрки $t$ и проективно эквивалентные $x$ точки
+
+$$w_i^2=(t_i-p)/(t_i-q).$$
+
+После специализации $q$ в $p$ можно выбрать три вычета $+1$ и четыре вычета $-1$. [Продолжение автоморфизма](Septic/AmbientAutomorphism.lean) разрешает любой выбор знаков и переносит гамильтонову нормировку. Две карты
+
+$$q+(t_i-q)(1+w_i)/2,\qquad q+(t_i-q)(1-w_i)/2$$
+
+дробно-линейны по $w_i$ в силу уравнения для квадрата. В первой остаются три отмеченные точки и четыре копии $p$, во второй — четыре отмеченные точки и три копии $p$. Вместе карты разделяют все метки. Хотя бы один предел должен быть гамильтоновым, а [лемма 3](Septic/MovingAlgebraic.lean) запрещает оба.
+
+[Следствие 4](Septic/CommonRank.lean) относится к двум заданным дробям $R,S$ степеней не выше двух с общими попарно различными значениями $z_i=R(x_i)=S(t_i)$ и $\rho(t)\le 1$. В поле степени трансцендентности три получаем $\rho(z)\in\{2,3\}$. Для каждой дроби отдельно проверены точная степень два и отсутствие общего нетривиального делителя. Связь со [свидетелем на одной метке](Septic/TwoArrows.lean) требует ещё перенести обе дроби на все семь меток.
+
 ## Почему форма исходного корня ненулевая
 
 [`septic_theta_ne` и `stage_theta_ne`](Septic/SepticTheta.lean) доказывают следствие леммы 4 напрямую. Нулевое значение $\Theta_x$ даёт ненулевое дифференцирование с $Dx_i=u+vx_i+wx_i^2$ одновременно для всех семи корней. Подставим эту скорость в производную $f(X)=X^7+aX^3+bX^2+cX+1$ и вычтем $7(v+wX)f(X)$. [Остаток](Septic/SepticVelocity.lean) имеет степень не выше шести и семь корней. Его коэффициенты при $X^6$, $X^4$ и $1$ равны $7u,-4aw,cu-7v$. Поэтому $u=v=w=0$. Поскольку любая тройка корней образует базис трансцендентности, получаем $D=0$. В этом доказательстве не требуется запрет произвольного сжатия на базе.
@@ -428,6 +444,11 @@ python3 tools/check.py
 | 44 §§4, 6 | [ProjectivePair](Septic/ProjectivePair.lean), [SingularPair](Septic/SingularPair.lean), [ProjectiveReduction](Septic/ProjectiveReduction.lean), [TwoCharts](Septic/TwoCharts.lean) | Редукция графика дробно-линейной замены и критерий для двух карт. |
 | 44 §4 | [RankParameters](Septic/RankParameters.lean), [FiniteFrame](Septic/FiniteFrame.lean), [QuadraticMap](Septic/QuadraticMap.lean), [PencilBracket](Septic/PencilBracket.lean), [PencilParameters](Septic/PencilParameters.lean) | Конечная карта, пучок квадрик, три минора и два независимых параметра. |
 | 44 §§1, 4 | [SpikeLimit](Septic/SpikeLimit.lean), [PencilSpike](Septic/PencilSpike.lean), [HamiltonImage](Septic/HamiltonImage.lean) | Вырождение в шесть фиксированных точек и одну свободную. Вторая строка теоремы 1. |
+| 44 §5 | [CollapsedPencil](Septic/CollapsedPencil.lean), [BranchSquares](Septic/BranchSquares.lean), [BranchNormalization](Septic/BranchNormalization.lean), [BranchRank](Septic/BranchRank.lean), [IndependentBranches](Septic/IndependentBranches.lean) | Вырожденный пучок, два квадрата линейных форм, алгебраичность и независимость значений ветвления. |
+| 44 §5 | [BranchClasses](Septic/BranchClasses.lean), [AmbientAutomorphism](Septic/AmbientAutomorphism.lean), [RadicalConjugate](Septic/RadicalConjugate.lean), [ConjugateConfiguration](Septic/ConjugateConfiguration.lean) | Семь независимых квадратных классов и перенос нормирующей матрицы при любом выборе знаков. |
+| 44 §§5–6 | [ResidueSigns](Septic/ResidueSigns.lean), [BranchChart](Septic/BranchChart.lean), [TwoClusters](Septic/TwoClusters.lean), [BranchExclusion](Septic/BranchExclusion.lean) | Знаки в поле вычетов, две системы координат и невозможность предела с тремя плюсами и четырьмя минусами. |
+| 44 §§1, 5–6 | [HamiltonPreimage](Septic/HamiltonPreimage.lean), [QuadraticExtension](Septic/QuadraticExtension.lean) | Теорема 1 в обеих ориентациях, в том числе в произвольном общем расширении. |
+| 44 §7 | [FractionValues](Septic/FractionValues.lean), [ExactQuadratic](Septic/ExactQuadratic.lean), [CommonRank](Septic/CommonRank.lean) | Следствие 4 для двух дробей с общим значением, включая проверку отсутствия сокращений. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
