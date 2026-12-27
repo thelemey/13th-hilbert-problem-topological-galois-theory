@@ -31,3 +31,10 @@ import Septic.ConstantTrace
 import Septic.Directions
 import Septic.TwoParameters
 import Septic.TowerDirections
+import Septic.SurfaceBase
+import Septic.RelativeDegree
+import Septic.RegularTensor
+import Septic.SplitTensor
+import Septic.SevenCopies
+import Septic.ConnectedFiber
+import Septic.GeometricCriterion

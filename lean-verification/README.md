@@ -30,7 +30,7 @@ $$dP(x_{i_1})\wedge dP(x_{i_2})\wedge dP(x_{i_3})=0 \quad\text{в}\quad \bigwedg
 
 При выполнении этих условий можно выбрать один допустимый шаг, дающий всё $M$. В [доказательстве спуска](Septic/StepDescent.lean#L73) первый шаг заменяется так. Если $z\in E(u)\cap M$ и $z\notin E$, то $z=P(u)$ с $\deg P<[E(u):E]$. Над $M$ многочлен $P(T)-z$ понижает степень минимального многочлена $u$. Поэтому хотя бы один коэффициент нового минимального многочлена лежит вне $E$. Он алгебраичен над прежним $F$ как коэффициент унитарного делителя унитарного многочлена над $F$.
 
-Изоморфизм группы Галуа и различность корней для самой септики требуют отдельного доказательства. Геометрическая связность слоя остаётся отдельной задачей в [плане](PLAN.md).
+Изоморфизм группы Галуа и различность корней для самой септики требуют отдельного доказательства. Случай геометрического общего слоя разобран ниже на уровне полей функций.
 
 ## Первые интегралы и индекс направления
 
@@ -44,6 +44,19 @@ $$s_\delta=\dim_C\{z\in A\mid d z=0,\ \operatorname{Tr}_{A/E}(z)=0\}.$$
 - Если $D\ne C$, то $M=ED$, ограничение отождествляет группы Галуа $M/E$ и $D/C$, а $[A\cap D:C]=7$. След на константах сюръективен, откуда $s_\delta=6$.
 
 [Дихотомия](Septic/Directions.lean) использует только характеристику нуль и заданную группу Галуа $A_7$. При $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию направления с индексом шесть. [Критерий для башни](Septic/TowerDirections.lean) проверяет существование такого направления на некотором допустимом этапе с $E\cap L=K$ при $\operatorname{trdeg}_k K=3$. Здесь направление разрешено выбирать заново. Арифметическое ограничение на скачок при продолжении **фиксированного** направления в теореме 2 записки 42 требует отдельного доказательства.
+
+## Семь копий геометрического общего слоя
+
+В [GeometricCriterion](Septic/GeometricCriterion.lean) доказан критерий на уровне полей функций. Для любого поля $A=E(x_i)$ одного корня при $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию $k\subset C\subset E$ степени трансцендентности ровно два над $k$ со следующими свойствами.
+
+- Спектр $E\otimes_C\bar C$ связен.
+- Спектр $A\otimes_C\bar C$ несвязен.
+
+Теорема `disconnected_iff_copies` даёт при первом условии эквивалентность второго условия разложению
+
+$$A\otimes_C\bar C \simeq \prod_{i=1}^{7}(E\otimes_C\bar C).$$
+
+Изоморфизм переводит каждый тензор $a\otimes b$ с $a\in E$ в постоянную семёрку с этим значением. Каждая копия справа является полем. В доказательстве учитываются произвольные алгебраические расширения констант в характеристике нуль. Критерий для всей башни записан в `tower_iff_fiber`. Эти теоремы относятся к спектрам после расширения констант в полях функций. Переход к открытым частям моделей требует дополнительной проверки.
 
 ## Как воспроизвести проверку
 
@@ -80,6 +93,9 @@ python3 tools/check.py
 | 39 §5, 42 §§1–2 | [Constants](Septic/Constants.lean), [FirstIntegral](Septic/FirstIntegral.lean) | `unique_extension`, `trdeg_constants`, `compression_iff_root_integral`. Сжатие равносильно появлению первого интеграла вне $E$ в поле заранее выбранного корня. |
 | 39 §3, 42 §1 | [RestrictGalois](Septic/RestrictGalois.lean), [InvariantFields](Septic/InvariantFields.lean) | `restricted_galois` и `restricted_faithful` для устойчивого подполя. При изоморфизме групп ограничением `degree_intersection` доказывает сохранение степеней всех промежуточных полей. `constants_full` применяет это действие к новым константам. |
 | 42 §§1–2 | [ConstantTrace](Septic/ConstantTrace.lean), [Directions](Septic/Directions.lean), [TowerDirections](Septic/TowerDirections.lean) | `trace_derivation`, `directionIndex_dichotomy`, `directionIndex_smul`, `compression_iff_bad_direction` и `tower_iff_bad_stage`. |
+| 39 §§2–3 | [SurfaceBase](Septic/SurfaceBase.lean), [RelativeDegree](Septic/RelativeDegree.lean) | `surface_base`, `compression_iff_surface`, `relative_full`, `relative_degree` и `seven_or_one`. Выбор поля $C$ и вычисление относительных степеней. |
+| 39 §3 | [RegularTensor](Septic/RegularTensor.lean), [SplitTensor](Septic/SplitTensor.lean), [SevenCopies](Septic/SevenCopies.lean) | `regular_tensor_field`, `split_after_descent` и `seven_copies`. Интерполяция по вложениям и совместимость изоморфизма с отображением на базу. |
+| 39 §§2–5 | [ConnectedFiber](Septic/ConnectedFiber.lean), [GeometricCriterion](Septic/GeometricCriterion.lean) | `connected_iff_relative`, `compression_iff_fiber`, `disconnected_iff_copies` и `tower_iff_fiber`. Проверена топологическая связность через идемпотенты и спектр кольца. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
