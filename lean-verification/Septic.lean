@@ -527,3 +527,14 @@ import Septic.SquareConjugacy
 import Septic.SquareGenus
 import Septic.QuadraticPreparation
 import Septic.SepticFractionGenus
+import Septic.CriticalNormal
+import Septic.CriticalPoint
+import Septic.MarkedCriticalGenus
+import Septic.UniformSigns
+import Septic.SignDistribution
+import Septic.OrdinaryBalance
+import Septic.WeightedTransport
+import Septic.ResidueConstants
+import Septic.EqualSigns
+import Septic.DisjointLayers
+import Septic.UnmarkedGenus

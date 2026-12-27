@@ -378,7 +378,17 @@ $$l+|T|\le 1+\deg D.$$
 
 В [`septic_fraction_genus`](Septic/SepticFractionGenus.lean) рассмотрена произвольная конечно порождённая подготовка $E\supset K$ с $E\cap L=K$ в общем поле степени трансцендентности три. Пусть $z_i=P(x_i)/Q(x_i)$, где $P,Q$ имеют степени не выше двух, знаменатели не обращаются в нуль, а $\rho(z)=2$. В [`targetGenus`](Septic/TargetGenus.lean) поле констант определяется непосредственно по двойным отношениям $z$.
 
-Если нормальная форма `OneSquare` задана над $E$, род слоя для $EL$ не меньше 15. В общем случае [построен](Septic/QuadraticPreparation.lean) допустимый шаг $E\subset E(u)$ с $u^2\in E$ степени не выше двух, сохраняющий группу. Тогда оценка относится к слою для $E(u)L$. Условие `OneSquare` задаёт дробно-линейные замены до и после возведения в квадрат на первой метке. Равенство [переносится на все семь меток](Septic/SquareConjugacy.lean), а линейная альтернатива исключена различием рангов. Геометрическая интерпретация выбора нормировки как разметки критических точек отдельно не используется.
+Если нормальная форма `OneSquare` задана над $E$, род слоя для $EL$ не меньше 15. В общем случае [построен](Septic/QuadraticPreparation.lean) допустимый шаг $E\subset E(u)$ с $u^2\in E$ степени не выше двух, сохраняющий группу. Тогда оценка относится к слою для $E(u)L$. Условие `OneSquare` задаёт дробно-линейные замены до и после возведения в квадрат на первой метке. Равенство [переносится на все семь меток](Septic/SquareConjugacy.lean), а линейная альтернатива исключена различием рангов. Для применения над исходной базой в [`marked_critical_genus`](Septic/MarkedCriticalGenus.lean) достаточно одного конечного рационального нуля $P'Q-PQ'$. После инверсии с центром в этой точке две старшие пары коэффициентов пропорциональны. Дробно-линейная замена в цели даёт многочлен. Доказательство допускает нуль знаменателя в критической точке.
+
+## Записка 46. Случай без отмеченных точек
+
+[`unmarked_genus`](Septic/UnmarkedGenus.lean) проверяет все выводы теоремы 1 при гипотезе `Unmarked`. Она означает отсутствие точки совпадения $p=q=t_i$ над любой из семи меток. Эта гипотеза пока не снята. [Доказана](Septic/DisjointLayers.lean) её равносильность непересечению носителей и проверена чётность всех кратностей.
+
+Для каждого элемента $A_7$ [фиксируем один автоморфизм](Septic/WeightedTransport.lean), действующий сразу на всех местах. Поэтому можно переносить разбиения с сохранением кратностей и без повторного подсчёта мест. Пусть $a_i$ означает сумму кратностей для одного фиксированного разбиения с меньшей частью размера $i$. Из [суммирования по разбиениям](Septic/SignDistribution.lean) следуют [формулы](Septic/OrdinaryBalance.lean)
+
+$$a_0+3a_1+a_2=5a_3,\qquad h=20a_3+2a_1+10a_2,\qquad a_3\ge 1.$$
+
+Отсюда $h\ge20$ и $g\ge16$. При $a_0>0$ одна из нормирующих карт [редуцируется](Septic/EqualSigns.lean) в семёрку меток $t$. Она гамильтонова над полем констант геометрического слоя. Поэтому в негамильтоновом случае $a_0=0$, откуда $h\ge42$ и $g\ge33$.
 
 ### Почему невозможны две тройки знаков на отмеченной метке
 
@@ -626,6 +636,9 @@ python3 tools/check.py
 | 45, теорема 1 | [FunctionGenus](Septic/FunctionGenus.lean), [SepticGenus](Septic/SepticGenus.lean) | Род по лакунам, сравнение с канонической степенью и обе оценки для геометрического слоя. |
 | 45 §8 | [TargetGenus](Septic/TargetGenus.lean), [ImageTransport](Septic/ImageTransport.lean), [SquareConjugacy](Septic/SquareConjugacy.lean) | Поле слоя значений, перенос рациональной функции по орбите и исключение дробно-линейного случая. |
 | 45 §8 | [SquareGenus](Septic/SquareGenus.lean), [QuadraticPreparation](Septic/QuadraticPreparation.lean), [SepticFractionGenus](Septic/SepticFractionGenus.lean) | Применение к септике с проверкой степени дополнительной подготовки и сохранения группы. |
+| 45 §8 | [CriticalNormal](Septic/CriticalNormal.lean), [CriticalPoint](Septic/CriticalPoint.lean), [MarkedCriticalGenus](Septic/MarkedCriticalGenus.lean) | Достаточность одного конечного рационального нуля вронскиана. |
+| 46 §7 | [UniformSigns](Septic/UniformSigns.lean), [SignDistribution](Septic/SignDistribution.lean), [OrdinaryBalance](Septic/OrdinaryBalance.lean), [WeightedTransport](Septic/WeightedTransport.lean) | Перенос мест с кратностями, суммирование по разбиениям, формула (3) и арифметика оценок. |
+| 46 §§1, 7 | [ResidueConstants](Septic/ResidueConstants.lean), [EqualSigns](Septic/EqualSigns.lean), [DisjointLayers](Septic/DisjointLayers.lean), [UnmarkedGenus](Septic/UnmarkedGenus.lean) | Спуск предела в поле констант, случай равных знаков, чётность и границы 16 и 33 при отсутствии отметок. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
