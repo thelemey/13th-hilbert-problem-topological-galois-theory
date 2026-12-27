@@ -68,6 +68,16 @@ $$2520[C':C]\mid [F:E],\qquad M\subseteq N.$$
 
 В [`invariant_bad_iff`](Septic/BadDescent.lean) проверена формула (4) для нормального $F/E$. Прямая индекса шесть наверху инвариантна относительно $\operatorname{Gal}(F/E)$ тогда и только тогда, когда после умножения на ненулевой скаляр её представитель продолжает направление индекса шесть снизу. Это ограничение не запрещает новые направления без инвариантности.
 
+## Диагональное поле
+
+В [`product_group`](Septic/ProductGroup.lean) проверена формула (2). Для $C\subseteq K'\subseteq D$ и $M/E$ с $C\subseteq E$ используются модель $T\simeq M\otimes_C D$, регулярность $E/C$ и конечные расширения Галуа $M/E$ и $D/K'$. Тогда
+
+$$\operatorname{Gal}(T/EK')\simeq\operatorname{Gal}(M/E)\times\operatorname{Gal}(D/K').$$
+
+В случае скачка берём $K'=F^\delta$, $D=(MF)^\delta$. В [`jump_diagonal`](Septic/JumpDiagonal.lean) построено $T=MD\subseteq MF$. Группа $\operatorname{Gal}(MF/F)$ действует на $T$ и изоморфно проектируется на каждую из двух групп. Поле её неподвижных элементов $R$ равно $T\cap F$, причём $[R:E]=2520[K':C]$, $R\cap M=E$ и $RM=T$.
+
+Обратное построение [`diagonal_jump`](Septic/DiagonalJump.lean) начинается с нулевого индекса и **заданного** конечного расширения $K'/C$ с $A_7$-расширением $D/K'$. В этом случае существует $R$ указанной степени со скачком до шести. При $K'=C$ получается степень 2520. Конструкция не доказывает существование $D$ над каждым полем констант или допустимость перехода к $R$ как шага башни.
+
 ## Семь копий геометрического общего слоя
 
 В [GeometricCriterion](Septic/GeometricCriterion.lean) доказан критерий на уровне полей функций. Для любого поля $A=E(x_i)$ одного корня при $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию $k\subset C\subset E$ степени трансцендентности ровно два над $k$ со следующими свойствами.
@@ -139,6 +149,9 @@ python3 tools/check.py
 | 42 §§3–4 | [IndependentAction](Septic/IndependentAction.lean), [NormalDescent](Septic/NormalDescent.lean), [NormalGeneration](Septic/NormalGeneration.lean), [JumpNormal](Septic/JumpNormal.lean) | `independent_constants`, `normal_descent` и `jump_obstruction`. Включение в нормальное замыкание через тривиальность центра. |
 | 42 §§2–5 | [IndexChange](Septic/IndexChange.lean), [NormalIndex](Septic/NormalIndex.lean), [FixedDirection](Septic/FixedDirection.lean) | `index_change`, `index_eq_normal` и `fixed_direction`. Группа композита и согласованность продолжений выводятся из исходных условий. |
 | 42 §5 | [InvariantLine](Septic/InvariantLine.lean), [BadAt](Septic/BadAt.lean), [BadDescent](Septic/BadDescent.lean) | `invariant_line_iff` и `invariant_bad_iff`. Спуск инвариантных прямых дифференцирований и сохранение индекса шесть. |
+| 42 §§3–4 | [TensorAction](Septic/TensorAction.lean), [ProductInside](Septic/ProductInside.lean), [ProductAction](Septic/ProductAction.lean), [ProductGroup](Septic/ProductGroup.lean) | `tensor_inside` и `product_group`. Модель композита, точное действие прямого произведения, вычисление неподвижного поля и степени. |
+| 42 §3 | [DiagonalField](Septic/DiagonalField.lean), [DiagonalInside](Septic/DiagonalInside.lean), [JumpDiagonal](Septic/JumpDiagonal.lean) | `jump_diagonal`. Для скачка установлены обе проекции действия, описание пересечения и степень диагонального поля. |
+| 42 §4 | [DiagonalModel](Septic/DiagonalModel.lean), [DiagonalExistence](Septic/DiagonalExistence.lean), [DiagonalJump](Septic/DiagonalJump.lean) | `diagonal_jump`. Для заданного расширения констант построены диагональное поле и направление индекса шесть. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

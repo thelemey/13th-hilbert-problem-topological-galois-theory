@@ -76,3 +76,13 @@ import Septic.InvariantLine
 import Septic.BadAt
 import Septic.BadDescent
 import Septic.FixedDirection
+import Septic.TensorAction
+import Septic.DiagonalField
+import Septic.DiagonalModel
+import Septic.DiagonalExistence
+import Septic.DiagonalJump
+import Septic.ProductInside
+import Septic.DiagonalInside
+import Septic.JumpDiagonal
+import Septic.ProductAction
+import Septic.ProductGroup
