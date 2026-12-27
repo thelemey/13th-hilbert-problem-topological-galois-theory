@@ -45,3 +45,9 @@ import Septic.AffineCopies
 import Septic.FiniteGeneration
 import Septic.CurveModel
 import Septic.AffineCriterion
+import Septic.TensorDescent
+import Septic.SubfieldFG
+import Septic.Spread
+import Septic.SpreadCover
+import Septic.SpreadModel
+import Septic.SurfaceCriterion

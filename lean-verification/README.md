@@ -60,7 +60,11 @@ $$A\otimes_C\bar C \simeq \prod_{i=1}^{7}(E\otimes_C\bar C).$$
 
 $$S\otimes_C\bar C \simeq \prod_{i=1}^{7}(R\otimes_C\bar C).$$
 
-Оно получено через двойственный по следу базис и справедливо для любой нормальной аффинной модели с этим полем функций. Распространение над открытой частью поверхности параметров остаётся отдельной задачей.
+Оно получено через двойственный по следу базис и справедливо для любой нормальной аффинной модели с этим полем функций. В [SurfaceCriterion](Septic/SurfaceCriterion.lean) доказана версия `tower_iff_surface_family`, включающая аффинную модель поверхности. Если $A_0$ — кольцо конечного типа над $k$ с полем частных $C$, то строятся $T$ конечного типа над $A_0$ и конечная $T$-алгебра $U$ с полями частных $E$ и $A$. На общем слое получаются изоморфизмы
+
+$$T\otimes_{A_0}C\simeq R,\qquad U\otimes_T R\simeq S.$$
+
+Это формулировка через коммутативные кольца и спектры. Размерность поля параметров задаётся степенью трансцендентности. Утверждений о каждом замкнутом слое или об отсутствии ветвления на всей модели здесь нет.
 
 ## Как воспроизвести проверку
 
@@ -102,6 +106,8 @@ python3 tools/check.py
 | 39 §§2–5 | [ConnectedFiber](Septic/ConnectedFiber.lean), [GeometricCriterion](Septic/GeometricCriterion.lean) | `connected_iff_relative`, `compression_iff_fiber`, `disconnected_iff_copies` и `tower_iff_fiber`. Проверена топологическая связность через идемпотенты и спектр кольца. |
 | 39 §§2–3 | [AffineFiber](Septic/AffineFiber.lean), [TraceDescent](Septic/TraceDescent.lean), [Normalize](Septic/Normalize.lean), [AffineCopies](Septic/AffineCopies.lean) | `normal_affine_connected`, `trace_expansion`, `normalization_equiv` и `affine_seven_copies`. Перенос на координатные кольца и их целые замыкания. |
 | 39 §§1–5 | [FiniteGeneration](Septic/FiniteGeneration.lean), [CurveModel](Septic/CurveModel.lean), [AffineCriterion](Septic/AffineCriterion.lean) | `Tower.fg`, `one_variable`, `surface_curve_model` и `tower_iff_curve`. Нормальная модель кривой над полем параметров и глобальный критерий при конечной порождённости исходного поля. |
+| 02, 39 §§2–3 | [TensorDescent](Septic/TensorDescent.lean), [SubfieldFG](Septic/SubfieldFG.lean) | `tensor_equalizer`, `subfield_fg` и `subfield_model`. Для промежуточного поля конечнопорождённого расширения получена аффинная модель конечного типа над основной базой. |
+| 39 §§2–5 | [Spread](Septic/Spread.lean), [SpreadCover](Septic/SpreadCover.lean), [SpreadModel](Septic/SpreadModel.lean), [SurfaceCriterion](Septic/SurfaceCriterion.lean) | `spread_model` и `tower_iff_surface_family`. Продолжение кривой и её конечного накрытия на модели над поверхностью. Для общего слоя проверены локализации, тензорные произведения и поля частных. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
