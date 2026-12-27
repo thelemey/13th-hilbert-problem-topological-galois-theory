@@ -167,6 +167,14 @@ $$Q=1-\frac17\sum_{i=1}^{3}\sum_{\ell=1}^{7}T_{u[i\gets\ell]},\qquad Q\omega_y=\
 
 При неинъективном $J_y$ обе формы нулевые. При инъективном нуль каждой формы равносилен ненулевому пересечению образа $J_y$ с соответствующей плоскостью. [Пример](Septic/PlaneExample.lean) проверяет, что трёхмерная плоскость $\langle1,y^2,y^4\rangle$ встречает $\langle1,y,y^2\rangle$ и не встречает $\langle y^{-1},y,y^3\rangle$ вне нуля. Вопрос о реализуемости такой плоскости как образа $J_y$ остаётся открытым.
 
+## Две рациональные функции с общим значением
+
+[`two_arrows`](Septic/TwoArrows.lean) проверяет лемму 5 записки 41. Для двух образующих одного поля степени семь после одного допустимого шага степени не выше трёх получены дроби из многочленов степени не выше двух. Общее значение лежит вне нового поля коэффициентов. Оба знаменателя ненулевые, и ни один числитель не пропорционален своему знаменателю. Группа септики сохраняется. [Полевой вариант](Septic/QuadraticLink.lean) не требует наличия башни.
+
+Линейное отображение из девятимерного пространства матриц в поле степени семь имеет как минимум две независимые связи. Если вторая матрица особая, она уже подходит. В противном случае ищем корень определителя на прямой этих связей. Вычитание квадратичного члена сдвигом сводит присоединение корня кубики к двум параметрам. Сохранение группы следует из отсутствия собственных подгрупп $A_7$ индекса меньше семи.
+
+Для полученной матрицы $U$ положим $r_i=\sum_j U_{ij}y^j$. Среди частных $r_i/r_j$ есть значение вне базы, иначе из $\sum_i x^i r_i=0$ следует $U=0$. Ненулевой вектор левого ядра даёт вторую связь между $r_i$. Исключая третью строку, выражаем то же частное как дробь от $x$. Это доказывает требуемое равенство без отдельного выбора разложения матрицы ранга два.
+
 ## Семь копий геометрического общего слоя
 
 В [GeometricCriterion](Septic/GeometricCriterion.lean) доказан критерий на уровне полей функций. Для любого поля $A=E(x_i)$ одного корня при $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию $k\subset C\subset E$ степени трансцендентности ровно два над $k$ со следующими свойствами.
@@ -267,6 +275,9 @@ python3 tools/check.py
 | 41 §§6, 10 | [QuadraticVelocity](Septic/QuadraticVelocity.lean), [SepticVelocity](Septic/SepticVelocity.lean), [SepticTheta](Septic/SepticTheta.lean) | Ядро дифференциала нормировки и прямое доказательство ненулевости формы корня на всех этапах. |
 | 41 §9 | [SquareOrbit](Septic/SquareOrbit.lean), [ThetaTower](Septic/ThetaTower.lean) | Квадрат сохраняет семь различных меток. Множитель для обычной формы, глобальный критерий и прямое направление теоремы 6. |
 | 41 §10 | [VelocityDescent](Septic/VelocityDescent.lean), [ThetaDirection](Septic/ThetaDirection.lean), [PlaneKernel](Septic/PlaneKernel.lean), [ThetaKernel](Septic/ThetaKernel.lean), [SquareKernel](Septic/SquareKernel.lean), [PlaneExample](Septic/PlaneExample.lean) | Спуск коэффициентов и направления, оба критерия через ядра и пересечения, пример абстрактной плоскости. |
+| 41 §§7–8 | [SmallIndex](Septic/SmallIndex.lean), [CubicStep](Septic/CubicStep.lean), [SmallStage](Septic/SmallStage.lean) | Индекс подгруппы, допустимость кубического и квадратичного присоединений, сохранение группы. |
+| 41 §§7–8 | [RelationPencil](Septic/RelationPencil.lean), [PencilCubic](Septic/PencilCubic.lean), [PencilExtension](Septic/PencilExtension.lean), [SingularStage](Septic/SingularStage.lean) | Размерность ядра, кубика определителя и ненулевая особая связь после смены базы. |
+| 41 §§7–8 | [RelationRatio](Septic/RelationRatio.lean), [CommonRatio](Septic/CommonRatio.lean), [QuadraticLink](Septic/QuadraticLink.lean), [RationalImages](Septic/RationalImages.lean), [TwoArrows](Septic/TwoArrows.lean) | Исключение строки, независимость первых трёх степеней и полная формулировка леммы 5 на допустимом этапе. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

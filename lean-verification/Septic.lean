@@ -172,3 +172,15 @@ import Septic.ThetaKernel
 import Septic.SquareKernel
 import Septic.PlaneExample
 import Septic.ThetaTower
+import Septic.SmallIndex
+import Septic.CubicStep
+import Septic.SmallStage
+import Septic.RelationPencil
+import Septic.PencilCubic
+import Septic.PencilExtension
+import Septic.SingularStage
+import Septic.RelationRatio
+import Septic.CommonRatio
+import Septic.QuadraticLink
+import Septic.RationalImages
+import Septic.TwoArrows
