@@ -299,6 +299,21 @@ $$ E=K(p,q),\qquad [E:K]<\infty,\qquad E\cap L=K,\qquad
 
 [Сопряжение автоморфизмов](Septic/SectionSymmetry.lean) реализует каждую чётную перестановку с фиксацией всех комплексных констант и пары $p,q$. Отсюда [равенство пересечения](Septic/PairDisjoint.lean). Обратную оценку ранга даёт теорема 1. В [общей версии](Septic/SepticAttained.lean) достаточно алгебраически замкнутого поля характеристики нуль степени трансцендентности не менее четырёх над рациональными числами. Существование допустимой башни, содержащей такое $E$, остаётся открытым.
 
+## Две функции и знаки на общем слое
+
+В [записке 45](../notes/septic/45-signs.tex) у исходной семёрки $y$ ранг три, у её квадрата ранг два. [Поле констант слоя](Septic/FiberBase.lean) $D$ определяется относительным алгебраическим замыканием поля двойных отношений квадрата в $M$. Доказано, что $\operatorname{trdeg}_D M=1$, и получены конечные $t_i\in D$, различные $p,q\in M$ и $s\ne0$, для которых
+
+$$ y_i^2=s\,\frac{t_i-p}{t_i-q},\qquad (y_i(t_i-q))^2=s(t_i-p)(t_i-q). $$
+
+Хоть одна из функций $p,q$ трансцендентна над $D$. Для целочисленного нормирования с попарно различными редукциями отмеченных значений [чётности кратностей совпадают](Septic/FiberParity.lean), включая полюсы. [Неравенство (2)](Septic/SevenFibers.lean) проверено при явных предпосылках о степенях слоёв и границе суммарного ветвления из формулы Римана–Гурвица.
+
+Для леммы 3 проверено [точное тождество](Septic/SignDeterminant.lean). Пусть $L(x,y,z)$ — определитель с колонками $1,(a,b,c),(x,y,z)$ с точностью до фиксированного знака. Пусть $x^2=s(a-p)(a-q)$ и аналогично для $y,z$. Тогда
+
+$$ \prod_{\epsilon,\eta=\pm1} L(\epsilon x,\eta y,z)=
+s^2(a-b)^2(a-c)^2(b-c)^2(p-q)^2. $$
+
+В конечной локальной карте, где $s$ обратим, а $a,b,c$ различны по модулю максимального идеала, [нуля вне диагонали нет](Septic/SignSupport.lean). Если при совпадении $p,q$ ни одна из трёх меток не отмечена, у смешанных знаков [порядок нулевой](Septic/SignOrder.lean). Поэтому при общем знаке он равен $2\operatorname{ord}(p-q)$. Перенос на все точки кривой и глобальные оценки рода пока не завершены.
+
 ## Почему форма исходного корня ненулевая
 
 [`septic_theta_ne` и `stage_theta_ne`](Septic/SepticTheta.lean) доказывают следствие леммы 4 напрямую. Нулевое значение $\Theta_x$ даёт ненулевое дифференцирование с $Dx_i=u+vx_i+wx_i^2$ одновременно для всех семи корней. Подставим эту скорость в производную $f(X)=X^7+aX^3+bX^2+cX+1$ и вычтем $7(v+wX)f(X)$. [Остаток](Septic/SepticVelocity.lean) имеет степень не выше шести и семь корней. Его коэффициенты при $X^6$, $X^4$ и $1$ равны $7u,-4aw,cu-7v$. Поэтому $u=v=w=0$. Поскольку любая тройка корней образует базис трансцендентности, получаем $D=0$. В этом доказательстве не требуется запрет произвольного сжатия на базе.
@@ -499,6 +514,9 @@ python3 tools/check.py
 | 44 §9 | [SectionSymmetry](Septic/SectionSymmetry.lean), [SectionBasis](Septic/SectionBasis.lean), [CriticalPreparation](Septic/CriticalPreparation.lean), [AttainedTwo](Septic/AttainedTwo.lean) | Перенос параметров, сохранение всех чётных перестановок, конечность подготовки и точное значение ранга. |
 | 44 §9 | [SmallConstants](Septic/SmallConstants.lean), [SepticAttained](Septic/SepticAttained.lean), [ComplexAttained](Septic/ComplexAttained.lean) | Удаление четырёх констант из базиса и предложение 5 над комплексными числами. |
 | 44 §§8–9 | [CriticalFraction](Septic/CriticalFraction.lean), [AttainedFraction](Septic/AttainedFraction.lean) | Явные многочлены над полем подготовки, степень, взаимная простота, критические точки и значения на семёрке. |
+| 45 §§1–3 | [FiniteBranchFrame](Septic/FiniteBranchFrame.lean), [BranchFiber](Septic/BranchFiber.lean), [FiberRatio](Septic/FiberRatio.lean), [FiberBase](Septic/FiberBase.lean) | Конечные образы нуля и бесконечности, формула (1), семь квадратов и непостоянство хотя бы одной функции. |
+| 45 §§2–3 | [PlaceOrder](Septic/PlaceOrder.lean), [FiberSupport](Septic/FiberSupport.lean), [FiberParity](Septic/FiberParity.lean), [SevenFibers](Septic/SevenFibers.lean) | Целочисленные нормирования, чётности всех кратностей и вывод (2) из степеней слоёв и оценки ветвления. |
+| 45 §§3–4 | [SignDeterminant](Septic/SignDeterminant.lean), [OrderResidue](Septic/OrderResidue.lean), [SignResidue](Septic/SignResidue.lean), [SignOrder](Septic/SignOrder.lean), [SignSupport](Septic/SignSupport.lean) | Произведение четырёх определителей, редукции и доказательство леммы 3 в конечной карте. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
