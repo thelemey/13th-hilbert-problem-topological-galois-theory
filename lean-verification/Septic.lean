@@ -512,3 +512,12 @@ import Septic.LayerBound
 import Septic.GapDegree
 import Septic.GapGenus
 import Septic.SepticGaps
+import Septic.PoleFunctional
+import Septic.GapSeparation
+import Septic.GapDimension
+import Septic.ParameterSpace
+import Septic.FiniteGaps
+import Septic.MovingPoles
+import Septic.GapInvariance
+import Septic.FunctionGenus
+import Septic.SepticGenus
