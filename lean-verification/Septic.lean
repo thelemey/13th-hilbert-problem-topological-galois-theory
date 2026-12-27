@@ -145,3 +145,11 @@ import Septic.TraceMean
 import Septic.ProjectorSpan
 import Septic.ProjectorCriterion
 import Septic.ProjectorBase
+import Septic.DifferentialRank
+import Septic.RankShift
+import Septic.RatioLine
+import Septic.ScaleRank
+import Septic.RankTwo
+import Septic.ThreeShifts
+import Septic.ShiftTower
+import Septic.SepticShifts

@@ -137,6 +137,14 @@ $$Q=1-\frac17\sum_{i=1}^{3}\sum_{\ell=1}^{7}T_{u[i\gets\ell]},\qquad Q\omega_y=\
 
 Сумма семи значений [равна следу](Septic/TraceMean.lean). Проектор убивает добавку из $E$. На $E$-линейной оболочке этих форм доказаны [идемпотентность и независимость от выбора переносов](Septic/ProjectorSpan.lean), а также [совместимость со сменой базы](Septic/ProjectorBase.lean) при согласованном действии. Для $A_7$-расширения с семью размеченными корнями [сжатие равносильно](Septic/ProjectorCriterion.lean) существованию семи различных сопряжённых с $Q\omega_y=0$.
 
+## Три заранее выбранных сдвига
+
+[`three_shifts`](Septic/ThreeShifts.lean) проверяет лемму 2 записки 41 на том же этапе, на котором имеется сжатие. Среди трёх заданных элементов базиса трансцендентности найдётся сдвиг, увеличивающий ранг дифференциалов некоторой бесследовой семёрки с двух до трёх.
+
+Если центрирование сначала даёт ранг один, то дифференциал непостоянного отношения $(y_1-y_2)/(y_1-y_3)$ порождает всю прямую. Отношение сохраняется при умножении на общий ненулевой множитель $t$. Благодаря этому при выборе $dt$ вне прямой ранг становится равным двум. После сдвига на $h$ среднее семи дифференциалов равно $dh$, поэтому выбор $dh$ вне полученной плоскости даёт ранг три.
+
+В [`septic_three_shifts`](Septic/SepticShifts.lean) доказан критерий для всей башни. При алгебраически замкнутом $k$ разрешимость равносильна существованию допустимого этапа с сохранением группы, бесследовой семёрки и $h\in\{a,b,c\}$, для которых $\omega_y=0$ и $\omega_{y+h}\ne0$. Тройку меток можно фиксировать заранее. Выбор одного сдвига заранее, например только $a$, требует дополнительной аргументации.
+
 ## Семь копий геометрического общего слоя
 
 В [GeometricCriterion](Septic/GeometricCriterion.lean) доказан критерий на уровне полей функций. Для любого поля $A=E(x_i)$ одного корня при $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию $k\subset C\subset E$ степени трансцендентности ровно два над $k$ со следующими свойствами.
@@ -230,6 +238,8 @@ python3 tools/check.py
 | 40 §5 | [LocalJets](Septic/LocalJets.lean) | Канонический изоморфизм аффинного и локального колец струй. |
 | 41 §§1, 11 | [WedgeShift](Septic/WedgeShift.lean), [FormAction](Septic/FormAction.lean), [Centering](Septic/Centering.lean), [SlotAction](Septic/SlotAction.lean) | Формула (1), действие на старшей форме, сумма поправок и нулевой оператор при совпадении меток. |
 | 41 §11 | [Projector](Septic/Projector.lean), [TraceMean](Septic/TraceMean.lean), [ProjectorSpan](Septic/ProjectorSpan.lean), [ProjectorBase](Septic/ProjectorBase.lean), [ProjectorCriterion](Septic/ProjectorCriterion.lean) | Предложение 7 и критерий через ядро проектора. |
+| 41 §§1–2 | [DifferentialRank](Septic/DifferentialRank.lean), [RankShift](Septic/RankShift.lean), [RatioLine](Septic/RatioLine.lean), [ScaleRank](Septic/ScaleRank.lean) | Критерий ранга, формула (3), дифференциал отношения и увеличение ранга при умножении. |
+| 41 §2 | [RankTwo](Septic/RankTwo.lean), [ThreeShifts](Septic/ThreeShifts.lean), [ShiftTower](Septic/ShiftTower.lean), [SepticShifts](Septic/SepticShifts.lean) | Лемма 2, эквивалентность для башни и её специализация к коэффициентам септики. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
