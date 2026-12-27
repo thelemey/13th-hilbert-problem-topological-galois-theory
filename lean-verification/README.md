@@ -55,6 +55,16 @@ $$s_\delta=\dim_C\{z\in A\mid d z=0,\ \operatorname{Tr}_{A/E}(z)=0\}.$$
 
 [Дихотомия](Septic/Directions.lean) использует только характеристику нуль и заданную группу Галуа $A_7$. При $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию направления с индексом шесть. [Критерий для башни](Septic/TowerDirections.lean) проверяет существование такого направления на некотором допустимом этапе с $E\cap L=K$ при $\operatorname{trdeg}_k K=3$. Здесь направление разрешено выбирать заново.
 
+## Система из шести уравнений
+
+В [§2 записки 42](../notes/septic/42-directions.tex) берём промежуточное поле $A/E$ степени семь в конечном расширении Галуа $M/E$ характеристики нуль. Пусть $\partial$ продолжено с $E$ на $M$. В [`system_of_basis`](Septic/SepticSystem.lean) доказано, что в любом базисе бесследовой части $A^0$ матрица $B$ дифференцирования задаёт систему
+
+$$\partial u+B u=0,\qquad u\in E^6,\qquad \dim_{\ker\partial|_E}\mathrm{Sol}=s_\partial.$$
+
+Для корня септики [`septic_system`](Septic/SepticSystem.lean) даёт столбцы этой матрицы в базисе $x^j-\mathrm{Tr}(x^j)/7$ через производные трёх коэффициентов. [`gauge_change`](Septic/ConnectionChange.lean) выводит формулу $\partial P+BP=PB'$ при смене базиса.
+
+Если $s_\partial=6$, шесть решений можно выбрать линейно независимыми над $E$. В [`horizontal_basis`](Septic/HorizontalBasis.lean) достаточно даже $s_\partial>0$. Ненулевая бесследовая константа порождает $A/E$ в силу простоты степени. Её центрированные степени являются константами и образуют базис.
+
 ## Смена базы в фиксированном направлении
 
 [`fixed_direction`](Septic/FixedDirection.lean) проверяет формулы (1) и (3) записки 42. Пусть $M/E$ имеет группу Галуа $A_7$, $F/E$ конечно, $F\cap M=E$ и $P=MF$. Эти поля заданы вложениями с условиями на пересечение и порождение. Из одного дифференцирования $\delta$ поля $E$ получаются согласованные продолжения на $M,F,P$. Для полей степени семь над $E$ и $F$ индексы либо равны, либо происходит скачок $0\to6$. Во втором случае для $C=E^\delta$, $C'=F^\delta$, $N$ нормального замыкания $F/E$ доказаны оба ограничения
@@ -169,6 +179,9 @@ python3 tools/check.py
 | 42 §7 | [CubicMotion](Septic/CubicMotion.lean), [CubicDegree](Septic/CubicDegree.lean), [CubicEvaluation](Septic/CubicEvaluation.lean), [CubicExample](Septic/CubicExample.lean) | `cube_motion`, `cube_degree`, `cubic_injective` и `cubic_example`. Пример над полем с присоединённым квадратным корнем дискриминанта. |
 | 41, 42 §8 | [CurveShift](Septic/CurveShift.lean), [CenteredOrbit](Septic/CenteredOrbit.lean), [CommonWitness](Septic/CommonWitness.lean) | `curve_shift_ne` и `common_witness`. Два утверждения о внешних произведениях для каждой пары и каждой тройки с одним общим свидетелем. |
 | 42 §8 | [ShiftSolution](Septic/ShiftSolution.lean), [ShiftStage](Septic/ShiftStage.lean) | Переход от поля кривой к свидетелю при отсутствии исходного сжатия и от свидетеля на допустимом этапе к решению. |
+| 42 §2 | [TraceBasis](Septic/TraceBasis.lean), [TraceSystem](Septic/TraceSystem.lean), [TraceRestriction](Septic/TraceRestriction.lean), [SystemIndex](Septic/SystemIndex.lean) | Базис, матрица, коммутирование следа с дифференцированием, изоморфизм пространства решений с ядром следа на константах. |
+| 42 §2 | [ConnectionChange](Septic/ConnectionChange.lean), [HorizontalBasis](Septic/HorizontalBasis.lean), [SepticSystem](Septic/SepticSystem.lean) | Закон смены базиса, независимость над всем полем и вычисление столбцов для корня септики. |
+| 42 §5 | [LineRestriction](Septic/LineRestriction.lean), [LineField](Septic/LineField.lean) | `restrict_from_base`, `normalized_field` и `lineField_minimal`. Усреднение следом даёт критерий спуска прямой через отношения значений на элементах исходного поля. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

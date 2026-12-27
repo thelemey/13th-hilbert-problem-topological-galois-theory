@@ -98,3 +98,12 @@ import Septic.CubicMotion
 import Septic.CubicDegree
 import Septic.CubicEvaluation
 import Septic.CubicExample
+import Septic.TraceBasis
+import Septic.TraceSystem
+import Septic.SystemIndex
+import Septic.TraceRestriction
+import Septic.HorizontalBasis
+import Septic.ConnectionChange
+import Septic.SepticSystem
+import Septic.LineRestriction
+import Septic.LineField
