@@ -119,6 +119,16 @@ $$\operatorname{Gal}(T/EK')\simeq\operatorname{Gal}(M/E)\times\operatorname{Gal}
 
 При общем числе измерений $m$ берём $y=(\sum_{j=0}^m c_j t^j)u$ с $u$ вне основания и $t$ трансцендентным над $k$ в основании. Внешнее произведение разворачивается в кубическую сумму. В [`common_zero`](Septic/CommonZero.lean) из теоремы Гильберта о нулях и теоремы Крулля о высоте получено ненулевое решение $m$ полиномиальных уравнений от $m+1$ переменных, имеющих нулевое решение.
 
+## Точные трёхформы и струи
+
+При $\operatorname{trdeg}_k M=3$ в характеристике нуль построена [внешняя производная](Septic/ExactForm.lean) $\Omega^2_{M/k}\to\Omega^3_{M/k}$. Она единственна среди $k$-линейных отображений, удовлетворяющих
+
+$$d(a\,db\wedge dc)=da\wedge db\wedge dc.$$
+
+В частности, для формы каждого образующего предъявлен явный прообраз. Конструкция использует попарную коммутативность координатных дифференцирований. [`top_pullback`](Septic/TopPullback.lean) и `top_pullback_injective` отдельно проверяют единственность и инъективность отображения старших форм при алгебраическом расширении в любой конечной степени трансцендентности.
+
+В [`prescribe_jets`](Septic/JetBranches.lean) проверено предложение 5 записки 40 в аффинной постановке. Кольцо $R$ вложено в $E$, выбран образующий расширения степени семь, его унитарное уравнение имеет коэффициенты в $R$. В конечном наборе различных максимальных идеалов заданы по семь различных простых корней в полях вычетов. Для каждой точки можно независимо выбирать порядок струи. В кольце $R/\mathfrak m^{r+1}$ простые корни однозначно поднимаются методом Ньютона. Решение системы Вандермонда и китайская теорема об остатках дают один многочлен с коэффициентами в $R$ для всех предписанных струй. Чтобы получить образующий, достаточно различных постоянных членов хотя бы в одной точке. [`jet_rule`](Septic/JetRules.lean) выводит постоянство инварианта на таких наборах.
+
 ## Семь копий геометрического общего слоя
 
 В [GeometricCriterion](Septic/GeometricCriterion.lean) доказан критерий на уровне полей функций. Для любого поля $A=E(x_i)$ одного корня при $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию $k\subset C\subset E$ степени трансцендентности ровно два над $k$ со следующими свойствами.
@@ -205,6 +215,10 @@ python3 tools/check.py
 | 40 §2 | [OriginHeight](Septic/OriginHeight.lean), [CommonZero](Septic/CommonZero.lean) | Высота идеала начала координат и лемма об общем ненулевом решении. |
 | 40 §2 | [WedgeExpansion](Septic/WedgeExpansion.lean), [GeneratorFamily](Septic/GeneratorFamily.lean), [AdditiveForm](Septic/AdditiveForm.lean) | Полилинейное разложение, семейство образующих и исчезновение аддитивной функции. |
 | 40 §2 | [FormTest](Septic/FormTest.lean), [FiniteTests](Septic/FiniteTests.lean), [RootForms](Septic/RootForms.lean), [InvisibleForms](Septic/InvisibleForms.lean) | Полиномиальные и линейные измерения, явные вложения поля корня и общий образующий для всех троек. |
+| 40 §2 | [DifferentialBasis](Septic/DifferentialBasis.lean), [TopForm](Septic/TopForm.lean), [FormsExt](Septic/FormsExt.lean) | Базис дифференциалов, спаривание старших форм и проверка равенства отображений на образующих. |
+| 40 §2 | [ExteriorDerivative](Septic/ExteriorDerivative.lean), [ExactForm](Septic/ExactForm.lean), [TopPullback](Septic/TopPullback.lean) | Производная двухформы, точность формы образующего, перенос старших форм. |
+| 40 §5 | [JetRing](Septic/JetRing.lean), [JetCRT](Septic/JetCRT.lean), [JetGenerator](Septic/JetGenerator.lean) | Обратимость в кольце струй, одновременная интерполяция и степень полученного элемента. |
+| 40 §5 | [JetNewton](Septic/JetNewton.lean), [JetBranches](Septic/JetBranches.lean), [JetRules](Septic/JetRules.lean) | Подъём простых корней, общая подстановка и инварианты струй. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

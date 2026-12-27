@@ -123,3 +123,15 @@ import Septic.FormTest
 import Septic.FiniteTests
 import Septic.RootForms
 import Septic.InvisibleForms
+import Septic.DifferentialBasis
+import Septic.TopForm
+import Septic.FormsExt
+import Septic.ExteriorDerivative
+import Septic.ExactForm
+import Septic.TopPullback
+import Septic.JetRing
+import Septic.JetCRT
+import Septic.JetGenerator
+import Septic.JetNewton
+import Septic.JetBranches
+import Septic.JetRules
