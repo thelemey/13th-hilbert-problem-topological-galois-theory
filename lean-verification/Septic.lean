@@ -521,3 +521,9 @@ import Septic.MovingPoles
 import Septic.GapInvariance
 import Septic.FunctionGenus
 import Septic.SepticGenus
+import Septic.TargetGenus
+import Septic.ImageTransport
+import Septic.SquareConjugacy
+import Septic.SquareGenus
+import Septic.QuadraticPreparation
+import Septic.SepticFractionGenus

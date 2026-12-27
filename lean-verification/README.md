@@ -374,6 +374,12 @@ $$l+|T|\le 1+\deg D.$$
 
 Для [сравнения двух мест](Septic/GapInvariance.lean) теперь можно взять $x$ с единственным полюсом порядка $n$ в $v$. Для второго места $w$ выбираем $a=x(w)$. Функции всех реализуемых порядков до $mn$ в $v$ делим на $(a-x)^m$. Полюса полученного семейства ограничены $m$ экземплярами слоя над $a$. Оценка размерности даёт $g_w\le g_v$, обмен мест даёт равенство.
 
+### Квадратичная функция от корней септики
+
+В [`septic_fraction_genus`](Septic/SepticFractionGenus.lean) рассмотрена произвольная конечно порождённая подготовка $E\supset K$ с $E\cap L=K$ в общем поле степени трансцендентности три. Пусть $z_i=P(x_i)/Q(x_i)$, где $P,Q$ имеют степени не выше двух, знаменатели не обращаются в нуль, а $\rho(z)=2$. В [`targetGenus`](Septic/TargetGenus.lean) поле констант определяется непосредственно по двойным отношениям $z$.
+
+Если нормальная форма `OneSquare` задана над $E$, род слоя для $EL$ не меньше 15. В общем случае [построен](Septic/QuadraticPreparation.lean) допустимый шаг $E\subset E(u)$ с $u^2\in E$ степени не выше двух, сохраняющий группу. Тогда оценка относится к слою для $E(u)L$. Условие `OneSquare` задаёт дробно-линейные замены до и после возведения в квадрат на первой метке. Равенство [переносится на все семь меток](Septic/SquareConjugacy.lean), а линейная альтернатива исключена различием рангов. Геометрическая интерпретация выбора нормировки как разметки критических точек отдельно не используется.
+
 ### Почему невозможны две тройки знаков на отмеченной метке
 
 Опорная неотмеченная метка даёт [рациональную нормировку](Septic/ChartScale.lean) $z_i$ с равенством
@@ -618,6 +624,8 @@ python3 tools/check.py
 | 45, род | [PoleFunctional](Septic/PoleFunctional.lean), [GapSeparation](Septic/GapSeparation.lean), [GapDimension](Septic/GapDimension.lean) | Линейные условия на главные части и оценка размерности с учётом лакун. |
 | 45, род | [ParameterSpace](Septic/ParameterSpace.lean), [FiniteGaps](Septic/FiniteGaps.lean), [MovingPoles](Septic/MovingPoles.lean), [GapInvariance](Septic/GapInvariance.lean) | Конечность множества лакун и независимость его мощности от места. |
 | 45, теорема 1 | [FunctionGenus](Septic/FunctionGenus.lean), [SepticGenus](Septic/SepticGenus.lean) | Род по лакунам, сравнение с канонической степенью и обе оценки для геометрического слоя. |
+| 45 §8 | [TargetGenus](Septic/TargetGenus.lean), [ImageTransport](Septic/ImageTransport.lean), [SquareConjugacy](Septic/SquareConjugacy.lean) | Поле слоя значений, перенос рациональной функции по орбите и исключение дробно-линейного случая. |
+| 45 §8 | [SquareGenus](Septic/SquareGenus.lean), [QuadraticPreparation](Septic/QuadraticPreparation.lean), [SepticFractionGenus](Septic/SepticFractionGenus.lean) | Применение к септике с проверкой степени дополнительной подготовки и сохранения группы. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
