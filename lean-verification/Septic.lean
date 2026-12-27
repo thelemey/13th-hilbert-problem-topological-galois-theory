@@ -135,3 +135,13 @@ import Septic.JetGenerator
 import Septic.JetNewton
 import Septic.JetBranches
 import Septic.JetRules
+import Septic.LocalJets
+import Septic.WedgeShift
+import Septic.FormAction
+import Septic.Centering
+import Septic.SlotAction
+import Septic.Projector
+import Septic.TraceMean
+import Septic.ProjectorSpan
+import Septic.ProjectorCriterion
+import Septic.ProjectorBase

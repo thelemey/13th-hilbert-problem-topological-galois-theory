@@ -129,6 +129,14 @@ $$d(a\,db\wedge dc)=da\wedge db\wedge dc.$$
 
 В [`prescribe_jets`](Septic/JetBranches.lean) проверено предложение 5 записки 40 в аффинной постановке. Кольцо $R$ вложено в $E$, выбран образующий расширения степени семь, его унитарное уравнение имеет коэффициенты в $R$. В конечном наборе различных максимальных идеалов заданы по семь различных простых корней в полях вычетов. Для каждой точки можно независимо выбирать порядок струи. В кольце $R/\mathfrak m^{r+1}$ простые корни однозначно поднимаются методом Ньютона. Решение системы Вандермонда и китайская теорема об остатках дают один многочлен с коэффициентами в $R$ для всех предписанных струй. Чтобы получить образующий, достаточно различных постоянных членов хотя бы в одной точке. [`jet_rule`](Septic/JetRules.lean) выводит постоянство инварианта на таких наборах.
 
+## Сдвиги и оператор центрирования
+
+Для [предложения 7 записки 41](../notes/septic/41-one-shift.tex) построено $E$-линейное действие автоморфизмов на $\Omega^3_{M/k}$. Фиксируем упорядоченную тройку $u$ и выбираем перестановку для каждой замены одной метки. При повторении меток соответствующий оператор нулевой. В [`projector_apply`](Septic/Projector.lean) проверена формула
+
+$$Q=1-\frac17\sum_{i=1}^{3}\sum_{\ell=1}^{7}T_{u[i\gets\ell]},\qquad Q\omega_y=\omega_{y^\circ},\qquad y_i^\circ=y_i-\frac17\sum_j y_j.$$
+
+Сумма семи значений [равна следу](Septic/TraceMean.lean). Проектор убивает добавку из $E$. На $E$-линейной оболочке этих форм доказаны [идемпотентность и независимость от выбора переносов](Septic/ProjectorSpan.lean), а также [совместимость со сменой базы](Septic/ProjectorBase.lean) при согласованном действии. Для $A_7$-расширения с семью размеченными корнями [сжатие равносильно](Septic/ProjectorCriterion.lean) существованию семи различных сопряжённых с $Q\omega_y=0$.
+
 ## Семь копий геометрического общего слоя
 
 В [GeometricCriterion](Septic/GeometricCriterion.lean) доказан критерий на уровне полей функций. Для любого поля $A=E(x_i)$ одного корня при $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию $k\subset C\subset E$ степени трансцендентности ровно два над $k$ со следующими свойствами.
@@ -219,6 +227,9 @@ python3 tools/check.py
 | 40 §2 | [ExteriorDerivative](Septic/ExteriorDerivative.lean), [ExactForm](Septic/ExactForm.lean), [TopPullback](Septic/TopPullback.lean) | Производная двухформы, точность формы образующего, перенос старших форм. |
 | 40 §5 | [JetRing](Septic/JetRing.lean), [JetCRT](Septic/JetCRT.lean), [JetGenerator](Septic/JetGenerator.lean) | Обратимость в кольце струй, одновременная интерполяция и степень полученного элемента. |
 | 40 §5 | [JetNewton](Septic/JetNewton.lean), [JetBranches](Septic/JetBranches.lean), [JetRules](Septic/JetRules.lean) | Подъём простых корней, общая подстановка и инварианты струй. |
+| 40 §5 | [LocalJets](Septic/LocalJets.lean) | Канонический изоморфизм аффинного и локального колец струй. |
+| 41 §§1, 11 | [WedgeShift](Septic/WedgeShift.lean), [FormAction](Septic/FormAction.lean), [Centering](Septic/Centering.lean), [SlotAction](Septic/SlotAction.lean) | Формула (1), действие на старшей форме, сумма поправок и нулевой оператор при совпадении меток. |
+| 41 §11 | [Projector](Septic/Projector.lean), [TraceMean](Septic/TraceMean.lean), [ProjectorSpan](Septic/ProjectorSpan.lean), [ProjectorBase](Septic/ProjectorBase.lean), [ProjectorCriterion](Septic/ProjectorCriterion.lean) | Предложение 7 и критерий через ядро проектора. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
