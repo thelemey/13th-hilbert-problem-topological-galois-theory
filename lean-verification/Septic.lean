@@ -51,3 +51,15 @@ import Septic.Spread
 import Septic.SpreadCover
 import Septic.SpreadModel
 import Septic.SurfaceCriterion
+import Septic.SmallCycles
+import Septic.TripleGroup
+import Septic.RootMotion
+import Septic.RootLabels
+import Septic.RealizationGroup
+import Septic.VandermondeSign
+import Septic.LabelField
+import Septic.SignedAction
+import Septic.OrientedBase
+import Septic.SepticGroup
+import Septic.SepticCriterion
+import Septic.GenericSeptic
