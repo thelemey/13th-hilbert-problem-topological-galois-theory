@@ -390,6 +390,18 @@ $$a_0+3a_1+a_2=5a_3,\qquad h=20a_3+2a_1+10a_2,\qquad a_3\ge 1.$$
 
 Отсюда $h\ge20$ и $g\ge16$. При $a_0>0$ одна из нормирующих карт [редуцируется](Septic/EqualSigns.lean) в семёрку меток $t$. Она гамильтонова над полем констант геометрического слоя. Поэтому в негамильтоновом случае $a_0=0$, откуда $h\ge42$ и $g\ge33$.
 
+### Исключение отмеченных точек
+
+Для [леммы 4](Septic/HamiltonMotion.lean) использовано дифференцирование в поле функций кривой. Пусть $X_j=(aA_j+b)/(cA_j+d)$ есть гамильтонова нормировка семёрки $A$. Для любой дифференциации $\delta$ над константами [доказано тождество](Septic/HamiltonTangent.lean)
+
+$$\sum_j X_j(a-cX_j)^2\delta A_j=0.$$
+
+Действительно, вариация коэффициентов матрицы в выражении $(ad-bc)\delta X_j$ даёт многочлен по $X_j$ степени не выше двух. После умножения на $X_j$ и суммирования он исчезает. При попарно различных вычетах обеих семёрок все множители $a-cX_j$ [имеют один порядок](Septic/TangentWeights.lean). Если отклонение одной координаты $A_i$ от константы имеет строго меньший положительный порядок, чем все остальные, то и у $\delta A_i$ порядок строго меньше. Поэтому вычет $X_i$ равен нулю. Доказательство охватывает кратный выбор полюса.
+
+При шести равных знаках [дополнительная замена](Septic/MotionChart.lean) даёт [нужное сравнение ошибок](Septic/MarkedMotion.lean) через отклонения из записки 45. Между тем [не более пяти меток](Septic/ZeroLabels.lean) могут оказаться нулями гамильтоновых координат. Если зафиксировать одну из них, гессиан имеет степень не выше восьми и для остальных меток остаётся не более четырёх кратных корней. Транзитивность исключает наличие даже одной такой метки.
+
+[`marked_reduction`](Septic/MarkedReduction.lean) оставляет группы из четырёх или пяти простых меток. [`five_rank`](Septic/FiveRank.lean) даёт независимость двух нормированных координат любой пятёрки. Тогда лемма о движущейся точке [исключает четыре простые метки](Septic/FiveObstruction.lean). Остался случай одной удвоенной метки среди шести различных точек.
+
 ### Почему невозможны две тройки знаков на отмеченной метке
 
 Опорная неотмеченная метка даёт [рациональную нормировку](Septic/ChartScale.lean) $z_i$ с равенством
@@ -639,6 +651,10 @@ python3 tools/check.py
 | 45 §8 | [CriticalNormal](Septic/CriticalNormal.lean), [CriticalPoint](Septic/CriticalPoint.lean), [MarkedCriticalGenus](Septic/MarkedCriticalGenus.lean) | Достаточность одного конечного рационального нуля вронскиана. |
 | 46 §7 | [UniformSigns](Septic/UniformSigns.lean), [SignDistribution](Septic/SignDistribution.lean), [OrdinaryBalance](Septic/OrdinaryBalance.lean), [WeightedTransport](Septic/WeightedTransport.lean) | Перенос мест с кратностями, суммирование по разбиениям, формула (3) и арифметика оценок. |
 | 46 §§1, 7 | [ResidueConstants](Septic/ResidueConstants.lean), [EqualSigns](Septic/EqualSigns.lean), [DisjointLayers](Septic/DisjointLayers.lean), [UnmarkedGenus](Septic/UnmarkedGenus.lean) | Спуск предела в поле констант, случай равных знаков, чётность и границы 16 и 33 при отсутствии отметок. |
+| 46, лемма 4 | [HamiltonTangent](Septic/HamiltonTangent.lean), [TangentWeights](Septic/TangentWeights.lean), [FirstMotion](Septic/FirstMotion.lean), [HamiltonMotion](Septic/HamiltonMotion.lean) | Дифференцирование графика замены, сравнение порядков и нулевая метка в пределе. |
+| 46 §§5–6 | [MotionChart](Septic/MotionChart.lean), [MarkedMotion](Septic/MarkedMotion.lean), [ZeroPole](Septic/ZeroPole.lean), [ZeroLabels](Septic/ZeroLabels.lean), [SixSigns](Septic/SixSigns.lean) | Точная ошибка выбранной карты, исключение шести равных знаков и оценка числа нулевых меток. |
+| 46 §§2–3 | [MarkedLimit](Septic/MarkedLimit.lean), [MarkedGroups](Septic/MarkedGroups.lean), [MarkedReduction](Septic/MarkedReduction.lean) | Перенос предельной конфигурации и сведение к группам размеров четыре и пять. |
+| 46 §§2–3 | [FixFour](Septic/FixFour.lean), [FiveRank](Septic/FiveRank.lean), [FiveObstruction](Septic/FiveObstruction.lean) | Независимость координат любой пятёрки, исключение тройной метки. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
