@@ -430,3 +430,15 @@ import Septic.SignTransitivity
 import Septic.SignOrbits
 import Septic.OrbitCosts
 import Septic.SignGenus
+import Septic.CorrectedChart
+import Septic.CorrectedLimit
+import Septic.ChartScale
+import Septic.BalancedChart
+import Septic.FreeCross
+import Septic.NormalizeFour
+import Septic.FourRepeated
+import Septic.FourObstruction
+import Septic.ResidueCross
+import Septic.BalancedExclusion
+import Septic.FiberConstants
+import Septic.FiberExclusion

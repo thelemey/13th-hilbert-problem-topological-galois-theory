@@ -322,7 +322,19 @@ $$D_+(a)D_-(a)=(p-q)^2s(a-t_j)(a+t_j-p-q).$$
 
 Формулы [для высоты](Septic/FiberDegree.lean) и [суммы по 35 тройкам](Septic/TripleBalance.lean) доказаны при указанных в них равенствах для главных дивизоров. В [вычислении весов](Septic/SignProfile.lean) нет ограничения на кратность $m$. Для [орбит разбиений](Septic/SignOrbits.lean) достаточно существования переноса каждой перестановкой в отдельности. В случае $3+3$ учитываются 140 ориентированных вариантов, одна точка покрывает не более двух.
 
-[Границы рода 12 и 15](Septic/SignGenus.lean) пока **условные**. Для первой необходимы баланс, локальные веса и перенос разбиений. Для второй дополнительно исключается отмеченная точка типа $3+3$. Ещё предстоит вывести эти условия для геометрического общего слоя из исходных гипотез записки.
+[Границы рода 12 и 15](Septic/SignGenus.lean) пока **условные**. Для первой необходимы баланс, локальные веса и перенос разбиений. Для второй дополнительно исключается отмеченная точка типа $3+3$. Для последнего исключения есть [локальное доказательство](Septic/FiberExclusion.lean). Ещё предстоит связать его со всеми точками кривой и вывести остальные условия из исходных гипотез записки.
+
+### Почему невозможны две тройки знаков на отмеченной метке
+
+Опорная неотмеченная метка даёт [рациональную нормировку](Septic/ChartScale.lean) $z_i$ с равенством
+
+$$ z_i^2(t_i-q)=\bigl(1+(p-q)^2\beta\bigr)(t_i-p), $$
+
+где $\beta$ цел в рассматриваемой точке. Используем [две карты](Septic/CorrectedChart.lean)
+
+$$q+\frac{(t_i-q)(1\pm z_i)}{2(1-(p-q)\beta(t_i-p))}.$$
+
+Они дробно-линейны по $z_i$. Поправка в знаменателе редуцируется в единицу. Произведение $z_i(t_i-q)$ на отмеченной метке имеет нулевой вычет, даже если у $z_i$ полюс. Редукции обеих карт вместе разделяют все метки. [Хотя бы одна](Septic/BalancedChart.lean) должна быть гамильтоновой. При разбиении $3+3$ в любой из карт получаются три простые метки и четырёхкратное значение отмеченной метки. Каждое [двойное отношение четырёх разных меток](Septic/FreeCross.lean) трансцендентно в силу действия $A_7$. Это сохраняется над полем вычетов. После перевода трёх простых меток в константы [получается противоречие](Septic/FourObstruction.lean) с леммой 3 записки 44.
 
 ## Почему форма исходного корня ненулевая
 
@@ -531,6 +543,9 @@ python3 tools/check.py
 | 45 §§2–4 | [PlacePole](Septic/PlacePole.lean), [FiberMinimum](Septic/FiberMinimum.lean), [FiberDegree](Septic/FiberDegree.lean), [TripleBalance](Septic/TripleBalance.lean) | Поправки на полюса, минимальный порядок координат, высота и суммирование по 35 тройкам. |
 | 45 §§5–6 | [MonoTriples](Septic/MonoTriples.lean), [SignProfile](Septic/SignProfile.lean), [SignBalance](Septic/SignBalance.lean) | Подсчёт одноцветных троек, обе таблицы весов, оценки при произвольной кратности и формула (6). |
 | 45 §6 | [SignTransitivity](Septic/SignTransitivity.lean), [SignOrbits](Septic/SignOrbits.lean), [OrbitCosts](Septic/OrbitCosts.lean), [SignGenus](Septic/SignGenus.lean) | Перенос чётными перестановками, нижние оценки числа точек и условные границы рода. |
+| 45 §§7–8 | [CorrectedChart](Septic/CorrectedChart.lean), [CorrectedLimit](Septic/CorrectedLimit.lean), [ChartScale](Septic/ChartScale.lean), [BalancedChart](Septic/BalancedChart.lean) | Нормировка с рациональной поправкой, совместное разделение меток и гамильтоновость одного из двух пределов. |
+| 45 §8 | [FreeCross](Septic/FreeCross.lean), [NormalizeFour](Septic/NormalizeFour.lean), [FourRepeated](Septic/FourRepeated.lean), [FourObstruction](Septic/FourObstruction.lean) | Четырежды транзитивное действие, три постоянные метки и невозможность четвёртой с кратностью четыре. |
+| 45 §§6–8 | [ResidueCross](Septic/ResidueCross.lean), [BalancedExclusion](Septic/BalancedExclusion.lean), [FiberConstants](Septic/FiberConstants.lean), [FiberExclusion](Septic/FiberExclusion.lean) | Перенос двойных отношений в поле вычетов и локальное исключение двух троек знаков в отмеченной точке. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
