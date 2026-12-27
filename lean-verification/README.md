@@ -424,6 +424,20 @@ $$q+\frac{(t_i-q)(1\pm z_i)}{2(1-(p-q)\beta(t_i-p))}.$$
 
 Они дробно-линейны по $z_i$. Поправка в знаменателе редуцируется в единицу. Произведение $z_i(t_i-q)$ на отмеченной метке имеет нулевой вычет, даже если у $z_i$ полюс. Редукции обеих карт вместе разделяют все метки. [Хотя бы одна](Septic/BalancedChart.lean) должна быть гамильтоновой. При разбиении $3+3$ в любой из карт получаются три простые метки и четырёхкратное значение отмеченной метки. Каждое [двойное отношение четырёх разных меток](Septic/FreeCross.lean) трансцендентно в силу действия $A_7$. Это сохраняется над полем вычетов. После перевода трёх простых меток в константы [получается противоречие](Septic/FourObstruction.lean) с леммой 3 записки 44.
 
+## Записка 47. Семь значений и семь производных
+
+[Лемма 2](Septic/CurveFreedom.lean) проверена на том же этапе, на котором дана кривая с точным действием. Для одного из коэффициентов $\prod_i(X-w_i)$, выбранного как неподвижный параметр $u$, фиксируется дифференцирование $d$ с $d u=1$. Любой конечный набор ненулевых многочленов над полем этапа с переменными $t_i,b_i$ можно сделать одновременно ненулевым выбором $t_i=P(w_i)$, $b_i=d t_i$ с $\deg P\le13$ и коэффициентами в $k$. При этом $t$ имеет ранг один и для всех направлений $\delta$ выполняется $\delta t_i=b_i\delta u$. Доказательство использует [семь двойных корней](Septic/HermiteSeven.lean) и [плотность коэффициентов](Septic/OpenLinear.lean).
+
+### Проверка примера над полем из 1009 элементов
+
+Первую часть программы `verify_diagram.py` воспроизводят [явные данные](Septic/DiagramSample.lean) и доказательства в кольце $\mathbb F_{1009}\oplus\mathbb F_{1009}^3$ с нулевым произведением двух векторов производных. Координаты свидетелей можно менять только с сохранением проверяемых уравнений. Запуск Python для проверки Lean не нужен.
+
+* [Ведущий блок](Septic/DiagramSeven.lean) обратим. Проверены обе формы, их свободные координаты и подстановка семи пар с производными.
+* [Корни кубики](Septic/DiagramThree.lean) в точности $222,307,324$, все простые. [Восьмая точка](Septic/DiagramEighth.lean) имеет координаты $(404,590)$. Проверены обе подстановки, формула старших коэффициентов результанта и единственность второй координаты при первой равной 404.
+* [Квартики](Septic/DiagramBranchData.lean) и уравнения для $j,\mu$ проверены вместе с ненулевостью знаменателей. Для трёх ветвей $j=(214,179,954)$, $\mu=(332,277,835)$. [Якобианы](Septic/DiagramJacobians.lean) дают определители $350,654,755$ и все девять дополнительных миноров из §6.
+
+Это вычисление относится к конкретной специализации. Для леммы 3 нужно перенести открытые условия на общую септику и обосновать геометрическую интерпретацию инвариантов.
+
 ## Почему форма исходного корня ненулевая
 
 [`septic_theta_ne` и `stage_theta_ne`](Septic/SepticTheta.lean) доказывают следствие леммы 4 напрямую. Нулевое значение $\Theta_x$ даёт ненулевое дифференцирование с $Dx_i=u+vx_i+wx_i^2$ одновременно для всех семи корней. Подставим эту скорость в производную $f(X)=X^7+aX^3+bX^2+cX+1$ и вычтем $7(v+wX)f(X)$. [Остаток](Septic/SepticVelocity.lean) имеет степень не выше шести и семь корней. Его коэффициенты при $X^6$, $X^4$ и $1$ равны $7u,-4aw,cu-7v$. Поэтому $u=v=w=0$. Поскольку любая тройка корней образует базис трансцендентности, получаем $D=0$. В этом доказательстве не требуется запрет произвольного сжатия на базе.
@@ -668,6 +682,10 @@ python3 tools/check.py
 | 46 §§3–4 | [DoubleFactor](Septic/DoubleFactor.lean), [DoubleSpecial](Septic/DoubleSpecial.lean), [NoTriple](Septic/NoTriple.lean), [DoublePolynomial](Septic/DoublePolynomial.lean), [TwoParameterPlace](Septic/TwoParameterPlace.lean), [DoubleObstruction](Septic/DoubleObstruction.lean) | Квартика, специализация двух параметров и запрет гамильтоновой редукции. |
 | 46 §§2–4 | [FiveCoordinates](Septic/FiveCoordinates.lean), [DoubleParameters](Septic/DoubleParameters.lean), [DoubleLabel](Septic/DoubleLabel.lean), [SwapDouble](Septic/SwapDouble.lean), [SixField](Septic/SixField.lean), [DoubleSwapPolynomial](Septic/DoubleSwapPolynomial.lean), [SixObstruction](Septic/SixObstruction.lean) | Поле шести меток, независимость параметров и лемма 3 об удвоениях. |
 | 46 §§1–7 | [NoMarked](Septic/NoMarked.lean), [GeometricParity](Septic/GeometricParity.lean), [SepticParity](Septic/SepticParity.lean) | Исключение всех отмеченных мест и теорема 1 для геометрического слоя. |
+| 47 §3 | [HermiteSeven](Septic/HermiteSeven.lean), [OpenLinear](Septic/OpenLinear.lean), [GenericJets](Septic/GenericJets.lean), [DistinctJets](Septic/DistinctJets.lean) | Биективность интерполяции и выбор коэффициентов из бесконечного подполя. |
+| 47 §3 | [InvariantCoordinate](Septic/InvariantCoordinate.lean), [CurveJets](Septic/CurveJets.lean), [CurveFreedom](Septic/CurveFreedom.lean) | Неподвижный параметр, зависимость всех дифференциалов, ранг один и лемма 2. |
+| 47 §§2, 4–6 | [DiagramPencil](Septic/DiagramPencil.lean), [DiagramQuartic](Septic/DiagramQuartic.lean), [DiagramCubic](Septic/DiagramCubic.lean) | Формулы над коммутативным кольцом для пучка, дискриминанта и кубики. |
+| 47 §§5–6 | [DiagramSample](Septic/DiagramSample.lean), [DiagramSeven](Septic/DiagramSeven.lean), [DiagramBranchData](Septic/DiagramBranchData.lean), [DiagramThree](Septic/DiagramThree.lean), [DiagramEighth](Septic/DiagramEighth.lean), [DiagramJacobians](Septic/DiagramJacobians.lean) | Проверка примера с тремя направлениями по модулю 1009. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
