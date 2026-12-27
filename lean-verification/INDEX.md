@@ -2,7 +2,7 @@
 
 См. [план и статус доказательств](PLAN.md). Указатель создаёт `python3 tools/index.py --write`.
 
-Записок — 46, нумерованных разделов — 342, без номера — 45, выделенных абзацев `\lead` — 560, из них с метками результатов или примеров — 202. Библиографических записей `\source` — 129. Вспомогательных программ — 16.
+Записок — 49, нумерованных разделов — 367, без номера — 48, выделенных абзацев `\lead` — 594, из них с метками результатов или примеров — 213. Библиографических записей `\source` — 135. Вспомогательных программ — 17.
 
 Ссылки ведут к строкам TeX. Отдельно показаны метки, начинающиеся со слов «Теорема», «Лемма», «Предложение», «Следствие», «Утверждение», «Критерий», «Обобщение», «Пример», «Контрпример». Некоторые результаты изложены внутри разделов без такой метки, особенно в 39. Число меток не измеряет полноту формализации.
 
@@ -623,6 +623,49 @@
 - §7 [Распределение обычных совпадений](../notes/septic/46-parity.tex#L156)
 - [Зависимости](../notes/septic/46-parity.tex#L177)
 
+## 47 · Три квадратичные диаграммы и независимость эллиптических модулей
+
+[47-diagrams.tex](../notes/septic/47-diagrams.tex) · `\lead` × 12 · `\source` × 2
+
+- §1 [Какую диаграмму достаточно исключить](../notes/septic/47-diagrams.tex#L45) — [Теорема 1](../notes/septic/47-diagrams.tex#L48)
+- §2 [Пучок и ветвление](../notes/septic/47-diagrams.tex#L66)
+- §3 [Свобода выбора семёрки на кривой](../notes/septic/47-diagrams.tex#L87) — [Лемма 2](../notes/septic/47-diagrams.tex#L95)
+- §4 [Точность вычислений при фиксированных метках](../notes/septic/47-diagrams.tex#L106) — [Лемма 3](../notes/septic/47-diagrams.tex#L111)
+- §5 [Сертификат для леммы 3](../notes/septic/47-diagrams.tex#L125)
+- §6 [Производные и перестановки трёх корней](../notes/septic/47-diagrams.tex#L152) — [Лемма 4](../notes/septic/47-diagrams.tex#L165)
+- §7 [Две степени свободы при фиксированной кривой](../notes/septic/47-diagrams.tex#L174) — [Лемма 5](../notes/septic/47-diagrams.tex#L181)
+- §8 [Почему все промежуточные ранги равны трём](../notes/septic/47-diagrams.tex#L193)
+- [Источники](../notes/septic/47-diagrams.tex#L207)
+
+## 48 · Шестьдесят четыре выбора знаков и линейный критерий для септики
+
+[48-sign-test.tex](../notes/septic/48-sign-test.tex) · `\lead` × 12 · `\source` × 1
+
+- §1 [Критерий без неизвестной правой семёрки](../notes/septic/48-sign-test.tex#L45) — [Теорема 1](../notes/septic/48-sign-test.tex#L54)
+- §2 [Что измеряет логарифмическая производная](../notes/septic/48-sign-test.tex#L67) — [Лемма 2](../notes/septic/48-sign-test.tex#L76)
+- §3 [Как получить именно прямую](../notes/septic/48-sign-test.tex#L94)
+- §4 [Вычисление и спуск](../notes/septic/48-sign-test.tex#L116)
+- §5 [Все шестьдесят четыре варианта](../notes/septic/48-sign-test.tex#L135) — [Теорема 3](../notes/septic/48-sign-test.tex#L139)
+- §6 [Когда существует согласованный выбор](../notes/septic/48-sign-test.tex#L166)
+- §7 [Почему одиночных смен знака ровно семь](../notes/septic/48-sign-test.tex#L193)
+- §8 [Точность таблицы](../notes/septic/48-sign-test.tex#L219)
+- [Зависимости](../notes/septic/48-sign-test.tex#L233)
+
+## 49 · Эллиптический сдвиг порядка четыре и четырнадцать отображений общей кривой
+
+[49-quarter.tex](../notes/septic/49-quarter.tex) · `\lead` × 10 · `\source` × 3
+
+- §1 [Геометрическая формулировка](../notes/septic/49-quarter.tex#L45) — [Теорема 1](../notes/septic/49-quarter.tex#L48)
+- §2 [Две проекции одной кривой](../notes/septic/49-quarter.tex#L62)
+- §3 [Модель с одним коэффициентом](../notes/septic/49-quarter.tex#L82)
+- §4 [Фиксируем два модуля](../notes/septic/49-quarter.tex#L94)
+- §5 [Факторы якобиана](../notes/septic/49-quarter.tex#L102) — [Теорема 2](../notes/septic/49-quarter.tex#L105)
+- §6 [Разности и сумма точек](../notes/septic/49-quarter.tex#L121)
+- §7 [Роль восьмой точки](../notes/septic/49-quarter.tex#L142)
+- §8 [Контрольный пример без сжатия](../notes/septic/49-quarter.tex#L152) — [Предложение 3](../notes/septic/49-quarter.tex#L153)
+- §9 [Что препятствует сжатию](../notes/septic/49-quarter.tex#L166)
+- [Источники](../notes/septic/49-quarter.tex#L173)
+
 ## Контрольные суммы исходников
 
 SHA-256 для файлов с переводом строк LF. PDF считаются представлениями тех же записок. При изменении исходника пересмотрите относящиеся к нему формулировки в плане и в Lean перед обновлением указателя.
@@ -675,10 +718,14 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [44-hamilton.tex](../notes/septic/44-hamilton.tex) | `11dfb306690d5e80b6c542efda347d14c9af7c58bdb5d0ebaf4bfb1eb68409cd` |
 | [45-signs.tex](../notes/septic/45-signs.tex) | `983ede95dac94c635997816fa0513dc5917065c3f421025349de17d048f6aa5f` |
 | [46-parity.tex](../notes/septic/46-parity.tex) | `d99ca657c3c7aaaa5603497f8d70294e48550ae2b020e2660cabe282f5ce5bd1` |
+| [47-diagrams.tex](../notes/septic/47-diagrams.tex) | `c12198cd4fbb0cb63b30351fa89551611760a88e447845dd39cb3373f514cf26` |
+| [48-sign-test.tex](../notes/septic/48-sign-test.tex) | `e000440e45369da296cb9ccbf4e0d00fc8a6df82817cde6e29ebd6934532bff6` |
+| [49-quarter.tex](../notes/septic/49-quarter.tex) | `1bb9e6c5f879f800e5d6b3da135f590ffa63e87012291b262ce533eef484ae15` |
 | [threshold_product.cpp](../notes/septic/threshold_product.cpp) | `3802c6ad3aede76d4b4bb98b67e68a77a2cf4279332743725a08a9fe502e85a8` |
 | [verify.py](../notes/septic/verify.py) | `cea7cc67383ece6ee17fedeacde025f850279b490e0af70aa351dd07ddfa3164` |
 | [verify_cusps.py](../notes/septic/verify_cusps.py) | `6ff8fac8a6f2e4dfcf15cfc5b5b8139e923f7fbc8f3beb566d41743e656b7095` |
 | [verify_cyclic_targets.py](../notes/septic/verify_cyclic_targets.py) | `0f7fb1d20e5feb4c19422be72ab0bc41b443e48e0896bc4ebd70540bf33dcbed` |
+| [verify_diagram.py](../notes/septic/verify_diagram.py) | `30ccc759a38225de7311e992395b71c185c93fe15e81c1b7ddb5d9b764e4395e` |
 | [verify_elliptic.py](../notes/septic/verify_elliptic.py) | `0a8bb58a1ef5171e4a5d8baf339cb554249f028d15609f7bc25b83aed99782d7` |
 | [verify_genus_two.py](../notes/septic/verify_genus_two.py) | `e930350e33a41676e83662c8696a344bea5bca450ad4ef4c1b78160f1d66091f` |
 | [verify_global.py](../notes/septic/verify_global.py) | `8111431e01e555716a01beb63a397fb79b71bed53790e847d91025986c7fef87` |

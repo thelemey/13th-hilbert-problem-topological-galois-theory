@@ -184,3 +184,15 @@ import Septic.CommonRatio
 import Septic.QuadraticLink
 import Septic.RationalImages
 import Septic.TwoArrows
+import Septic.MobiusArrow
+import Septic.OneSquare
+import Septic.QuadraticNormal
+import Septic.RationalNormal
+import Septic.OrbitTransfer
+import Septic.OrbitArrow
+import Septic.CommonOrbit
+import Septic.TwoSquareRoots
+import Septic.SquareCriterion
+import Septic.CubicAtInfinity
+import Septic.SharpCubic
+import Septic.SharpSpecialization
