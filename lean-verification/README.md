@@ -277,7 +277,14 @@ $$z=f+th,\qquad w=g+uh.$$
 
 Любой автоморфизм $E/F$, фиксирующий $f,g,h$, продолжается на алгебраически замкнутое надполе с поточечной фиксацией всех элементов, алгебраических над $F(t,z,u,w)$. После первого сечения [пара $g,h$ остаётся независимой](Septic/SecondPencil.lean) над алгебраическим замыканием $F(t,z)$. Поэтому для второго сечения применима та же теорема.
 
-Если $f,g$ независимы и над большим подполем $A\subseteq E$, то [все четыре параметра](Septic/FourParameters.lean) $t,z,u,w$ независимы над $A$. Ключевой шаг проверен [сдвигом](Septic/PencilTranslation.lean) $t\mapsto t+1$. Если $f+th$ алгебраичен над $A(t)$, то разность со сдвинутым элементом даёт алгебраичность $h$, откуда алгебраичен и $f$ над $A(t)$. Для применения к предложению 5 остаётся подобрать инвариантные функции, перенести параметры и вычислить ранг.
+Если $f,g$ независимы и над большим подполем $A\subseteq E$, то [все четыре параметра](Septic/FourParameters.lean) $t,z,u,w$ независимы над $A$. Ключевой шаг проверен [сдвигом](Septic/PencilTranslation.lean) $t\mapsto t+1$. Если $f+th$ алгебраичен над $A(t)$, то разность со сдвинутым элементом даёт алгебраичность $h$, откуда алгебраичен и $f$ над $A(t)$.
+
+Для общей конфигурации $y_i=((x_i-p)/(x_i-q))^2$ обе оценки размерности из §9 проверены отдельно.
+
+* При фиксированной семёрке $x$ [обе критические точки алгебраичны](Septic/CriticalAlgebraic.lean) над полем исходных точек и двойных отношений образа. Дифференцирование, убивающее эти данные, задаёт квадратичную скорость образа. [Исключение двух полюсов](Septic/FixedPointsVelocity.lean) заставляет его убивать $p$ и $q$.
+* [Специализация](Septic/CriticalIndependence.lean) $q=p$ сохраняет любую независимую подсемью нормированных координат $x$ в общем образе. При подстановке все дроби становятся единицами. До подстановки используем формулу для квадрата, сокращая общий множитель. Оставшееся отношение сумм специализируется в $1$. Для исходной септики это даёт [независимую тройку](Septic/CrossBounds.lean).
+
+Чтобы забыть метки, берём коэффициенты [многочлена](Septic/InvariantCross.lean) со всеми двойными отношениями в качестве корней. Он инвариантен даже при нечётных перестановках. Над полем его коэффициентов все нормированные координаты алгебраичны. [Выбор трёх функций](Septic/InvariantTriple.lean) проверен с двумя условиями независимости, нужными для общих сечений. [Подсчёт ранга](Septic/SectionRank.lean) после переноса четырёх параметров в константы даёт верхнюю оценку два. Соединение этих лемм с построением конечного поля подготовки пока не завершено.
 
 ## Почему форма исходного корня ненулевая
 
@@ -471,6 +478,10 @@ python3 tools/check.py
 | 44 §9 | [ParameterMotion](Septic/ParameterMotion.lean), [ParameterField](Septic/ParameterField.lean), [LiftSection](Septic/LiftSection.lean), [AlgebraicTransport](Septic/AlgebraicTransport.lean) | Замена переменной и продолжение действия через одно сечение с переносом алгебраических зависимостей. |
 | 44 §9 | [FreeParameter](Septic/FreeParameter.lean), [PencilTranslation](Septic/PencilTranslation.lean), [PencilPair](Septic/PencilPair.lean), [SecondPencil](Septic/SecondPencil.lean), [FourParameters](Septic/FourParameters.lean) | Сдвиг наклона на единицу, независимость второго пучка и четырёх параметров. |
 | 44 §9 | [StableAdjoin](Septic/StableAdjoin.lean), [DoubleSection](Septic/DoubleSection.lean) | Действие после расширения констант и продолжение исходного автоморфизма через два общих сечения. |
+| 44 §§8–9 | [FixedPointsVelocity](Septic/FixedPointsVelocity.lean), [CriticalAlgebraic](Septic/CriticalAlgebraic.lean) | Алгебраичность пары критических точек при заданных исходных координатах и двойных отношениях образа. |
+| 44 §9 | [SpecializeIndependent](Septic/SpecializeIndependent.lean), [CriticalLimit](Septic/CriticalLimit.lean), [CriticalIndependence](Septic/CriticalIndependence.lean), [CrossBounds](Septic/CrossBounds.lean) | Предел при совпадении критических точек и оценки числа независимых координат. |
+| 44 §9 | [UnorderedField](Septic/UnorderedField.lean), [InvariantCross](Septic/InvariantCross.lean), [InvariantPair](Septic/InvariantPair.lean), [InvariantTriple](Septic/InvariantTriple.lean) | Многочлен по всем двойным отношениям, инвариантная пара и третий инвариант. |
+| 44 §9 | [RankAfterConstants](Septic/RankAfterConstants.lean), [SectionRank](Septic/SectionRank.lean), [BaseFour](Septic/BaseFour.lean), [PullbackBasis](Septic/PullbackBasis.lean) | Смена поля констант, верхняя оценка ранга и независимость констант над полем малой модели. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

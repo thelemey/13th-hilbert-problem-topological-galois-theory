@@ -375,3 +375,17 @@ import Septic.SecondPencil
 import Septic.StableAdjoin
 import Septic.DoubleSection
 import Septic.FourParameters
+import Septic.FixedPointsVelocity
+import Septic.CriticalAlgebraic
+import Septic.SpecializeIndependent
+import Septic.CriticalLimit
+import Septic.CriticalIndependence
+import Septic.CrossBounds
+import Septic.UnorderedField
+import Septic.InvariantCross
+import Septic.InvariantPair
+import Septic.InvariantTriple
+import Septic.RankAfterConstants
+import Septic.SectionRank
+import Septic.BaseFour
+import Septic.PullbackBasis
