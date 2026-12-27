@@ -36,12 +36,11 @@ theorem composite_galois (j : L →ₐ[K] M) (gen : adjoin E (Set.range j) = ⊤
     rwa [splits_map_iff, ← IsScalarTower.algebraMap_eq]
   exact ⟨⟩
 
-/-- The restriction is an isomorphism as soon as the two given
-subfields intersect in K. The equation records compatibility on every root. -/
-theorem base_change_equiv [FiniteDimensional K L] (j : L →ₐ[K] M)
-    (gen : adjoin E (Set.range j) = ⊤)
-    (inter : ∀ a : L, j a ∈ Set.range (algebraMap E M) → a ∈ Set.range (algebraMap K L)) :
-    ∃ e : (M ≃ₐ[E] M) ≃* (L ≃ₐ[K] L), ∀ σ a, j (e σ a) = σ (j a) := by
+/-- Restriction is injective for any composite, including when
+the intersection is larger than the ground field. -/
+theorem composite_restriction (j : L →ₐ[K] M) (gen : adjoin E (Set.range j) = ⊤) :
+    ∃ r : (M ≃ₐ[E] M) →* (L ≃ₐ[K] L), Function.Injective r ∧
+      ∀ σ a, j (r σ a) = σ (j a) := by
   letI : Algebra L M := j.toAlgebra
   letI : IsScalarTower K L M := IsScalarTower.of_algebraMap_eq fun a => (j.commutes a).symm
   let r := restrictRestrictAlgEquivMapHom K L E M
@@ -65,6 +64,15 @@ theorem base_change_equiv [FiniteDimensional K L] (j : L →ₐ[K] M)
       rw [map_inv₀,ha]
     · intro a b _ _ ha hb
       rw [map_mul,ha,hb]
+  exact ⟨r,hi,hr⟩
+
+/-- The restriction is an isomorphism as soon as the two given
+subfields intersect in K. The equation records compatibility on every root. -/
+theorem base_change_equiv [FiniteDimensional K L] (j : L →ₐ[K] M)
+    (gen : adjoin E (Set.range j) = ⊤)
+    (inter : ∀ a : L, j a ∈ Set.range (algebraMap E M) → a ∈ Set.range (algebraMap K L)) :
+    ∃ e : (M ≃ₐ[E] M) ≃* (L ≃ₐ[K] L), ∀ σ a, j (e σ a) = σ (j a) := by
+  obtain ⟨r,hi,hr⟩ := composite_restriction j gen
   haveI : IsGalois E M := composite_galois j gen
   haveI : Finite (M ≃ₐ[E] M) := Finite.of_injective r hi
   haveI := IsGalois.finiteDimensional_of_finite E M

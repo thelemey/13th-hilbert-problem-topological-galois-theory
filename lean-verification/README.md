@@ -151,6 +151,22 @@ $$Q=1-\frac17\sum_{i=1}^{3}\sum_{\ell=1}^{7}T_{u[i\gets\ell]},\qquad Q\omega_y=\
 
 В [`fixed_shift_of_curve`](Septic/FixedShift.lean) записаны все три утверждения теоремы 1 записки 41. Импликации $1\Rightarrow2\Rightarrow3$ безусловны. Для $3\Rightarrow1$ выделена гипотеза `CurveAfterDrop` о достижимости поля кривой. Геометрическое построение из леммы 3 ещё не проверено. Квантор по образующим записан через инъективные семёрки с тем же действием на метках, след выражен суммой семи значений.
 
+## Кривые с точным действием
+
+Для [любого конечного расширения $C/k(t)$](Septic/CurveAction.lean) построено конечное расширение $D/C$, на котором $A_7$ действует точно и фиксирует $C$. Здесь $k$ алгебраически замкнуто и имеет характеристику нуль. Не требуется, чтобы $D/C$ было расширением Галуа с группой ровно $A_7$.
+
+Вместо общего гиперплоского сечения из §3 записки 41 используем накрытия прямой. Для простого $p=m+2$ и $m>0$ уравнение
+$$
+Y^{m+2}-t(Y^m-1)=0
+$$
+[неприводимо по Эйзенштейну](Septic/CurveEisenstein.lean). В координатах $t=1/s^2$, $X=1/Y$ оно принимает вид $X^{m+2}-X^2+s^2=0$. Над $s=0$ имеются $m$ простых ветвей с различными постоянными членами и две с начальными членами $\pm s$. Для последних сначала поднимается простой корень $v=1$ уравнения $v^{m+2}-v^m+s^m=0$, затем берётся $X=s/v$. Инволюция $s\mapsto-s$ [действует транспозицией](Septic/LocalTransposition.lean). Неприводимость и простота степени дают [полную группу $S_p$](Septic/SymmetricCurve.lean).
+
+Пусть $d=[C:k(t)]$. Выберем $p\ge7$ при $p>d!+1$. После смены базы группа имеет [индекс не выше $d$](Septic/CurveBaseChange.lean). В действии на смежных классах две транспозиции с общей меткой имеют одинаковый образ. Их произведение есть трёхцикл в ядре, поэтому [группа содержит $A_p$](Septic/LargeSymmetric.lean) и в ней есть копия $A_7$. Граница на $p$ нужна только для существования.
+
+[Выбор координаты](Septic/CurveChoice.lean) даёт такое поле $C$ внутри относительно алгебраически замкнутого поля поверхности сжатия, причём заранее заданный непостоянный $h$ трансцендентен над $C$. Для этого [доказана конечность относительного алгебраического замыкания](Septic/FiniteConstants.lean) в конечнопорождённом расширении характеристики нуль.
+
+[Спуск к промежуточному полю](Septic/GeneratedStep.lean) формализован отдельно. Пусть $B$ относительно алгебраически замкнуто в $E$, а $T/E$ конечно и порождено элементами, алгебраическими над $B$. Для $E\subset R\subset T$ присоединим к $E$ все элементы $R$, алгебраические над $B$. Если полученное поле меньше $R$, то уменьшение степени минимального многочлена образующего $T$ даёт новый коэффициент в $R$, алгебраический над $B$. Это противоречит выбору поля. Конечность расширения констант и теорема о примитивном элементе дают один образующий $R/E$, алгебраический над $B$.
+
 ## Двойные отношения
 
 [Лемма 4](Septic/Theta.lean) доказана. Поле нормированной конфигурации имеет степень трансцендентности меньше трёх в точности при $\Theta_y=0$. Тогда это поле даёт сжатие. Из $\omega_y=0$ следует $\Theta_y=0$. При смене нормирующих точек используются однородные координаты, в том числе для точки $(1:0)$. Стабилизатор трёх меток может перевести любую пропущенную метку в седьмую, чего достаточно для проверки одной тройки. Для точности действия достаточно трёхцикла на оставшихся метках и простоты $A_7$.
@@ -293,6 +309,10 @@ python3 tools/check.py
 | 41 §§1–2 | [DifferentialRank](Septic/DifferentialRank.lean), [RankShift](Septic/RankShift.lean), [RatioLine](Septic/RatioLine.lean), [ScaleRank](Septic/ScaleRank.lean) | Критерий ранга, формула (3), дифференциал отношения и увеличение ранга при умножении. |
 | 41 §2 | [RankTwo](Septic/RankTwo.lean), [ThreeShifts](Septic/ThreeShifts.lean), [ShiftTower](Septic/ShiftTower.lean), [SepticShifts](Septic/SepticShifts.lean) | Лемма 2, эквивалентность для башни и её специализация к коэффициентам септики. |
 | 41 §§1, 4 | [ExternalCoordinate](Septic/ExternalCoordinate.lean), [ExternalShift](Septic/ExternalShift.lean), [FixedShift](Septic/FixedShift.lean) | Выбор третьей координаты, один свидетель для всех троек и теорема 1 с явной геометрической гипотезой. |
+| 41 §3 | [SeriesHensel](Septic/SeriesHensel.lean), [SeriesBranches](Septic/SeriesBranches.lean), [SeriesSwap](Septic/SeriesSwap.lean), [BranchCount](Septic/BranchCount.lean), [LocalTransposition](Septic/LocalTransposition.lean) | Полнота, подъём корней и перестановка формальных ветвей. |
+| 41 §3 | [CurveEisenstein](Septic/CurveEisenstein.lean), [SeriesParameter](Septic/SeriesParameter.lean), [PrimeSwap](Septic/PrimeSwap.lean), [CoverRoots](Septic/CoverRoots.lean), [SymmetricCurve](Septic/SymmetricCurve.lean) | Неприводимость, параметр, корни и полная симметрическая группа. |
+| 41 §3 | [LargeSymmetric](Septic/LargeSymmetric.lean), [CurveBaseChange](Septic/CurveBaseChange.lean), [CurveAction](Septic/CurveAction.lean) | Действие после конечного расширения базы. |
+| 41 §3 | [FiniteConstants](Septic/FiniteConstants.lean), [CurveChoice](Septic/CurveChoice.lean), [GeneratedStep](Septic/GeneratedStep.lean), [GeneratedTensor](Septic/GeneratedTensor.lean) | Конечность поля констант, выбор координаты и спуск одного шага. |
 | 41 §§5–6, 9 | [CrossRatio](Septic/CrossRatio.lean), [NormalizedPoints](Septic/NormalizedPoints.lean), [CrossAction](Septic/CrossAction.lean), [CrossTriples](Septic/CrossTriples.lean), [Theta](Septic/Theta.lean) | Дробно-линейная инвариантность, формула квадрата для двойного отношения, лемма 4. |
 | 41 §§6, 10 | [QuadraticVelocity](Septic/QuadraticVelocity.lean), [SepticVelocity](Septic/SepticVelocity.lean), [SepticTheta](Septic/SepticTheta.lean) | Ядро дифференциала нормировки и прямое доказательство ненулевости формы корня на всех этапах. |
 | 41 §9 | [SquareOrbit](Septic/SquareOrbit.lean), [ThetaTower](Septic/ThetaTower.lean) | Квадрат сохраняет семь различных меток. Множитель для обычной формы, глобальный критерий и прямое направление теоремы 6. |
