@@ -364,3 +364,14 @@ import Septic.TensorRegular
 import Septic.BertiniPencil
 import Septic.ExtendConstants
 import Septic.SectionAutomorphism
+import Septic.ParameterMotion
+import Septic.ParameterField
+import Septic.LiftSection
+import Septic.AlgebraicTransport
+import Septic.FreeParameter
+import Septic.PencilTranslation
+import Septic.PencilPair
+import Septic.SecondPencil
+import Septic.StableAdjoin
+import Septic.DoubleSection
+import Septic.FourParameters

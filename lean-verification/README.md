@@ -271,7 +271,13 @@ $$q+(t_i-q)(1+w_i)/2,\qquad q+(t_i-q)(1-w_i)/2$$
 
 Действительно, в $M\otimes_D M$ две копии функций удовлетворяют равенству $t(g_1-g_2)=f_2-f_1$. [Разность](Septic/TensorDifference.lean) $g_1-g_2$ не является делителем нуля. Чтобы доказать инъективность отображения из $E\otimes_F E$, реализуем обе копии $M$ в поле дробей этого произведения. Параметру $t$ сопоставляем [наклон секущей](Septic/GenericSecants.lean), трансцендентный над каждой из двух копий $E$. Теперь любой элемент тензорного квадрата над $D$ записывается [дробью с регулярным знаменателем](Septic/SectionDomain.lean). Отсюда следует целостность квадрата и требуемая [алгебраическая замкнутость базы в поле](Septic/TensorRegular.lean).
 
-В характеристике нуль [автоморфизм](Septic/SectionAutomorphism.lean) поля $M$ над $D$ продолжается на алгебраически замкнутое надполе с поточечной фиксацией всех элементов, алгебраических над $D$. Для предложения 5 ещё нужно применить построение к двум сечениям и проверить ранг конфигурации.
+В характеристике нуль [автоморфизм](Septic/SectionAutomorphism.lean) поля $M$ над $D$ продолжается на алгебраически замкнутое надполе с поточечной фиксацией всех элементов, алгебраических над $D$. Для [двух последовательных сечений](Septic/DoubleSection.lean) доказан следующий результат. Пусть $f,g,h\in E$ независимы над $F$ и $t,u$ независимы над $E$. Положим
+
+$$z=f+th,\qquad w=g+uh.$$
+
+Любой автоморфизм $E/F$, фиксирующий $f,g,h$, продолжается на алгебраически замкнутое надполе с поточечной фиксацией всех элементов, алгебраических над $F(t,z,u,w)$. После первого сечения [пара $g,h$ остаётся независимой](Septic/SecondPencil.lean) над алгебраическим замыканием $F(t,z)$. Поэтому для второго сечения применима та же теорема.
+
+Если $f,g$ независимы и над большим подполем $A\subseteq E$, то [все четыре параметра](Septic/FourParameters.lean) $t,z,u,w$ независимы над $A$. Ключевой шаг проверен [сдвигом](Septic/PencilTranslation.lean) $t\mapsto t+1$. Если $f+th$ алгебраичен над $A(t)$, то разность со сдвинутым элементом даёт алгебраичность $h$, откуда алгебраичен и $f$ над $A(t)$. Для применения к предложению 5 остаётся подобрать инвариантные функции, перенести параметры и вычислить ранг.
 
 ## Почему форма исходного корня ненулевая
 
@@ -462,6 +468,9 @@ python3 tools/check.py
 | 44 §9 | [PowersSpan](Septic/PowersSpan.lean), [TensorDifference](Septic/TensorDifference.lean), [TensorIndependent](Septic/TensorIndependent.lean), [SecantSlope](Septic/SecantSlope.lean), [RationalParameter](Septic/RationalParameter.lean), [GenericSecants](Septic/GenericSecants.lean) | Регулярность разности и трансцендентность наклона над каждой копией поля. |
 | 44 §9 | [RegularFractions](Septic/RegularFractions.lean), [TensorPair](Septic/TensorPair.lean), [SectionInclusion](Septic/SectionInclusion.lean), [SectionFree](Septic/SectionFree.lean), [SectionDomain](Septic/SectionDomain.lean) | Вложение произведения и представление дробями в тензорном квадрате над полем сечения. |
 | 44 §9 | [TensorRegular](Septic/TensorRegular.lean), [BertiniPencil](Septic/BertiniPencil.lean), [ExtendConstants](Septic/ExtendConstants.lean), [SectionAutomorphism](Septic/SectionAutomorphism.lean) | Поле общего сечения и продолжение симметрий с фиксацией алгебраических констант. |
+| 44 §9 | [ParameterMotion](Septic/ParameterMotion.lean), [ParameterField](Septic/ParameterField.lean), [LiftSection](Septic/LiftSection.lean), [AlgebraicTransport](Septic/AlgebraicTransport.lean) | Замена переменной и продолжение действия через одно сечение с переносом алгебраических зависимостей. |
+| 44 §9 | [FreeParameter](Septic/FreeParameter.lean), [PencilTranslation](Septic/PencilTranslation.lean), [PencilPair](Septic/PencilPair.lean), [SecondPencil](Septic/SecondPencil.lean), [FourParameters](Septic/FourParameters.lean) | Сдвиг наклона на единицу, независимость второго пучка и четырёх параметров. |
+| 44 §9 | [StableAdjoin](Septic/StableAdjoin.lean), [DoubleSection](Septic/DoubleSection.lean) | Действие после расширения констант и продолжение исходного автоморфизма через два общих сечения. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
