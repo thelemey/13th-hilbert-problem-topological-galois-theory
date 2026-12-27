@@ -445,7 +445,19 @@ $$q+\frac{(t_i-q)(1\pm z_i)}{2(1-(p-q)\beta(t_i-p))}.$$
 3. [Факторизация результанта](Septic/ResidualFactor.lean) даёт ровно одну [остаточную пару](Septic/ResidualPoint.lean) вне заданных вертикалей. Старший коэффициент результанта и нужный минор не обращаются в нуль. Все знаменатели, включая знаменатели $j$ и $\mu$, обратимы в выбранном кольце нормирования.
 4. Ненулевые определители по модулю 1009 дают [алгебраическую независимость](Septic/JacobianIndependence.lean) тройки $j_1,j_2,j_3$ и всех троек $j_i,j_l,\mu_n$ при $i\ne l$.
 
-Здесь $j$ и $\mu$ заданы формулами бинарной квартики. Отдельно нужно установить связь с геометрией двойного накрытия, транзитивность ветвей и общий выбор на кривой ранга один.
+### Сопряжённость трёх ветвей и плоскость $du=0$
+
+[Лемма 4](Septic/DiagramTransitivity.lean) доказана над любым полем $E$ характеристики нуль, содержащим левые метки $x_i$, если $T_i$ составляют базис трансцендентности объемлющего алгебраически замкнутого поля над $E$ и выполнены условия `RegularPencil`. Для каждой пары корней кубики есть автоморфизм над $E(T)$, переводящий один в другой.
+
+Для доказательства можно обойтись одной аффинной картой. У матрицы ветви $A$ нормируем $A_{21}=1$, считая с нуля, и записываем последний столбец как $-\alpha A_0-\beta A_1$. Пять оставшихся коэффициентов первых двух столбцов вместе с $\beta,\alpha$ составляют [базис трансцендентности](Septic/DiagramBasis.lean). Обозначим через $r_i$ отношение значений второго и первого столбцов в $x_i$. Тогда
+
+$$\left(T_i^{-1}+\frac{r_i}{2}\right)^2=\alpha+\beta r_i+\frac{r_i^2}{4}.$$
+
+Свобода $\beta$ даёт семь разных простых нулей в переменной $\alpha$. Поэтому [семь квадратных классов независимы](Septic/ShiftRadicals.lean). Сначала совмещаем два базиса, затем [согласуем все семь знаков](Septic/DiagramConjugacy.lean), сохраняя матрицу. В результате фиксируются все $T_i$.
+
+[Первая часть леммы 5](Septic/FreePlanes.lean) доказана для свободных меток. Пусть $\operatorname{trdeg}_k E=3$, $u\in E$ трансцендентен над $k$. Сопряжения сохраняют $du$ и переставляют нормали к парам дифференциалов двух координат $s_i$, двух координат $r_i$ и пары $j_i,j_l$. В каждом из трёх семейств нормали независимы. В последнем случае [определитель нормалей](Septic/NormalRows.lean) равен квадрату определителя Якоби. Транзитивность на трёх индексах и на трёх неупорядоченных парах исключает попадание даже одной нормали в $\ker du$.
+
+Остаются подстановка меток с кривой ранга один и геометрическая интерпретация формул для $j$ и $\mu$.
 
 ## Почему форма исходного корня ненулевая
 
@@ -701,6 +713,10 @@ python3 tools/check.py
 | 47 §§4–6 | [QuarticMatch](Septic/QuarticMatch.lean), [QuarticValues](Septic/QuarticValues.lean), [ResultantMatch](Septic/ResultantMatch.lean), [JacobianReduction](Septic/JacobianReduction.lean), [ChartMatch](Septic/ChartMatch.lean), [SampleInvariants](Septic/SampleInvariants.lean), [SampleJacobians](Septic/SampleJacobians.lean) | Первый порядок для квартик, абсциссы, нормалей и двенадцати определителей. |
 | 47 §§4–6 | [TwoLeading](Septic/TwoLeading.lean), [PencilResultant](Septic/PencilResultant.lean), [ResidualFactor](Septic/ResidualFactor.lean), [ResidualPoint](Septic/ResidualPoint.lean) | Два старших коэффициента, факторизация и единственная остаточная пара. |
 | 47 §§4–6 | [RegularPencil](Septic/RegularPencil.lean), [GenericPencil](Septic/GenericPencil.lean), [JacobianIndependence](Septic/JacobianIndependence.lean) | Условия общего положения в характеристике нуль и независимость трёх функций. |
+| 47 §§6–7 | [DiagramParameters](Septic/DiagramParameters.lean), [DiagramBasis](Septic/DiagramBasis.lean), [DiagramColumns](Septic/DiagramColumns.lean), [DiagramRatios](Septic/DiagramRatios.lean) | Семь координат и семь различных отношений. |
+| 47 §§6–7 | [ShiftRadicals](Septic/ShiftRadicals.lean), [DiagramShifts](Septic/DiagramShifts.lean), [DiagramConjugacy](Septic/DiagramConjugacy.lean), [DiagramTransitivity](Septic/DiagramTransitivity.lean) | Согласование квадратных корней и транзитивность над полем меток. |
+| 47 §7 | [BranchDerivation](Septic/BranchDerivation.lean), [NormalRows](Septic/NormalRows.lean), [PencilPermutation](Septic/PencilPermutation.lean), [MappedNormals](Septic/MappedNormals.lean), [BranchOrbit](Septic/BranchOrbit.lean) | Действие на градиентах и на неупорядоченных парах. |
+| 47 §7 | [PlaneNormals](Septic/PlaneNormals.lean), [FreeGradient](Septic/FreeGradient.lean), [FreePlanes](Septic/FreePlanes.lean) | Девять ненулевых парных произведений с градиентом параметра кривой. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
