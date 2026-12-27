@@ -237,6 +237,18 @@ $$7r(k^2C-3kAB+2A^3)^2+(k+2r)^2(kB-A^2)^3=0.$$
 
 Он ненулевой, поскольку при $z=x_j$ ровно одно из полиномиальных выражений $u_i$ отлично от нуля. При каждом полюсе первое уравнение оставляет конечное число $v$. Случай полюса на бесконечности проверен прямо в исходных координатах. Теорема сформулирована для конечных $v$, добавление единственной точки на бесконечности сохраняет конечность.
 
+## Гамильтонова семёрка как образ
+
+Для семёрки $x$ различных точек, удовлетворяющей трём условиям на моменты и имеющей ранг хотя бы три, доказана вторая строка [теоремы 1 записки 44](Septic/HamiltonImage.lean). Если $x_i=R(t_i)$ и степень $R$ не выше двух, то $\rho(t)\ge 2$. Лемма `septic_image` применяет это к исходной септике.
+
+Если бы $\rho(t)\le 1$, после нормировки можно было бы считать все $t_i$ элементами поля двойных отношений $D$. В [формуле для разностей](Septic/PencilBracket.lean) три минора матрицы числителя и знаменателя дают однородные координаты пучка. Из скачка ранга на два следует независимость двух параметров $p,e$ над $D$. После замены координаты в цели образ имеет вид
+
+$$t_i+\frac{e(p-t_0)}{t_i-t_0+e}.$$
+
+[Специализация](Septic/MovingPlace.lean) обращает $e$ в нуль, сохраняя трансцендентность $p$. Получаем шесть исходных точек и одну подвижную. Их гамильтоновость противоречит лемме 3.
+
+В [доказательстве сохранения гамильтоновости](Septic/TwoCharts.lean) достаточно кольца нормирования произвольного ранга. Ненулевая редукция нормированной гамильтоновой семёрки содержит хотя бы четыре различных значения. Если матрица выродилась, вне одной вертикали её график лежит на одной горизонтали. Две карты, которые совместно различают метки после редукции, не могут выродиться одновременно. В этом применении хватает одной карты с попарно различными вычетами.
+
 ## Почему форма исходного корня ненулевая
 
 [`septic_theta_ne` и `stage_theta_ne`](Septic/SepticTheta.lean) доказывают следствие леммы 4 напрямую. Нулевое значение $\Theta_x$ даёт ненулевое дифференцирование с $Dx_i=u+vx_i+wx_i^2$ одновременно для всех семи корней. Подставим эту скорость в производную $f(X)=X^7+aX^3+bX^2+cX+1$ и вычтем $7(v+wX)f(X)$. [Остаток](Septic/SepticVelocity.lean) имеет степень не выше шести и семь корней. Его коэффициенты при $X^6$, $X^4$ и $1$ равны $7u,-4aw,cu-7v$. Поэтому $u=v=w=0$. Поскольку любая тройка корней образует базис трансцендентности, получаем $D=0$. В этом доказательстве не требуется запрет произвольного сжатия на базе.
@@ -411,6 +423,11 @@ python3 tools/check.py
 | 44 §§1–2 | [NewtonThree](Septic/NewtonThree.lean), [HamiltonPoints](Septic/HamiltonPoints.lean), [HamiltonHessian](Septic/HamiltonHessian.lean) | Первые три тождества Ньютона, моменты исходной септики, её ранг и степень гессиана. |
 | 44 §2 | [LogSums](Septic/LogSums.lean), [HamiltonMoments](Septic/HamiltonMoments.lean), [FinitePole](Septic/FinitePole.lean), [InfinitePole](Septic/InfinitePole.lean), [HamiltonPole](Septic/HamiltonPole.lean) | Устранение сдвига, конечный и бесконечный полюсы, кратный нуль и конечность выбора полюса. |
 | 44 §3 | [BlockMoments](Septic/BlockMoments.lean), [RepeatedPoint](Septic/RepeatedPoint.lean), [PolePolynomial](Septic/PolePolynomial.lean), [MovingPole](Septic/MovingPole.lean), [MovingPoint](Septic/MovingPoint.lean) | Устранение повторяющегося значения, ненулевой многочлен от полюса и конечность исключительных положений. |
+| 44 §§2–3 | [HamiltonFour](Septic/HamiltonFour.lean), [MovingAlgebraic](Septic/MovingAlgebraic.lean) | Четыре различных значения и алгебраичность подвижной точки над полем фиксированных точек. |
+| 44 §§2, 4–6 | [Reduction](Septic/Reduction.lean), [IntegralCoordinates](Septic/IntegralCoordinates.lean), [ParameterPlace](Septic/ParameterPlace.lean), [MovingPlace](Septic/MovingPlace.lean) | Специализация на всём поле, нормировка до единицы, сохранение трансцендентности первого параметра. |
+| 44 §§4, 6 | [ProjectivePair](Septic/ProjectivePair.lean), [SingularPair](Septic/SingularPair.lean), [ProjectiveReduction](Septic/ProjectiveReduction.lean), [TwoCharts](Septic/TwoCharts.lean) | Редукция графика дробно-линейной замены и критерий для двух карт. |
+| 44 §4 | [RankParameters](Septic/RankParameters.lean), [FiniteFrame](Septic/FiniteFrame.lean), [QuadraticMap](Septic/QuadraticMap.lean), [PencilBracket](Septic/PencilBracket.lean), [PencilParameters](Septic/PencilParameters.lean) | Конечная карта, пучок квадрик, три минора и два независимых параметра. |
+| 44 §§1, 4 | [SpikeLimit](Septic/SpikeLimit.lean), [PencilSpike](Septic/PencilSpike.lean), [HamiltonImage](Septic/HamiltonImage.lean) | Вырождение в шесть фиксированных точек и одну свободную. Вторая строка теоремы 1. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
