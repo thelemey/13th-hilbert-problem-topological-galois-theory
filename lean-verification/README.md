@@ -223,6 +223,20 @@ $$
 
 В [`six_on_curve`](Septic/SixOnCurve.lean) проверена линейная независимость шести столбцов $1,t,t^2,b,l,tl$, где $l_i^2=(t_i-p)(t_i-q)$. В доказательстве выбраны два линейных функционала, зануляющие первые четыре столбца. Смена знака одной координаты показывает, что определитель на двух оставшихся столбцах ненулевой. [`root_rigid`](Septic/RootRigid.lean) исключает ненулевое направление, сохраняющее двойные отношения корней. [`root_ranks`](Septic/RootRanks.lean) учитывает произвольный общий множитель и вычисляет оба ранга.
 
+## Семь точек и полюс координаты
+
+В записке 44 гамильтоновой называется конфигурация, у которой можно обратить в нуль первые три степенные суммы дробно-линейной заменой координаты. В [§2](Septic/HamiltonPole.lean) проверено, что её полюс вне конфигурации даёт кратный нуль бинарного гессиана. Для конечного полюса проверяются равенства $H(z)=H'(z)=0$ при $H=7ff''-6(f')^2$. Для бесконечного проверяется $\deg H\le 8$ при однородной степени 10. У семи различных точек возможных полюсов конечное число. Для [исходных корней](Septic/HamiltonPoints.lean) отдельно доказаны гамильтоновость и ранг три.
+
+[Лемма 3](Septic/MovingPoint.lean) получена исключением переменной. Пусть зафиксированы $k$ попарно различных точек $x_i$, где $2\le k\le 6$, а остальные $r=7-k$ точек совпадают с $v$. После переноса конечного полюса $z$ в бесконечность берём координаты $u_i=Q(z)/(z-x_i)$, где $Q(T)=\prod_i(T-x_i)$. Пишем $A,B,C$ для их первых трёх степенных сумм, $W=kQ(z)/(z-v)-A$. Из условий на моменты следуют
+
+$$r W^2=-7(kB-A^2),\qquad r(k+2r)W^3=-49(k^2C-3kAB+2A^3).$$
+
+Отсюда получается один многочлен от $z$,
+
+$$7r(k^2C-3kAB+2A^3)^2+(k+2r)^2(kB-A^2)^3=0.$$
+
+Он ненулевой, поскольку при $z=x_j$ ровно одно из полиномиальных выражений $u_i$ отлично от нуля. При каждом полюсе первое уравнение оставляет конечное число $v$. Случай полюса на бесконечности проверен прямо в исходных координатах. Теорема сформулирована для конечных $v$, добавление единственной точки на бесконечности сохраняет конечность.
+
 ## Почему форма исходного корня ненулевая
 
 [`septic_theta_ne` и `stage_theta_ne`](Septic/SepticTheta.lean) доказывают следствие леммы 4 напрямую. Нулевое значение $\Theta_x$ даёт ненулевое дифференцирование с $Dx_i=u+vx_i+wx_i^2$ одновременно для всех семи корней. Подставим эту скорость в производную $f(X)=X^7+aX^3+bX^2+cX+1$ и вычтем $7(v+wX)f(X)$. [Остаток](Septic/SepticVelocity.lean) имеет степень не выше шести и семь корней. Его коэффициенты при $X^6$, $X^4$ и $1$ равны $7u,-4aw,cu-7v$. Поэтому $u=v=w=0$. Поскольку любая тройка корней образует базис трансцендентности, получаем $D=0$. В этом доказательстве не требуется запрет произвольного сжатия на базе.
@@ -394,6 +408,9 @@ python3 tools/check.py
 | 43 §7 | [SignedSum](Septic/SignedSum.lean), [SignedMinor](Septic/SignedMinor.lean), [SignedProjection](Septic/SignedProjection.lean) | Смена одного знака и независимость проекций двух столбцов. |
 | 43 §7 | [ExternalMap](Septic/ExternalMap.lean), [MappedVelocities](Septic/MappedVelocities.lean), [SixColumns](Septic/SixColumns.lean), [SixIndependent](Septic/SixIndependent.lean), [SixOnCurve](Septic/SixOnCurve.lean) | Производные на надполе, выбор скорости и ранг шесть. |
 | 43 §§2, 7 | [RootEquation](Septic/RootEquation.lean), [RootRigid](Septic/RootRigid.lean), [RootRanks](Septic/RootRanks.lean), [RankDrop](Septic/RankDrop.lean) | Формула скоростей корней, оба ранга и все три пункта теоремы 1. |
+| 44 §§1–2 | [NewtonThree](Septic/NewtonThree.lean), [HamiltonPoints](Septic/HamiltonPoints.lean), [HamiltonHessian](Septic/HamiltonHessian.lean) | Первые три тождества Ньютона, моменты исходной септики, её ранг и степень гессиана. |
+| 44 §2 | [LogSums](Septic/LogSums.lean), [HamiltonMoments](Septic/HamiltonMoments.lean), [FinitePole](Septic/FinitePole.lean), [InfinitePole](Septic/InfinitePole.lean), [HamiltonPole](Septic/HamiltonPole.lean) | Устранение сдвига, конечный и бесконечный полюсы, кратный нуль и конечность выбора полюса. |
+| 44 §3 | [BlockMoments](Septic/BlockMoments.lean), [RepeatedPoint](Septic/RepeatedPoint.lean), [PolePolynomial](Septic/PolePolynomial.lean), [MovingPole](Septic/MovingPole.lean), [MovingPoint](Septic/MovingPoint.lean) | Устранение повторяющегося значения, ненулевой многочлен от полюса и конечность исключительных положений. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

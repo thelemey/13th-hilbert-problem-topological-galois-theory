@@ -293,3 +293,16 @@ import Septic.RootRanks
 import Septic.RankDrop
 import Septic.SixIndependent
 import Septic.SixOnCurve
+import Septic.NewtonThree
+import Septic.HamiltonPoints
+import Septic.HamiltonHessian
+import Septic.LogSums
+import Septic.HamiltonMoments
+import Septic.FinitePole
+import Septic.InfinitePole
+import Septic.HamiltonPole
+import Septic.BlockMoments
+import Septic.RepeatedPoint
+import Septic.PolePolynomial
+import Septic.MovingPole
+import Septic.MovingPoint
