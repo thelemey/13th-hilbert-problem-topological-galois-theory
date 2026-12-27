@@ -191,7 +191,17 @@ $$
 
 На этапе с полем кривой $D$ выбираются сопряжённые $t_i\in D$ и два элемента базы $p,q$, независимые над $D$. Для любой такой пары [`moving_ranks`](Septic/MovingRanks.lean) даёт требуемые ранги для $v_i=(t_i-p)/(t_i-q)$. При дифференцировании появляются столбцы с полюсами в $p,q$. Каждый последовательно исключается [линейным функционалом](Septic/PoleProjection.lean) над меньшим полем. Оставшаяся квадратичная скорость убивает двойные отношения $t_i$, а значит, всё поле кривой. Три различные метки затем дают $dp=dq=0$ для этого направления.
 
-[`solution_of_square_ranks`](Septic/RankOne.lean) доказывает также импликацию из пункта 2 в пункт 1. Для вывода пункта 2 из разрешимости предстоит проверить построение с квадратными корнями.
+[`solution_of_square_ranks`](Septic/RankOne.lean) доказывает также импликацию из пункта 2 в пункт 1. Для вывода пункта 2 из разрешимости требуется построить допустимую башню с согласованным выбором корней.
+
+## Независимость четырнадцати квадратных классов
+
+[`fourteen_shifts`](Septic/Fourteen.lean) проверяет лемму 3 записки 43. Для почти всех сдвигов $p\mapsto p+\alpha$ и затем почти всех $q\mapsto q+\beta$ четырнадцать элементов $t_i-p-\alpha,t_i-q-\beta$ независимы по модулю квадратов. Здесь «почти все» означает исключение конечного множества констант на каждом шаге. Доказательство использует поля и след.
+
+1. Для фиксированного непустого набора меток произведения с разными сдвигами дают разные квадратные классы в $D(p)$. Нули не совпадают по двойной транзитивности, а простая кратность исключает квадрат даже у рациональной функции.
+2. По [`finite_square_classes`](Septic/FiniteSquares.lean) лишь конечное число этих классов становится квадратами в $M$. Иначе их корни образовали бы бесконечную ортогональную систему с ненулевой диагональю для формы следа в конечном относительном алгебраическом замыкании $D(p)$ в $M$.
+3. Для второго сдвига учитываются все произведения из первой семёрки как фиксированные множители. [`finite_twisted_squares`](Septic/TwistedSquares.lean) позволяет брать эти множители из самого $M$.
+
+[`radical_stage`](Septic/RadicalStage.lean) получает всю конфигурацию из разрешимости. По [`radical_degree`](Septic/RadicalDegree.lean) поле всех радикалов имеет над $M$ степень $2^{14}$. [`six_degree` и `twelve_degree`](Septic/RatioDegree.lean) дают для полей отношений степени $64$ и $64^2$ **над $M$**. Спуск этих степеней на допустимые этапы над $E$ и проверка ранга после извлечения корней остаются отдельными задачами.
 
 ## Почему форма исходного корня ненулевая
 
@@ -352,6 +362,10 @@ python3 tools/check.py
 | 43 §§1–2 | [CrossRank](Septic/CrossRank.lean), [RankOne](Septic/RankOne.lean), [TwoExternal](Septic/TwoExternal.lean), [ExternalArguments](Septic/ExternalArguments.lean) | Положительность ранга, ранг один и два внешних параметра. |
 | 43 §§3–4 | [SimplePoles](Septic/SimplePoles.lean), [PoleProjection](Septic/PoleProjection.lean), [TwoPoles](Septic/TwoPoles.lean), [CurveVelocities](Septic/CurveVelocities.lean) | Исключение простых полюсов и одномерность скоростей на кривой. |
 | 43 §§2–4 | [MovingFraction](Septic/MovingFraction.lean), [QuadraticZero](Septic/QuadraticZero.lean), [MovingRigid](Septic/MovingRigid.lean), [MovingRanks](Septic/MovingRanks.lean), [RankRise](Septic/RankRise.lean) | Жёсткость и критерий через рост ранга с 1 до 3. |
+| 43 §5 | [SimpleOdd](Septic/SimpleOdd.lean), [ShiftProducts](Septic/ShiftProducts.lean), [ShiftSeparation](Septic/ShiftSeparation.lean) | Простая кратность в рациональном поле и непересечение сдвигов. |
+| 43 §5 | [RadicalTrace](Septic/RadicalTrace.lean), [FiniteSquares](Septic/FiniteSquares.lean), [TwistedSquares](Septic/TwistedSquares.lean) | Ортогональность и конечность исключительных квадратных классов. |
+| 43 §§2, 5 | [GenericShift](Septic/GenericShift.lean), [DoubleShift](Septic/DoubleShift.lean), [Fourteen](Septic/Fourteen.lean), [RadicalStage](Septic/RadicalStage.lean) | Два сдвига и одновременная подготовка четырнадцати классов. |
+| 43 §§6–7 | [RadicalProducts](Septic/RadicalProducts.lean), [RadicalDegree](Septic/RadicalDegree.lean), [RatioClasses](Septic/RatioClasses.lean), [RatioDegree](Septic/RatioDegree.lean) | Независимые произведения и точные степени радикальных расширений. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

@@ -251,3 +251,17 @@ import Septic.QuadraticZero
 import Septic.MovingRigid
 import Septic.MovingRanks
 import Septic.RankRise
+import Septic.SimpleOdd
+import Septic.RadicalTrace
+import Septic.ShiftProducts
+import Septic.FiniteSquares
+import Septic.TwistedSquares
+import Septic.ShiftSeparation
+import Septic.GenericShift
+import Septic.DoubleShift
+import Septic.Fourteen
+import Septic.RadicalProducts
+import Septic.RadicalDegree
+import Septic.RadicalStage
+import Septic.RatioClasses
+import Septic.RatioDegree
