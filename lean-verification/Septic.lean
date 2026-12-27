@@ -161,3 +161,14 @@ import Septic.NormalizedPoints
 import Septic.CrossAction
 import Septic.CrossTriples
 import Septic.Theta
+import Septic.QuadraticVelocity
+import Septic.SepticVelocity
+import Septic.SepticTheta
+import Septic.SquareOrbit
+import Septic.VelocityDescent
+import Septic.ThetaDirection
+import Septic.PlaneKernel
+import Septic.ThetaKernel
+import Septic.SquareKernel
+import Septic.PlaneExample
+import Septic.ThetaTower

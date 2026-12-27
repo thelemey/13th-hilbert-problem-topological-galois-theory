@@ -155,6 +155,18 @@ $$Q=1-\frac17\sum_{i=1}^{3}\sum_{\ell=1}^{7}T_{u[i\gets\ell]},\qquad Q\omega_y=\
 
 [Лемма 4](Septic/Theta.lean) доказана. Поле нормированной конфигурации имеет степень трансцендентности меньше трёх в точности при $\Theta_y=0$. Тогда это поле даёт сжатие. Из $\omega_y=0$ следует $\Theta_y=0$. При смене нормирующих точек используются однородные координаты, в том числе для точки $(1:0)$. Стабилизатор трёх меток может перевести любую пропущенную метку в седьмую, чего достаточно для проверки одной тройки. Для точности действия достаточно трёхцикла на оставшихся метках и простоты $A_7$.
 
+[`tower_iff_theta`](Septic/ThetaTower.lean) даёт ещё один критерий разрешимости. Достаточно и необходимо исчезновение $\Theta_y$ для некоторой инъективной семёрки на некотором допустимом этапе с полной группой. Получено прямое направление теоремы 6. При неразрешимости $\Theta_y$ и $\Theta_{y^2}$ одновременно ненулевые.
+
+## Почему форма исходного корня ненулевая
+
+[`septic_theta_ne` и `stage_theta_ne`](Septic/SepticTheta.lean) доказывают следствие леммы 4 напрямую. Нулевое значение $\Theta_x$ даёт ненулевое дифференцирование с $Dx_i=u+vx_i+wx_i^2$ одновременно для всех семи корней. Подставим эту скорость в производную $f(X)=X^7+aX^3+bX^2+cX+1$ и вычтем $7(v+wX)f(X)$. [Остаток](Septic/SepticVelocity.lean) имеет степень не выше шести и семь корней. Его коэффициенты при $X^6$, $X^4$ и $1$ равны $7u,-4aw,cu-7v$. Поэтому $u=v=w=0$. Поскольку любая тройка корней образует базис трансцендентности, получаем $D=0$. В этом доказательстве не требуется запрет произвольного сжатия на базе.
+
+## Два ядра в поле образующего
+
+Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
+
+При неинъективном $J_y$ обе формы нулевые. При инъективном нуль каждой формы равносилен ненулевому пересечению образа $J_y$ с соответствующей плоскостью. [Пример](Septic/PlaneExample.lean) проверяет, что трёхмерная плоскость $\langle1,y^2,y^4\rangle$ встречает $\langle1,y,y^2\rangle$ и не встречает $\langle y^{-1},y,y^3\rangle$ вне нуля. Вопрос о реализуемости такой плоскости как образа $J_y$ остаётся открытым.
+
 ## Семь копий геометрического общего слоя
 
 В [GeometricCriterion](Septic/GeometricCriterion.lean) доказан критерий на уровне полей функций. Для любого поля $A=E(x_i)$ одного корня при $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию $k\subset C\subset E$ степени трансцендентности ровно два над $k$ со следующими свойствами.
@@ -252,6 +264,9 @@ python3 tools/check.py
 | 41 §2 | [RankTwo](Septic/RankTwo.lean), [ThreeShifts](Septic/ThreeShifts.lean), [ShiftTower](Septic/ShiftTower.lean), [SepticShifts](Septic/SepticShifts.lean) | Лемма 2, эквивалентность для башни и её специализация к коэффициентам септики. |
 | 41 §§1, 4 | [ExternalCoordinate](Septic/ExternalCoordinate.lean), [ExternalShift](Septic/ExternalShift.lean), [FixedShift](Septic/FixedShift.lean) | Выбор третьей координаты, один свидетель для всех троек и теорема 1 с явной геометрической гипотезой. |
 | 41 §§5–6, 9 | [CrossRatio](Septic/CrossRatio.lean), [NormalizedPoints](Septic/NormalizedPoints.lean), [CrossAction](Septic/CrossAction.lean), [CrossTriples](Septic/CrossTriples.lean), [Theta](Septic/Theta.lean) | Дробно-линейная инвариантность, формула квадрата для двойного отношения, лемма 4. |
+| 41 §§6, 10 | [QuadraticVelocity](Septic/QuadraticVelocity.lean), [SepticVelocity](Septic/SepticVelocity.lean), [SepticTheta](Septic/SepticTheta.lean) | Ядро дифференциала нормировки и прямое доказательство ненулевости формы корня на всех этапах. |
+| 41 §9 | [SquareOrbit](Septic/SquareOrbit.lean), [ThetaTower](Septic/ThetaTower.lean) | Квадрат сохраняет семь различных меток. Множитель для обычной формы, глобальный критерий и прямое направление теоремы 6. |
+| 41 §10 | [VelocityDescent](Septic/VelocityDescent.lean), [ThetaDirection](Septic/ThetaDirection.lean), [PlaneKernel](Septic/PlaneKernel.lean), [ThetaKernel](Septic/ThetaKernel.lean), [SquareKernel](Septic/SquareKernel.lean), [PlaneExample](Septic/PlaneExample.lean) | Спуск коэффициентов и направления, оба критерия через ядра и пересечения, пример абстрактной плоскости. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
