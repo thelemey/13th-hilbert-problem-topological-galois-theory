@@ -78,6 +78,19 @@ $$\operatorname{Gal}(T/EK')\simeq\operatorname{Gal}(M/E)\times\operatorname{Gal}
 
 Обратное построение [`diagonal_jump`](Septic/DiagonalJump.lean) начинается с нулевого индекса и **заданного** конечного расширения $K'/C$ с $A_7$-расширением $D/K'$. В этом случае существует $R$ указанной степени со скачком до шести. При $K'=C$ получается степень 2520. Конструкция не доказывает существование $D$ над каждым полем констант или допустимость перехода к $R$ как шага башни.
 
+## Функция на кривой и общий свидетель
+
+В [`curve_obstruction`](Septic/CurveObstruction.lean) доказана теорема 5 записки 42. Если внизу нет направлений индекса шесть, нормальное замыкание $F/E$ не содержит $M$, а в $MF$ дано поле кривой с точным действием группы, то для каждой непостоянной функции $u$ этой кривой отображение $\partial\mapsto\partial u$ инъективно над $E$. При $\operatorname{trdeg}_k E=3$ отсюда следуют $du\wedge dt\wedge dh\ne 0$ для каждой независимой пары $t,h\in E$ и трансцендентность $u$ над любым подполем не более чем двух параметров.
+
+[`cubic_example`](Septic/CubicExample.lean) показывает, почему одной инъективности мало. Для септики с независимыми коэффициентами над алгебраически замкнутым полем характеристики нуль проверено, что $s^3=c$ задаёт допустимый шаг степени три над $K$ и $u=a+bs+s^2\in K(s)$ уже обладает этим свойством.
+
+Для следствия 6 проверены два перехода.
+
+- [`shifts_at_normal_stage`](Septic/ShiftStage.lean) строит один элемент со следом нуль для всех независимых пар на нормальном этапе с полной группой, если нет исходного сжатия и дано устойчивое поле кривой с точным действием. В доказательстве неравенства используется отношение $(u_1-u_2)/(u_1-u_3)$. Оно непостоянно и сохраняется при всех одновременных заменах $u_i\mapsto tu_i+h$, где $t\ne0$.
+- [`solution_of_shifts`](Septic/ShiftSolution.lean) выводит разрешимость башней из существования свидетеля на допустимом этапе. Здесь достаточно равенства для одной ненулевой общей кратности и одной тройки.
+
+Для полной эквивалентности ещё нужны отсутствие исходного сжатия и построение подходящего нормального этапа из разрешимости по запискам 02 и 28.
+
 ## Семь копий геометрического общего слоя
 
 В [GeometricCriterion](Septic/GeometricCriterion.lean) доказан критерий на уровне полей функций. Для любого поля $A=E(x_i)$ одного корня при $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию $k\subset C\subset E$ степени трансцендентности ровно два над $k$ со следующими свойствами.
@@ -152,6 +165,10 @@ python3 tools/check.py
 | 42 §§3–4 | [TensorAction](Septic/TensorAction.lean), [ProductInside](Septic/ProductInside.lean), [ProductAction](Septic/ProductAction.lean), [ProductGroup](Septic/ProductGroup.lean) | `tensor_inside` и `product_group`. Модель композита, точное действие прямого произведения, вычисление неподвижного поля и степени. |
 | 42 §3 | [DiagonalField](Septic/DiagonalField.lean), [DiagonalInside](Septic/DiagonalInside.lean), [JumpDiagonal](Septic/JumpDiagonal.lean) | `jump_diagonal`. Для скачка установлены обе проекции действия, описание пересечения и степень диагонального поля. |
 | 42 §4 | [DiagonalModel](Septic/DiagonalModel.lean), [DiagonalExistence](Septic/DiagonalExistence.lean), [DiagonalJump](Septic/DiagonalJump.lean) | `diagonal_jump`. Для заданного расширения констант построены диагональное поле и направление индекса шесть. |
+| 42 §7 | [DerivativeEvaluation](Septic/DerivativeEvaluation.lean), [CurveConstants](Septic/CurveConstants.lean), [CurveObstruction](Septic/CurveObstruction.lean) | `derivativeEval`, `curve_evaluation_injective` и `curve_obstruction`. Формулы (5) и (6) и исключение всех полей двух параметров. |
+| 42 §7 | [CubicMotion](Septic/CubicMotion.lean), [CubicDegree](Septic/CubicDegree.lean), [CubicEvaluation](Septic/CubicEvaluation.lean), [CubicExample](Septic/CubicExample.lean) | `cube_motion`, `cube_degree`, `cubic_injective` и `cubic_example`. Пример над полем с присоединённым квадратным корнем дискриминанта. |
+| 41, 42 §8 | [CurveShift](Septic/CurveShift.lean), [CenteredOrbit](Septic/CenteredOrbit.lean), [CommonWitness](Septic/CommonWitness.lean) | `curve_shift_ne` и `common_witness`. Два утверждения о внешних произведениях для каждой пары и каждой тройки с одним общим свидетелем. |
+| 42 §8 | [ShiftSolution](Septic/ShiftSolution.lean), [ShiftStage](Septic/ShiftStage.lean) | Переход от поля кривой к свидетелю при отсутствии исходного сжатия и от свидетеля на допустимом этапе к решению. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

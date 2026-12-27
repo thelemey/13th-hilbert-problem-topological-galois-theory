@@ -86,3 +86,15 @@ import Septic.DiagonalInside
 import Septic.JumpDiagonal
 import Septic.ProductAction
 import Septic.ProductGroup
+import Septic.DerivativeEvaluation
+import Septic.CurveConstants
+import Septic.CurveObstruction
+import Septic.CurveShift
+import Septic.CenteredOrbit
+import Septic.CommonWitness
+import Septic.ShiftSolution
+import Septic.ShiftStage
+import Septic.CubicMotion
+import Septic.CubicDegree
+import Septic.CubicEvaluation
+import Septic.CubicExample
