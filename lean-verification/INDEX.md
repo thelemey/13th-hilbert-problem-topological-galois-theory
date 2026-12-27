@@ -2,7 +2,7 @@
 
 См. [план и статус доказательств](PLAN.md). Указатель создаёт `python3 tools/index.py --write`.
 
-Записок — 42, нумерованных разделов — 311, без номера — 41, выделенных абзацев `\lead` — 522, из них с метками результатов или примеров — 185. Библиографических записей `\source` — 123. Вспомогательных программ — 15.
+Записок — 46, нумерованных разделов — 342, без номера — 45, выделенных абзацев `\lead` — 560, из них с метками результатов или примеров — 202. Библиографических записей `\source` — 129. Вспомогательных программ — 16.
 
 Ссылки ведут к строкам TeX. Отдельно показаны метки, начинающиеся со слов «Теорема», «Лемма», «Предложение», «Следствие», «Утверждение», «Критерий», «Обобщение», «Пример», «Контрпример». Некоторые результаты изложены внутри разделов без такой метки, особенно в 39. Число меток не измеряет полноту формализации.
 
@@ -568,6 +568,61 @@
 - §8 [Один свидетель для всех сдвигов](../notes/septic/42-directions.tex#L194) — [Следствие 6](../notes/septic/42-directions.tex#L195)
 - [Зависимости](../notes/septic/42-directions.tex#L213)
 
+## 43 · Критерий падения ранга двойных отношений с трёх до одного
+
+[43-square.tex](../notes/septic/43-square.tex) · `\lead` × 9 · `\source` × 1
+
+- §1 [Ранг конфигурации](../notes/septic/43-square.tex#L45)
+- §2 [Односторонний критерий](../notes/septic/43-square.tex#L57) — [Теорема 1](../notes/septic/43-square.tex#L58)
+- §3 [Касательное пространство и увеличение ранга](../notes/septic/43-square.tex#L81) — [Лемма 2](../notes/septic/43-square.tex#L96)
+- §4 [Две независимые точки на прямой](../notes/septic/43-square.tex#L117)
+- §5 [Почему обратная операция допустима](../notes/septic/43-square.tex#L128) — [Лемма 3](../notes/septic/43-square.tex#L131)
+- §6 [Два шага степени 64](../notes/septic/43-square.tex#L136)
+- §7 [Поперечность при извлечении корней](../notes/septic/43-square.tex#L162) — [Лемма 4](../notes/septic/43-square.tex#L173)
+- [Зависимости](../notes/septic/43-square.tex#L185)
+
+## 44 · Исходная септика и конфигурации одного параметра
+
+[44-hamilton.tex](../notes/septic/44-hamilton.tex) · `\lead` × 12 · `\source` × 2
+
+- §1 [Две стороны утверждения](../notes/septic/44-hamilton.tex#L46) — [Теорема 1](../notes/septic/44-hamilton.tex#L58)
+- §2 [Гессиан и выбор полюса](../notes/septic/44-hamilton.tex#L68) — [Лемма 2](../notes/septic/44-hamilton.tex#L75), [Следствие](../notes/septic/44-hamilton.tex#L81)
+- §3 [Одна подвижная точка с кратностью](../notes/septic/44-hamilton.tex#L86) — [Лемма 3](../notes/septic/44-hamilton.tex#L87)
+- §4 [От конфигурации одного параметра к исходной](../notes/septic/44-hamilton.tex#L108)
+- §5 [Обратные образы фиксированной семёрки](../notes/septic/44-hamilton.tex#L127)
+- §6 [Вырождающаяся дробно-линейная замена](../notes/septic/44-hamilton.tex#L152)
+- §7 [Следствие для замены произвольной степени](../notes/septic/44-hamilton.tex#L171) — [Следствие 4](../notes/septic/44-hamilton.tex#L179)
+- §8 [Достижимость ранга два без ограничения на башню](../notes/septic/44-hamilton.tex#L187) — [Предложение 5](../notes/septic/44-hamilton.tex#L188)
+- §9 [Общие сечения пространства конфигураций](../notes/septic/44-hamilton.tex#L199)
+- [Источники](../notes/septic/44-hamilton.tex#L210)
+
+## 45 · Число совпадений значений ветвления и род слоя при падении ранга
+
+[45-signs.tex](../notes/septic/45-signs.tex) · `\lead` × 8 · `\source` × 2
+
+- §1 [Точная формулировка](../notes/septic/45-signs.tex#L45) — [Теорема 1](../notes/septic/45-signs.tex#L52)
+- §2 [Две функции и их совпадения](../notes/septic/45-signs.tex#L61) — [Лемма 2](../notes/septic/45-signs.tex#L80)
+- §3 [Формула Римана--Гурвица и семь квадратов](../notes/septic/45-signs.tex#L89)
+- §4 [Баланс по всем тройкам](../notes/septic/45-signs.tex#L118) — [Лемма 3](../notes/septic/45-signs.tex#L137)
+- §5 [Что происходит на отмеченной метке](../notes/septic/45-signs.tex#L146)
+- §6 [Размеры орбит и оценка рода](../notes/septic/45-signs.tex#L177)
+- §7 [Усиление для конфигурации Гамильтона](../notes/septic/45-signs.tex#L203)
+- §8 [Исключение четырёхкратной точки](../notes/septic/45-signs.tex#L226)
+- [Источники и проверка](../notes/septic/45-signs.tex#L237)
+
+## 46 · Чётность семи слоёв и усиление оценки рода для септики
+
+[46-parity.tex](../notes/septic/46-parity.tex) · `\lead` × 9 · `\source` × 1
+
+- §1 [Формулировка](../notes/septic/46-parity.tex#L45) — [Теорема 1](../notes/septic/46-parity.tex#L52)
+- §2 [Что видно при совпадении в метке](../notes/septic/46-parity.tex#L62) — [Лемма 2](../notes/septic/46-parity.tex#L73)
+- §3 [Группы из трёх, четырёх и пяти точек](../notes/septic/46-parity.tex#L80) — [Лемма 3](../notes/septic/46-parity.tex#L91)
+- §4 [Почему выбор удвоенной метки существен](../notes/septic/46-parity.tex#L100)
+- §5 [Когда движется только одна метка](../notes/septic/46-parity.tex#L115) — [Лемма 4](../notes/septic/46-parity.tex#L129)
+- §6 [Проверка при кратном выборе полюса](../notes/septic/46-parity.tex#L134)
+- §7 [Распределение обычных совпадений](../notes/septic/46-parity.tex#L156)
+- [Зависимости](../notes/septic/46-parity.tex#L177)
+
 ## Контрольные суммы исходников
 
 SHA-256 для файлов с переводом строк LF. PDF считаются представлениями тех же записок. При изменении исходника пересмотрите относящиеся к нему формулировки в плане и в Lean перед обновлением указателя.
@@ -616,6 +671,10 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [40-invariants.tex](../notes/septic/40-invariants.tex) | `d9cdea5e2fc46f3b417205ebdf28fd0e925622d9314854ff4e1e8cb21454bea8` |
 | [41-one-shift.tex](../notes/septic/41-one-shift.tex) | `0466d8956a26edb505e5e5d1b87739e3e36b9063b6961282ba90f837675ce4f1` |
 | [42-directions.tex](../notes/septic/42-directions.tex) | `08e4bd71953a9f376fa7a03fced3e4b4549ef90eb58fb17cd714ed64015ce7be` |
+| [43-square.tex](../notes/septic/43-square.tex) | `62b357ea8a8596c73f9cf5db87ee441343005975d0133e50df407ab67c747d21` |
+| [44-hamilton.tex](../notes/septic/44-hamilton.tex) | `11dfb306690d5e80b6c542efda347d14c9af7c58bdb5d0ebaf4bfb1eb68409cd` |
+| [45-signs.tex](../notes/septic/45-signs.tex) | `983ede95dac94c635997816fa0513dc5917065c3f421025349de17d048f6aa5f` |
+| [46-parity.tex](../notes/septic/46-parity.tex) | `d99ca657c3c7aaaa5603497f8d70294e48550ae2b020e2660cabe282f5ce5bd1` |
 | [threshold_product.cpp](../notes/septic/threshold_product.cpp) | `3802c6ad3aede76d4b4bb98b67e68a77a2cf4279332743725a08a9fe502e85a8` |
 | [verify.py](../notes/septic/verify.py) | `cea7cc67383ece6ee17fedeacde025f850279b490e0af70aa351dd07ddfa3164` |
 | [verify_cusps.py](../notes/septic/verify_cusps.py) | `6ff8fac8a6f2e4dfcf15cfc5b5b8139e923f7fbc8f3beb566d41743e656b7095` |
@@ -627,6 +686,7 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [verify_pencils.py](../notes/septic/verify_pencils.py) | `2ed379582ac1d7c6ec3d09c5c16d17bb98e5bcc8f8f09b99d8571b709094c65e` |
 | [verify_rank.py](../notes/septic/verify_rank.py) | `99c71b0ac7b7b92864a418b993fa909dd81938a9a69eda5fb146e740a868eda5` |
 | [verify_rigidity.py](../notes/septic/verify_rigidity.py) | `a84172bca821c6663faa1167ba0d02d8ceea9f19c8b90b0d4635b267bdee04e2` |
+| [verify_square.py](../notes/septic/verify_square.py) | `2ea1d6b24e9f848e236d7ba6a968342f64222269939bff1733a85f771cf07bf2` |
 | [verify_surface_forms.py](../notes/septic/verify_surface_forms.py) | `3679fe94945a5b36f96673feec90d3cdbb7dadc6fe38dae2fcae94921d2c01ab` |
 | [verify_surfaces.py](../notes/septic/verify_surfaces.py) | `66090efa17c4b7c433a28fedb5fbb2236d72a03b7af03fed4fbb6fcefa4f1e8a` |
 | [verify_tangential.py](../notes/septic/verify_tangential.py) | `557c61067703c969208d80d36d85a1d82ff40377a21fdee6e0569c91d75cf132` |

@@ -18,3 +18,8 @@ import Septic.BaseChange
 import Septic.Composite
 import Septic.Stage
 import Septic.TowerCriterion
+import Septic.Wedge
+import Septic.FractionDerivation
+import Septic.AlgebraicDerivation
+import Septic.DifferentialCriterion
+import Septic.SepticWedge
