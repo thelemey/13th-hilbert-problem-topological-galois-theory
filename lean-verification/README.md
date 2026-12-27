@@ -78,6 +78,16 @@ $$2520[C':C]\mid [F:E],\qquad M\subseteq N.$$
 
 В [`invariant_bad_iff`](Septic/BadDescent.lean) проверена формула (4) для нормального $F/E$. Прямая индекса шесть наверху инвариантна относительно $\operatorname{Gal}(F/E)$ тогда и только тогда, когда после умножения на ненулевой скаляр её представитель продолжает направление индекса шесть снизу. Это ограничение не запрещает новые направления без инвариантности.
 
+## Минимальное поле направления
+
+Пусть $P=MF$, $F\cap M=E$ и нормальное замыкание $F/E$ не содержит $M$. Если $\eta$ на $F$ имеет индекс шесть для $P/F$, положим
+
+$$J_0=E\big(\eta(a)/\eta(b)\mid a,b\in E,\ \eta(b)\ne0\big).$$
+
+[`minimal_line_iff`](Septic/MinimalLine.lean) устанавливает для каждого промежуточного поля $E\subseteq J\subseteq F$, что прямая спускается с сохранением индекса на $JM/J$ в точности при $J_0\subseteq J$. В частности, можно взять само $J_0$. Существование допустимого этапа башни с таким полем этим не установлено.
+
+В [`symmetric_directions`](Septic/SymmetricDirections.lean) из отсутствия сжатия внизу, сжатия наверху и описания $F$ как поля одной буквы в расширении с группой $S_d$ выведены три следствия. Старые направления сохраняют индекс нуль, направления индекса шесть существуют, у каждого из них $J_0=F$. Здесь предполагается, что $M$ не содержится в нормальном замыкании $F/E$. Геометрическая конструкция расширений всех достаточно больших степеней в записках 07 и 09 остаётся отдельной задачей.
+
 ## Диагональное поле
 
 В [`product_group`](Septic/ProductGroup.lean) проверена формула (2). Для $C\subseteq K'\subseteq D$ и $M/E$ с $C\subseteq E$ используются модель $T\simeq M\otimes_C D$, регулярность $E/C$ и конечные расширения Галуа $M/E$ и $D/K'$. Тогда
@@ -182,6 +192,8 @@ python3 tools/check.py
 | 42 §2 | [TraceBasis](Septic/TraceBasis.lean), [TraceSystem](Septic/TraceSystem.lean), [TraceRestriction](Septic/TraceRestriction.lean), [SystemIndex](Septic/SystemIndex.lean) | Базис, матрица, коммутирование следа с дифференцированием, изоморфизм пространства решений с ядром следа на константах. |
 | 42 §2 | [ConnectionChange](Septic/ConnectionChange.lean), [HorizontalBasis](Septic/HorizontalBasis.lean), [SepticSystem](Septic/SepticSystem.lean) | Закон смены базиса, независимость над всем полем и вычисление столбцов для корня септики. |
 | 42 §5 | [LineRestriction](Septic/LineRestriction.lean), [LineField](Septic/LineField.lean) | `restrict_from_base`, `normalized_field` и `lineField_minimal`. Усреднение следом даёт критерий спуска прямой через отношения значений на элементах исходного поля. |
+| 42 §5 | [BadRestriction](Septic/BadRestriction.lean), [LineIndex](Septic/LineIndex.lean), [SmallComposite](Septic/SmallComposite.lean), [MinimalLine](Septic/MinimalLine.lean) | Включение нормальных замыканий, построение композита и точный критерий спуска с сохранением индекса. |
+| 42 §6 | [OldDirections](Septic/OldDirections.lean), [PrimitiveField](Septic/PrimitiveField.lean), [SymmetricDirections](Septic/SymmetricDirections.lean) | Нулевой индекс старых направлений и порождение всего поля одной буквы отношениями каждого нового направления индекса шесть. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

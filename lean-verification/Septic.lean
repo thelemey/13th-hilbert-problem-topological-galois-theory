@@ -107,3 +107,10 @@ import Septic.ConnectionChange
 import Septic.SepticSystem
 import Septic.LineRestriction
 import Septic.LineField
+import Septic.BadRestriction
+import Septic.LineIndex
+import Septic.SmallComposite
+import Septic.MinimalLine
+import Septic.PrimitiveField
+import Septic.OldDirections
+import Septic.SymmetricDirections
