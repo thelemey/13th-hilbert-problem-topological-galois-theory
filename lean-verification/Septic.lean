@@ -114,3 +114,12 @@ import Septic.MinimalLine
 import Septic.PrimitiveField
 import Septic.OldDirections
 import Septic.SymmetricDirections
+import Septic.OriginHeight
+import Septic.CommonZero
+import Septic.WedgeExpansion
+import Septic.GeneratorFamily
+import Septic.AdditiveForm
+import Septic.FormTest
+import Septic.FiniteTests
+import Septic.RootForms
+import Septic.InvisibleForms

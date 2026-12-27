@@ -111,6 +111,14 @@ $$\operatorname{Gal}(T/EK')\simeq\operatorname{Gal}(M/E)\times\operatorname{Gal}
 
 Для полной эквивалентности ещё нужны отсутствие исходного сжатия и построение подходящего нормального этапа из разрешимости по запискам 02 и 28.
 
+## Почему конечного числа измерений недостаточно
+
+В [`additive_form`](Septic/AdditiveForm.lean) доказано предложение 1 записки 40. Если аддитивная функция трёхформы принимает одно значение на всех образующих, оно нулевое даже для группы значений с кручением. Достаточно умножить образующий на константу $c$ с $c^3=2$.
+
+[`invisible_forms`](Septic/InvisibleForms.lean) доказывает предложение 2 одновременно для всех 210 упорядоченных троек. Пусть у расширения с действием $A_7$ нет сжатия, а поле констант $k$ алгебраически замкнуто. Для каждой тройки можно задать свой конечный список $k$-линейных функционалов на $\Omega^3_{M/k}$. Существует один образующий поля корня, у которого все эти формы ненулевые, а все указанные значения нулевые. То же верно для функций, исчезающих в нуле и полиномиальных на каждом конечномерном подпространстве. Условие отсутствия сжатия используется только для ненулевости самих форм.
+
+При общем числе измерений $m$ берём $y=(\sum_{j=0}^m c_j t^j)u$ с $u$ вне основания и $t$ трансцендентным над $k$ в основании. Внешнее произведение разворачивается в кубическую сумму. В [`common_zero`](Septic/CommonZero.lean) из теоремы Гильберта о нулях и теоремы Крулля о высоте получено ненулевое решение $m$ полиномиальных уравнений от $m+1$ переменных, имеющих нулевое решение.
+
 ## Семь копий геометрического общего слоя
 
 В [GeometricCriterion](Septic/GeometricCriterion.lean) доказан критерий на уровне полей функций. Для любого поля $A=E(x_i)$ одного корня при $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию $k\subset C\subset E$ степени трансцендентности ровно два над $k$ со следующими свойствами.
@@ -194,6 +202,9 @@ python3 tools/check.py
 | 42 §5 | [LineRestriction](Septic/LineRestriction.lean), [LineField](Septic/LineField.lean) | `restrict_from_base`, `normalized_field` и `lineField_minimal`. Усреднение следом даёт критерий спуска прямой через отношения значений на элементах исходного поля. |
 | 42 §5 | [BadRestriction](Septic/BadRestriction.lean), [LineIndex](Septic/LineIndex.lean), [SmallComposite](Septic/SmallComposite.lean), [MinimalLine](Septic/MinimalLine.lean) | Включение нормальных замыканий, построение композита и точный критерий спуска с сохранением индекса. |
 | 42 §6 | [OldDirections](Septic/OldDirections.lean), [PrimitiveField](Septic/PrimitiveField.lean), [SymmetricDirections](Septic/SymmetricDirections.lean) | Нулевой индекс старых направлений и порождение всего поля одной буквы отношениями каждого нового направления индекса шесть. |
+| 40 §2 | [OriginHeight](Septic/OriginHeight.lean), [CommonZero](Septic/CommonZero.lean) | Высота идеала начала координат и лемма об общем ненулевом решении. |
+| 40 §2 | [WedgeExpansion](Septic/WedgeExpansion.lean), [GeneratorFamily](Septic/GeneratorFamily.lean), [AdditiveForm](Septic/AdditiveForm.lean) | Полилинейное разложение, семейство образующих и исчезновение аддитивной функции. |
+| 40 §2 | [FormTest](Septic/FormTest.lean), [FiniteTests](Septic/FiniteTests.lean), [RootForms](Septic/RootForms.lean), [InvisibleForms](Septic/InvisibleForms.lean) | Полиномиальные и линейные измерения, явные вложения поля корня и общий образующий для всех троек. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
