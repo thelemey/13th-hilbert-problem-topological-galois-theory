@@ -328,6 +328,14 @@ $$D_+(a)D_-(a)=(p-q)^2s(a-t_j)(a+t_j-p-q).$$
 
 [Перенос разбиений](Septic/FiberTransport.lean) выведен из действия на корнях. Для $i\ne j$ пусть $a_{ij}=\operatorname{ord}(1-y_j^2/y_i^2)$. Тогда $a_{ij}=m-P_i-Q_j$, где $P_i,Q_j$ обозначают кратности в слоях $p^{-1}(t_i),q^{-1}(t_j)$. [Максимум всех элементов равен $m$](Septic/RatioOrders.lean), максимум строки $i$ равен $m-P_i$. Таким образом, само место и отношения корней определяют диагональную кратность, отметку и разбиение с точностью до обращения при равных мощностях частей. Перестановка корней может действовать на поле констант нетривиально.
 
+### Дивизоры на геометрическом общем слое
+
+В [CurveProduct](Septic/CurveProduct.lean) доказана формула произведения для произвольного конечно порождённого поля $M$ степени трансцендентности один над алгебраически замкнутым полем $F$ в характеристике нуль. Места задаются всеми сюръективными целочисленными нормированиями, тривиальными на $F$. Для $x\ne0$ лишь конечное число порядков отлично от нуля, их сумма равна нулю. Значение вспомогательной функции `placeOrder` в нуле условно положено равным нулю. В приложении к дивизорам рассматриваются ненулевые функции.
+
+Для непостоянной $x$ [степень дивизора нулей](Septic/ZeroDivisor.lean) равна $[M:F(x)]$. Переход к $x^{-1}$ даёт ту же степень для полюсов. Доказательство использует нормализацию $F[X]$ в $M$, взаимно однозначное соответствие мест над нулём с простыми делителями $(X)$ и равенство суммы индексов ветвления степени расширения. Все остаточные степени равны единице.
+
+[Выбор конечного семейства](Septic/FiberPlaces.lean) закрывает одновременно 51 равенство, полноту над диагональю и, вместе с непостоянством, положительность суммы степеней. [CurveGenus](Septic/CurveGenus.lean) выводит обе оценки для поля геометрической кривой при условии оценки ветвления на семи слоях. Конечная порождённость здесь относится к расширению над полем констант кривой. Для исходного поля из записки требуется ещё осуществить переход к алгебраическому замыканию констант и доказать оценку ветвления.
+
 ### Почему невозможны две тройки знаков на отмеченной метке
 
 Опорная неотмеченная метка даёт [рациональную нормировку](Septic/ChartScale.lean) $z_i$ с равенством
@@ -555,6 +563,10 @@ python3 tools/check.py
 | 45 §§2–5 | [ChartCenter](Septic/ChartCenter.lean), [ReciprocalChart](Septic/ReciprocalChart.lean), [FiberInversion](Septic/FiberInversion.lean), [Recenter](Septic/Recenter.lean), [RecenterOrder](Septic/RecenterOrder.lean) | Инверсия и нормализация при полюсах, инвариантность кратностей, порядков и разбиения. |
 | 45 §§2–8 | [ProfileAtPlace](Septic/ProfileAtPlace.lean), [FiberSums](Septic/FiberSums.lean), [FiberBalance](Septic/FiberBalance.lean) | Локальная формула на всех картах, исключение типа 3+3 и переход от сумм главных дивизоров и ветвления к балансу. |
 | 45 §6 | [RatioOrders](Septic/RatioOrders.lean), [RatioTransport](Septic/RatioTransport.lean), [CarriedProfile](Septic/CarriedProfile.lean), [FiberTransport](Septic/FiberTransport.lean), [FiberGenus](Septic/FiberGenus.lean) | Восстановление кратностей по отношениям, перенос мест и разбиений, обе границы рода при геометрических предпосылках. |
+| 45–46 | [AdicLocal](Septic/AdicLocal.lean), [NormalizedPlace](Septic/NormalizedPlace.lean), [AdicCenter](Septic/AdicCenter.lean) | Локализация, единственность нормированного места по его центру. |
+| 45–46 | [AdicRamification](Septic/AdicRamification.lean), [PrimesAbove](Septic/PrimesAbove.lean), [AdicSum](Septic/AdicSum.lean) | Сумма порядков над главным максимальным идеалом и тривиальность остаточных расширений. |
+| 45–46 | [PolynomialParameter](Septic/PolynomialParameter.lean), [IntegralPlace](Septic/IntegralPlace.lean), [ZeroDivisor](Septic/ZeroDivisor.lean), [PlaceInverse](Septic/PlaceInverse.lean) | Нормализация прямой, степень нулей и полюсов непостоянной функции. |
+| 45 §§1–6 | [CurveProduct](Septic/CurveProduct.lean), [CurveSupport](Septic/CurveSupport.lean), [FiberPlaces](Septic/FiberPlaces.lean), [CurveGenus](Septic/CurveGenus.lean) | Формула произведения, конечное множество мест, условные оценки для поля геометрического слоя. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
