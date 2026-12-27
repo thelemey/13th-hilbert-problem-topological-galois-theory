@@ -13,3 +13,8 @@ import Septic.PolynomialCriterion
 import Septic.StepDescent
 import Septic.SmallField
 import Septic.OneStep
+import Septic.TowerStep
+import Septic.BaseChange
+import Septic.Composite
+import Septic.Stage
+import Septic.TowerCriterion
