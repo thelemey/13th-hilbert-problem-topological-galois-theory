@@ -145,6 +145,16 @@ $$Q=1-\frac17\sum_{i=1}^{3}\sum_{\ell=1}^{7}T_{u[i\gets\ell]},\qquad Q\omega_y=\
 
 В [`septic_three_shifts`](Septic/SepticShifts.lean) доказан критерий для всей башни. При алгебраически замкнутом $k$ разрешимость равносильна существованию допустимого этапа с сохранением группы, бесследовой семёрки и $h\in\{a,b,c\}$, для которых $\omega_y=0$ и $\omega_{y+h}\ne0$. Тройку меток можно фиксировать заранее. Выбор одного сдвига заранее, например только $a$, требует дополнительной аргументации.
 
+## Заранее фиксированный сдвиг
+
+В [`external_shift`](Septic/ExternalShift.lean) на этапе с точным полем кривой $D$ и трансцендентным над ним $h$ построена одна бесследовая семёрка, для которой сдвиг на $h$ меняет признак нуля сразу на всех тройках. Непостоянный элемент $D$ и $h$ дополняются до независимой тройки одной из исходных координат. Именно на эту координату умножается центрированная семёрка с кривой.
+
+В [`fixed_shift_of_curve`](Septic/FixedShift.lean) записаны все три утверждения теоремы 1 записки 41. Импликации $1\Rightarrow2\Rightarrow3$ безусловны. Для $3\Rightarrow1$ выделена гипотеза `CurveAfterDrop` о достижимости поля кривой. Геометрическое построение из леммы 3 ещё не проверено. Квантор по образующим записан через инъективные семёрки с тем же действием на метках, след выражен суммой семи значений.
+
+## Двойные отношения
+
+[Лемма 4](Septic/Theta.lean) доказана. Поле нормированной конфигурации имеет степень трансцендентности меньше трёх в точности при $\Theta_y=0$. Тогда это поле даёт сжатие. Из $\omega_y=0$ следует $\Theta_y=0$. При смене нормирующих точек используются однородные координаты, в том числе для точки $(1:0)$. Стабилизатор трёх меток может перевести любую пропущенную метку в седьмую, чего достаточно для проверки одной тройки. Для точности действия достаточно трёхцикла на оставшихся метках и простоты $A_7$.
+
 ## Семь копий геометрического общего слоя
 
 В [GeometricCriterion](Septic/GeometricCriterion.lean) доказан критерий на уровне полей функций. Для любого поля $A=E(x_i)$ одного корня при $\operatorname{trdeg}_k E=3$ сжатие равносильно существованию $k\subset C\subset E$ степени трансцендентности ровно два над $k$ со следующими свойствами.
@@ -240,6 +250,8 @@ python3 tools/check.py
 | 41 §11 | [Projector](Septic/Projector.lean), [TraceMean](Septic/TraceMean.lean), [ProjectorSpan](Septic/ProjectorSpan.lean), [ProjectorBase](Septic/ProjectorBase.lean), [ProjectorCriterion](Septic/ProjectorCriterion.lean) | Предложение 7 и критерий через ядро проектора. |
 | 41 §§1–2 | [DifferentialRank](Septic/DifferentialRank.lean), [RankShift](Septic/RankShift.lean), [RatioLine](Septic/RatioLine.lean), [ScaleRank](Septic/ScaleRank.lean) | Критерий ранга, формула (3), дифференциал отношения и увеличение ранга при умножении. |
 | 41 §2 | [RankTwo](Septic/RankTwo.lean), [ThreeShifts](Septic/ThreeShifts.lean), [ShiftTower](Septic/ShiftTower.lean), [SepticShifts](Septic/SepticShifts.lean) | Лемма 2, эквивалентность для башни и её специализация к коэффициентам септики. |
+| 41 §§1, 4 | [ExternalCoordinate](Septic/ExternalCoordinate.lean), [ExternalShift](Septic/ExternalShift.lean), [FixedShift](Septic/FixedShift.lean) | Выбор третьей координаты, один свидетель для всех троек и теорема 1 с явной геометрической гипотезой. |
+| 41 §§5–6, 9 | [CrossRatio](Septic/CrossRatio.lean), [NormalizedPoints](Septic/NormalizedPoints.lean), [CrossAction](Septic/CrossAction.lean), [CrossTriples](Septic/CrossTriples.lean), [Theta](Septic/Theta.lean) | Дробно-линейная инвариантность, формула квадрата для двойного отношения, лемма 4. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

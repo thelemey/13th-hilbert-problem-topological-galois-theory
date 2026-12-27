@@ -153,3 +153,11 @@ import Septic.RankTwo
 import Septic.ThreeShifts
 import Septic.ShiftTower
 import Septic.SepticShifts
+import Septic.ExternalCoordinate
+import Septic.ExternalShift
+import Septic.FixedShift
+import Septic.CrossRatio
+import Septic.NormalizedPoints
+import Septic.CrossAction
+import Septic.CrossTriples
+import Septic.Theta
