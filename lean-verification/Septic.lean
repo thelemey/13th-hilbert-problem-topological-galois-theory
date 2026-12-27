@@ -1,0 +1,10 @@
+import Septic.Triples
+import Septic.Jacobian
+import Septic.Elliptic
+import Septic.Simple
+import Septic.Bounds
+import Septic.Minors
+import Septic.Tower
+import Septic.FinitePart
+import Septic.Compression
+import Septic.Invariants
