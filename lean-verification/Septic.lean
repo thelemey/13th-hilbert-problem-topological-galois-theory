@@ -504,3 +504,11 @@ import Septic.PoleTrace
 import Septic.DeterminantOrder
 import Septic.PoleDiscriminant
 import Septic.KernelRows
+import Septic.VanishingRows
+import Septic.TraceRows
+import Septic.FiberDiscriminant
+import Septic.FiniteLayer
+import Septic.LayerBound
+import Septic.GapDegree
+import Septic.GapGenus
+import Septic.SepticGaps

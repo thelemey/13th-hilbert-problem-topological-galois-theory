@@ -356,7 +356,11 @@ $$\operatorname{ord}(\partial f)-\operatorname{ord}(\partial\pi)=\operatorname{o
 
 $$-\operatorname{ord}_v\Delta\le 2\sum_i p_i\le n(n-1)+2ng.$$
 
-Следующий шаг состоит в нижней оценке нулей дискриминанта на конечных слоях.
+На конечном слое $x=a$ с $r$ различными точками вычисление $u_i$ даёт матрицу ранга не более $r$. После смены базиса над $F$ как минимум $n-r$ функций обращаются в нуль на всём слое. Поэтому для любого места $w$ слоя [порядок дискриминанта](Septic/FiberDiscriminant.lean) не меньше $(n-r)\operatorname{ord}_w(x-a)$. Вклад слоя в ветвление равен $n-r$. Суммируя по слоям и применяя формулу произведения, [получаем](Septic/GapDegree.lean)
+
+$$n(K+n+1)\le -\operatorname{ord}_v\Delta\le n(n-1)+2ng.$$
+
+Отсюда $K\le 2g-2$. В [`septic_gaps`](Septic/SepticGaps.lean) из исходных гипотез записки 45 выведено, что на геометрическом слое существуют места и в каждом из них есть хотя бы 12 различных лакун, а в гамильтоновом случае хотя бы 15. Доказательство этих неравенств не требует заранее знать конечность множества лакун.
 
 ### Почему невозможны две тройки знаков на отмеченной метке
 
@@ -596,6 +600,9 @@ python3 tools/check.py
 | 45, род | [WeierstrassGaps](Septic/WeierstrassGaps.lean), [GapTable](Septic/GapTable.lean), [RationalOrder](Septic/RationalOrder.lean), [PoleBasis](Septic/PoleBasis.lean) | Минимальные полюса по классам вычетов и базис над рациональным полем. |
 | 45, род | [OverValuation](Septic/OverValuation.lean), [NormalizeExtension](Septic/NormalizeExtension.lean), [TraceExtension](Septic/TraceExtension.lean), [LocalTrace](Septic/LocalTrace.lean), [PoleTrace](Septic/PoleTrace.lean) | Нормализация ограничений мест и поведение следа в конечных слоях и на единственном полюсе. |
 | 45, род | [DeterminantOrder](Septic/DeterminantOrder.lean), [PoleDiscriminant](Septic/PoleDiscriminant.lean), [KernelRows](Septic/KernelRows.lean) | Оценка полюса дискриминанта и выбор базиса, приспособленного к ядру вычисления на слое. |
+| 45, род | [VanishingRows](Septic/VanishingRows.lean), [TraceRows](Septic/TraceRows.lean), [FiberDiscriminant](Septic/FiberDiscriminant.lean) | Ядро вычисления, след и оценка порядка дискриминанта на слое. |
+| 45, род | [FiniteLayer](Septic/FiniteLayer.lean), [LayerBound](Septic/LayerBound.lean), [GapDegree](Septic/GapDegree.lean) | Сумма по конечным слоям и верхняя граница канонической степени через число лакун. |
+| 45, теорема 1 | [GapGenus](Septic/GapGenus.lean), [SepticGaps](Septic/SepticGaps.lean) | Существование мест и нижние границы 12 и 15 для числа различных лакун в каждом месте. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
