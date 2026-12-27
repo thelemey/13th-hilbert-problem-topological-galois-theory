@@ -342,3 +342,10 @@ import Septic.QuadraticExtension
 import Septic.FractionValues
 import Septic.ExactQuadratic
 import Septic.CommonRank
+import Septic.FractionOrbit
+import Septic.CommonArrows
+import Septic.TwoFractions
+import Septic.FiniteEvaluation
+import Septic.SepticArrows
+import Septic.TensorCoefficients
+import Septic.IntegralProduct
