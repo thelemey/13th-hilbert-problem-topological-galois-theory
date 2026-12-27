@@ -348,6 +348,16 @@ $$\operatorname{ord}(\partial f)-\operatorname{ord}(\partial\pi)=\operatorname{o
 
 [CanonicalBounds](Septic/CanonicalBounds.lean) без предпосылок о дивизорах даёт $K\ge21$ и $K\ge27$ при гамильтоновой нормировке. Для любого натурального $g$ с $K\le 2g-2$ Lean выводит соответственно $g\ge12$ и $g\ge15$. Чтобы отождествить этот результат с формулировкой о роде гладкой проективной модели, остаётся формализовать связь $K=2g-2$ с геометрическим определением рода. Чётность $K$ в этом доказательстве не используется.
 
+### Лакуны и дискриминант
+
+Чтобы получить оценку непосредственно через число лакун Вейерштрасса, фиксируем одно место $v$. Положительное целое число является лакуной, если нет функции с единственным полюсом в $v$ ровно этого порядка. Если число лакун не превосходит $g$, существует функция $x$ с единственным полюсом порядка $n>0$. В [GapTable](Septic/GapTable.lean) проверено, что $[M:F(x)]=n$. Для каждого $0\le i<n$ берём наименьший реализуемый порядок $p_i=i+n b_i$. Тогда $\sum b_i\le g$. Соответствующие функции $u_i$ [образуют базис над $F(x)$](Septic/PoleBasis.lean), так как порядки коэффициентов кратны $n$.
+
+Для $\Delta=\det(\operatorname{Tr}(u_i u_j))$ в [PoleDiscriminant](Septic/PoleDiscriminant.lean) получено
+
+$$-\operatorname{ord}_v\Delta\le 2\sum_i p_i\le n(n-1)+2ng.$$
+
+Следующий шаг состоит в нижней оценке нулей дискриминанта на конечных слоях.
+
 ### Почему невозможны две тройки знаков на отмеченной метке
 
 Опорная неотмеченная метка даёт [рациональную нормировку](Septic/ChartScale.lean) $z_i$ с равенством
@@ -583,6 +593,9 @@ python3 tools/check.py
 | 45–46 | [CanonicalDivisor](Septic/CanonicalDivisor.lean), [CanonicalDegree](Septic/CanonicalDegree.lean), [RamificationTerm](Septic/RamificationTerm.lean), [RamificationDegree](Septic/RamificationDegree.lean), [SevenRamification](Septic/SevenRamification.lean) | Конечный канонический дивизор, независимость степени и формула ветвления над прямой. |
 | 45 §1 | [GeometricFiber](Septic/GeometricFiber.lean), [GeometricDegree](Septic/GeometricDegree.lean), [GeometricAction](Septic/GeometricAction.lean) | Геометрическое расширение констант, размерность слоя и полулинейное действие. |
 | 45, теорема 1 | [CanonicalBounds](Septic/CanonicalBounds.lean), [SepticSigns](Septic/SepticSigns.lean) | Обе оценки для числа g с канонической степенью не выше 2g−2. Осталось сравнение с геометрическим родом. |
+| 45, род | [WeierstrassGaps](Septic/WeierstrassGaps.lean), [GapTable](Septic/GapTable.lean), [RationalOrder](Septic/RationalOrder.lean), [PoleBasis](Septic/PoleBasis.lean) | Минимальные полюса по классам вычетов и базис над рациональным полем. |
+| 45, род | [OverValuation](Septic/OverValuation.lean), [NormalizeExtension](Septic/NormalizeExtension.lean), [TraceExtension](Septic/TraceExtension.lean), [LocalTrace](Septic/LocalTrace.lean), [PoleTrace](Septic/PoleTrace.lean) | Нормализация ограничений мест и поведение следа в конечных слоях и на единственном полюсе. |
+| 45, род | [DeterminantOrder](Septic/DeterminantOrder.lean), [PoleDiscriminant](Septic/PoleDiscriminant.lean), [KernelRows](Septic/KernelRows.lean) | Оценка полюса дискриминанта и выбор базиса, приспособленного к ядру вычисления на слое. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |

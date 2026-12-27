@@ -492,3 +492,15 @@ import Septic.GeometricDegree
 import Septic.GeometricAction
 import Septic.CanonicalBounds
 import Septic.SepticSigns
+import Septic.WeierstrassGaps
+import Septic.GapTable
+import Septic.RationalOrder
+import Septic.PoleBasis
+import Septic.OverValuation
+import Septic.NormalizeExtension
+import Septic.TraceExtension
+import Septic.LocalTrace
+import Septic.PoleTrace
+import Septic.DeterminantOrder
+import Septic.PoleDiscriminant
+import Septic.KernelRows
