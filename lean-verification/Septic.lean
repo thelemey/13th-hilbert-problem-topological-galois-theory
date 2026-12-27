@@ -8,3 +8,8 @@ import Septic.Tower
 import Septic.FinitePart
 import Septic.Compression
 import Septic.Invariants
+import Septic.FixedWitness
+import Septic.PolynomialCriterion
+import Septic.StepDescent
+import Septic.SmallField
+import Septic.OneStep
