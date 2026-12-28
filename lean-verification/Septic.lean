@@ -761,3 +761,14 @@ import Septic.ColumnChanges
 import Septic.UniformChanges
 import Septic.MoveColumns
 import Septic.FixedSquare
+import Septic.PureMove
+import Septic.PureMonodromy
+import Septic.SlotNorm
+import Septic.CommonSign
+import Septic.SquareLogRank
+import Septic.NormChoice
+import Septic.SignPatterns
+import Septic.SignTables
+import Septic.AlignedSigns
+import Septic.NormSlots
+import Septic.SixtyFour
