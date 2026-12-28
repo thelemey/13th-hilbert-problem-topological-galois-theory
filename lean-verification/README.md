@@ -491,7 +491,11 @@ $$\left(T_i^{-1}+\frac{r_i}{2}\right)^2=\alpha+\beta r_i+\frac{r_i^2}{4}.$$
 
 [В поле одного корня](Septic/LogField.lean) определены `elementW` и `elementU`. Проверено, что можно брать три производные по любому базису трансцендентности. Переход к семи вложениям сохраняет размерности и переводит эти пространства в $W_z$ и $W_z\cap zW_z$. При ранге три и условии $W(z)+zW(z)=A$ второе пространство одномерно. [Теорема о спуске](Septic/ElementTest.lean) отождествляет существование выбора корней ранга один над алгебраическим замыканием с условием $h^2/z\in E$ для любого ненулевого $h\in U(z)$.
 
-[Достаточность в теореме 1](Septic/SignSuffices.lean) проверена на полном этапе исходной септики. Сопряжённые самого $h$ имеют ранг один. Этот вывод не требует специального вида дроби (1). Необходимость, вычисление по минорам и классификация всех 64 вариантов остаются задачами.
+[Достаточность в теореме 1](Septic/SignSuffices.lean) проверена на полном этапе исходной септики. Сопряжённые самого $h$ имеют ранг один. Этот вывод не требует специального вида дроби (1).
+
+[Обе импликации теоремы 1](Septic/SepticSignTest.lean) доказаны в `septic_sign_test`. Для необходимости [выбор семёрки](Septic/SepticSpeeds.lean) совмещает условия записки 47 с полнотой суммы. В доказательстве последней достаточно одной специализации определителя при $p=0,q=1$. После очистки знаменателей обратная матрица проверена по модулю 11. Независимость $p,q$ над полем кривой переносит ненулевость на критическую пару.
+
+[Нормировка (4)](Septic/NormalSign.lean) производится над полным этапом. После разметки диаграмм достаточно четырёх квадратичных присоединений, по одному на каждую пару критических точек и по одному на каждый масштаб. [Произведение двух квадрик](Septic/BranchProduct.lean) даёт дискриминант с точностью до множителя. Его $j$ равен [инварианту чётной формы](Septic/EvenQuartic.lean) $(Y^2-X^2)(Y^2-dX^2)$, что исключает постоянный $d$. [Спуск значений](Septic/InvolutionValues.lean) в $E(x)$ и [перенос теста](Septic/AmbientSign.lean) с семи вложений дают требуемый элемент $z$. Проверка через миноры и классификация 64 вариантов остаются задачами.
 
 ## Два ядра в поле образующего
 
@@ -767,6 +771,11 @@ python3 tools/check.py
 | 48 §§1–4 | [SplitSpan](Septic/SplitSpan.lean), [SplitLattice](Septic/SplitLattice.lean), [TimesSpan](Septic/TimesSpan.lean), [SplitLine](Septic/SplitLine.lean) | Ранг, сумма, пересечение и спуск квадратного отношения с прямой. |
 | 48 §§1–4 | [LogField](Septic/LogField.lean), [LogSplit](Septic/LogSplit.lean), [LogOverlap](Septic/LogOverlap.lean), [ElementTest](Septic/ElementTest.lean) | Производные в поле одного корня и проверка над расщеплением. |
 | 48 §§1–2 | [RootSlots](Septic/RootSlots.lean), [SignCondition](Septic/SignCondition.lean), [SignSuffices](Septic/SignSuffices.lean) | Семь вложений и достаточность критерия теоремы 1. |
+| 48 §§3–4 | [SpeedBlock](Septic/SpeedBlock.lean), [SpeedGeneric](Septic/SpeedGeneric.lean), [CurveSpeeds](Septic/CurveSpeeds.lean), [SpeedChoice](Septic/SpeedChoice.lean) | Сертификат над $\mathbb F_{11}$ и общий выбор значений и производных. |
+| 48 §§3–4 | [SpeedColumns](Septic/SpeedColumns.lean), [SpeedLog](Septic/SpeedLog.lean), [SpeedDiagram](Septic/SpeedDiagram.lean), [SepticSpeeds](Septic/SepticSpeeds.lean) | Полнота суммы на подготовленной диаграмме. |
+| 48 §3 | [CriticalExpansion](Septic/CriticalExpansion.lean), [BranchProduct](Septic/BranchProduct.lean), [EvenQuartic](Septic/EvenQuartic.lean), [SquareValues](Septic/SquareValues.lean) | Разложение квадрик, формула для $j$ и нормировка (1). |
+| 48 §3 | [CriticalStage](Septic/CriticalStage.lean), [InvolutionStage](Septic/InvolutionStage.lean), [NormalSign](Septic/NormalSign.lean) | Разметка критических точек, допустимая нормировка (4) и непостоянство $d$. |
+| 48 §§1–4 | [SpeedDescent](Septic/SpeedDescent.lean), [InvolutionValues](Septic/InvolutionValues.lean), [AmbientSign](Septic/AmbientSign.lean), [SepticSignTest](Septic/SepticSignTest.lean) | Переход в поле корня и обе импликации теоремы 1. |
 | 11 §3 | [Minors](Septic/Minors.lean) | `Minors.singles`, `pairs`, `triples` и `minor_eq_det` проверяют существование минора со значением $\pm1$ для всех 63 непустых наборов до трёх столбцов матрицы из записки. |
 | 15 §§2, 6 | [Elliptic](Septic/Elliptic.lean) | `Cubic.remainder`, `covariant`, `point`. Вычислен кубический остаток и доказано уравнение $Y^2=4X^3-27$ при заданном шестом корне дискриминанта и ненулевых знаменателях. |
 | 14, 16, 27–29 | [FinitePart](Septic/FinitePart.lean) | `finiteOrbit_iff`, `finiteOrbit_of_fixed` и `finitePart_eq_fixed`. Для конечномерного линейного действия существует одна нормальная подгруппа конечного индекса с пространством неподвижных векторов ровно $V_{\rm fin}$. |
