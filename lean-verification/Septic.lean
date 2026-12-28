@@ -748,3 +748,16 @@ import Septic.InvolutionStage
 import Septic.AmbientSign
 import Septic.NormalSign
 import Septic.SepticSignTest
+import Septic.MaximalVector
+import Septic.OverlapMatrix
+import Septic.SevenTrace
+import Septic.SignColumns
+import Septic.PracticalSign
+import Septic.PairProjection
+import Septic.ThreeAxes
+import Septic.AxesOutside
+import Septic.FourChanges
+import Septic.ColumnChanges
+import Septic.UniformChanges
+import Septic.MoveColumns
+import Septic.FixedSquare
