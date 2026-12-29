@@ -1447,3 +1447,10 @@ import Septic.MonodromyEqualCurve
 import Septic.MonodromyDescend
 import Septic.MonodromySpace
 import Septic.MonodromyCommon
+import Septic.MonodromyTransport
+import Septic.MonodromySmall
+import Septic.MonodromyInvariant
+import Septic.MonodromyRank
+import Septic.MonodromyClosure
+import Septic.MonodromyArtin
+import Septic.MonodromyFixed
