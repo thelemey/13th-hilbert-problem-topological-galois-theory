@@ -990,3 +990,9 @@ import Septic.CoverPlace
 import Septic.HurwitzSupport
 import Septic.RelativeHurwitz
 import Septic.DoubleGenus
+import Septic.PairEstimates
+import Septic.SepticRelativeBounds
+import Septic.CompositeDegree
+import Septic.ExhaustPoles
+import Septic.ConstantPlace
+import Septic.ConstantGenus
