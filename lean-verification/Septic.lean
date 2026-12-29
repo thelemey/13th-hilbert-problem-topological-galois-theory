@@ -1015,3 +1015,7 @@ import Septic.NormSmall
 import Septic.NormCombination
 import Septic.OrderNorm
 import Septic.DegreeZero
+import Septic.PlaceMap
+import Septic.DivisorMaps
+import Septic.PicardMaps
+import Septic.PicardFactor
