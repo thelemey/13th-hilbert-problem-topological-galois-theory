@@ -1602,3 +1602,11 @@ import Septic.HasseFinite
 import Septic.HasseBranching
 import Septic.HasseInfinity
 import Septic.HasseRamification
+import Septic.HasseVertical
+import Septic.HasseTransverse
+import Septic.HasseSmooth
+import Septic.HasseOrdering
+import Septic.HasseJacobian
+import Septic.HasseFirstOrder
+import Septic.HasseTangent
+import Septic.HasseOrderedRegular
