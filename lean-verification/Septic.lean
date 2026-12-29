@@ -870,3 +870,6 @@ import Septic.CrossJacobian
 import Septic.ControlChoice
 import Septic.ControlRank
 import Septic.ControlMarks
+import Septic.LinearSpeed
+import Septic.SpeedElimination
+import Septic.ControlDirections
