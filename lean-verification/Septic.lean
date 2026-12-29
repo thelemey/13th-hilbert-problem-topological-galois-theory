@@ -929,3 +929,8 @@ import Septic.FixedTrace
 import Septic.OddTrace
 import Septic.OddClassImage
 import Septic.SeparateClasses
+import Septic.LiftedTransport
+import Septic.CentralTrace
+import Septic.CentralClass
+import Septic.ClassTests
+import Septic.ClassRelations
