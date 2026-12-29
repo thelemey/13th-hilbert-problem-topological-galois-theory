@@ -784,3 +784,7 @@ import Septic.QuarterReflections
 import Septic.SevenRelations
 import Septic.SevenMaps
 import Septic.SevenConnected
+import Septic.CurveTwist
+import Septic.TwistDescent
+import Septic.TwistPreparation
+import Septic.ThreeTwists
