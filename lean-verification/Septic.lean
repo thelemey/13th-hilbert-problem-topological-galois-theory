@@ -1076,3 +1076,11 @@ import Septic.PencilDirections
 import Septic.CubicTargets
 import Septic.ArrowValues
 import Septic.QuadTargets
+import Septic.ArrowIntersection
+import Septic.SingularSlopes
+import Septic.ScaleValues
+import Septic.VeroneseVolumes
+import Septic.VeroneseSix
+import Septic.MatchingNet
+import Septic.ThreeTargets
+import Septic.MoveCoordinate
