@@ -1757,3 +1757,9 @@ import Septic.HasseGraded
 import Septic.HasseLeadingPowers
 import Septic.HasseGradedDet
 import Septic.HasseInfinityMinor
+import Septic.HasseSkew
+import Septic.HasseTriangles
+import Septic.HasseEvaluate
+import Septic.HasseDuality
+import Septic.HasseTwist
+import Septic.HasseHodge
