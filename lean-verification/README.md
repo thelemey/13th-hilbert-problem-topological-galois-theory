@@ -985,6 +985,23 @@ $(\sigma^n(x)-x)/(\sigma(x)-x)$ равен $n$. При $n$ равном поря
 накрытии. [TamePeriod.lean](Septic/TamePeriod.lean) связывает длину
 цикла с порядком нуля при известной верхней границе на число образов.
 
+**Род и степени слоёв.** [NinetyLocal.lean](Septic/NinetyLocal.lean)
+и [NinetyFiber.lean](Septic/NinetyFiber.lean) вычисляют порядок
+$ f(z_i)-a $ по кратности специализированного корня.
+[NinetyPeriods.lean](Septic/NinetyPeriods.lean) связывает эти кратности
+с порядком инерции на поле разложения. В [NinetyFiniteInertia.lean](Septic/NinetyFiniteInertia.lean),
+[NinetyIndices.lean](Septic/NinetyIndices.lean) и
+[NinetyInfinity.lean](Septic/NinetyInfinity.lean) получены индексы
+$4,2,7$ над $0,v,\infty$ соответственно и 1 вне этих точек.
+[NinetyLayers.lean](Septic/NinetyLayers.lean) даёт степени приведённых слоёв
+$|D_2|=1260$, $|D_4|=630$, $|D_7|=360$.
+В [NinetyRamification.lean](Septic/NinetyRamification.lean) и
+[NinetyGenus.lean](Septic/NinetyGenus.lean) сумма вкладов в ветвление
+равна $1260+3\cdot630+6\cdot360=5310$. Отсюда по Риману–Гурвицу
+$2g-2=5310-2\cdot2520=270$.
+Теорема `Septic.Ninety.genus_example` объединяет существование кривой,
+полную группу, род 136 в смысле `gapGenus` и вычисление слоёв.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

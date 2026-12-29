@@ -1293,3 +1293,12 @@ import Septic.TameOrder
 import Septic.TameOrbit
 import Septic.TameIndex
 import Septic.TamePeriod
+import Septic.NinetyLocal
+import Septic.NinetyFiber
+import Septic.NinetyPeriods
+import Septic.NinetyFiniteInertia
+import Septic.NinetyInfinity
+import Septic.NinetyIndices
+import Septic.NinetyLayers
+import Septic.NinetyRamification
+import Septic.NinetyGenus
