@@ -1705,3 +1705,7 @@ import Septic.HasseResidueAvoid
 import Septic.HasseTraceWeights
 import Septic.HasseTraceResidue
 import Septic.HasseTracePair
+import Septic.HasseRestrictPlace
+import Septic.HasseRestrictBase
+import Septic.HasseRestrictSpecialization
+import Septic.HasseIsolatedConclusion

@@ -376,6 +376,26 @@ Lean 4.24.0 собрал все пять модулей. Отдельный ау
 
 Четыре модуля собраны. Аудит их импортов проверил 83 декларации проекта.
 
+## Перенос специализации на поле корней (§§6–7)
+
+[HasseRestrictPlace](Septic/HasseRestrictPlace.lean) строит вложение
+полей вычетов для ограничения нормирования.
+[HasseRestrictBase](Septic/HasseRestrictBase.lean) переносит
+трансцендентный параметр и оба включения для поля вычетов базы.
+[HasseRestrictSpecialization](Septic/HasseRestrictSpecialization.lean)
+позволяет строить место на всём алгебраически замкнутом надполе
+и затем ограничить его на поле корней.
+
+В [HasseIsolatedConclusion](Septic/HasseIsolatedConclusion.lean)
+теорема `isolated_conclusion` объединяет этот перенос с леммой
+о взвешенном следе. Для заданной специализации \(a,b,c\mapsto t,t,t^6\)
+достаточно проверить, что над базой \(A\), содержащей \(a\),
+расширение \(A(b,c)\) конечно и у пары \((b,c)\) нет другой
+сопряжённой пары с теми же вычетами. Предполагаются также
+\(\lambda\mapsto14\) и требуемое поле вычетов базы \(A\).
+
+Четыре модуля собраны. Аудит их импортов проверил 6255 деклараций проекта.
+
 ## Воспроизведение
 
 Из каталога `lean-verification` при доступных зависимостях
@@ -393,6 +413,7 @@ lake build Septic.HasseEvenTest
 lake build Septic.HasseLiftCover
 lake build Septic.HassePairTheorem
 lake build Septic.HasseTracePair
+lake build Septic.HasseIsolatedConclusion
 python3 tools/check.py
 ```
 
