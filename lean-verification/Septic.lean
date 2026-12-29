@@ -797,3 +797,7 @@ import Septic.PointedDescent
 import Septic.PointedStage
 import Septic.MarkedMu
 import Septic.PairFiber
+import Septic.PairMovement
+import Septic.ShortMovement
+import Septic.MovingMate
+import Septic.PreparedFour
