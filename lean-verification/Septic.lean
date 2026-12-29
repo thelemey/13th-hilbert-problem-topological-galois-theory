@@ -860,3 +860,9 @@ import Septic.PatchGraph
 import Septic.SecondCenter
 import Septic.SecondSlope
 import Septic.PatchProjection
+import Septic.SecondAxis
+import Septic.BothAxes
+import Septic.IndependentMarks
+import Septic.SepticIndependentMarks
+import Septic.IndependentJets
+import Septic.ControlPencil
