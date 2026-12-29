@@ -1664,3 +1664,8 @@ import Septic.HasseCycleParts
 import Septic.HasseCycleContributions
 import Septic.HasseCycleDiagonal
 import Septic.HasseCycleCertificates
+import Septic.HasseResidueBase
+import Septic.HasseResidueIndependent
+import Septic.HasseResidueBasis
+import Septic.HasseResidueDegree
+import Septic.HasseResidueLifts
