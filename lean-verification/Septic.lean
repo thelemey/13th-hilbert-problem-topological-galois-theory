@@ -1766,3 +1766,7 @@ import Septic.HasseHodge
 import Septic.HasseEdgeTrace
 import Septic.HassePairCharacter
 import Septic.HasseCharacter
+import Septic.HasseStabilizer
+import Septic.HasseCommutingLifts
+import Septic.HasseInvariantTrace
+import Septic.HasseBranchTrace
