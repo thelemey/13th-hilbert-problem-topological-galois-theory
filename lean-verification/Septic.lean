@@ -1918,3 +1918,7 @@ import Septic.WildDoubleOrder
 import Septic.WildDoubleExample
 import Septic.WildDoubleLine
 import Septic.WildPurePullback
+import Septic.TorusRoute
+import Septic.TorusUnion
+import Septic.TorusClosed
+import Septic.TorusWitness
