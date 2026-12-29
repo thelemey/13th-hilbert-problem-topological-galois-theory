@@ -812,6 +812,22 @@ $$\operatorname{ord}_v N_{K/M}(y)=\sum_{w\mid v}\operatorname{ord}_w y.$$
 
 Для более сильной оценки $g(D)>1$ в [GenusOnePoles.lean](Septic/GenusOnePoles.lean) построены функции $x,y$ с единственным полюсом порядков два и три в заданном месте кривой рода один. [SixPoleRelation.lean](Septic/SixPoleRelation.lean) выражает $y^2$ через $1,x,y,x^2,xy,x^3$ с ненулевым старшим коэффициентом. [ShortEquation.lean](Septic/ShortEquation.lean) и [GenusOneEquation.lean](Septic/GenusOneEquation.lean) приводят соотношение к $Y^2=X^3+AX+B$ с двойным полюсом $X$.
 
+[ShortSmooth.lean](Septic/ShortSmooth.lean) исключает кратный корень кубики. При таком корне $c$ функция $Y/(X-c)$ имела бы единственный простой полюс. В [ShortUnit.lean](Septic/ShortUnit.lean) и [ShortRegular.lean](Septic/ShortRegular.lean) проверена регулярность $dX/Y$, в том числе в точках с $Y=0$ и на бесконечности. [ShortPoints.lean](Septic/ShortPoints.lean) доказывает, что для непостоянной точки эта форма ненулевая.
+
+[RateCoefficient.lean](Septic/RateCoefficient.lean) и [FixedRates.lean](Septic/FixedRates.lean) доказывают, что множители преобразования формы образуют характер $A_7$. Он [тривиален](Septic/TrivialWeight.lean). Поэтому все разности $\sigma P-P$ постоянны и дают гомоморфизм в коммутативную группу. Он также тривиален по [FixedShortPoint.lean](Septic/FixedShortPoint.lean). Тогда $X$ неподвижна, хотя над полем $k(X)$ есть [не более двух автоморфизмов](Septic/LowDegreeMotion.lean). В итоге [GenusTwoSeven.lean](Septic/GenusTwoSeven.lean) даёт $g\ge 2$ для любого поля кривой с верным действием $A_7$ над алгебраически замкнутым полем характеристики нуль. [DescentGenus.lean](Septic/DescentGenus.lean) применяет это к восстановленному $D$.
+
+[CompressionStage.lean](Septic/CompressionStage.lean) проверяет, что на обеих ступенях $F_D$ и $F_1$ поле $D$ вложено в композит с $L$, имеет полную группу над пересечением с базой и является полем кривой. Обе ступени конечны и сохраняют группу, причём $[F_1:K]=n[F_D:K]$ при $1\le n\le 3$. [CompressionArithmetic.lean](Septic/CompressionArithmetic.lean) переносит оценки $6\mid [F_D:K]$ и $[F_D:K]\ge 90$ на $F_1$. Сама нижняя оценка для произвольного сжатия из записки 04 пока является явной гипотезой этой последней теоремы.
+
+## Сколько параметров требуют коэффициенты · записка 51
+
+В §§2–4 выгодно считать порядки совпадения пар вместо высоты матрицы. В месте $v$ пишем
+$$
+\delta_v(a,b)=\operatorname{ord}_v(a-b)+p_v(a)+p_v(b),\qquad p_v(a)=\max(0,-\operatorname{ord}_v a)
+$$
+для различных $a,b$. При постоянных двойных отношениях порядки $f_{ij}=\delta_v(T_i,T_j)$ удовлетворяют $f_{ij}+f_{kl}=f_{il}+f_{kj}$, если все четыре пары состоят из различных меток. [ContactValues.lean](Septic/ContactValues.lean) проверяет это равенство и неравенство ультраметричности, включая совпадения на бесконечности.
+
+[ContactPattern.lean](Septic/ContactPattern.lean) выводит существование метки $e$, вне которой все пары имеют один максимальный порядок $m$. Для этого берём пару максимального порядка и сравниваем с ней остальные метки. Все пары с $e$ тоже имеют один общий порядок. По [ContactSum.lean](Septic/ContactSum.lean) сумма по упорядоченным парам не превосходит $42m$, а если метка $e$ отделена от остальных, то $30m$.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
