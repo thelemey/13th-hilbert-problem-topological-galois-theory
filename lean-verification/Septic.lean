@@ -793,3 +793,7 @@ import Septic.PointedGraph
 import Septic.PointedInverse
 import Septic.PointedOrigin
 import Septic.PointedPencil
+import Septic.PointedDescent
+import Septic.PointedStage
+import Septic.MarkedMu
+import Septic.PairFiber
