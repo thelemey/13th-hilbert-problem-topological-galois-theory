@@ -1811,3 +1811,13 @@ import Septic.HasseNaturalAction
 import Septic.HasseCechTensorAction
 import Septic.HasseCechSymmetry
 import Septic.HasseCechAveraging
+import Septic.HasseCechRepresentation
+import Septic.HasseCechInvariantClasses
+import Septic.HasseCechChartIso
+import Septic.HasseCechTwist
+import Septic.HasseCechParity
+import Septic.HasseCechTwistedSum
+import Septic.HasseCechBoth
+import Septic.HasseCechInvariantTensor
+import Septic.HasseCechFormulaFour
+import Septic.HasseCechInvariantFrobenius

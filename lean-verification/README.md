@@ -2736,6 +2736,32 @@ $x$ обратим в поле. [Оценка суммы кратностей](S
 границу можно представить суммой неподвижных сечений двух карт.
 Обратимость порядка группы в поле проверена в Lean.
 
+### Записка 55. Разложение (4) и биективность Фробениуса (§§3–5)
+
+[HasseCechRepresentation](Septic/HasseCechRepresentation.lean) и
+[HasseCechInvariantClasses](Septic/HasseCechInvariantClasses.lean) отождествляют
+пространство $H^1(\mathcal L_r)$ с подпространством $S_7$-инвариантных классов.
+Критерий нулевого класса использует усреднение обеих регулярных частей границы.
+[HasseCechChartIso](Septic/HasseCechChartIso.lean) и
+[HasseCechTwist](Septic/HasseCechTwist.lean) переносят на фактор изоморфизм
+$\bigwedge^4 U \simeq \bigwedge^2 U\otimes\mathrm{sgn}$.
+
+[HasseCechParity](Septic/HasseCechParity.lean),
+[HasseCechTwistedSum](Septic/HasseCechTwistedSum.lean) и
+[HasseCechBoth](Septic/HasseCechBoth.lean) дают разложение инварианта $x$
+на $(x+\tau x)/2$ и $(x-\tau x)/2$ для транспозиции $\tau$ и доказывают
+единственность такого разложения. [HasseCechInvariantTensor](Septic/HasseCechInvariantTensor.lean)
+задаёт действие группы на тензорном произведении и описывает Фробениус на простых тензорах.
+
+В [HasseCechFormulaFour](Septic/HasseCechFormulaFour.lean) `Cech.formulaFour`
+даёт линейный изоморфизм
+$$ H^1(\mathcal L_2)\oplus H^1(\mathcal L_4)
+\simeq (H^1(X,\mathcal O_X)\otimes\bigwedge^2 U)^{A_7} $$
+с согласованным действием Фробениуса и размерностью $90+195=285$.
+Здесь $H^1$ вычислено на комплексе Чеха для двух карт с регулярностью во всех их местах.
+[HasseCechInvariantFrobenius](Septic/HasseCechInvariantFrobenius.lean)
+выводит из (4)–(6) биективность Фробениуса на этом подпространстве.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
