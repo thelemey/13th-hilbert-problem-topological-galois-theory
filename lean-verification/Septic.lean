@@ -1735,3 +1735,9 @@ import Septic.HasseAssignResidues
 import Septic.HasseCoefficientLift
 import Septic.HasseGenericSpecialization
 import Septic.HasseGenericTheorem
+import Septic.HasseStaircase
+import Septic.HasseInterpolation
+import Septic.HasseCoordinates
+import Septic.HasseMonomialBasis
+import Septic.HasseWeightBounds
+import Septic.HasseDifferentialCoordinates

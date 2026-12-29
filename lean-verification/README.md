@@ -2426,6 +2426,32 @@ $x$ обратим в поле. [Оценка суммы кратностей](S
 нормирования, дающие в вычетах \(b-a,c-a^6\). Условие независимости
 существенно для этого построения.
 
+### Записка 55. Интерполяция на упорядочениях (§4)
+
+Пусть \(z_0,\dots,z_6\) — корни (2), \(\Delta=\prod_{i<j}(z_j-z_i)\).
+[HasseStaircase](Septic/HasseStaircase.lean) использует ядро
+\[
+  \prod_{i<j}(y_j-z_i)=\sum_u c_u(y)z^u,\qquad 0\le u_i\le6-i.
+\]
+Для \(y_j=z_{\sigma(j)}\) оно равно \(\Delta\) при \(\sigma=1\)
+и нулю во всех остальных случаях. В
+[HasseInterpolation](Septic/HasseInterpolation.lean) и
+[HasseCoordinates](Septic/HasseCoordinates.lean) для каждого элемента
+поля \(x\) получено тождество
+\[
+  x\Delta=\sum_u z^u\sum_{\sigma\in S_7}\sigma(x c_u(z)).
+\]
+Внутренние суммы принадлежат \(k(t)\), поэтому 5040 мономов образуют
+базис над \(k(t)\) по равенству размерностей
+([HasseMonomialBasis](Septic/HasseMonomialBasis.lean)).
+
+[HasseWeightBounds](Septic/HasseWeightBounds.lean) даёт оценки
+величин \(z^u,c_u(z)\) со степенями \(|u|,21-|u|\).
+В [HasseDifferentialCoordinates](Septic/HasseDifferentialCoordinates.lean)
+берём голоморфную форму \(\omega\) и \(x=\omega(\delta)\),
+где \(\delta t=t\). Тогда каждая внутренняя сумма есть многочлен
+от \(t\), степени которого удовлетворяют \(1\le j<21-|u|\).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
