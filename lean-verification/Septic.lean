@@ -1701,3 +1701,7 @@ import Septic.HassePairRestriction
 import Septic.HasseSpecialization
 import Septic.HasseSpecializationTest
 import Septic.HassePairTheorem
+import Septic.HasseResidueAvoid
+import Septic.HasseTraceWeights
+import Septic.HasseTraceResidue
+import Septic.HasseTracePair
