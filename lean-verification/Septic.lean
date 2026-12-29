@@ -1237,3 +1237,13 @@ import Septic.CriticalList
 import Septic.EightNormalizations
 import Septic.CandidateNumber
 import Septic.CandidateTest
+import Septic.DataOrbit
+import Septic.GaloisFour
+import Septic.GaloisLists
+import Septic.CriticalDegree
+import Septic.RegularData
+import Septic.CriticalArithmetic
+import Septic.RegularCurve
+import Septic.ScalarExtensionAction
+import Septic.RegularEstimates
+import Septic.TraceList
