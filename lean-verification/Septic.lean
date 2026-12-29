@@ -1635,3 +1635,6 @@ import Septic.HasseDeterminants
 import Septic.HasseTranspose
 import Septic.HasseEuler
 import Septic.HasseVanishing
+import Septic.HasseSections
+import Septic.HasseLogarithmic
+import Septic.HasseBound
