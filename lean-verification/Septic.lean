@@ -1462,3 +1462,6 @@ import Septic.MonodromyDouble
 import Septic.MonodromyCenter
 import Septic.MonodromyComposite
 import Septic.MonodromyJoint
+import Septic.MonodromyDegrees
+import Septic.MonodromyArithmetic
+import Septic.MonodromyOrbit
