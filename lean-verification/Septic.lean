@@ -1105,3 +1105,9 @@ import Septic.RightChoice
 import Septic.RightDefinition
 import Septic.FixedFrameParameter
 import Septic.TraceRight
+import Septic.FrameDifference
+import Septic.CriticalEquiv
+import Septic.CriticalFieldEq
+import Septic.JointCross
+import Septic.TargetDegree
+import Septic.CubicCritical

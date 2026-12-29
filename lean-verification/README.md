@@ -786,6 +786,10 @@ $$\operatorname{ord}_v N_{K/M}(y)=\sum_{w\mid v}\operatorname{ord}_w y.$$
 
 [RightDefinition.lean](Septic/RightDefinition.lean) даёт спуск $d$ в любое поле определения неупорядоченного множества семи квадратов. [CoordinateField.lean](Septic/CoordinateField.lean) определяет $K(B)$ и $K(J)$ отношениями однородных координат и проверяет $K(J)\subset K(B)$. [FixedFrameParameter.lean](Septic/FixedFrameParameter.lean) доказывает $d\in K(B)$ для септики. Достаточно перестановки корней сопряжениями над $K(B)$.
 
+[FrameDifference.lean](Septic/FrameDifference.lean) и [CriticalEquiv.lean](Septic/CriticalEquiv.lean) характеризуют равенство критических пар двух матриц через проективную эквивалентность семёрок квадратов. [CriticalFieldEq.lean](Septic/CriticalFieldEq.lean) даёт $LK(J)=LY$ для поля $L$, содержащего все исходные метки. Доказательство через стабилизатор учитывает критическую точку на бесконечности.
+
+[JointCross.lean](Septic/JointCross.lean) исключает даже четыре совпадения меток разных рангов при одновременном действии $A_7$. [TargetDegree.lean](Septic/TargetDegree.lean) применяет лемму 2 ко всем вложениям поля двойных отношений. [CubicCritical.lean](Septic/CubicCritical.lean) даёт $D\subset LK(J)$ и $[LDK(J):LD]\le3$. Это оценка после присоединения $L$.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
