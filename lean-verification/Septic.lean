@@ -964,3 +964,11 @@ import Septic.ShiftConstants
 import Septic.ShiftPoints
 import Septic.ManyCurves
 import Septic.NoConstantModel
+import Septic.RelativeTupleTrace
+import Septic.RelativeForms
+import Septic.RelativeIndependence
+import Septic.ConstantBlocks
+import Septic.CombinedGenus
+import Septic.RegularLift
+import Septic.CurveLower
+import Septic.RelativeBound
