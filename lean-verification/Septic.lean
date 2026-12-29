@@ -1227,3 +1227,13 @@ import Septic.BranchTest
 import Septic.BranchEquation
 import Septic.HalfDivisor
 import Septic.SquareDivisor
+import Septic.FourList
+import Septic.ThreeSplits
+import Septic.PairedSupport
+import Septic.PairedCritical
+import Septic.PairedChoices
+import Septic.PairedScales
+import Septic.CriticalList
+import Septic.EightNormalizations
+import Septic.CandidateNumber
+import Septic.CandidateTest
