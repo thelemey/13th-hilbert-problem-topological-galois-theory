@@ -1207,3 +1207,13 @@ import Septic.QuadraticTransfer
 import Septic.QuadraticGlobal
 import Septic.QuadraticSlice
 import Septic.FiniteFixed
+import Septic.LineMultiplicity
+import Septic.LineFiber
+import Septic.EvenFibers
+import Septic.EvenBound
+import Septic.PoleImages
+import Septic.LineTransport
+import Septic.EqualDegrees
+import Septic.BothEstimates
+import Septic.FourSpeeds
+import Septic.FourConstants
