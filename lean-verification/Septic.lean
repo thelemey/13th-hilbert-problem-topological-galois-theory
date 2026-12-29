@@ -1099,3 +1099,9 @@ import Septic.ProjectionRecovery
 import Septic.ReflectDescent
 import Septic.RuledTarget
 import Septic.TraceRuled
+import Septic.CoordinateField
+import Septic.SquareAxes
+import Septic.RightChoice
+import Septic.RightDefinition
+import Septic.FixedFrameParameter
+import Septic.TraceRight
