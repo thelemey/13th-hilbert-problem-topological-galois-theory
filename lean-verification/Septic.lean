@@ -873,3 +873,6 @@ import Septic.ControlMarks
 import Septic.LinearSpeed
 import Septic.SpeedElimination
 import Septic.ControlDirections
+import Septic.StationaryRoots
+import Septic.FrozenControl
+import Septic.MovingControl
