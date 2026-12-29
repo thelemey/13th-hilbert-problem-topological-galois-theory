@@ -876,3 +876,8 @@ import Septic.ControlDirections
 import Septic.StationaryRoots
 import Septic.FrozenControl
 import Septic.MovingControl
+import Septic.ControlBranch
+import Septic.BranchSpeeds
+import Septic.LargeBranch
+import Septic.ControlArrows
+import Septic.ControlSpecialization
