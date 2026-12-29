@@ -1828,3 +1828,10 @@ import Septic.HasseBranchMinor
 import Septic.HasseBranchWedgeBasis
 import Septic.HasseBranchWeight
 import Septic.HasseBranchInvariantWedge
+import Septic.HasseBranchSplit
+import Septic.HasseBranchQuotient
+import Septic.HasseBranchPowerDet
+import Septic.HasseBranchSimple
+import Septic.HasseBranchInvariantMatrix
+import Septic.HasseBranchChangeBasis
+import Septic.HasseBranchLocalBasis
