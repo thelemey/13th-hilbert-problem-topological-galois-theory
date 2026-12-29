@@ -1424,3 +1424,16 @@ import Septic.ThresholdWeight
 import Septic.ThresholdSubgroup
 import Septic.ThresholdMarks
 import Septic.ThresholdAverage
+import Septic.ThresholdFano
+import Septic.ThresholdFanoSize
+import Septic.ThresholdFanoFixed
+import Septic.ThresholdFanoMarks
+import Septic.ThresholdTypes
+import Septic.ThresholdScore
+import Septic.ThresholdLocal
+import Septic.ThresholdCount
+import Septic.ThresholdArithmetic
+import Septic.ThresholdBranch
+import Septic.ThresholdBound
+import Septic.ThresholdGap
+import Septic.ThresholdFaithful
