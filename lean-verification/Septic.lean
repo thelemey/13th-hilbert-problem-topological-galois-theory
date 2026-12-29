@@ -841,3 +841,9 @@ import Septic.AxisMovement
 import Septic.SynchronizedPoints
 import Septic.DifferenceTest
 import Septic.PairDifferences
+import Septic.MovingMultiples
+import Septic.ShortMultiples
+import Septic.MovingRelations
+import Septic.InvariantAxis
+import Septic.LabelSymmetry
+import Septic.MarkedSymmetry
