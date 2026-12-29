@@ -1302,3 +1302,8 @@ import Septic.NinetyIndices
 import Septic.NinetyLayers
 import Septic.NinetyRamification
 import Septic.NinetyGenus
+import Septic.TameConjugacy
+import Septic.NinetyOrbits
+import Septic.NinetyDivisor
+import Septic.NinetySections
+import Septic.NinetyFree
