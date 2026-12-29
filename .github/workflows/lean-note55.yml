@@ -1,0 +1,51 @@
+name: Lean verification of note 55
+on:
+  push:
+    branches:
+      - lean-verification/note-55-contractions
+    paths:
+      - 'lean-verification/**'
+      - '.github/workflows/lean-note55.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-lean-note55
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 190
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean-verification
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check the project inventory
+        run: python3 tools/index.py
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          grep -Fxq 'leanprover/lean4:v4.24.0' lean-toolchain
+          curl --fail --location --retry 3 --silent --show-error \
+            https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst \
+            | tar --zstd -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Retrieve mathlib dependencies
+        run: |
+          set -euo pipefail
+          lean --version
+          mapfile -t imports < <(awk '$1=="import" && $2 ~ /^Mathlib(\.|$)/ {print $2}' Septic/*.lean | sort -u)
+          test "${#imports[@]}" -gt 0
+          lake exe cache get "${imports[@]}"
+      - name: Check both contractions and vanishing
+        run: lake build Septic.HasseOrdinary
+      - name: Build all modules and audit axiom dependencies
+        run: python3 tools/check.py
