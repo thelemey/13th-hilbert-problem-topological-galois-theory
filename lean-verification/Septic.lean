@@ -1359,3 +1359,12 @@ import Septic.NinetyTwoConstants
 import Septic.NinetyConstantCut
 import Septic.NinetyConstantModel
 import Septic.NinetyStableGenerators
+import Septic.NinetyTensorFull
+import Septic.NinetyExtensionDegree
+import Septic.NinetyTensorDegree
+import Septic.NinetyTensorIndependent
+import Septic.NinetyInvariantFunction
+import Septic.NinetyFixedPencil
+import Septic.NinetyGeneralPair
+import Septic.NinetySectionTransport
+import Septic.NinetyDominance
