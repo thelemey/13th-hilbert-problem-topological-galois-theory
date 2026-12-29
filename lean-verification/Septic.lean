@@ -1022,3 +1022,8 @@ import Septic.PicardFactor
 import Septic.ModelField
 import Septic.ModelGenus
 import Septic.FiberFactors
+import Septic.PlaceClass
+import Septic.DivisorBound
+import Septic.ShortChart
+import Septic.AffineCenter
+import Septic.VerticalDivisor
