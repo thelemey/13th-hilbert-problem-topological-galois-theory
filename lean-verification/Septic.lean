@@ -1285,3 +1285,11 @@ import Septic.NinetyLabels
 import Septic.NinetyExtension
 import Septic.NinetyCurve
 import Septic.NinetyExistence
+import Septic.TamePlaces
+import Septic.TameRatio
+import Septic.TameKernel
+import Septic.TameCharacter
+import Septic.TameOrder
+import Septic.TameOrbit
+import Septic.TameIndex
+import Septic.TamePeriod
