@@ -1853,3 +1853,9 @@ import Septic.WildResidueDigits
 import Septic.WildSimplePole
 import Septic.WildDifferent
 import Septic.WildDescent
+import Septic.WildPolynomial
+import Septic.WildSplitting
+import Septic.WildIndex
+import Septic.WildCurve
+import Septic.WildPole
+import Septic.WildIrreducible
