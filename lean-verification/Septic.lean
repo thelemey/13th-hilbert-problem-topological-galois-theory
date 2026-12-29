@@ -945,3 +945,12 @@ import Septic.SepticOrbits
 import Septic.RegularTrace
 import Septic.FormGap
 import Septic.FormDimension
+import Septic.SlopeSpeed
+import Septic.AdditionSpeed
+import Septic.ShortSpeed
+import Septic.LogarithmicForm
+import Septic.EmbeddingSpeed
+import Septic.RateIndependent
+import Septic.RateValuation
+import Septic.RegularSpeed
+import Septic.RateDescent
