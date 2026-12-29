@@ -1686,3 +1686,6 @@ import Septic.HasseValuationQuotient
 import Septic.HasseQuadraticSpecialization
 import Septic.HasseQuadraticPlace
 import Septic.HassePairPlace
+import Septic.HasseResidueRoots
+import Septic.HasseGenericPermutations
+import Septic.HasseSaturatedRoots

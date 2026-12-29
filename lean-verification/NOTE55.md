@@ -260,6 +260,25 @@ Lean 4.24.0 собрал все пять модулей. Отдельный ау
 
 Четыре модуля собраны. Аудит их импортов проверил 1172 декларации проекта.
 
+## Сохранение степени и нумерации в §7
+
+[HasseResidueRoots](Septic/HasseResidueRoots.lean) доказывает целость
+корней над кольцом нормирования, спускает тождество разложения в кольцо
+и редуцирует его. Сепарабельность специального многочлена гарантирует
+различность семи вычетов.
+
+[HasseGenericPermutations](Septic/HasseGenericPermutations.lean) строит
+точное действие группы Галуа на метках поля разложения и выводит
+верхнюю границу \(7!=5040\). При равенстве реализованы все перестановки.
+[HasseSaturatedRoots](Septic/HasseSaturatedRoots.lean) объединяет это
+с неравенством для вычетов. Если семь вычетов порождают над остаточной
+базой поле степени 5040, оно совпадает со всем полем вычетов, обе
+степени равны 5040 и согласованность двух действий на семи метках
+влечёт согласованность на любом редуцируемом элементе. Для последнего
+вывода потребуется также подъём всех элементов остаточной базы.
+
+Три модуля собраны. Аудит их импортов проверил 1081 декларацию проекта.
+
 ## Воспроизведение
 
 Из каталога `lean-verification` при доступных зависимостях
@@ -272,6 +291,7 @@ lake build Septic.HasseCycleTrace
 lake build Septic.HasseCycleDiagonal
 lake build Septic.HasseGaussTriple Septic.HassePairPlace
 lake build Septic.HasseResidueDegree Septic.HasseResidueLifts
+lake build Septic.HasseResidueRoots Septic.HasseSaturatedRoots
 python3 tools/check.py
 ```
 
