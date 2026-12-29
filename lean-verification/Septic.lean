@@ -1701,3 +1701,17 @@ import Septic.HassePairRestriction
 import Septic.HasseSpecialization
 import Septic.HasseSpecializationTest
 import Septic.HassePairTheorem
+import Septic.HasseResidueAvoid
+import Septic.HasseTraceWeights
+import Septic.HasseTraceResidue
+import Septic.HasseTracePair
+import Septic.HasseRestrictPlace
+import Septic.HasseRestrictBase
+import Septic.HasseRestrictSpecialization
+import Septic.HasseIsolatedConclusion
+import Septic.HasseTripleEval
+import Septic.HasseDividedDifference
+import Septic.HasseTripleDerivative
+import Septic.HasseJacobianTest
+import Septic.HasseJacobianEquation
+import Septic.HasseJacobianConclusion
