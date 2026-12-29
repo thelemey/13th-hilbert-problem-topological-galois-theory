@@ -1893,3 +1893,7 @@ import Septic.WildScale
 import Septic.WildCenter
 import Septic.WildShift
 import Septic.WildTheoremOne
+import Septic.WildAxis
+import Septic.WildAxisNormal
+import Septic.WildAxisGroup
+import Septic.WildRegular
