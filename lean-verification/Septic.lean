@@ -1263,3 +1263,13 @@ import Septic.NinetyDiscriminant
 import Septic.NinetyEven
 import Septic.NinetyPole
 import Septic.NinetyDegree
+import Septic.NinetyMonodromy
+import Septic.NinetyTransit
+import Septic.NinetyIntegral
+import Septic.NinetyValue
+import Septic.NinetyRatio
+import Septic.NinetyLeading
+import Septic.NinetyProducts
+import Septic.NinetyColors
+import Septic.NinetySpecial
+import Septic.NinetyArithmetic

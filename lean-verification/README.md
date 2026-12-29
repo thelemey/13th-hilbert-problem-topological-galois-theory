@@ -906,6 +906,27 @@ $\Delta^2=-7^7(s^2(s-v))^2$ и чётность перестановки кор�
 полюса $f(x)$ равен семикратному порядку полюса $x$. Суммирование на
 кривой даёт $[k(s)(x):k(s)]=7$ при трансцендентном $s=f(x)$.
 
+[NinetyMonodromy.lean](Septic/NinetyMonodromy.lean) и
+[NinetyTransit.lean](Septic/NinetyTransit.lean) отождествляют исходный
+полином с минимальным и доказывают транзитивность действия группы Галуа.
+Для доказательства полноты группы полезны суммы вида
+$Y_i=\sum_{(j,r)\in T_i} z_jz_r$, где перестановки корней переводят
+$T_i$ в $T_{g i}$. В [NinetyColors.lean](Septic/NinetyColors.lean)
+доказано, что существует один $P\in k[X]$ степени не выше двух с
+$Y_i=P(z_i)$ для всех $i$, причём коэффициент при $X^2$ цел над $\mathbb Z$.
+
+Доказательство использует неподвижность относительно стабилизатора и
+целость над $k[z_i]$ в [NinetyIntegral.lean](Septic/NinetyIntegral.lean).
+[NinetyValue.lean](Septic/NinetyValue.lean),
+[NinetyRatio.lean](Septic/NinetyRatio.lean),
+[NinetyLeading.lean](Septic/NinetyLeading.lean) и
+[NinetyProducts.lean](Septic/NinetyProducts.lean) вычисляют значение
+$Y_i/z_i^2$ над бесконечностью как сумму произведений корней седьмой
+степени из единицы. [NinetySpecial.lean](Septic/NinetySpecial.lean)
+даёт специализацию всей семёрки над нулём с учётом кратностей.
+[NinetyArithmetic.lean](Septic/NinetyArithmetic.lean) проверяет, что
+$9\lambda$ цело над $\mathbb Z$, тогда как $18/\lambda$ не цело.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
