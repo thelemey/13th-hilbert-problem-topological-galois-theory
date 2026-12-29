@@ -1454,3 +1454,8 @@ import Septic.MonodromyRank
 import Septic.MonodromyClosure
 import Septic.MonodromyArtin
 import Septic.MonodromyFixed
+import Septic.MonodromyBase
+import Septic.MonodromyOperator
+import Septic.MonodromyComparison
+import Septic.MonodromyDescent
+import Septic.MonodromyDouble
