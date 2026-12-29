@@ -886,3 +886,6 @@ import Septic.RankedExample
 import Septic.PoleComparison
 import Septic.CubicVariation
 import Septic.CubicObstruction
+import Septic.OrbitMean
+import Septic.ParameterObstruction
+import Septic.AlgebraicObstruction
