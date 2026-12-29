@@ -883,3 +883,6 @@ import Septic.ControlArrows
 import Septic.ControlSpecialization
 import Septic.ArrowsOpen
 import Septic.RankedExample
+import Septic.PoleComparison
+import Septic.CubicVariation
+import Septic.CubicObstruction
