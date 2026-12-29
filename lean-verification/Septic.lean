@@ -911,3 +911,7 @@ import Septic.TorsionAction
 import Septic.TorsionLifts
 import Septic.FourTorsionPoints
 import Septic.CompactTorsion
+import Septic.GaloisTorsion
+import Septic.AxisConjugation
+import Septic.TorsionCentralizer
+import Septic.EndoRelations
