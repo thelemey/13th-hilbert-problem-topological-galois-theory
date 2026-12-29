@@ -1610,3 +1610,10 @@ import Septic.HasseJacobian
 import Septic.HasseFirstOrder
 import Septic.HasseTangent
 import Septic.HasseOrderedRegular
+import Septic.HassePacking
+import Septic.HassePowers
+import Septic.HasseRemainder
+import Septic.HasseMinors
+import Septic.HasseMinorFormula
+import Septic.HasseCodes
+import Septic.HasseCoefficient
