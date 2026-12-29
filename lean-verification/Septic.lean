@@ -1340,3 +1340,9 @@ import Septic.NinetyFourier
 import Septic.NinetySevenSpectrum
 import Septic.NinetyRealization
 import Septic.NinetyBaseFree
+import Septic.NinetyConstantPlaces
+import Septic.NinetyConstantSections
+import Septic.NinetyAvoid
+import Septic.NinetyPencil
+import Septic.NinetySeparate
+import Septic.NinetyInvariantSeries
