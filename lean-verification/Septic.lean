@@ -942,3 +942,6 @@ import Septic.FourteenOrbits
 import Septic.MarkedBlock
 import Septic.JointOrbit
 import Septic.SepticOrbits
+import Septic.RegularTrace
+import Septic.FormGap
+import Septic.FormDimension
