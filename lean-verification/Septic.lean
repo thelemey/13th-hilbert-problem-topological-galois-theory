@@ -1488,3 +1488,10 @@ import Septic.FrobeniusThreshold
 import Septic.FrobeniusValues
 import Septic.MonodromyConstants
 import Septic.MonodromyDichotomy
+import Septic.FrobeniusCritical
+import Septic.FrobeniusEven
+import Septic.FrobeniusScale
+import Septic.FrobeniusUnity
+import Septic.FrobeniusSeparate
+import Septic.FrobeniusReduction
+import Septic.FrobeniusSplitting
