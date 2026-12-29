@@ -1331,3 +1331,6 @@ import Septic.NinetySpectrum
 import Septic.NinetyTransport
 import Septic.NinetySpectralData
 import Septic.NinetyThreePoints
+import Septic.NinetyAlternating
+import Septic.NinetyCompound
+import Septic.NinetyWedgeWeights
