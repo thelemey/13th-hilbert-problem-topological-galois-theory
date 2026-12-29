@@ -1495,3 +1495,9 @@ import Septic.FrobeniusUnity
 import Septic.FrobeniusSeparate
 import Septic.FrobeniusReduction
 import Septic.FrobeniusSplitting
+import Septic.FrobeniusGroup
+import Septic.FrobeniusCover
+import Septic.FrobeniusPair
+import Septic.FrobeniusSwap
+import Septic.FrobeniusTest
+import Septic.FrobeniusTransfer
