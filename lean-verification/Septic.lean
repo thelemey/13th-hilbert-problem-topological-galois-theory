@@ -1928,3 +1928,8 @@ import Septic.TorusExtension
 import Septic.TorusWave
 import Septic.TorusEliminate
 import Septic.TorusCoefficients
+import Septic.TorusSplitting
+import Septic.TorusGroup
+import Septic.TorusPrimitive
+import Septic.TorusSquareClasses
+import Septic.TorusEquation
