@@ -1694,3 +1694,5 @@ import Septic.HasseDescendTest
 import Septic.HasseDescendConclusion
 import Septic.HasseEvenField
 import Septic.HasseEvenTest
+import Septic.HasseResidueCover
+import Septic.HasseLiftCover
