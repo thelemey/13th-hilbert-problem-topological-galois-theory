@@ -776,3 +776,8 @@ import Septic.QuarterCurve
 import Septic.QuarterStage
 import Septic.QuarterParameter
 import Septic.QuarterAddition
+import Septic.QuarterFrame
+import Septic.QuarterProjection
+import Septic.QuarterLift
+import Septic.SepticQuarter
+import Septic.QuarterReflections
