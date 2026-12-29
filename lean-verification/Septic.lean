@@ -1368,3 +1368,14 @@ import Septic.NinetyFixedPencil
 import Septic.NinetyGeneralPair
 import Septic.NinetySectionTransport
 import Septic.NinetyDominance
+import Septic.NinetySectionRegular
+import Septic.NinetySectionData
+import Septic.NinetyRegularBase
+import Septic.NinetySectionLift
+import Septic.NinetyRestrictedAction
+import Septic.NinetySmallAction
+import Septic.NinetyCompositumAction
+import Septic.NinetySectionField
+import Septic.NinetySectionSymmetry
+import Septic.NinetyRealSection
+import Septic.NinetyLabelGeneration

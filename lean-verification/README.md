@@ -1223,6 +1223,37 @@ $$[T:P(r)]=90.$$
 семи различных корнях. При постоянном $s$ все корни принадлежали бы
 алгебраически замкнутому полю констант и были бы неподвижны.
 
+**Общее сечение в §6.** Здесь $k$ обозначает большое поле констант,
+$F$ — малое поле, $B=F(S)\subset P$. В
+[NinetyRestrictedAction.lean](Septic/NinetyRestrictedAction.lean)
+и [NinetySmallAction.lean](Septic/NinetySmallAction.lean) доказано,
+что $P=Bk$ и действие на $B$ остаётся точным. Независимые переменные
+$t,b$ можно выбрать так, что $k$ алгебраично над $F(t,b)$.
+
+Пусть $A=B(r)$, $q\in B$ — неподвижный элемент, трансцендентный
+над $F$, а $T/A$ имеет степень 90. Ключевое свойство подстановки
+$r\mapsto b-tq$ есть **относительная алгебраическая замкнутость
+$A$ в $P$**. В [section_regular](Septic/NinetySectionRegular.lean)
+рассмотрено алгебраическое замыкание $Z$ поля $A$ внутри замыкания $P$.
+Каждый автоморфизм $Z/A$ продолжается с фиксацией всех элементов,
+алгебраических над $F(t,r+tq)$, по лемме об общем сечении записки 44.
+Он фиксирует $B$ и $k$, следовательно, и $P$. Значит, $Z\cap P=A$
+по теории Галуа. Гипотезы этого аргумента, включая независимость $r,q$
+и трансцендентность $t$ над $A$, проверены в
+[NinetySectionData.lean](Septic/NinetySectionData.lean) и
+[NinetyRegularBase.lean](Septic/NinetyRegularBase.lean).
+
+[NinetySectionField.lean](Septic/NinetySectionField.lean) реализует
+$N=PT$ в алгебраическом замыкании $P$ с $[N:P]=[T:A]$.
+[NinetySectionLift.lean](Septic/NinetySectionLift.lean),
+[NinetyCompositumAction.lean](Septic/NinetyCompositumAction.lean) и
+[NinetySectionSymmetry.lean](Septic/NinetySectionSymmetry.lean)
+продолжают согласованные автоморфизмы $P$ и $T$ на $N$.
+Итоговая [real_section](Septic/NinetyRealSection.lean) даёт поле
+степени 90 и продолжения для всех таких пар, фиксирующих $q,r$.
+[NinetyLabelGeneration.lean](Septic/NinetyLabelGeneration.lean)
+выражает порождение поля произведения через семь корней.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
