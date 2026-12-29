@@ -11,6 +11,7 @@ open Polynomial
 
 variable (k : Type) [Field k] [CharP k 17] (t : Fin 18)
 
+omit [CharP k 17] in
 theorem ev_fiber : ev (X:k[X]) (fiber t.val) =
     if t.val = 17 then X^7 + X else family (t.val:k) := by
   by_cases h : t.val = 17 <;> simp [fiber,h,ev,family,septic] <;> ring
@@ -24,6 +25,7 @@ theorem factorization :
   rw [ev_fiber,ev_times,ev_times,← sq] at he
   exact he
 
+omit [CharP k 17] in
 theorem derivative_ev (p : Coeffs) :
     derivative (ev (X:k[X]) p) = ev X (diff p) := by
   induction p with

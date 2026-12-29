@@ -25,6 +25,7 @@ theorem checked_diagonals (four : Bool) (j : Fin 15) :
 
 variable (k : Type) [Field k] [CharP k 17] {four : Bool}
 
+omit [CharP k 17] in
 theorem diagonal_coeff (I : Parts four) (a : ↥(Ico 1 (partWeight I))) :
     HW k four ⟨I,a⟩ ⟨I,a⟩ = (wedgeMatrix (X:k[X]) I I).det.coeff (16 * a.val) := by
   change (if a.val ≤ 17*a.val then
