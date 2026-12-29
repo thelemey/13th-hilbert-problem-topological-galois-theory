@@ -51,14 +51,14 @@ theorem triangle_value (hw : Frobenius.Balanced W) :
     rw [← sum_subset (subset_univ S) (f:=fun i => ∑ j, f i j) (by
       intro i _ hi
       obtain ⟨a,rfl⟩ := tail_small i hi
-      exact sum_eq_zero fun j _ => by rw [f,(tail_repeated M a j).1,mul_zero])]
+      exact sum_eq_zero fun j _ => by simp only [f,(tail_repeated M a j).1,mul_zero])]
     apply sum_congr rfl
     intro i _
     symm
     apply sum_subset (subset_univ S)
     intro j _ hj
     obtain ⟨a,rfl⟩ := tail_small j hj
-    rw [f,(tail_repeated M a i).2,mul_zero]
+    simp only [f,(tail_repeated M a i).2,mul_zero]
   obtain ⟨h01,h12,h20,h10,h21,h02⟩ := tail_six M
   rw [he]
   simp only [S,sum_insert (by decide : (0:Label) ∉ ({1,2}:Finset Label)),
