@@ -1501,3 +1501,10 @@ import Septic.FrobeniusPair
 import Septic.FrobeniusSwap
 import Septic.FrobeniusTest
 import Septic.FrobeniusTransfer
+import Septic.FrobeniusAdjoints
+import Septic.FrobeniusPencil
+import Septic.FrobeniusCubic
+import Septic.FrobeniusCoordinates
+import Septic.FrobeniusPoints
+import Septic.FrobeniusRational
+import Septic.FrobeniusPrimitive
