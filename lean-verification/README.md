@@ -1147,6 +1147,27 @@ $$
 линейной системы. Здесь заданы точное действие на $P$, вложение $P\to K$
 и вложение $j$ моделей. Степень пока вычислена над $K$.
 
+[NinetyProduct.lean](Septic/NinetyProduct.lean) строит поле дробей
+$K\otimes_k M$ и доказывает трансцендентность параметра над $K$.
+[NinetyExtendedModel.lean](Septic/NinetyExtendedModel.lean) проверяет
+уравнение и порождение новой модели. В
+[NinetySmaller.lean](Septic/NinetySmaller.lean) внутри этого поля выделен
+композит $T=P M$ при $k\subset P\subset K$.
+[NinetyProductAction.lean](Septic/NinetyProductAction.lean) продолжает
+на $T$ совместную пару автоморфизмов сомножителей. В
+[NinetyDiagonal.lean](Septic/NinetyDiagonal.lean) и
+[NinetyPreimage.lean](Septic/NinetyPreimage.lean) усреднённые сечения
+подняты в $T$ с доказательством диагональной инвариантности.
+
+[NinetyTensorProduct.lean](Septic/NinetyTensorProduct.lean) представляет
+элементы $K\otimes_P T$ дробями с числителем и знаменателем из
+$K\otimes_k M$, причём знаменатель не делит нуль.
+[NinetyTensorField.lean](Septic/NinetyTensorField.lean) доказывает, что
+если $K/P$ алгебраично и $K\otimes_P T$ есть поле, то при присоединении
+общего параметра $r\in T$ произведение $K(r)\otimes_{P(r)} T$ также
+есть поле. Доказательство работает для любой промежуточной базы $A$
+вместо $P(r)$ при порождении второго поля над $A$ образами $K$.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

@@ -1346,3 +1346,11 @@ import Septic.NinetyAvoid
 import Septic.NinetyPencil
 import Septic.NinetySeparate
 import Septic.NinetyInvariantSeries
+import Septic.NinetyDiagonal
+import Septic.NinetyPreimage
+import Septic.NinetyProduct
+import Septic.NinetyExtendedModel
+import Septic.NinetyProductAction
+import Septic.NinetySmaller
+import Septic.NinetyTensorField
+import Septic.NinetyTensorProduct
