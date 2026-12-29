@@ -972,3 +972,10 @@ import Septic.CombinedGenus
 import Septic.RegularLift
 import Septic.CurveLower
 import Septic.RelativeBound
+import Septic.TraceUnit
+import Septic.PoleDual
+import Septic.AwayPole
+import Septic.DualAway
+import Septic.FocusUnit
+import Septic.TraceFocus
+import Septic.DualFinite
