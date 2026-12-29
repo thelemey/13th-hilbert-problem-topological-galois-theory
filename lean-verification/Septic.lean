@@ -1864,3 +1864,7 @@ import Septic.WildUnramified
 import Septic.WildExponents
 import Septic.WildParameter
 import Septic.WildSimple
+import Septic.WildEmbedding
+import Septic.WildAction
+import Septic.WildTranslations
+import Septic.WildSuccessor
