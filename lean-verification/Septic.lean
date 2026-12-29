@@ -1903,3 +1903,5 @@ import Septic.WildRationalLift
 import Septic.WildScan
 import Septic.WildScanField
 import Septic.WildTheoremThree
+import Septic.WildSingleField
+import Septic.WildSingleCurve
