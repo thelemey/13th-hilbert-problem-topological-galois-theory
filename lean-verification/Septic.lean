@@ -1019,3 +1019,6 @@ import Septic.PlaceMap
 import Septic.DivisorMaps
 import Septic.PicardMaps
 import Septic.PicardFactor
+import Septic.ModelField
+import Septic.ModelGenus
+import Septic.FiberFactors
