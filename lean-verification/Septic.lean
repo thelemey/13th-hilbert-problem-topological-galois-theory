@@ -1652,3 +1652,6 @@ import Septic.HasseIntegral
 import Septic.HasseDirect
 import Septic.HasseEquivariance
 import Septic.HasseOrthogonal
+import Septic.HasseTail
+import Septic.HasseTailValues
+import Septic.HasseOrdinary
