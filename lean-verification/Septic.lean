@@ -1770,3 +1770,6 @@ import Septic.HasseStabilizer
 import Septic.HasseCommutingLifts
 import Septic.HasseInvariantTrace
 import Septic.HasseBranchTrace
+import Septic.HasseFiberFrobenius
+import Septic.HasseFiberRadical
+import Septic.HasseNilpotentLine
