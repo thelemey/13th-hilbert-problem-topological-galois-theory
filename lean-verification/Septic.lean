@@ -1843,3 +1843,8 @@ import Septic.HasseBranchPair
 import Septic.HasseBranchResidues
 import Septic.HasseBranchSeriesRoots
 import Septic.HasseBranchFactorization
+import Septic.WildFixed
+import Septic.WildSystems
+import Septic.WildFixedSystem
+import Septic.WildGalois
+import Septic.WildMeromorphic
