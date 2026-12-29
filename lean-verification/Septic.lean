@@ -996,3 +996,12 @@ import Septic.CompositeDegree
 import Septic.ExhaustPoles
 import Septic.ConstantPlace
 import Septic.ConstantGenus
+import Septic.CommonFiber
+import Septic.ControlFibers
+import Septic.DefinedBlocks
+import Septic.DefinedChange
+import Septic.GeometricPair
+import Septic.MarkField
+import Septic.PairGenus
+import Septic.SepticBaseGenus
+import Septic.SepticFiberGenus
