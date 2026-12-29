@@ -1195,3 +1195,15 @@ import Septic.TwoOrThree
 import Septic.ZeroParameters
 import Septic.ZeroRank
 import Septic.SepticZeroRank
+import Septic.UltraFinite
+import Septic.UltraGraph
+import Septic.FixedSolutions
+import Septic.QuadraticFraction
+import Septic.QuadraticNorm
+import Septic.QuadraticContact
+import Septic.QuadraticTriple
+import Septic.QuadraticRamified
+import Septic.QuadraticTransfer
+import Septic.QuadraticGlobal
+import Septic.QuadraticSlice
+import Septic.FiniteFixed

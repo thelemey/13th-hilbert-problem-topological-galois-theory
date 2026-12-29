@@ -47,7 +47,10 @@ theorem two_or_three {P : IntermediateField k M}
       (Algebra.trdeg k P = 2 → ∀ a ∈ D, Transcendental k a → Transcendental P a) := by
   refine ⟨?_,fun hp a ha ht => ?_⟩
   · obtain ⟨a,ha,ht⟩ := curve_has_parameter hd
-    rcases joined_parameter hd ha ht hj with ⟨hh,_⟩|hh <;> rw [hh] <;> norm_num
+    rcases joined_parameter hd ha ht hj with ⟨hh,_⟩|hh
+    · exact hh.ge
+    rw [hh]
+    norm_num
   rcases joined_parameter hd ha ht hj with ⟨_,hh⟩|hh
   · exact hh
   rw [hp] at hh
