@@ -1617,3 +1617,6 @@ import Septic.HasseMinors
 import Septic.HasseMinorFormula
 import Septic.HasseCodes
 import Septic.HasseCoefficient
+import Septic.HasseRectangles
+import Septic.HasseTableTwo
+import Septic.HasseTableFour
