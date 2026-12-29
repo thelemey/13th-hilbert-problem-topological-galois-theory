@@ -1281,3 +1281,7 @@ import Septic.NinetyPairOrbit
 import Septic.NinetyMarkedSum
 import Septic.NinetyFive
 import Septic.NinetyGroup
+import Septic.NinetyLabels
+import Septic.NinetyExtension
+import Septic.NinetyCurve
+import Septic.NinetyExistence
