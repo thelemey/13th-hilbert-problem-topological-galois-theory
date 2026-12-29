@@ -1055,3 +1055,6 @@ import Septic.ClassSeparation
 import Septic.JointFactor
 import Septic.OrbitFactor
 import Septic.SplitFactors
+import Septic.ClassFactors
+import Septic.CommonClasses
+import Septic.SepticClassFactors
