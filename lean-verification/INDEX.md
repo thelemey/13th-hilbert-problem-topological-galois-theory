@@ -2,7 +2,7 @@
 
 См. [план и статус доказательств](PLAN.md). Указатель создаёт `python3 tools/index.py --write`.
 
-Записок — 53, нумерованных разделов — 402, без номера — 52, выделенных абзацев `\lead` — 649, из них с метками результатов или примеров — 233. Библиографических записей `\source` — 140. Вспомогательных программ — 18.
+Записок — 60, нумерованных разделов — 446, без номера — 58, выделенных абзацев `\lead` — 735, из них с метками результатов или примеров — 252. Библиографических записей `\source` — 166. Вспомогательных программ — 20.
 
 Ссылки ведут к строкам TeX. Отдельно показаны метки, начинающиеся со слов «Теорема», «Лемма», «Предложение», «Следствие», «Утверждение», «Критерий», «Обобщение», «Пример», «Контрпример». Некоторые результаты изложены внутри разделов без такой метки, особенно в 39. Число меток не измеряет полноту формализации.
 
@@ -725,6 +725,91 @@
 - §11 [Доказательство на одном слое](../notes/septic/53-monodromy.tex#L263)
 - [Зависимости](../notes/septic/53-monodromy.tex#L277)
 
+## 54 · От циклов Фробениуса к препятствию на упорядоченных парах
+
+[54-frobenius.tex](../notes/septic/54-frobenius.tex) · `\lead` × 11 · `\source` × 4
+
+- §1 [Вопрос и результат](../notes/septic/54-frobenius.tex#L46)
+- §2 [Предел сравнения циклов в одной точке](../notes/septic/54-frobenius.tex#L64) — [Предложение 1](../notes/septic/54-frobenius.tex#L67)
+- §3 [Как редуцировать неизвестное выражение](../notes/septic/54-frobenius.tex#L84) — [Лемма 2](../notes/septic/54-frobenius.tex#L91)
+- §4 [Кривая двух корней](../notes/septic/54-frobenius.tex#L108)
+- §5 [Суперсингулярность и спуск на формы](../notes/septic/54-frobenius.tex#L133) — [Лемма 3](../notes/septic/54-frobenius.tex#L140)
+- §6 [Критерий для одного поля](../notes/septic/54-frobenius.tex#L152) — [Теорема 4](../notes/septic/54-frobenius.tex#L161)
+- [Источники и проверка](../notes/septic/54-frobenius.tex#L175)
+
+## 55 · Препятствие для нелинейных пар аргументов при помощи двух матриц Хассе--Витта
+
+[55-hasse-witt.tex](../notes/septic/55-hasse-witt.tex) · `\lead` × 11 · `\source` × 2
+
+- §1 [Формулировка в характеристике нуль](../notes/septic/55-hasse-witt.tex#L46) — [Теорема 1](../notes/septic/55-hasse-witt.tex#L49)
+- §2 [Кривая над прямой](../notes/septic/55-hasse-witt.tex#L65) — [Лемма 2](../notes/septic/55-hasse-witt.tex#L79)
+- §3 [Почему ровно две матрицы](../notes/septic/55-hasse-witt.tex#L86) — [Лемма 3](../notes/septic/55-hasse-witt.tex#L104)
+- §4 [Проверка в точке ветвления](../notes/septic/55-hasse-witt.tex#L118)
+- §5 [Формула Хассе--Витта](../notes/septic/55-hasse-witt.tex#L147)
+- §6 [Поперечность аргументов](../notes/septic/55-hasse-witt.tex#L183) — [Теорема 4](../notes/septic/55-hasse-witt.tex#L186)
+- §7 [Сохранение группы при подъёме](../notes/septic/55-hasse-witt.tex#L208)
+- [Источники](../notes/septic/55-hasse-witt.tex#L219)
+
+## 56 · Сохранение препятствия Картье при смене аргументов и предел фиксированных редукций
+
+[56-towers.tex](../notes/septic/56-towers.tex) · `\lead` × 10 · `\source` × 2
+
+- §1 [Явные башни произвольной длины](../notes/septic/56-towers.tex#L46) — [Теорема 1](../notes/septic/56-towers.tex#L53)
+- §2 [Спуск формы через дикое ветвление](../notes/septic/56-towers.tex#L65) — [Лемма 2](../notes/septic/56-towers.tex#L73)
+- §3 [Почему достаточно простых полюсов](../notes/septic/56-towers.tex#L90)
+- §4 [Доказательство теоремы 1](../notes/septic/56-towers.tex#L109) — [Обобщение](../notes/septic/56-towers.tex#L123)
+- §5 [Конечный набор кривых не универсален](../notes/septic/56-towers.tex#L126) — [Теорема 3](../notes/septic/56-towers.tex#L134)
+- §6 [Какая часть вопроса остаётся](../notes/septic/56-towers.tex#L148)
+- [Источники](../notes/septic/56-towers.tex#L163)
+
+## 57 · От числа параметров к башням. Результаты о несжимаемости и септика
+
+[57-literature.tex](../notes/septic/57-literature.tex) · `\lead` × 14 · `\source` × 11
+
+- §1 [Четыре разных вопроса](../notes/septic/57-literature.tex#L45)
+- §2 [Точная теорема о башнях на торе](../notes/septic/57-literature.tex#L65)
+- §3 [Геометрия сжатий и ограниченная степень](../notes/septic/57-literature.tex#L82)
+- §4 [Что можно получить с помощью простого числа](../notes/septic/57-literature.tex#L95)
+- §5 [Эквиваленты, в которых сохраняются все кванторы](../notes/septic/57-literature.tex#L115)
+- §6 [Указатель литературы](../notes/septic/57-literature.tex#L137)
+
+## 58 · Степень перехода к одному параметру для групп степеней шесть и семь
+
+[58-thresholds.tex](../notes/septic/58-thresholds.tex) · `\lead` × 19 · `\source` × 4
+
+- §1 [Вопрос о степени и ответ](../notes/septic/58-thresholds.tex#L46) — [Теорема](../notes/septic/58-thresholds.tex#L53)
+- §2 [От замены поля к линеаризации](../notes/septic/58-thresholds.tex#L66) — [Лемма](../notes/septic/58-thresholds.tex#L73)
+- §3 [Две численные оценки и верхняя конструкция](../notes/septic/58-thresholds.tex#L85)
+- §4 [Примеры кривых и группа порядка 168](../notes/septic/58-thresholds.tex#L99)
+- §5 [Подгруппы малых порядков](../notes/septic/58-thresholds.tex#L111)
+- §6 [Какие ещё подгруппы надо проверить](../notes/septic/58-thresholds.tex#L127)
+- §7 [Оставшиеся случаи без больших линейных серий](../notes/septic/58-thresholds.tex#L140)
+- §8 [Сопоставление двух оценок рода](../notes/septic/58-thresholds.tex#L151)
+- §9 [Конечный перебор и стандартное представление](../notes/septic/58-thresholds.tex#L177)
+- §10 [Что измеряет результат](../notes/septic/58-thresholds.tex#L200)
+- [Литература](../notes/septic/58-thresholds.tex#L209)
+
+## 59 · Полная глобальная группа при исчезновении локальных групп разложения
+
+[59-places.tex](../notes/septic/59-places.tex) · `\lead` × 13 · `\source` × 2
+
+- §1 [Один набор аргументов и одно поколение полей](../notes/septic/59-places.tex#L45) — [Теорема 1](../notes/septic/59-places.tex#L60)
+- §2 [Почему глобальная группа сохраняется](../notes/septic/59-places.tex#L64)
+- §3 [Почему локальные группы исчезают](../notes/septic/59-places.tex#L81)
+- §4 [Одно конечное поле для целого семейства](../notes/septic/59-places.tex#L96) — [Теорема 2](../notes/septic/59-places.tex#L99)
+- §5 [Зачем нужны новые места](../notes/septic/59-places.tex#L112) — [Предложение](../notes/septic/59-places.tex#L113)
+- [Источники](../notes/septic/59-places.tex#L121)
+
+## 60 · Спуск от n параметров к k и делимость степени вспомогательного расширения
+
+[60-parameters.tex](../notes/septic/60-parameters.tex) · `\lead` × 8 · `\source` × 1
+
+- §1 [Ответ для общего уравнения](../notes/septic/60-parameters.tex#L45) — [Теорема 1](../notes/septic/60-parameters.tex#L48)
+- §2 [Орбиты всех вложений](../notes/septic/60-parameters.tex#L62) — [Теорема 2](../notes/septic/60-parameters.tex#L67)
+- §3 [Ранг из значений собственных функций](../notes/septic/60-parameters.tex#L79)
+- §4 [Симметрические группы и асимптотика](../notes/septic/60-parameters.tex#L93)
+- [Литература](../notes/septic/60-parameters.tex#L111)
+
 ## Контрольные суммы исходников
 
 SHA-256 для файлов с переводом строк LF. PDF считаются представлениями тех же записок. При изменении исходника пересмотрите относящиеся к нему формулировки в плане и в Lean перед обновлением указателя.
@@ -784,6 +869,13 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [51-poles.tex](../notes/septic/51-poles.tex) | `adc6fe1a626565c552267e80505175bbdfeda4d21f765aebf4707f81897c5640` |
 | [52-ninety.tex](../notes/septic/52-ninety.tex) | `ac58def70a41f5fca1edb6139a1f730def7f63e486ae98e30874bafbd0fb8cb0` |
 | [53-monodromy.tex](../notes/septic/53-monodromy.tex) | `2989d1572c3713198e37ff7f7a2fde71d9096ac48c760d263e3c3b08455dbdf0` |
+| [54-frobenius.tex](../notes/septic/54-frobenius.tex) | `c2c9aa8d21f2e6ab2891dd3dc2515b053f6181691d6741ef0d455f4ceafe4d34` |
+| [55-hasse-witt.tex](../notes/septic/55-hasse-witt.tex) | `2d4314b17c02d2fad3c1b8dd651836b0bb5bb650701a4bde6e6fc6478c9e370b` |
+| [56-towers.tex](../notes/septic/56-towers.tex) | `5bddc44aed9cfc55ce69a341882e681c42e763baeceae9aa830819d92d023aee` |
+| [57-literature.tex](../notes/septic/57-literature.tex) | `9debbbd19ba1f4f154d68182026d03c14e7a2413d7bc5bd9ef383e80adfc90d2` |
+| [58-thresholds.tex](../notes/septic/58-thresholds.tex) | `8914ef8dae1a8af3d6b068db06051bb3ecb8fd9e17e116b78cd12f8087788230` |
+| [59-places.tex](../notes/septic/59-places.tex) | `8593d18abcef0014773ec3798f725367a4183e05df2157e6b2cb779614f83845` |
+| [60-parameters.tex](../notes/septic/60-parameters.tex) | `e53ed9f23ee79fc0f90e4d73a7e866653469a3e8511ccd9070036d303d2cfd61` |
 | [threshold_product.cpp](../notes/septic/threshold_product.cpp) | `3802c6ad3aede76d4b4bb98b67e68a77a2cf4279332743725a08a9fe502e85a8` |
 | [verify.py](../notes/septic/verify.py) | `cea7cc67383ece6ee17fedeacde025f850279b490e0af70aa351dd07ddfa3164` |
 | [verify_cusps.py](../notes/septic/verify_cusps.py) | `6ff8fac8a6f2e4dfcf15cfc5b5b8139e923f7fbc8f3beb566d41743e656b7095` |
@@ -791,6 +883,7 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [verify_descent.py](../notes/septic/verify_descent.py) | `3c04923c1d4b91c54b4fd0a6cf45f6c4f1bd3cc34c1742a1d22e520178bce5fd` |
 | [verify_diagram.py](../notes/septic/verify_diagram.py) | `30ccc759a38225de7311e992395b71c185c93fe15e81c1b7ddb5d9b764e4395e` |
 | [verify_elliptic.py](../notes/septic/verify_elliptic.py) | `0a8bb58a1ef5171e4a5d8baf339cb554249f028d15609f7bc25b83aed99782d7` |
+| [verify_frobenius.py](../notes/septic/verify_frobenius.py) | `c5a784daf52ab12dbf8428c771837ad5a29a8bafbd032cf7fb72f5fc8a55807d` |
 | [verify_genus_two.py](../notes/septic/verify_genus_two.py) | `e930350e33a41676e83662c8696a344bea5bca450ad4ef4c1b78160f1d66091f` |
 | [verify_global.py](../notes/septic/verify_global.py) | `8111431e01e555716a01beb63a397fb79b71bed53790e847d91025986c7fef87` |
 | [verify_invariants.py](../notes/septic/verify_invariants.py) | `c9f1ad0dfa09e026e163c36739de5757015ae0efbddf2beeeefaed592d5df00f` |
@@ -802,3 +895,4 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [verify_surfaces.py](../notes/septic/verify_surfaces.py) | `66090efa17c4b7c433a28fedb5fbb2236d72a03b7af03fed4fbb6fcefa4f1e8a` |
 | [verify_tangential.py](../notes/septic/verify_tangential.py) | `557c61067703c969208d80d36d85a1d82ff40377a21fdee6e0569c91d75cf132` |
 | [verify_threshold.py](../notes/septic/verify_threshold.py) | `a58a30b5a4f0be3543f605700b0587ddf0ce907ea7b04ec532037e5e0b5341d4` |
+| [verify_thresholds.py](../notes/septic/verify_thresholds.py) | `f8fcaf587f7fa28e7f52eb2765b6268a752168607f70f2874f02db904c24b1e8` |
