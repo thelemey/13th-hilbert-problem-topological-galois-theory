@@ -772,3 +772,7 @@ import Septic.SignTables
 import Septic.AlignedSigns
 import Septic.NormSlots
 import Septic.SixtyFour
+import Septic.QuarterCurve
+import Septic.QuarterStage
+import Septic.QuarterParameter
+import Septic.QuarterAddition
