@@ -1379,3 +1379,9 @@ import Septic.NinetySectionField
 import Septic.NinetySectionSymmetry
 import Septic.NinetyRealSection
 import Septic.NinetyLabelGeneration
+import Septic.NinetyLabelSection
+import Septic.NinetyGeneralSection
+import Septic.NinetyLabelAction
+import Septic.NinetyLabelDescent
+import Septic.NinetyStep
+import Septic.NinetySeptic
