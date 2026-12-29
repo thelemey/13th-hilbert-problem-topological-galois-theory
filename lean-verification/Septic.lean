@@ -1324,3 +1324,6 @@ import Septic.NinetyProfile
 import Septic.NinetyDetLayers
 import Septic.NinetyRR
 import Septic.NinetyFrameStart
+import Septic.NinetySemilinear
+import Septic.NinetyAverage
+import Septic.NinetyDescent
