@@ -889,3 +889,8 @@ import Septic.CubicObstruction
 import Septic.OrbitMean
 import Septic.ParameterObstruction
 import Septic.AlgebraicObstruction
+import Septic.InvariantVariation
+import Septic.CurveFrame
+import Septic.SeparateDifferentials
+import Septic.ClearSquare
+import Septic.BranchGradient
