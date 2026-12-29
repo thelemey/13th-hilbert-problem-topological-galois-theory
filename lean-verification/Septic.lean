@@ -1696,3 +1696,8 @@ import Septic.HasseEvenField
 import Septic.HasseEvenTest
 import Septic.HasseResidueCover
 import Septic.HasseLiftCover
+import Septic.HassePairAmbient
+import Septic.HassePairRestriction
+import Septic.HasseSpecialization
+import Septic.HasseSpecializationTest
+import Septic.HassePairTheorem
