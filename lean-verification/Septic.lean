@@ -958,3 +958,9 @@ import Septic.FieldOfPoints
 import Septic.OrbitGenus
 import Septic.MarkedGenus
 import Septic.SepticFourteen
+import Septic.ShiftParameters
+import Septic.ShiftLift
+import Septic.ShiftConstants
+import Septic.ShiftPoints
+import Septic.ManyCurves
+import Septic.NoConstantModel
