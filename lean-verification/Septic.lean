@@ -1470,3 +1470,9 @@ import Septic.MonodromyPositive
 import Septic.MonodromyPrice
 import Septic.MonodromyRecover
 import Septic.MonodromyPrimitive
+import Septic.MonodromyAction
+import Septic.MonodromyBasic
+import Septic.MonodromyClosed
+import Septic.MonodromyHorizontal
+import Septic.MonodromyRestriction
+import Septic.MonodromyFinite
