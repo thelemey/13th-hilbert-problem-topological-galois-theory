@@ -1922,3 +1922,9 @@ import Septic.TorusRoute
 import Septic.TorusUnion
 import Septic.TorusClosed
 import Septic.TorusWitness
+import Septic.TorusSigns
+import Septic.TorusFlips
+import Septic.TorusExtension
+import Septic.TorusWave
+import Septic.TorusEliminate
+import Septic.TorusCoefficients
