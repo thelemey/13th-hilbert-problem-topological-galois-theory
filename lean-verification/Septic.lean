@@ -1091,3 +1091,11 @@ import Septic.BinaryArrows
 import Septic.RationalMatches
 import Septic.SecantCollapse
 import Septic.UniqueSource
+import Septic.AmbientFixed
+import Septic.SourceDescent
+import Septic.ProjectionChart
+import Septic.ProjectionRigid
+import Septic.ProjectionRecovery
+import Septic.ReflectDescent
+import Septic.RuledTarget
+import Septic.TraceRuled
