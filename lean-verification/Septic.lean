@@ -1579,3 +1579,11 @@ import Septic.HasseZeros
 import Septic.HasseRootDegree
 import Septic.HasseGenerated
 import Septic.HasseIrreducible
+import Septic.HasseBranchPoint
+import Septic.HasseReduction
+import Septic.HasseInertia
+import Septic.HassePermuting
+import Septic.HasseCollision
+import Septic.HasseSwap
+import Septic.HasseSplitting
+import Septic.HasseCover
