@@ -1905,3 +1905,8 @@ import Septic.WildScanField
 import Septic.WildTheoremThree
 import Septic.WildSingleField
 import Septic.WildSingleCurve
+import Septic.WildFaithful
+import Septic.WildEnlarged
+import Septic.WildEnlargedTest
+import Septic.WildStageAction
+import Septic.WildProperty
