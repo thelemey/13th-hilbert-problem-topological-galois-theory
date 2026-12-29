@@ -1217,3 +1217,13 @@ import Septic.EqualDegrees
 import Septic.BothEstimates
 import Septic.FourSpeeds
 import Septic.FourConstants
+import Septic.ReduceBalanced
+import Septic.OddFibers
+import Septic.LineRoot
+import Septic.BranchSupport
+import Septic.BranchVariation
+import Septic.BranchOrders
+import Septic.BranchTest
+import Septic.BranchEquation
+import Septic.HalfDivisor
+import Septic.SquareDivisor
