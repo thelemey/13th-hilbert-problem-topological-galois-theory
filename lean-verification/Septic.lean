@@ -1897,3 +1897,9 @@ import Septic.WildAxis
 import Septic.WildAxisNormal
 import Septic.WildAxisGroup
 import Septic.WildRegular
+import Septic.WildStabilizer
+import Septic.WildResidualSplit
+import Septic.WildRationalLift
+import Septic.WildScan
+import Septic.WildScanField
+import Septic.WildTheoremThree
