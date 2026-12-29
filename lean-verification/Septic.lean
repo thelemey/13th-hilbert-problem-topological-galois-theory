@@ -1334,3 +1334,9 @@ import Septic.NinetyThreePoints
 import Septic.NinetyAlternating
 import Septic.NinetyCompound
 import Septic.NinetyWedgeWeights
+import Septic.NinetyPermutation
+import Septic.NinetyCycleTypes
+import Septic.NinetyFourier
+import Septic.NinetySevenSpectrum
+import Septic.NinetyRealization
+import Septic.NinetyBaseFree
