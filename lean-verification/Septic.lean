@@ -1574,3 +1574,8 @@ import Septic.FrobeniusEllipticGenus
 import Septic.FrobeniusModelDegree
 import Septic.FrobeniusModelAction
 import Septic.FrobeniusPairGenus
+import Septic.HasseValuation
+import Septic.HasseZeros
+import Septic.HasseRootDegree
+import Septic.HasseGenerated
+import Septic.HasseIrreducible
