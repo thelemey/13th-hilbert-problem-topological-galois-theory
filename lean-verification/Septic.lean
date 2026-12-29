@@ -1643,3 +1643,7 @@ import Septic.HasseColumnSpan
 import Septic.HasseExpansion
 import Septic.HasseContraction
 import Septic.HasseCriterion
+import Septic.HasseProjection
+import Septic.HasseLift
+import Septic.HasseSystemAction
+import Septic.HasseTriangle
