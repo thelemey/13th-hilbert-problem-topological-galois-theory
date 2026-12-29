@@ -788,3 +788,8 @@ import Septic.CurveTwist
 import Septic.TwistDescent
 import Septic.TwistPreparation
 import Septic.ThreeTwists
+import Septic.PointedQuartic
+import Septic.PointedGraph
+import Septic.PointedInverse
+import Septic.PointedOrigin
+import Septic.PointedPencil
