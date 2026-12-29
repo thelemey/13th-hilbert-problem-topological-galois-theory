@@ -1273,3 +1273,11 @@ import Septic.NinetyProducts
 import Septic.NinetyColors
 import Septic.NinetySpecial
 import Septic.NinetyArithmetic
+import Septic.NinetyForbidden
+import Septic.NinetyLayout
+import Septic.NinetyJordan
+import Septic.NinetyMarked
+import Septic.NinetyPairOrbit
+import Septic.NinetyMarkedSum
+import Septic.NinetyFive
+import Septic.NinetyGroup

@@ -927,6 +927,35 @@ $Y_i/z_i^2$ над бесконечностью как сумму произве
 [NinetyArithmetic.lean](Septic/NinetyArithmetic.lean) проверяет, что
 $9\lambda$ цело над $\mathbb Z$, тогда как $18/\lambda$ не цело.
 
+**Полная группа.** В [NinetyGroup.lean](Septic/NinetyGroup.lean)
+теорема `Septic.Ninety.full` даёт равенство группы перестановок с $A_7$.
+В поле, порождённом корнями, `Septic.Ninety.galois` строит изоморфизм
+с группой Галуа, согласованный с действием на всех семи метках.
+
+Вместо перебора слов в двух перестановках аргумент использует
+стабилизатор неупорядоченной пары. Над нулём обозначим метку со значением
+$\lambda$ через $d$, две метки со значением 1 через $a,b$.
+Возьмём орбиту $(d,\{a,b\})$ и для каждой первой метки $i$ будем учитывать
+обе ориентации соответствующих пар. Тогда $P(\lambda)=2$, а
+$P(1)/\lambda$ цело над $\mathbb Z$. Если при некоторой нулевой метке
+пара $\{a,b\}$ не встречается, то и $P(0)/\lambda$ цело.
+Для $A=[X^2]P$ имеем
+$$
+18/\lambda=A(9\lambda-9)+9\lambda\bigl(P(1)/\lambda-P(0)/\lambda\bigr)
+                  +9P(0)/\lambda .
+$$
+Целость правой части противоречит арифметической лемме.
+Следовательно, стабилизатор пары транзитивен на пяти остальных метках.
+
+Подробности находятся в [NinetyLayout.lean](Septic/NinetyLayout.lean),
+[NinetyMarked.lean](Septic/NinetyMarked.lean),
+[NinetyMarkedSum.lean](Septic/NinetyMarkedSum.lean),
+[NinetyForbidden.lean](Septic/NinetyForbidden.lean) и
+[NinetyFive.lean](Septic/NinetyFive.lean).
+[NinetyPairOrbit.lean](Septic/NinetyPairOrbit.lean) и
+[NinetyJordan.lean](Septic/NinetyJordan.lean) завершают доказательство
+по теореме Коши и критерию кратной примитивности Жордана.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
