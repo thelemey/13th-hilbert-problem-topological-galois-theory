@@ -827,3 +827,8 @@ import Septic.PointedOutside
 import Septic.PencilSum
 import Septic.MovingSum
 import Septic.SepticMovingSums
+import Septic.HessianMoments
+import Septic.HessianDirection
+import Septic.HessianInfinity
+import Septic.FreeHessian
+import Septic.HessianOpen
