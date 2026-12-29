@@ -1593,3 +1593,12 @@ import Septic.HasseAuxiliary
 import Septic.HasseDiscriminant
 import Septic.HasseBezout
 import Septic.HasseSquarefree
+import Septic.HasseContact
+import Septic.HasseWeight
+import Septic.HasseNormOrder
+import Septic.HasseRepeated
+import Septic.HasseDistance
+import Septic.HasseFinite
+import Septic.HasseBranching
+import Septic.HasseInfinity
+import Septic.HasseRamification
