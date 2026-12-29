@@ -1620,3 +1620,12 @@ import Septic.HasseCoefficient
 import Septic.HasseRectangles
 import Septic.HasseTableTwo
 import Septic.HasseTableFour
+import Septic.HasseIndex
+import Septic.HasseEnumeration
+import Septic.HasseLists
+import Septic.HasseModes
+import Septic.HasseDot
+import Septic.HasseLU
+import Septic.HasseLUDeterminant
+import Septic.HasseFactorsTwo
+import Septic.HasseDetTwo
