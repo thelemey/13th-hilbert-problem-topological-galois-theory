@@ -781,3 +781,6 @@ import Septic.QuarterProjection
 import Septic.QuarterLift
 import Septic.SepticQuarter
 import Septic.QuarterReflections
+import Septic.SevenRelations
+import Septic.SevenMaps
+import Septic.SevenConnected
