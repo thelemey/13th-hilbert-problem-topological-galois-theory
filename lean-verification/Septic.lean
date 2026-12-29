@@ -1859,3 +1859,8 @@ import Septic.WildIndex
 import Septic.WildCurve
 import Septic.WildPole
 import Septic.WildIrreducible
+import Septic.WildApproximation
+import Septic.WildUnramified
+import Septic.WildExponents
+import Septic.WildParameter
+import Septic.WildSimple
