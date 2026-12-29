@@ -51,7 +51,13 @@
 
 ## Независимая проверка по циклам (§5)
 
-Новые модули этой части ещё ожидают запуска Lean. В
+Lean 4.24.0 собрал отдельную цепочку из пяти модулей до
+`HasseCycleTrace` включительно. Аудит по образцу `Audit.lean`
+для этого импорта проверил 303 декларации с учётом автоматически
+порождённых. Использованы только `propext`, `Quot.sound` и
+`Classical.choice`. Эта проверка пока не включает сравнение с матрицами.
+
+В
 [HasseCycleArithmetic](Septic/HasseCycleArithmetic.lean) списки коэффициентов
 позволяют проверять тождества по модулю 17. В
 [HasseCycleOrbit](Septic/HasseCycleOrbit.lean) задан сертификат точного периода
@@ -66,6 +72,8 @@
 
 В [HasseCycleData](Septic/HasseCycleData.lean) записаны 41 различный множитель
 и их распределение по 18 слоям.
+[HasseCycleCertificates](Septic/HasseCycleCertificates.lean) проверяет
+сертификаты для всех 18 слоёв в ядре Lean.
 В [HasseCycleFibers](Septic/HasseCycleFibers.lean) проверяем
 \(F_t=h^2R\) и тождество \(R'hv=1+Rq\). Поэтому \(R\) сепарабелен
 и не имеет общих корней с \(h\). При \(t=11\) имеем \(h=X+2\),
@@ -134,7 +142,7 @@
 минора второй карты при \(X^7+X\). Отдельно проверена арифметика
 с упакованными индексами и подстановкой Кронекера из модулей Lean.
 
-Новые модули ещё не собраны. Остаётся формально отождествить периоды
+Сборка модулей сравнения с матрицами ещё не подтверждена. Остаётся формально отождествить периоды
 с циклами перестановки на всём множестве корней и обосновать
 геометрическую интерпретацию коэффициента на бесконечности.
 
@@ -146,6 +154,7 @@
 lake build Septic.HasseOrthogonal
 lake build Septic.HasseTailValues
 lake build Septic.HasseOrdinary
+lake build Septic.HasseCycleTrace
 lake build Septic.HasseCycleDiagonal
 python3 tools/check.py
 ```

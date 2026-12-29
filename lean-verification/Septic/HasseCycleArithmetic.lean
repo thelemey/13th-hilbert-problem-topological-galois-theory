@@ -1,4 +1,6 @@
-import Septic.HasseRemainder
+import Mathlib.Algebra.CharP.Basic
+import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.Tactic.LinearCombination
 
 /-! Записка 55. §5. Многочлены в сертификатах орбит Фробениуса. Коэффициенты идут от младшего к старшему. -/
 namespace Septic.HasseWitt
@@ -88,18 +90,21 @@ theorem ev_same (h : same p q = true) : ev x p = ev x q := by
   have hz : (17:R) = 0 := by
     change ((17:ℕ):R) = 0
     rw [CharP.cast_eq_zero_iff R 17]
-    exact dvd_refl _
   linear_combination hh - ev x q * hz
 
 def identityX : Coeffs := [0,1]
 
 def powerX : Coeffs := [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
 
+omit [CharP R 17] in
 theorem ev_identityX : ev x identityX = x := by simp [identityX,ev]
 
+omit [CharP R 17] in
 theorem ev_powerX : ev x powerX = x^17 := by
-  simp [powerX,ev] <;> ring
+  simp [powerX,ev]
+  ring
 
+omit [CharP R 17] in
 theorem ev_one : ev x [1] = 1 := by simp [ev]
 
 end Cycles

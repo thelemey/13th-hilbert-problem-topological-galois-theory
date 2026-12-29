@@ -1,4 +1,5 @@
 import Septic.HasseCycleParts
+import Septic.HasseCycleFibers
 import Septic.HasseCycleTrace
 
 /-! Записка 55. §5. Сравнение с суммой миноров в каждом слое, включая оба разветвлённых слоя и член при степени 16d на бесконечности. -/
@@ -8,6 +9,11 @@ namespace Septic.HasseWitt
 namespace Cycles
 
 open Finset Polynomial Frobenius
+
+theorem trace_from_cycles (k : Type) [Field k] [CharP k 17] (four : Bool) :
+    (HW k four).trace = (total four : k) := by
+  rw [traces]
+  cases four <;> norm_num [totals.1,totals.2]
 
 def numberAt (four : Bool) (t j : ℕ) :=
   let I := code four j

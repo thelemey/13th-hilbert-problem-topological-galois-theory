@@ -42,6 +42,7 @@ variable {k : Type} [Field k] [CharP k 17] {x : k}
 def Returns (x y : k) (n : ℕ) : Prop :=
   y^(17^n) = x ∧ ∀ i : ℕ, i < n → y^(17^i) ≠ x
 
+omit [CharP k 17] in
 theorem returns_step {y : k} {n : ℕ} (hne : y ≠ x) (h : Returns x (y^17) n) :
     Returns x y (n+1) := by
   refine ⟨?_,?_⟩

@@ -1,7 +1,7 @@
-import Septic.HasseCycleFibers
-import Septic.HasseDeterminants
+import Septic.HasseCycleCertificates
+import Mathlib.Algebra.BigOperators.Group.List.Defs
 
-/-! Записка 55. §5. Два вычисления характеров по длинам циклов и сравнение суммы по слоям со следами матриц. -/
+/-! Записка 55. §5. Два вычисления характеров по длинам циклов и усреднение на слоях ветвления. -/
 namespace Septic.HasseWitt
 
 
@@ -55,11 +55,6 @@ theorem ramified :
 set_option maxHeartbeats 3000000 in
 theorem totals : total false = 4 ∧ total true = 8 := by
   decide +kernel
-
-theorem trace_from_cycles (k : Type) [Field k] [CharP k 17] (four : Bool) :
-    (HW k four).trace = (total four : k) := by
-  rw [traces]
-  cases four <;> norm_num [totals.1,totals.2]
 
 end Cycles
 
