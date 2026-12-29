@@ -1796,3 +1796,9 @@ import Septic.HasseCechShift
 import Septic.HasseCechFormula
 import Septic.HasseCechOperator
 import Septic.HasseCechKernel
+import Septic.HasseStarTests
+import Septic.HasseNaturalDuality
+import Septic.HasseTwistLattice
+import Septic.HasseFieldAction
+import Septic.HasseCechComplex
+import Septic.HasseCechSpaces
