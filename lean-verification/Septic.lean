@@ -1669,3 +1669,9 @@ import Septic.HasseResidueIndependent
 import Septic.HasseResidueBasis
 import Septic.HasseResidueDegree
 import Septic.HasseResidueLifts
+import Septic.HasseGaussPolynomial
+import Septic.HasseGaussField
+import Septic.HasseResidueClosed
+import Septic.HasseResidueSubfield
+import Septic.HasseGaussTranscendental
+import Septic.HasseResidueConstants

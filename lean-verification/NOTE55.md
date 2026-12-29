@@ -146,6 +146,30 @@ Lean 4.24.0 собрал отдельную цепочку из пяти мод�
 с циклами перестановки на всём множестве корней и обосновать
 геометрическую интерпретацию коэффициента на бесконечности.
 
+## Поле вычетов после расширения констант (§6)
+
+[HasseGaussPolynomial](Septic/HasseGaussPolynomial.lean) и
+[HasseGaussField](Septic/HasseGaussField.lean) доказывают, что если
+\(x\) имеет остаток \(t\), трансцендентный над полем вычетов \(k\)
+констант \(K\), то вычеты \(K(x)\) образуют ровно \(k(t)\).
+Ненулевой многочлен после нормировки максимальным коэффициентом
+имеет ненулевой остаток в \(t\). К дробям это применяется отдельно
+для числителя и знаменателя.
+
+[HasseResidueClosed](Septic/HasseResidueClosed.lean) поднимает
+монический многочлен до монического той же степени. Его корень в
+алгебраически замкнутом поле цел, поэтому редуцируется в корень
+исходного многочлена. [HasseResidueSubfield](Septic/HasseResidueSubfield.lean)
+реализует поле вычетов констант как подполе общего поля вычетов.
+[HasseGaussTranscendental](Septic/HasseGaussTranscendental.lean) и
+[HasseResidueConstants](Septic/HasseResidueConstants.lean) показывают,
+что алгебраическое расширение констант сохраняет трансцендентность
+остатка. В частности, можно брать алгебраическое замыкание констант
+и получить алгебраически замкнутое поле вычетов.
+
+Шесть модулей собраны. Аудит их импортов из проекта охватил 95
+деклараций и подтвердил тот же список из трёх аксиом.
+
 ## Подъём базиса и автоморфизмов (§7)
 
 Пусть \(M/K\) конечно, \(V\) — кольцо нормирования \(M\),
@@ -191,6 +215,7 @@ lake build Septic.HasseTailValues
 lake build Septic.HasseOrdinary
 lake build Septic.HasseCycleTrace
 lake build Septic.HasseCycleDiagonal
+lake build Septic.HasseResidueConstants
 lake build Septic.HasseResidueDegree Septic.HasseResidueLifts
 python3 tools/check.py
 ```
