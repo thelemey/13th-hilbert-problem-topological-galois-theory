@@ -1252,3 +1252,14 @@ import Septic.SurfaceFiber
 import Septic.FiniteTraceTest
 import Septic.GeometricTest
 import Septic.SepticCandidateTest
+import Septic.NinetyParameter
+import Septic.NinetyPolynomial
+import Septic.NinetyReal
+import Septic.NinetyMultiplicity
+import Septic.NinetyZero
+import Septic.NinetyBranch
+import Septic.SevenDiscriminant
+import Septic.NinetyDiscriminant
+import Septic.NinetyEven
+import Septic.NinetyPole
+import Septic.NinetyDegree
