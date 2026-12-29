@@ -1848,3 +1848,8 @@ import Septic.WildSystems
 import Septic.WildFixedSystem
 import Septic.WildGalois
 import Septic.WildMeromorphic
+import Septic.WildExtension
+import Septic.WildResidueDigits
+import Septic.WildSimplePole
+import Septic.WildDifferent
+import Septic.WildDescent
