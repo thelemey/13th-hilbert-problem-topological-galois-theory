@@ -1327,3 +1327,7 @@ import Septic.NinetyFrameStart
 import Septic.NinetySemilinear
 import Septic.NinetyAverage
 import Septic.NinetyDescent
+import Septic.NinetySpectrum
+import Septic.NinetyTransport
+import Septic.NinetySpectralData
+import Septic.NinetyThreePoints
