@@ -1440,3 +1440,10 @@ import Septic.ThresholdFaithful
 import Septic.NinetyRigid
 import Septic.NinetyTarget
 import Septic.NinetyExactTarget
+import Septic.MonodromyPullback
+import Septic.MonodromyReflect
+import Septic.MonodromyAgreement
+import Septic.MonodromyEqualCurve
+import Septic.MonodromyDescend
+import Septic.MonodromySpace
+import Septic.MonodromyCommon
