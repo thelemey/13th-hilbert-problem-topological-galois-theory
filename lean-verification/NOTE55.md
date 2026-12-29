@@ -238,6 +238,28 @@ Lean 4.24.0 собрал все пять модулей. Отдельный ау
 тремя разрешёнными аксиомами. Применение к септике требует ещё
 отождествить поле вычетов и установить условия на исходные аргументы.
 
+## Выбор места на константах и прямая пара в §6
+
+Для любого поля \(K\) характеристики нуль и заданного \(r^2=21\)
+[HasseQuadraticSpecialization](Septic/HasseQuadraticSpecialization.lean)
+сводит все целочисленные соотношения к линейным и проверяет их сохранение
+при \(r\mapsto2\) в характеристике 17.
+[HasseValuationQuotient](Septic/HasseValuationQuotient.lean)
+строит место из включения ядер двух гомоморфизмов.
+[HasseQuadraticPlace](Septic/HasseQuadraticPlace.lean) даёт одновременно
+\(r\mapsto2,\ (3+2r)/9\mapsto14,\ 17\mapsto0\).
+
+В [HassePairPlace](Septic/HassePairPlace.lean) теорема
+`pair_specialization` использует только независимость \(a,b,c\),
+условие на \(r\) и алгебраическую замкнутость поля \(F\), образ которого
+алгебраичен над \(K(b-a,c-a^6)\). Построено место на произвольном
+заданном общем надполе с остатками \(t,t,t^6\). Доказано, что поле
+вычетов \(F(a)\) равно \(k(t)\), где \(k\) — поле вычетов \(F\), и
+\(t\) трансцендентен над \(k\). В этом случае гензелизация не требуется.
+Общее условие (7) требует отдельного доказательства.
+
+Четыре модуля собраны. Аудит их импортов проверил 1172 декларации проекта.
+
 ## Воспроизведение
 
 Из каталога `lean-verification` при доступных зависимостях
@@ -248,7 +270,7 @@ lake build Septic.HasseTailValues
 lake build Septic.HasseOrdinary
 lake build Septic.HasseCycleTrace
 lake build Septic.HasseCycleDiagonal
-lake build Septic.HasseGaussTriple
+lake build Septic.HasseGaussTriple Septic.HassePairPlace
 lake build Septic.HasseResidueDegree Septic.HasseResidueLifts
 python3 tools/check.py
 ```

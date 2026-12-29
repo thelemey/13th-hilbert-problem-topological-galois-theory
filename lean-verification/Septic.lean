@@ -1682,3 +1682,7 @@ import Septic.HasseGaussPair
 import Septic.HasseGaussScale
 import Septic.HasseGaussChange
 import Septic.HasseGaussTriple
+import Septic.HasseValuationQuotient
+import Septic.HasseQuadraticSpecialization
+import Septic.HasseQuadraticPlace
+import Septic.HassePairPlace
