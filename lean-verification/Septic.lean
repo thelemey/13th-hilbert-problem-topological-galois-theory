@@ -1655,3 +1655,5 @@ import Septic.HasseOrthogonal
 import Septic.HasseTail
 import Septic.HasseTailValues
 import Septic.HasseOrdinary
+import Septic.HasseCycleArithmetic
+import Septic.HasseCycleOrbit

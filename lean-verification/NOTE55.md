@@ -49,6 +49,21 @@
 касается только \(\mathcal B(X)\) в характеристике 17. Из неё самой
 ещё не следует теорема 1 в характеристике нуль.
 
+## Независимая проверка по циклам (§5)
+
+Новые модули этой части ещё ожидают запуска Lean. В
+[HasseCycleArithmetic](Septic/HasseCycleArithmetic.lean) списки коэффициентов
+позволяют проверять тождества по модулю 17. В
+[HasseCycleOrbit](Septic/HasseCycleOrbit.lean) задан сертификат точного периода
+корня многочлена \(P\) степени \(d\). Первая строка даёт \(u_1=X^{17}\bmod P\).
+На каждом следующем шаге проверяются два тождества
+\[
+  u_i(u_1)\equiv u_{i+1},\qquad (u_i-X)w_i\equiv1\pmod P .
+\]
+В конце проверяется \(u_d=X\) по модулю 17 как равенство многочленов.
+При подстановке любого корня вторые тождества исключают все более
+короткие периоды. Для линейного множителя достаточно первого шага.
+
 ## Воспроизведение
 
 Из каталога `lean-verification` при доступных зависимостях
@@ -57,6 +72,7 @@
 lake build Septic.HasseOrthogonal
 lake build Septic.HasseTailValues
 lake build Septic.HasseOrdinary
+lake build Septic.HasseCycleOrbit
 python3 tools/check.py
 ```
 
