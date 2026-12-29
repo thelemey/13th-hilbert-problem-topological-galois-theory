@@ -939,3 +939,6 @@ import Septic.StableFamily
 import Septic.StableFunction
 import Septic.OrbitSpan
 import Septic.FourteenOrbits
+import Septic.MarkedBlock
+import Septic.JointOrbit
+import Septic.SepticOrbits
