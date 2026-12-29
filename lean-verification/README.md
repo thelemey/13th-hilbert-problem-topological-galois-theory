@@ -798,6 +798,14 @@ $$\operatorname{ord}_v N_{K/M}(y)=\sum_{w\mid v}\operatorname{ord}_w y.$$
 
 [StableDegree.lean](Septic/StableDegree.lean) и [StableCompositum.lean](Septic/StableCompositum.lean) доказывают, что устойчивые поля $D$ и $LD$ имеют степень $|A_7|$ над неподвижными элементами. [StageDegrees.lean](Septic/StageDegrees.lean) позволяет сократить эту степень в двух башнях. Для $F_2=KD^G$ получаем $[F_D:F_2]=[LD:LF_2]$. [SubgroupDegree.lean](Septic/SubgroupDegree.lean) и [MiddleIndex.lean](Septic/MiddleIndex.lean) отождествляют это число с порядком подгруппы $A_7$ посредством ограничения на $D$. Нормальность $F_0/K$ здесь не предполагается.
 
+**Нормальное замыкание.** [NormalAll.lean](Septic/NormalAll.lean) и [NormalMeet.lean](Septic/NormalMeet.lean) доказывают, что для нормального $N/K$, не содержащего $L$, выполнено $N\cap LE=E$ при $K\subset E\subset N$. Поэтому $N\cap D=F_1\cap D=D^G$ при $E=F_1$. [IntersectionLift.lean](Septic/IntersectionLift.lean) поднимает каждый автоморфизм $D/D^G$ с фиксацией $N$. Поле $M$ может быть трансцендентным над $D^G$.
+
+[CompositeCommute.lean](Septic/CompositeCommute.lean) доказывает коммутирование на $LN$ для двух автоморфизмов над $K$, один из которых фиксирует $L$, а второй фиксирует $N$. На $D$ отсюда получается центральный элемент группы $A_7$. [CenterLe.lean](Septic/CenterLe.lean) и [CenterComposite.lean](Septic/CenterComposite.lean) выводят $D\subset LF_2$ и $F_D=F_2$. В [NormalChain.lean](Septic/NormalChain.lean) за $N$ взято нормальное замыкание $F_0/K$.
+
+**От следа к степеням.** [TraceFrame.lean](Septic/TraceFrame.lean) переводит формулу для $z$ в поле одного корня в семь равенств. [FrameTransport.lean](Septic/FrameTransport.lean) и [FrameChain.lean](Septic/FrameChain.lean) сохраняют при переносе в общее замыкание конкретную матрицу $B$ над выбранным этапом. [TraceFieldChain.lean](Septic/TraceFieldChain.lean) доказывает обе формулы и нормальный случай для любой такой матрицы при нулевом следовом инварианте, ранге три, различных метках и ненулевом $h\in U$. Для этого направления достаточно $d\ne 1$.
+
+[SepticDescent.lean](Septic/SepticDescent.lean) специализирует результат на исходную септику с тремя независимыми коэффициентами. Теорема $\texttt{septic\_descent}$ применима ко всякому промежуточному полю $E$ с $E\cap L=K$ в общем алгебраически замкнутом поле степени трансцендентности три. Она выводит группу и ранг корней из уравнения. Гипотезы о построении $E$ башней нет.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

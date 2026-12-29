@@ -1128,3 +1128,15 @@ import Septic.SubgroupDegree
 import Septic.FixedCross
 import Septic.MiddleIndex
 import Septic.FieldChain
+import Septic.NormalAll
+import Septic.CompositeCommute
+import Septic.NormalMeet
+import Septic.IntersectionLift
+import Septic.CenterLe
+import Septic.CenterComposite
+import Septic.NormalChain
+import Septic.FrameTransport
+import Septic.TraceFrame
+import Septic.FrameChain
+import Septic.TraceFieldChain
+import Septic.SepticDescent
