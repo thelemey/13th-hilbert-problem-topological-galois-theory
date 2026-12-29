@@ -1111,3 +1111,12 @@ import Septic.CriticalFieldEq
 import Septic.JointCross
 import Septic.TargetDegree
 import Septic.CubicCritical
+import Septic.FieldDegrees
+import Septic.FrameMark
+import Septic.RowScale
+import Septic.MarkedRows
+import Septic.RightScale
+import Septic.ScaleConjugates
+import Septic.TwoConjugates
+import Septic.ThreeQuadratics
+import Septic.FrameEight

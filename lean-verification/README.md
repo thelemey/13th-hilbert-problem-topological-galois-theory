@@ -790,6 +790,10 @@ $$\operatorname{ord}_v N_{K/M}(y)=\sum_{w\mid v}\operatorname{ord}_w y.$$
 
 [JointCross.lean](Septic/JointCross.lean) исключает даже четыре совпадения меток разных рангов при одновременном действии $A_7$. [TargetDegree.lean](Septic/TargetDegree.lean) применяет лемму 2 ко всем вложениям поля двойных отношений. [CubicCritical.lean](Septic/CubicCritical.lean) даёт $D\subset LK(J)$ и $[LDK(J):LD]\le3$. Это оценка после присоединения $L$.
 
+**Последний участок формулы (2).** [FrameEight.lean](Septic/FrameEight.lean) даёт $F_0=K(B)$, три явных квадратичных шага из $F_1$ и $[F_0:F_1]\mid8$. Сначала присоединяем $\det B/J_i$ для любого ненулевого коэффициента $J_i$ бинарной квадрики. [FrameMark.lean](Septic/FrameMark.lean) проверяет, что квадрат лежит в $F_1$ и что этот выбор исключает перестановку двух осей. Затем присоединяем $v^2$ и $v$, где [отношение $v$](Septic/RowScale.lean) берётся из двух ненулевых коэффициентов разных строк. [MarkedRows.lean](Septic/MarkedRows.lean) восстанавливает матрицу с точностью до общего скаляра.
+
+Второй шаг опирается на ограничение из [RightScale.lean](Septic/RightScale.lean) и [ScaleConjugates.lean](Septic/ScaleConjugates.lean). Каждое сопряжение после первого шага переводит $v^2$ либо в $v^2$, либо в $dv^2$. [TwoConjugates.lean](Septic/TwoConjugates.lean) выводит квадратное уравнение и в случае, когда второе значение не достигается. [FieldDegrees.lean](Septic/FieldDegrees.lean) и [ThreeQuadratics.lean](Septic/ThreeQuadratics.lean) дают делимость и допустимость всех трёх шагов.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
