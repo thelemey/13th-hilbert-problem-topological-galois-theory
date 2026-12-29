@@ -828,6 +828,26 @@ $$
 
 [ContactPattern.lean](Septic/ContactPattern.lean) выводит существование метки $e$, вне которой все пары имеют один максимальный порядок $m$. Для этого берём пару максимального порядка и сравниваем с ней остальные метки. Все пары с $e$ тоже имеют один общий порядок. По [ContactSum.lean](Septic/ContactSum.lean) сумма по упорядоченным парам не превосходит $42m$, а если метка $e$ отделена от остальных, то $30m$.
 
+**Сравнение с полюсами.** В [LeadingFour.lean](Septic/LeadingFour.lean) усилен аргумент из записки 44. После нормировки по наибольшему полюсу остаются хотя бы четыре различных ненулевых значения. По [ExtremePoles.lean](Septic/ExtremePoles.lean) и [ExtremeReduction.lean](Septic/ExtremeReduction.lean) три из них можно выбрать вне $e$. Пишем $n$ для максимального порядка полюса среди корней. Тогда $\sum_i p_v(x_i)\ge4n$, а у трёх выбранных корней попарные порядки совпадения равны $n$.
+
+[FrameOrder.lean](Septic/FrameOrder.lean), [FrameDistance.lean](Septic/FrameDistance.lean) и [FixedArrow.lean](Septic/FixedArrow.lean) доказывают, что постоянные проективные замены сохраняют $\delta_v$. В [SquareDistance.lean](Septic/SquareDistance.lean) и [SquareTriangle.lean](Septic/SquareTriangle.lean) разобрано равенство
+$$
+\delta_v(a^2,b^2)=\delta_v(a,b)+\delta_v(a,-b).
+$$
+Из сравнения трёх пар следует $m\le 2n$. Если $n<m$, каждая обычная метка имеет полюс порядка не меньше $m/2$. Произведение корней равно $-1$, поэтому на исключительной метке полюса нет и её порядок совпадения с остальными равен нулю. Детали проверены в [FrameTransfer.lean](Septic/FrameTransfer.lean) и [FixedTransfer.lean](Septic/FixedTransfer.lean).
+
+В [ContactTransfer.lean](Septic/ContactTransfer.lean) две оценки дают
+$$
+\sum_{i\ne j}\delta_v(T_i,T_j)\le 11\sum_i p_v(x_i).
+$$
+При $m\le n$ слева не более $42n$, справа не менее $44n$. При $n<m$ достаточно $30m\le 33m$. Но сумма левой части по местам равна $12\sum_i\deg T_i$ по [TotalContacts.lean](Septic/TotalContacts.lean), и $\deg T_i=\deg x_i$. Отсюда [FixedGlobal.lean](Septic/FixedGlobal.lean) получает постоянство всех семи корней на кривой.
+
+**Поле определения.** [OneVariableSlice.lean](Septic/OneVariableSlice.lean) оставляет одну трансцендентную функцию, присоединяя к константам остальные элементы базиса трансцендентности и замыкая алгебраически. В [ArrowLift.lean](Septic/ArrowLift.lean) и [FixedCurve.lean](Septic/FixedCurve.lean) уравнения переносятся в конечнопорождённое подполе кривой над новыми константами. Поэтому [FixedFields.lean](Septic/FixedFields.lean) даёт алгебраичность всех корней над $PD$. Из ранга три исходной конфигурации получается $\operatorname{trdeg}_k(PD)=3$.
+
+[CurveJoinRank.lean](Septic/CurveJoinRank.lean) и [TwoOrThree.lean](Septic/TwoOrThree.lean) показывают, что вместо $D$ достаточно взять любую одну непостоянную функцию $u\in D$. Значит, ранг $P$ не меньше двух. При ранге два каждая такая $u$ трансцендентна над $P$. В [ZeroParameters.lean](Septic/ZeroParameters.lean) матрица взята в проективных координатах, а общий множитель $r$ в $h_i^2=rR(x_i)$ устранён одной заменой масштаба правой семёрки, сохраняющей $D$.
+
+[ZeroRank.lean](Septic/ZeroRank.lean) объединяет выводы и исключает коэффициенты, алгебраические над одним полем ранга не выше единицы. В [SepticZeroRank.lean](Septic/SepticZeroRank.lean) доказана теорема 1 для общей септики из записки 51. Теорема $\texttt{septic\_zero\_rank}$ начинается с трёх независимых коэффициентов и произвольной полной ступени $E$. Вывод относится именно к полю $P=k(B,d)$ со всеми отношениями коэффициентов $B$. Он не запрещает использование разных аргументов на разных шагах.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
