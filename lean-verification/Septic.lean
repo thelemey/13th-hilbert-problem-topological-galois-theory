@@ -1508,3 +1508,10 @@ import Septic.FrobeniusCoordinates
 import Septic.FrobeniusPoints
 import Septic.FrobeniusRational
 import Septic.FrobeniusPrimitive
+import Septic.MonodromyFormRank
+import Septic.MonodromyConsequences
+import Septic.MonodromyFields
+import Septic.MonodromyStabilizerForm
+import Septic.MonodromyRealization
+import Septic.MonodromyComponent
+import Septic.MonodromyEqualizer
