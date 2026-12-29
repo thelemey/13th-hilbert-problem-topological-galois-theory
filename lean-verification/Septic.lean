@@ -1247,3 +1247,8 @@ import Septic.RegularCurve
 import Septic.ScalarExtensionAction
 import Septic.RegularEstimates
 import Septic.TraceList
+import Septic.ParameterJoin
+import Septic.SurfaceFiber
+import Septic.FiniteTraceTest
+import Septic.GeometricTest
+import Septic.SepticCandidateTest
