@@ -1629,3 +1629,9 @@ import Septic.HasseLU
 import Septic.HasseLUDeterminant
 import Septic.HasseFactorsTwo
 import Septic.HasseDetTwo
+import Septic.HasseFactorsFour
+import Septic.HasseDetFour
+import Septic.HasseDeterminants
+import Septic.HasseTranspose
+import Septic.HasseEuler
+import Septic.HasseVanishing
