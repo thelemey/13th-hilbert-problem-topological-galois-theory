@@ -801,3 +801,8 @@ import Septic.PairMovement
 import Septic.ShortMovement
 import Septic.MovingMate
 import Septic.PreparedFour
+import Septic.PointedChord
+import Septic.PointedReflection
+import Septic.ChangeSlope
+import Septic.ChangeGroup
+import Septic.PointedSheet
