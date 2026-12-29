@@ -1715,3 +1715,9 @@ import Septic.HasseTripleDerivative
 import Septic.HasseJacobianTest
 import Septic.HasseJacobianEquation
 import Septic.HasseJacobianConclusion
+import Septic.HasseChangeBasis
+import Septic.HasseChooseScale
+import Septic.HasseCurveScale
+import Septic.HasseRatioCurve
+import Septic.HasseRatioSlope
+import Septic.HasseRatioBase
