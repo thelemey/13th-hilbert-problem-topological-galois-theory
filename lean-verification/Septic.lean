@@ -1084,3 +1084,10 @@ import Septic.VeroneseSix
 import Septic.MatchingNet
 import Septic.ThreeTargets
 import Septic.MoveCoordinate
+import Septic.AlgebraicTarget
+import Septic.TwoSourceFields
+import Septic.SharedCross
+import Septic.BinaryArrows
+import Septic.RationalMatches
+import Septic.SecantCollapse
+import Septic.UniqueSource

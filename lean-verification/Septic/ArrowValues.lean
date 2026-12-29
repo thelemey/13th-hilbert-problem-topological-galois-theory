@@ -17,8 +17,7 @@ theorem values_of_quad (h : QuadMap t z) : ∃ L, Values L t z := by
   refine ⟨![(c,f),(b,e),(a,d)],fun i => ?_⟩
   simp [quad]
   constructor
-  · convert hn i using 1
-    ring
+  · simpa only [add_comm,add_assoc,add_left_comm] using hn i
   linear_combination he i
 
 theorem Values.independent (h : Values L t z) (hi : Function.Injective z) :
