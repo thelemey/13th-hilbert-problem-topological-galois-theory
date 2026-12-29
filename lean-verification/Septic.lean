@@ -1543,3 +1543,14 @@ import Septic.FrobeniusFunctor
 import Septic.FrobeniusCanonical
 import Septic.FrobeniusCartierSystem
 import Septic.FrobeniusKernel
+import Septic.FrobeniusAugmentation
+import Septic.FrobeniusAxes
+import Septic.FrobeniusSquare
+import Septic.FrobeniusEntries
+import Septic.FrobeniusBivectors
+import Septic.FrobeniusAssembly
+import Septic.FrobeniusNatural
+import Septic.FrobeniusKernelAction
+import Septic.FrobeniusInvariants
+import Septic.FrobeniusMatrixCriterion
+import Septic.FrobeniusOneField
