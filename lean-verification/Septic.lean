@@ -1732,3 +1732,6 @@ import Septic.HassePolynomialRows
 import Septic.HassePolynomialPair
 import Septic.HassePerturbation
 import Septic.HasseAssignResidues
+import Septic.HasseCoefficientLift
+import Septic.HasseGenericSpecialization
+import Septic.HasseGenericTheorem
