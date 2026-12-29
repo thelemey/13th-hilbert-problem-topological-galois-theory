@@ -1120,3 +1120,11 @@ import Septic.ScaleConjugates
 import Septic.TwoConjugates
 import Septic.ThreeQuadratics
 import Septic.FrameEight
+import Septic.StageDegrees
+import Septic.StableDegree
+import Septic.PairedAction
+import Septic.StableCompositum
+import Septic.SubgroupDegree
+import Septic.FixedCross
+import Septic.MiddleIndex
+import Septic.FieldChain

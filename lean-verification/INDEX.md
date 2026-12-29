@@ -2,7 +2,7 @@
 
 См. [план и статус доказательств](PLAN.md). Указатель создаёт `python3 tools/index.py --write`.
 
-Записок — 60, нумерованных разделов — 446, без номера — 58, выделенных абзацев `\lead` — 735, из них с метками результатов или примеров — 252. Библиографических записей `\source` — 166. Вспомогательных программ — 20.
+Записок — 61, нумерованных разделов — 454, без номера — 59, выделенных абзацев `\lead` — 749, из них с метками результатов или примеров — 257. Библиографических записей `\source` — 169. Вспомогательных программ — 20.
 
 Ссылки ведут к строкам TeX. Отдельно показаны метки, начинающиеся со слов «Теорема», «Лемма», «Предложение», «Следствие», «Утверждение», «Критерий», «Обобщение», «Пример», «Контрпример». Некоторые результаты изложены внутри разделов без такой метки, особенно в 39. Число меток не измеряет полноту формализации.
 
@@ -810,6 +810,20 @@
 - §4 [Симметрические группы и асимптотика](../notes/septic/60-parameters.tex#L93)
 - [Литература](../notes/septic/60-parameters.tex#L111)
 
+## 61 · Линеаризация преобразований Чирнгаузена и точная граница степени
+
+[61-linearization.tex](../notes/septic/61-linearization.tex) · `\lead` × 14 · `\source` × 3
+
+- §1 [Два действия на пространстве подстановок](../notes/septic/61-linearization.tex#L47) — [Пример](../notes/septic/61-linearization.tex#L62)
+- §2 [Общая оценка](../notes/septic/61-linearization.tex#L64) — [Теорема 1](../notes/septic/61-linearization.tex#L76)
+- §3 [Линейное отображение направлений](../notes/septic/61-linearization.tex#L93)
+- §4 [Как из двух функций восстановить переменную](../notes/septic/61-linearization.tex#L136) — [Следствие](../notes/septic/61-linearization.tex#L143)
+- §5 [Критические значения исключают ядро](../notes/septic/61-linearization.tex#L149)
+- §6 [Точность границы без условия на башню](../notes/septic/61-linearization.tex#L172)
+- §7 [Что остаётся проверить для септики](../notes/septic/61-linearization.tex#L184) — [Следствие](../notes/septic/61-linearization.tex#L189)
+- §8 [Дробно-рациональные подстановки](../notes/septic/61-linearization.tex#L201) — [Теорема 2](../notes/septic/61-linearization.tex#L204)
+- [Литература и границы результата](../notes/septic/61-linearization.tex#L218)
+
 ## Контрольные суммы исходников
 
 SHA-256 для файлов с переводом строк LF. PDF считаются представлениями тех же записок. При изменении исходника пересмотрите относящиеся к нему формулировки в плане и в Lean перед обновлением указателя.
@@ -876,6 +890,7 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [58-thresholds.tex](../notes/septic/58-thresholds.tex) | `8914ef8dae1a8af3d6b068db06051bb3ecb8fd9e17e116b78cd12f8087788230` |
 | [59-places.tex](../notes/septic/59-places.tex) | `8593d18abcef0014773ec3798f725367a4183e05df2157e6b2cb779614f83845` |
 | [60-parameters.tex](../notes/septic/60-parameters.tex) | `e53ed9f23ee79fc0f90e4d73a7e866653469a3e8511ccd9070036d303d2cfd61` |
+| [61-linearization.tex](../notes/septic/61-linearization.tex) | `0d45f043c625b31b0af83a915c3552da0c1188eff84919446d5817d8d7e10215` |
 | [threshold_product.cpp](../notes/septic/threshold_product.cpp) | `3802c6ad3aede76d4b4bb98b67e68a77a2cf4279332743725a08a9fe502e85a8` |
 | [verify.py](../notes/septic/verify.py) | `cea7cc67383ece6ee17fedeacde025f850279b490e0af70aa351dd07ddfa3164` |
 | [verify_cusps.py](../notes/septic/verify_cusps.py) | `6ff8fac8a6f2e4dfcf15cfc5b5b8139e923f7fbc8f3beb566d41743e656b7095` |
