@@ -1404,3 +1404,15 @@ import Septic.NinetyReach
 import Septic.NinetyEvaluation
 import Septic.NinetyOneRoot
 import Septic.NinetyCriterion
+import Septic.NinetySpeed
+import Septic.NinetyUpperArithmetic
+import Septic.NinetyDiagram
+import Septic.NinetyNormalize
+import Septic.NinetyScale
+import Septic.NinetyData
+import Septic.NinetyTraceZero
+import Septic.NinetyZeroAt
+import Septic.NinetyChain
+import Septic.NinetyWitness
+import Septic.NinetyBounds
+import Septic.NinetyTowerZero
