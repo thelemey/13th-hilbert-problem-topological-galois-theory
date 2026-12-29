@@ -1554,3 +1554,10 @@ import Septic.FrobeniusKernelAction
 import Septic.FrobeniusInvariants
 import Septic.FrobeniusMatrixCriterion
 import Septic.FrobeniusOneField
+import Septic.FrobeniusFixedPairs
+import Septic.FrobeniusFlips
+import Septic.FrobeniusBurnside
+import Septic.FrobeniusPowers
+import Septic.FrobeniusCycles
+import Septic.FrobeniusBranches
+import Septic.FrobeniusFibers
