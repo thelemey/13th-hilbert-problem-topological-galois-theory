@@ -36,7 +36,7 @@ theorem Cover.invariants : invariantSpace m.properties.1 (evenAction (fullAction
   (invariant_vanishes _ _).mpr (m.vanishes σ hp)
 
 omit hp in
-theorem Cover.ordinary :
+theorem Cover.exists_zero_invariants :
     ∃ ρ : Perm Label ≃* (M ≃ₐ[k⟮t⟯] M), (∀ g i, ρ g (z i) = z (g i)) ∧
       invariantSpace m.properties.1 (evenAction (fullAction ρ)) = ⊥ := by
   obtain ⟨ρ,hρ⟩ := m.galois
