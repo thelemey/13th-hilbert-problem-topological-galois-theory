@@ -1437,3 +1437,6 @@ import Septic.ThresholdBranch
 import Septic.ThresholdBound
 import Septic.ThresholdGap
 import Septic.ThresholdFaithful
+import Septic.NinetyRigid
+import Septic.NinetyTarget
+import Septic.NinetyExactTarget
