@@ -1792,3 +1792,7 @@ import Septic.HasseCechCharts
 import Septic.HasseCechQuotient
 import Septic.HasseCechSections
 import Septic.HasseCechBoundaries
+import Septic.HasseCechShift
+import Septic.HasseCechFormula
+import Septic.HasseCechOperator
+import Septic.HasseCechKernel
