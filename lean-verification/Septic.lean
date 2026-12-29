@@ -894,3 +894,10 @@ import Septic.CurveFrame
 import Septic.SeparateDifferentials
 import Septic.ClearSquare
 import Septic.BranchGradient
+import Septic.GradientWronskian
+import Septic.GradientInfinity
+import Septic.WronskianDegree
+import Septic.OddPullback
+import Septic.NoOddMap
+import Septic.NaturalPointMaps
+import Septic.OddCoordinates
