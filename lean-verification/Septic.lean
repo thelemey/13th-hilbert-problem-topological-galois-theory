@@ -1046,3 +1046,12 @@ import Septic.PushFunctor
 import Septic.PushPair
 import Septic.SlopeValue
 import Septic.ValueAlgebra
+import Septic.CycleAction
+import Septic.CycleDescent
+import Septic.CycleField
+import Septic.DiagonalSections
+import Septic.IsolatingCycle
+import Septic.ClassSeparation
+import Septic.JointFactor
+import Septic.OrbitFactor
+import Septic.SplitFactors
