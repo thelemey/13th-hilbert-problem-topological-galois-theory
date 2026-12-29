@@ -979,3 +979,9 @@ import Septic.DualAway
 import Septic.FocusUnit
 import Septic.TraceFocus
 import Septic.DualFinite
+import Septic.GapDual
+import Septic.GenusForms
+import Septic.RelativeGenus
+import Septic.SecondKind
+import Septic.FormCount
+import Septic.GenusCanonical
