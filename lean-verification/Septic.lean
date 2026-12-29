@@ -1741,3 +1741,8 @@ import Septic.HasseCoordinates
 import Septic.HasseMonomialBasis
 import Septic.HasseWeightBounds
 import Septic.HasseDifferentialCoordinates
+import Septic.HasseCanonicalDivisor
+import Septic.HasseDifferentialCount
+import Septic.HasseDifferentialModes
+import Septic.HasseDifferentialIndependence
+import Septic.HasseDifferentialSpan
