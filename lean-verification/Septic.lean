@@ -934,3 +934,8 @@ import Septic.CentralTrace
 import Septic.CentralClass
 import Septic.ClassTests
 import Septic.ClassRelations
+import Septic.MinimalProjection
+import Septic.StableFamily
+import Septic.StableFunction
+import Septic.OrbitSpan
+import Septic.FourteenOrbits
