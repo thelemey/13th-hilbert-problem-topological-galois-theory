@@ -2713,6 +2713,29 @@ $x$ обратим в поле. [Оценка суммы кратностей](S
 [HasseCechSpaces](Septic/HasseCechSpaces.lean) заданы скалярный и
 векторный комплексы всего накрытия, до взятия инвариантов.
 
+### Записка 55. Тензорное отождествление и усреднение (§3, формула (4))
+
+[HasseCechComponents](Septic/HasseCechComponents.lean) с
+[HasseCechClassInstances](Septic/HasseCechClassInstances.lean)
+строит изоморфизм между когомологиями векторного комплекса и
+15 копиями скалярного фактора. В [HasseCechTensorBasis](Septic/HasseCechTensorBasis.lean)
+и [HasseCechTensor](Septic/HasseCechTensor.lean) они отождествлены
+с \(H^1(X,\mathcal O_X)\otimes_k\bigwedge^r U\) в модели Чеха.
+На простом тензоре получен класс произведения скалярного представителя
+на постоянный вектор.
+
+[HasseCechFieldMaps](Septic/HasseCechFieldMaps.lean),
+[HasseNaturalAction](Septic/HasseNaturalAction.lean) и
+[HasseCechTensorAction](Septic/HasseCechTensorAction.lean) проверяют
+на этом изоморфизме диагональное действие и формулу
+\(\Phi(a\otimes u)=\Phi(a)\otimes\Phi(u)\).
+В [HasseCechSymmetry](Septic/HasseCechSymmetry.lean) и
+[HasseCechAveraging](Septic/HasseCechAveraging.lean) доказаны
+оба свойства усреднения по \(S_7\) в характеристике 17. У любого
+неподвижного класса есть неподвижный представитель, а неподвижную
+границу можно представить суммой неподвижных сечений двух карт.
+Обратимость порядка группы в поле проверена в Lean.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

@@ -1802,3 +1802,12 @@ import Septic.HasseTwistLattice
 import Septic.HasseFieldAction
 import Septic.HasseCechComplex
 import Septic.HasseCechSpaces
+import Septic.HasseCechClassInstances
+import Septic.HasseCechComponents
+import Septic.HasseCechTensorBasis
+import Septic.HasseCechTensor
+import Septic.HasseCechFieldMaps
+import Septic.HasseNaturalAction
+import Septic.HasseCechTensorAction
+import Septic.HasseCechSymmetry
+import Septic.HasseCechAveraging
