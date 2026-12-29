@@ -806,3 +806,7 @@ import Septic.PointedReflection
 import Septic.ChangeSlope
 import Septic.ChangeGroup
 import Septic.PointedSheet
+import Septic.PencilNorm
+import Septic.PencilSection
+import Septic.PencilZeros
+import Septic.PencilEight
