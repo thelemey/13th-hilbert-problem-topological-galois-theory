@@ -1320,3 +1320,7 @@ import Septic.NinetyUniform
 import Septic.NinetyFiniteStep
 import Septic.NinetyRebase
 import Septic.NinetyInfiniteStep
+import Septic.NinetyProfile
+import Septic.NinetyDetLayers
+import Septic.NinetyRR
+import Septic.NinetyFrameStart
