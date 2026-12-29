@@ -1385,3 +1385,10 @@ import Septic.NinetyLabelAction
 import Septic.NinetyLabelDescent
 import Septic.NinetyStep
 import Septic.NinetySeptic
+import Septic.NinetyEmbedded
+import Septic.NinetyAmbient
+import Septic.NinetyImageAction
+import Septic.NinetySevenOver
+import Septic.NinetyImageModel
+import Septic.NinetyCompression
+import Septic.NinetyMinimum
