@@ -1910,3 +1910,6 @@ import Septic.WildEnlarged
 import Septic.WildEnlargedTest
 import Septic.WildStageAction
 import Septic.WildProperty
+import Septic.WildLabelEmbedding
+import Septic.WildReadyProperty
+import Septic.WildPropertyTowers
