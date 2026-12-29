@@ -881,3 +881,5 @@ import Septic.BranchSpeeds
 import Septic.LargeBranch
 import Septic.ControlArrows
 import Septic.ControlSpecialization
+import Septic.ArrowsOpen
+import Septic.RankedExample
