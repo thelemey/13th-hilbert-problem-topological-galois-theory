@@ -1773,3 +1773,11 @@ import Septic.HasseBranchTrace
 import Septic.HasseFiberFrobenius
 import Septic.HasseFiberRadical
 import Septic.HasseNilpotentLine
+import Septic.HasseCompletion
+import Septic.HassePatched
+import Septic.HasseCofactors
+import Septic.HassePrimal
+import Septic.HasseExteriorLattice
+import Septic.HasseResidueFrame
+import Septic.HasseLocalPowerBasis
+import Septic.HasseWeightTransition
