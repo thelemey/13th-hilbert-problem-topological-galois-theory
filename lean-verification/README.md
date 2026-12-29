@@ -750,6 +750,10 @@ $$\operatorname{ord}_v N_{K/M}(y)=\sum_{w\mid v}\operatorname{ord}_w y.$$
 
 [PlaceClass.lean](Septic/PlaceClass.lean) и [DivisorBound.lean](Septic/DivisorBound.lean) доказывают инъективность $v\mapsto[v-o]$ при положительном роде и критерий равенства дивизоров степени нуль через поточечную оценку. В [ShortChart.lean](Septic/ShortChart.lean) и [AffineCenter.lean](Septic/AffineCenter.lean) место над $(a,b)$ построено как второй полюс $(y+b)/(x-a)$. Существование следует из невозможности единственного простого полюса. В [VerticalDivisor.lean](Septic/VerticalDivisor.lean) получены единственность места и точный дивизор $x-a$, включая кратность два в точках с $b=0$.
 
+Для каждого поля короткой модели построен [изоморфизм Абеля](Septic/AbelEquiv.lean) $E(F)\simeq\mathrm{Pic}^0(F(E))$, заданный формулой $P\mapsto[P-O]$. [ChordDivisor.lean](Septic/ChordDivisor.lean) учитывает кратности всех трёх пересечений прямой с кубикой, [ChordFormula.lean](Septic/ChordFormula.lean) связывает разложение с формулой сложения Mathlib, [AbelMap.lean](Septic/AbelMap.lean) доказывает аддитивность. Сюръективность следует из [специализации уравнения](Septic/PlaceValue.lean) и [порождаемости разностями мест](Septic/PlaceSpan.lean).
+
+[PlaceApprox.lean](Septic/PlaceApprox.lean) строит функцию с заданным простым нулём и порядком нуль на остальных местах конечного списка. Берутся функции с последовательными полярными порядками вне множества лакун, затем их сдвигают на константы и делят одну на другую. Отсюда следует [лемма о перемещении дивизоров](Septic/MovingClass.lean) и [критерий равенства гомоморфизмов](Septic/ClassExt.lean) на разностях мест вне конечного множества.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

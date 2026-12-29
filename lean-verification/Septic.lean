@@ -1027,3 +1027,12 @@ import Septic.DivisorBound
 import Septic.ShortChart
 import Septic.AffineCenter
 import Septic.VerticalDivisor
+import Septic.ChordDivisor
+import Septic.ChordFormula
+import Septic.AbelMap
+import Septic.PlaceSpan
+import Septic.PlaceValue
+import Septic.AbelEquiv
+import Septic.PlaceApprox
+import Septic.MovingClass
+import Septic.ClassExt
