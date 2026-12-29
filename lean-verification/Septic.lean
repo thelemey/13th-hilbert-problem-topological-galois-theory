@@ -1689,3 +1689,8 @@ import Septic.HassePairPlace
 import Septic.HasseResidueRoots
 import Septic.HasseGenericPermutations
 import Septic.HasseSaturatedRoots
+import Septic.HasseDescendLabels
+import Septic.HasseDescendTest
+import Septic.HasseDescendConclusion
+import Septic.HasseEvenField
+import Septic.HasseEvenTest

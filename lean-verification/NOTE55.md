@@ -277,6 +277,28 @@ Lean 4.24.0 собрал все пять модулей. Отдельный ау
 
 Три модуля собраны. Аудит их импортов проверил 1081 декларацию проекта.
 
+## Спуск из поля чётных перестановок в §7
+
+В [HasseDescendLabels](Septic/HasseDescendLabels.lean) доказано следующее.
+Пусть \(E\) содержит коэффициенты и определитель Вандермонда, а в большей
+реализации над \(R\) на тех же семи корнях действуют все чётные перестановки.
+Если элементы \(E\) поднимаются в \(R\), то каждый элемент поля корней
+над \(E\), который поднимается в \(R\), лежит в \(E\). Сравнение
+автоморфизмов проводится индукцией по порождённому полю.
+
+[HasseDescendTest](Septic/HasseDescendTest.lean) поднимает выражение
+для \(w\) в поле одного корня. В
+[HasseDescendConclusion](Septic/HasseDescendConclusion.lean) лемма
+применяется сначала к исходной базе \(K\), затем к \(E\).
+Первое применение даёт \(E\cap L=K\), второе — спуск условия на \(w\).
+[HasseEvenField](Septic/HasseEvenField.lean) строит нужное \(R\)
+как неподвижное поле чётных перестановок. В
+[HasseEvenTest](Septic/HasseEvenTest.lean) критерий записки 54 применяется
+над \(R\). Здесь ещё предполагаются совместимость редукции и исчезновение
+пространства систем на редуцированной кривой.
+
+Пять модулей собраны. Аудит их импортов проверил 4018 деклараций проекта.
+
 ## Воспроизведение
 
 Из каталога `lean-verification` при доступных зависимостях
@@ -290,6 +312,7 @@ lake build Septic.HasseCycleDiagonal
 lake build Septic.HasseGaussTriple Septic.HassePairPlace
 lake build Septic.HasseResidueDegree Septic.HasseResidueLifts
 lake build Septic.HasseResidueRoots Septic.HasseSaturatedRoots
+lake build Septic.HasseEvenTest
 python3 tools/check.py
 ```
 
