@@ -922,3 +922,10 @@ import Septic.LiftedMarked
 import Septic.PreparedLift
 import Septic.StrongMarks
 import Septic.SepticStrongMarks
+import Septic.OrbitTrace
+import Septic.VariationMaps
+import Septic.ModelTorsion
+import Septic.FixedTrace
+import Septic.OddTrace
+import Septic.OddClassImage
+import Septic.SeparateClasses
