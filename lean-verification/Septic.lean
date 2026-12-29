@@ -985,3 +985,8 @@ import Septic.RelativeGenus
 import Septic.SecondKind
 import Septic.FormCount
 import Septic.GenusCanonical
+import Septic.CoverDegree
+import Septic.CoverPlace
+import Septic.HurwitzSupport
+import Septic.RelativeHurwitz
+import Septic.DoubleGenus
