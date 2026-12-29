@@ -1660,3 +1660,6 @@ import Septic.HasseCycleOrbit
 import Septic.HasseCycleData
 import Septic.HasseCycleFibers
 import Septic.HasseCycleTrace
+import Septic.HasseCycleParts
+import Septic.HasseCycleContributions
+import Septic.HasseCycleDiagonal

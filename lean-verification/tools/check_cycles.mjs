@@ -112,7 +112,52 @@ function checkCycles(source) {
   check(seen.size === entries.size, 'unused factor')
   const sums = table.reduce(([u, v], r) => [u - r.c2, v - r.c4], [0, 0])
   check(sums[0] === 4 && sums[1] === 8, 'trace totals')
-  return {factors: entries.size, table, sums}
+  // Evaluate the 30 principal minors as actual polynomials in the parameter.
+  function powers(atInfinity) {
+    const cols = []
+    let v = [[1], [], [], [], [], [], []]
+    for (let i = 1; i <= 102; i++) {
+      const high = v.pop()
+      v.unshift([])
+      for (const [j, d] of (atInfinity ? [[1, 0]] : [[0, 0], [1, 6], [2, 1], [3, 1]]))
+        v[j] = plus(v[j], mul(high, Array(d).fill(0).concat(-1)))
+      if (i % 17 === 0) cols[i / 17] = v.slice()
+    }
+    return cols
+  }
+  function det(cols, rows, indices) {
+    if (!rows.length) return [1]
+    return indices.reduce((s, j, i) => {
+      const d = det(cols, rows.slice(1), indices.filter(k => k !== j))
+      return plus(s, mul(cols[j][rows[0]], d).map(x => i % 2 ? -x : x))
+    }, [])
+  }
+  const finite = powers(false)
+  const infinity = powers(true)
+  let minorCount = 0
+  for (const r of [2, 4]) {
+    const values = Array(18).fill(0)
+    for (let mask = 1; mask < 64; mask++) {
+      const I = [1, 2, 3, 4, 5, 6].filter(i => mask & (1 << (i - 1)))
+      if (I.length !== r) continue
+      minorCount++
+      const weight = I.reduce((a, b) => a + b)
+      const g = det(finite, I, I)
+      const top = g[16 * weight] ?? 0
+      check(g.length <= 16 * weight + 1, 'degree ' + I)
+      check(eq([top], det(infinity, I, I)), 'infinity ' + I)
+      const local = table.map(({t}) => t === 17 ? top :
+        g.reduceRight((s, a) => mod(t * s + a), 0))
+      local.forEach((v, t) => { values[t] += v })
+      let diagonal = 0
+      for (let i = 1; i < weight; ++i) diagonal += g[16 * i] ?? 0
+      check(mod(diagonal + local.reduce((a, b) => a + b)) === 0, 'diagonal ' + I)
+    }
+    for (const {t, c2, c4} of table)
+      check(mod(values[t]) === mod(r === 2 ? c2 : c4), 'local trace ' + t + ', r=' + r)
+  }
+  check(minorCount === 30, 'minor count')
+  return {factors: entries.size, table, sums, minorCount, localComparisons: table.length * 2}
 }
 
 const data = readFileSync(new URL('../Septic/HasseCycleData.lean', import.meta.url), 'utf8')
