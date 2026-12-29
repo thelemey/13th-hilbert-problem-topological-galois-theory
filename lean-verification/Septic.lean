@@ -1781,3 +1781,7 @@ import Septic.HasseExteriorLattice
 import Septic.HasseResidueFrame
 import Septic.HasseLocalPowerBasis
 import Septic.HasseWeightTransition
+import Septic.HasseFieldChange
+import Septic.HasseDiagonalAction
+import Septic.HasseInvariantBasis
+import Septic.HasseSectionFrobenius
