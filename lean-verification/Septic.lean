@@ -907,3 +907,7 @@ import Septic.FinitePointKernel
 import Septic.TangentHalf
 import Septic.InfiniteHalves
 import Septic.TorsionDetects
+import Septic.TorsionAction
+import Septic.TorsionLifts
+import Septic.FourTorsionPoints
+import Septic.CompactTorsion
