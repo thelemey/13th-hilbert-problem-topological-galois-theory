@@ -1933,3 +1933,6 @@ import Septic.TorusGroup
 import Septic.TorusPrimitive
 import Septic.TorusSquareClasses
 import Septic.TorusEquation
+import Septic.TorusBlock
+import Septic.TorusUpper
+import Septic.TorusLevel
