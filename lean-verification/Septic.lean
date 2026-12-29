@@ -1465,3 +1465,8 @@ import Septic.MonodromyJoint
 import Septic.MonodromyDegrees
 import Septic.MonodromyArithmetic
 import Septic.MonodromyOrbit
+import Septic.MonodromyGeometry
+import Septic.MonodromyPositive
+import Septic.MonodromyPrice
+import Septic.MonodromyRecover
+import Septic.MonodromyPrimitive
