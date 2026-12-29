@@ -1515,3 +1515,12 @@ import Septic.MonodromyStabilizerForm
 import Septic.MonodromyRealization
 import Septic.MonodromyComponent
 import Septic.MonodromyEqualizer
+import Septic.FrobeniusDegree
+import Septic.FrobeniusImage
+import Septic.FrobeniusGenerator
+import Septic.FrobeniusExpansion
+import Septic.FrobeniusPeel
+import Septic.FrobeniusLocal
+import Septic.FrobeniusCharts
+import Septic.FrobeniusRegular
+import Septic.FrobeniusForm
