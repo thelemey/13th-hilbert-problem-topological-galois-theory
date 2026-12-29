@@ -1675,3 +1675,10 @@ import Septic.HasseResidueClosed
 import Septic.HasseResidueSubfield
 import Septic.HasseGaussTranscendental
 import Septic.HasseResidueConstants
+import Septic.HasseValuationFactor
+import Septic.HasseGaussPlace
+import Septic.HasseGaussRestriction
+import Septic.HasseGaussPair
+import Septic.HasseGaussScale
+import Septic.HasseGaussChange
+import Septic.HasseGaussTriple

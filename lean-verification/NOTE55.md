@@ -170,6 +170,39 @@ Lean 4.24.0 собрал отдельную цепочку из пяти мод�
 Шесть модулей собраны. Аудит их импортов из проекта охватил 95
 деклараций и подтвердил тот же список из трёх аксиом.
 
+## Построение места для первой пары (§6)
+
+Для независимых \(a,b,c\) над \(K\) выберем в кольце выбранного
+нормирования \(W\) константу \(d\ne0\) с нулевым вычетом.
+Тройка \(a,(b-a)/d,(c-a^6)/d\) алгебраически независима.
+[HasseValuationFactor](Septic/HasseValuationFactor.lean),
+[HasseGaussPlace](Septic/HasseGaussPlace.lean) и
+[HasseGaussRestriction](Septic/HasseGaussRestriction.lean)
+строят продолжение места в заданное поле \(M\), при котором
+три остатка независимы над \(\kappa(W)\). Для этого локализуем
+кольцо многочленов по ядру редукции коэффициентов и выбираем
+доминирующее кольцо нормирования. Отображение из кольца
+многочленов над полем вычетов инъективно.
+
+[HasseGaussPair](Septic/HasseGaussPair.lean),
+[HasseGaussScale](Septic/HasseGaussScale.lean) и
+[HasseGaussChange](Septic/HasseGaussChange.lean) связывают
+нормированные координаты с исходной парой.
+В [HasseGaussTriple](Septic/HasseGaussTriple.lean) теорема `pair_place`
+предполагает, что поле \(F\) алгебраически замкнуто, его образ
+в \(M\) алгебраичен над \(K(b-a,c-a^6)\), а исходное место
+имеет характеристику вычета 17 и переводит \(\lambda\) в 14.
+Она строит нормирование \(M\), при котором
+\[
+  (a,b,c)\longmapsto(t,t,t^6),\qquad
+  \kappa(F(a))=\kappa(F)(t),\qquad t \text{ трансцендентен над }\kappa(F).
+\]
+В этой конструкции для исходной пары не требуется гензелизация.
+
+Семь модулей собраны. Отдельный аудит 110 деклараций прошёл
+с теми же тремя аксиомами. Для произвольной поперечной пары
+ещё нужна отдельная проверка условия (7).
+
 ## Подъём базиса и автоморфизмов (§7)
 
 Пусть \(M/K\) конечно, \(V\) — кольцо нормирования \(M\),
@@ -215,7 +248,7 @@ lake build Septic.HasseTailValues
 lake build Septic.HasseOrdinary
 lake build Septic.HasseCycleTrace
 lake build Septic.HasseCycleDiagonal
-lake build Septic.HasseResidueConstants
+lake build Septic.HasseGaussTriple
 lake build Septic.HasseResidueDegree Septic.HasseResidueLifts
 python3 tools/check.py
 ```
