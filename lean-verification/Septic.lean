@@ -823,3 +823,7 @@ import Septic.PointedFunctions
 import Septic.PointedValues
 import Septic.PointedMultiplicity
 import Septic.PointedSum
+import Septic.PointedOutside
+import Septic.PencilSum
+import Septic.MovingSum
+import Septic.SepticMovingSums
