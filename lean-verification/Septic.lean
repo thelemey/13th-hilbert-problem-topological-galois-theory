@@ -1484,3 +1484,5 @@ import Septic.MonodromyRegularBase
 import Septic.MonodromyPure
 import Septic.MonodromyOrbitForms
 import Septic.MonodromyOrbitRelative
+import Septic.FrobeniusThreshold
+import Septic.FrobeniusValues
