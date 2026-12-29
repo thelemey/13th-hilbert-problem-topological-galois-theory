@@ -14,7 +14,7 @@ structure Link where
 
 structure Orbit where
   lower : Coeffs
-  first : Coeffs
+  imageX : Coeffs
   quotient : Coeffs
   links : List Link
 
@@ -22,20 +22,20 @@ def Orbit.poly (o : Orbit) : Coeffs := o.lower ++ [1]
 
 def Orbit.size (o : Orbit) := o.links.length + 1
 
-/-- Первое тождество даёт обратный к now − X в факторкольце.
+/-- Первое тождество даёт обратный к currentPoly − X в факторкольце.
 Второе вычисляет следующий образ под действием Фробениуса. -/
-def chain (p first now : Coeffs) : List Link → Bool
-  | [] => same now identityX
+def chain (p imageX currentPoly : Coeffs) : List Link → Bool
+  | [] => same currentPoly identityX
   | l::ls =>
-    same (times now l.inverse)
+    same (times currentPoly l.inverse)
       (blend (blend [1] (times identityX l.inverse)) (times p l.correction)) &&
-    (same (compose now first) (blend l.target (times p l.quotient)) &&
-      chain p first l.target ls)
+    (same (compose currentPoly imageX) (blend l.target (times p l.quotient)) &&
+      chain p imageX l.target ls)
 
 def Orbit.valid (o : Orbit) :=
   decide (o.poly.length = o.size + 1) &&
-  (same powerX (blend o.first (times o.poly o.quotient)) &&
-    chain o.poly o.first o.first o.links)
+  (same powerX (blend o.imageX (times o.poly o.quotient)) &&
+    chain o.poly o.imageX o.imageX o.links)
 
 variable {k : Type} [Field k] [CharP k 17] {x : k}
 
@@ -58,10 +58,10 @@ theorem power_ev (p : Coeffs) : (ev x p)^17 = ev (x^17) p := by
   letI : Fact (Nat.Prime 17) := ⟨by decide⟩
   exact ev_map x (frobenius k 17) p
 
-theorem chain_sound {p first now : Coeffs} {ls : List Link} (hp : ev x p = 0)
-    (hf : x^17 = ev x first) (h : chain p first now ls = true) :
-    Returns x (ev x now) ls.length := by
-  induction ls generalizing now with
+theorem chain_sound {p imageX currentPoly : Coeffs} {ls : List Link} (hp : ev x p = 0)
+    (hf : x^17 = ev x imageX) (h : chain p imageX currentPoly ls = true) :
+    Returns x (ev x currentPoly) ls.length := by
+  induction ls generalizing currentPoly with
   | nil =>
     rw [chain] at h
     have he := ev_same x h

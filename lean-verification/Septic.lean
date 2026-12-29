@@ -1657,3 +1657,6 @@ import Septic.HasseTailValues
 import Septic.HasseOrdinary
 import Septic.HasseCycleArithmetic
 import Septic.HasseCycleOrbit
+import Septic.HasseCycleData
+import Septic.HasseCycleFibers
+import Septic.HasseCycleTrace
