@@ -866,3 +866,7 @@ import Septic.IndependentMarks
 import Septic.SepticIndependentMarks
 import Septic.IndependentJets
 import Septic.ControlPencil
+import Septic.CrossJacobian
+import Septic.ControlChoice
+import Septic.ControlRank
+import Septic.ControlMarks
