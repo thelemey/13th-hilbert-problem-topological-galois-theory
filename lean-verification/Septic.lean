@@ -1638,3 +1638,8 @@ import Septic.HasseVanishing
 import Septic.HasseSections
 import Septic.HasseLogarithmic
 import Septic.HasseBound
+import Septic.HasseSorted
+import Septic.HasseColumnSpan
+import Septic.HasseExpansion
+import Septic.HasseContraction
+import Septic.HasseCriterion
