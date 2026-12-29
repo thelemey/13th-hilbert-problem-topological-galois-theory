@@ -832,3 +832,6 @@ import Septic.HessianDirection
 import Septic.HessianInfinity
 import Septic.FreeHessian
 import Septic.HessianOpen
+import Septic.SimpleChoice
+import Septic.SimpleStage
+import Septic.SepticSimpleSums
