@@ -1763,3 +1763,6 @@ import Septic.HasseEvaluate
 import Septic.HasseDuality
 import Septic.HasseTwist
 import Septic.HasseHodge
+import Septic.HasseEdgeTrace
+import Septic.HassePairCharacter
+import Septic.HasseCharacter
