@@ -954,3 +954,7 @@ import Septic.RateIndependent
 import Septic.RateValuation
 import Septic.RegularSpeed
 import Septic.RateDescent
+import Septic.FieldOfPoints
+import Septic.OrbitGenus
+import Septic.MarkedGenus
+import Septic.SepticFourteen
