@@ -901,3 +901,6 @@ import Septic.OddPullback
 import Septic.NoOddMap
 import Septic.NaturalPointMaps
 import Septic.OddCoordinates
+import Septic.GeneralImage
+import Septic.SeparateModels
+import Septic.FinitePointKernel
