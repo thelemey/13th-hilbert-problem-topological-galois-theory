@@ -1476,3 +1476,7 @@ import Septic.MonodromyClosed
 import Septic.MonodromyHorizontal
 import Septic.MonodromyRestriction
 import Septic.MonodromyFinite
+import Septic.MonodromyTrace
+import Septic.MonodromyFiber
+import Septic.MonodromySingle
+import Septic.MonodromyLift
