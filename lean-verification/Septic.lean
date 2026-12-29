@@ -1587,3 +1587,9 @@ import Septic.HasseCollision
 import Septic.HasseSwap
 import Septic.HasseSplitting
 import Septic.HasseCover
+import Septic.HasseCubic
+import Septic.HasseResultant
+import Septic.HasseAuxiliary
+import Septic.HasseDiscriminant
+import Septic.HasseBezout
+import Septic.HasseSquarefree
