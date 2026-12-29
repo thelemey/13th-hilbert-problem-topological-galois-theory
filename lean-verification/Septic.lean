@@ -1533,3 +1533,13 @@ import Septic.FrobeniusDifferential
 import Septic.FrobeniusSystem
 import Septic.FrobeniusObstruction
 import Septic.FrobeniusStage
+import Septic.FrobeniusCoefficient
+import Septic.FrobeniusExact
+import Septic.FrobeniusCartier
+import Septic.FrobeniusCarry
+import Septic.FrobeniusIntrinsic
+import Septic.FrobeniusPreserve
+import Septic.FrobeniusFunctor
+import Septic.FrobeniusCanonical
+import Septic.FrobeniusCartierSystem
+import Septic.FrobeniusKernel
