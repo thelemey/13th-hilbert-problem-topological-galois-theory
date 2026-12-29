@@ -1036,3 +1036,13 @@ import Septic.AbelEquiv
 import Septic.PlaceApprox
 import Septic.MovingClass
 import Septic.ClassExt
+import Septic.ActionMove
+import Septic.ChartAction
+import Septic.ClassAction
+import Septic.ClassTransfer
+import Septic.MovingAction
+import Septic.PointValue
+import Septic.PushFunctor
+import Septic.PushPair
+import Septic.SlopeValue
+import Septic.ValueAlgebra
