@@ -810,3 +810,8 @@ import Septic.PencilNorm
 import Septic.PencilSection
 import Septic.PencilZeros
 import Septic.PencilEight
+import Septic.CubicWeight
+import Septic.CubicReduction
+import Septic.CubicSum
+import Septic.CubicSeven
+import Septic.CubicSeparation
