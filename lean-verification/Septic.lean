@@ -1913,3 +1913,8 @@ import Septic.WildProperty
 import Septic.WildLabelEmbedding
 import Septic.WildReadyProperty
 import Septic.WildPropertyTowers
+import Septic.WildDoublePole
+import Septic.WildDoubleOrder
+import Septic.WildDoubleExample
+import Septic.WildDoubleLine
+import Septic.WildPurePullback
