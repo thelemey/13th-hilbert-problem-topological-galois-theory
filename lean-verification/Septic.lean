@@ -1874,3 +1874,7 @@ import Septic.WildTwist
 import Septic.WildTwistKernel
 import Septic.WildTwistSystem
 import Septic.WildPure
+import Septic.WildReduction
+import Septic.WildSaturation
+import Septic.WildCompatibility
+import Septic.WildModel
