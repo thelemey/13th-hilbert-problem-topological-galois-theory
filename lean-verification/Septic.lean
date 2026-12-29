@@ -1821,3 +1821,10 @@ import Septic.HasseCechBoth
 import Septic.HasseCechInvariantTensor
 import Septic.HasseCechFormulaFour
 import Septic.HasseCechInvariantFrobenius
+import Septic.HasseBranchSeries
+import Septic.HasseBranchEigen
+import Septic.HasseBranchDiagonal
+import Septic.HasseBranchMinor
+import Septic.HasseBranchWedgeBasis
+import Septic.HasseBranchWeight
+import Septic.HasseBranchInvariantWedge

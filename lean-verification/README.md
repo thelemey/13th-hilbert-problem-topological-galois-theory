@@ -2762,6 +2762,26 @@ $$ H^1(\mathcal L_2)\oplus H^1(\mathcal L_4)
 [HasseCechInvariantFrobenius](Septic/HasseCechInvariantFrobenius.lean)
 выводит из (4)–(6) биективность Фробениуса на этом подпространстве.
 
+### Записка 55. Внешние степени в простом ветвлении (§4)
+
+[HasseBranchSeries](Septic/HasseBranchSeries.lean) и
+[HasseBranchEigen](Septic/HasseBranchEigen.lean) задают вложение
+$R=k[[s]]\to R'=k[[z]]$ при $s=z^2$ и доказывают, что два собственных
+подпространства подстановки $z\mapsto -z$ равны $R$ и $zR$.
+[HasseBranchDiagonal](Septic/HasseBranchDiagonal.lean) даёт единственность
+координат инвариантов в диагональном базисе.
+
+[HasseBranchMinor](Septic/HasseBranchMinor.lean) и
+[HasseBranchWedgeBasis](Septic/HasseBranchWedgeBasis.lean) строят базис
+внешней степени свободного модуля над произвольным коммутативным кольцом.
+[HasseBranchWeight](Septic/HasseBranchWeight.lean) проверяет, что при единственной
+отрицательной координате каждый минор получает множитель $1$ или $z$.
+В [HasseBranchInvariantWedge](Septic/HasseBranchInvariantWedge.lean)
+`Branch.liftExt` полулинейно относительно $s\mapsto z^2$,
+`lift_pure` и `deck_pure` описывают обе карты на клиньях, а
+`invariant_criterion` даёт единственный прообраз любого инварианта
+для всех внешних степеней, в том числе второй и четвёртой.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
