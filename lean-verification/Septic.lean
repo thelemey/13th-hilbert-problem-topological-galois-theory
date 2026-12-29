@@ -1459,3 +1459,6 @@ import Septic.MonodromyOperator
 import Septic.MonodromyComparison
 import Septic.MonodromyDescent
 import Septic.MonodromyDouble
+import Septic.MonodromyCenter
+import Septic.MonodromyComposite
+import Septic.MonodromyJoint
