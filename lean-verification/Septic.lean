@@ -847,3 +847,16 @@ import Septic.MovingRelations
 import Septic.InvariantAxis
 import Septic.LabelSymmetry
 import Septic.MarkedSymmetry
+import Septic.PreparedPermutation
+import Septic.PreparedIndependent
+import Septic.HalfTangent
+import Septic.SlopeProjection
+import Septic.AxisOrbit
+import Septic.ShiftedChange
+import Septic.MarkedOrbit
+import Septic.FirstAxis
+import Septic.LocalEquation
+import Septic.PatchGraph
+import Septic.SecondCenter
+import Septic.SecondSlope
+import Septic.PatchProjection
