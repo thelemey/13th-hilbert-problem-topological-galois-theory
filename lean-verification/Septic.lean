@@ -1878,3 +1878,10 @@ import Septic.WildReduction
 import Septic.WildSaturation
 import Septic.WildCompatibility
 import Septic.WildModel
+import Septic.WildFixedBase
+import Septic.WildReady
+import Septic.WildAdvance
+import Septic.WildAmbient
+import Septic.WildStep
+import Septic.WildTower
+import Septic.WildInitial
