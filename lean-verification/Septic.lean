@@ -835,3 +835,9 @@ import Septic.HessianOpen
 import Septic.SimpleChoice
 import Septic.SimpleStage
 import Septic.SepticSimpleSums
+import Septic.CurveEvaluation
+import Septic.CubicTransport
+import Septic.AxisMovement
+import Septic.SynchronizedPoints
+import Septic.DifferenceTest
+import Septic.PairDifferences
