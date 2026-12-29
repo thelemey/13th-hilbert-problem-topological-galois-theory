@@ -1524,3 +1524,12 @@ import Septic.FrobeniusLocal
 import Septic.FrobeniusCharts
 import Septic.FrobeniusRegular
 import Septic.FrobeniusForm
+import Septic.FrobeniusWeights
+import Septic.FrobeniusNumerator
+import Septic.FrobeniusSlope
+import Septic.FrobeniusJacobian
+import Septic.FrobeniusRows
+import Septic.FrobeniusDifferential
+import Septic.FrobeniusSystem
+import Septic.FrobeniusObstruction
+import Septic.FrobeniusStage
