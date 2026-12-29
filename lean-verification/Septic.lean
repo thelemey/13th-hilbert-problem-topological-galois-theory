@@ -1728,3 +1728,7 @@ import Septic.HasseRatioCenter
 import Septic.HasseRatioShift
 import Septic.HasseRatioJacobian
 import Septic.HasseTransversality
+import Septic.HassePolynomialRows
+import Septic.HassePolynomialPair
+import Septic.HassePerturbation
+import Septic.HasseAssignResidues
