@@ -815,3 +815,11 @@ import Septic.CubicReduction
 import Septic.CubicSum
 import Septic.CubicSeven
 import Septic.CubicSeparation
+import Septic.CubicBounds
+import Septic.CubicForms
+import Septic.CubicEvaluationMap
+import Septic.ClearedSection
+import Septic.PointedFunctions
+import Septic.PointedValues
+import Septic.PointedMultiplicity
+import Septic.PointedSum
