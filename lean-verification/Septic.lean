@@ -1482,3 +1482,5 @@ import Septic.MonodromySingle
 import Septic.MonodromyLift
 import Septic.MonodromyRegularBase
 import Septic.MonodromyPure
+import Septic.MonodromyOrbitForms
+import Septic.MonodromyOrbitRelative
