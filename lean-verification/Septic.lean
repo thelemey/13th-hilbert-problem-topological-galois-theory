@@ -1307,3 +1307,9 @@ import Septic.NinetyOrbits
 import Septic.NinetyDivisor
 import Septic.NinetySections
 import Septic.NinetyFree
+import Septic.NinetyAtLeast
+import Septic.NinetyDeterminant
+import Septic.NinetyCoordinates
+import Septic.NinetyWeights
+import Septic.NinetyEigen
+import Septic.NinetyLength
