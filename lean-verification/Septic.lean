@@ -1066,3 +1066,13 @@ import Septic.ClassConstructions
 import Septic.CommonCorrespondences
 import Septic.CorrespondenceFactors
 import Septic.SepticCorrespondences
+import Septic.SixTriangles
+import Septic.MatchTriple
+import Septic.MatchUnique
+import Septic.SixProjection
+import Septic.GraphProduct
+import Septic.IndependentPairs
+import Septic.PencilDirections
+import Septic.CubicTargets
+import Septic.ArrowValues
+import Septic.QuadTargets
