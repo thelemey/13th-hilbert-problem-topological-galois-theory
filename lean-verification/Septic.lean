@@ -1561,3 +1561,16 @@ import Septic.FrobeniusPowers
 import Septic.FrobeniusCycles
 import Septic.FrobeniusBranches
 import Septic.FrobeniusFibers
+import Septic.FrobeniusSeparating
+import Septic.FrobeniusDivisor
+import Septic.FrobeniusDivisorDegree
+import Septic.FrobeniusTame
+import Septic.FrobeniusSmallDegree
+import Septic.FrobeniusShortOrder
+import Septic.FrobeniusDistinctPlace
+import Septic.FrobeniusNowhere
+import Septic.FrobeniusLine
+import Septic.FrobeniusEllipticGenus
+import Septic.FrobeniusModelDegree
+import Septic.FrobeniusModelAction
+import Septic.FrobeniusPairGenus
