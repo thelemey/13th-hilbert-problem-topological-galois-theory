@@ -1647,3 +1647,8 @@ import Septic.HasseProjection
 import Septic.HasseLift
 import Septic.HasseSystemAction
 import Septic.HasseTriangle
+import Septic.HassePairings
+import Septic.HasseIntegral
+import Septic.HasseDirect
+import Septic.HasseEquivariance
+import Septic.HasseOrthogonal
