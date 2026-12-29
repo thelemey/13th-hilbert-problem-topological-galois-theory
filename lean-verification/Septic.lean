@@ -1010,3 +1010,8 @@ import Septic.FiberTrace
 import Septic.GenericCycles
 import Septic.KernelPush
 import Septic.FiberCycles
+import Septic.SelectOrder
+import Septic.NormSmall
+import Septic.NormCombination
+import Septic.OrderNorm
+import Septic.DegreeZero
