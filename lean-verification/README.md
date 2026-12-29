@@ -2801,6 +2801,27 @@ $R=k[[s]]\to R'=k[[z]]$ при $s=z^2$ и доказывают, что два с
 выводят отсюда `Branch.Simple.local_basis`. Каждый инвариант любой внешней степени
 единственным образом записывается в виде суммы $c_I(z^2)v_I$.
 
+### Записка 55. Формальные корни в каждом нуле дискриминанта (§§2, 4)
+
+[HasseBranchNewton](Septic/HasseBranchNewton.lean) и
+[HasseBranchHensel](Septic/HasseBranchHensel.lean) доказывают подъём простого
+корня многочлена над $k[[z]]$ с помощью стабилизации коэффициентов в итерациях
+Ньютона. Старший коэффициент может быть необратим.
+[HasseBranchBlowup](Septic/HasseBranchBlowup.lean) проверяет замену
+$t=a+z^2,\ x=b+zY$. При $P_a=(X-b)^2Q$ уравнение для вычета $Y$
+равно $Q(b)Y^2+\partial_t P_a(b)=0$. Оба коэффициента отличны от нуля.
+
+[HasseBranchLeaf](Septic/HasseBranchLeaf.lean),
+[HasseBranchPair](Septic/HasseBranchPair.lean) и
+[HasseBranchResidues](Septic/HasseBranchResidues.lean) строят пять
+инвариантных рядов и два ряда, переходящих друг в друга при $z\mapsto-z$.
+В [HasseBranchSeriesRoots](Septic/HasseBranchSeriesRoots.lean)
+`Branch.formal_local_basis` применяет локальный расчёт к полиному (2) в каждом
+из 42 нулей дискриминанта.
+[HasseBranchFactorization](Septic/HasseBranchFactorization.lean)
+доказывает полное разложение полинома на линейные множители и формулу
+$x_2-x_1=z g(z^2)$ с обратимым $g\in k[[s]]$.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

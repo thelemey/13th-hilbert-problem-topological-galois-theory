@@ -1835,3 +1835,11 @@ import Septic.HasseBranchSimple
 import Septic.HasseBranchInvariantMatrix
 import Septic.HasseBranchChangeBasis
 import Septic.HasseBranchLocalBasis
+import Septic.HasseBranchNewton
+import Septic.HasseBranchHensel
+import Septic.HasseBranchBlowup
+import Septic.HasseBranchLeaf
+import Septic.HasseBranchPair
+import Septic.HasseBranchResidues
+import Septic.HasseBranchSeriesRoots
+import Septic.HasseBranchFactorization
