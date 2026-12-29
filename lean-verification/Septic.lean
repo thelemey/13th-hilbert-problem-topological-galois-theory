@@ -1480,3 +1480,5 @@ import Septic.MonodromyTrace
 import Septic.MonodromyFiber
 import Septic.MonodromySingle
 import Septic.MonodromyLift
+import Septic.MonodromyRegularBase
+import Septic.MonodromyPure
