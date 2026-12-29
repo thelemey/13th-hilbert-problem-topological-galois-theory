@@ -1785,3 +1785,10 @@ import Septic.HasseFieldChange
 import Septic.HasseDiagonalAction
 import Septic.HasseInvariantBasis
 import Septic.HasseSectionFrobenius
+import Septic.HasseCechLaurent
+import Septic.HasseCechCoefficients
+import Septic.HasseCechOverlap
+import Septic.HasseCechCharts
+import Septic.HasseCechQuotient
+import Septic.HasseCechSections
+import Septic.HasseCechBoundaries
