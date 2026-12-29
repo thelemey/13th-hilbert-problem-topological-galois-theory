@@ -904,3 +904,6 @@ import Septic.OddCoordinates
 import Septic.GeneralImage
 import Septic.SeparateModels
 import Septic.FinitePointKernel
+import Septic.TangentHalf
+import Septic.InfiniteHalves
+import Septic.TorsionDetects
