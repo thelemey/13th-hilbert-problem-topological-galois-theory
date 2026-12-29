@@ -1313,3 +1313,10 @@ import Septic.NinetyCoordinates
 import Septic.NinetyWeights
 import Septic.NinetyEigen
 import Septic.NinetyLength
+import Septic.NinetyFrame
+import Septic.NinetyMinimal
+import Septic.NinetyReplacement
+import Septic.NinetyUniform
+import Septic.NinetyFiniteStep
+import Septic.NinetyRebase
+import Septic.NinetyInfiniteStep
