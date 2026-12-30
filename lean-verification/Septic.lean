@@ -2620,3 +2620,9 @@ import Septic.MotionsTupleMotion
 import Septic.MotionsFreeMotion
 import Septic.MotionsInvariantMotion
 import Septic.MotionsPowerMotion
+import Septic.MotionsMatrixAutomorphism
+import Septic.MotionsFiniteRatios
+import Septic.MotionsFullImage
+import Septic.MotionsAmbientPower
+import Septic.MotionsCountableBasis
+import Septic.MotionsCountableModel
