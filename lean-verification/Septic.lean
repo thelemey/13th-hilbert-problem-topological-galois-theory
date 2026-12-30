@@ -2998,3 +2998,4 @@ import Septic.QuarticMotionCoeffJet
 import Septic.QuarticMotionSeven
 import Septic.QuarticMotionEight
 import Septic.QuarticMotionAverages
+import Septic.QuarticMotionSplitting
