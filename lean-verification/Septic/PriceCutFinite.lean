@@ -55,8 +55,8 @@ theorem cut_primitive [IsAlgClosed k] [CharZero M]
     (hg : adjoin k (Set.range f) = ⊤) (ha : Transcendental k (f q)) :
     NoMiddle (adjoin k (Set.range (cutCoords t f))) M := by
   letI := cut_finite hc ht hm (cut_independent ht ha)
-  letI := finite_parameter hc.fg hc.trdeg ha
-  exact generic_primitive (f:=f) ht hm (q:=q) inferInstance hg
+  letI : FiniteDimensional k⟮f q⟯ U := finite_parameter hc.fg hc.trdeg ha
+  exact generic_primitive (f:=f) ht hm (q:=q) (Algebra.IsAlgebraic.of_finite k⟮f q⟯ U) hg
     (fun i => subset_adjoin _ _ ⟨i.succ,by simp [cutCoords]⟩)
     (subset_adjoin _ _ ⟨0,by simp [cutCoords]⟩)
 
