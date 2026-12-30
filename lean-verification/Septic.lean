@@ -776,6 +776,7 @@ import Septic.LogField
 import Septic.LogSplit
 import Septic.SplitLine
 import Septic.LogOverlap
+import Septic.SignInverse
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
@@ -3155,3 +3156,6 @@ import Septic.QuarticMotionBranchResidue
 import Septic.QuarticMotionFiniteStage
 import Septic.QuarticMotionRationalSplitting
 import Septic.QuarticMotionPlaneDominates
+import Septic.QuarticMotionRatioAction
+import Septic.QuarticMotionFaithfulRatios
+import Septic.QuarticMotionPlaneSubfield
