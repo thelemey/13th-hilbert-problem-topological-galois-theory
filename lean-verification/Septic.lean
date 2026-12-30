@@ -3220,3 +3220,10 @@ import Septic.QuarticMotionMonicBound
 import Septic.QuarticMotionPowerLift
 import Septic.QuarticMotionSliceSlide
 import Septic.QuarticMotionHolomorphicLift
+import Septic.QuarticMotionCoverValues
+import Septic.QuarticMotionSheetValues
+import Septic.QuarticMotionFormalSheets
+import Septic.QuarticMotionManyEmbeddings
+import Septic.QuarticMotionFractionBranch
+import Septic.QuarticMotionFractionSplits
+import Septic.QuarticMotionAnalyticSplitting
