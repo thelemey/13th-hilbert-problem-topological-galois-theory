@@ -2095,3 +2095,8 @@ import Septic.CostSimultaneous
 import Septic.CostLinear
 import Septic.CostTensor
 import Septic.CostTheoremTwo
+import Septic.CostExponent
+import Septic.CostCycles
+import Septic.CostHead
+import Septic.CostFactors
+import Septic.CostMaximum
