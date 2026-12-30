@@ -2663,3 +2663,5 @@ import Septic.PriceSevenSylow
 import Septic.PriceSevenList
 import Septic.PriceSplitPerms
 import Septic.PriceIntransitive
+import Septic.PriceSimpleSix
+import Septic.PriceSixIndex
