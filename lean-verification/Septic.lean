@@ -2963,6 +2963,8 @@ import Septic.QuarticMotionModular
 import Septic.QuarticCheck53
 import Septic.QuarticCheck29
 import Septic.QuarticSeparable53
+import Septic.QuarticFrob5
+import Septic.QuarticFrob9
 import Septic.QuarticResidual
 import Septic.QuarticRepresentative
 import Septic.QuarticInverse
