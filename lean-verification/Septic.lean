@@ -2197,3 +2197,9 @@ import Septic.PriceAmbientRestriction
 import Septic.PriceEquivariant
 import Septic.PriceTorsorUpper
 import Septic.PriceProfile
+import Septic.PlacesExtend
+import Septic.PlacesResidueBasis
+import Septic.PlacesResidueFull
+import Septic.PlacesValueRelation
+import Septic.PlacesValueFull
+import Septic.PlacesApproximation

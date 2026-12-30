@@ -3346,6 +3346,14 @@ $$u_i=\frac{(\sum_j w_j^2)^{10}}{\det\operatorname{Vand}(w)}\,w_i.$$
 * [PricePrimitiveValues](Septic/PricePrimitiveValues.lean) находит одну разделяющую функцию $w$. [PriceValueInterpolation](Septic/PriceValueInterpolation.lean) и [PriceValueRank](Septic/PriceValueRank.lean) доказывают, что для $u=P(w)$ интерполяционный многочлен имеет коэффициенты в $D$ и что размерность алгебры не больше $|G|$.
 * [PriceValueCompare](Septic/PriceValueCompare.lean) и [PriceRegularModel](Septic/PriceRegularModel.lean) строят изоморфизм после расширения до $E$ с заданной нумерацией всех точек над алгебраическим замыканием. [PriceModelLabels](Septic/PriceModelLabels.lean) и [PriceEquivariant](Septic/PriceEquivariant.lean) переносят на весь торсор оценку степени трансцендентности поля коэффициентов новых меток.
 
+### Записка 59. Все вычеты и все значения
+
+[PlacesExtend](Septic/PlacesExtend.lean) проверяет точное продолжение произвольного кольца нормирования и вложение полей вычетов. Пусть $V$ на алгебраическом замыкании $\Omega$ продолжает $v$ на $K$, причём $\operatorname{trdeg}_{\kappa(v|_k)}\kappa(v)<3$.
+
+1. [PlacesResidueBasis](Septic/PlacesResidueBasis.lean) поднимает базис трансцендентности вычетов в одно поле аргументов $D$. В [PlacesResidueFull](Septic/PlacesResidueFull.lean) алгебраическая замкнутость вычетов $\overline D$ даёт $\kappa(V|_F)=\kappa(V)$ и алгебраическую замкнутость последнего поля.
+2. [PlacesValueRelation](Septic/PlacesValueRelation.lean) доказывает, что в алгебраическом соотношении максимальное мультипликативное значение достигается дважды. [PlacesValueFull](Septic/PlacesValueFull.lean) получает $V(F^*)=V(\Omega^*)$, извлекая корень нужной степени из элемента $K$. Этот шаг работает без ограничения на вычеты.
+3. [PlacesApproximation](Septic/PlacesApproximation.lean) объединяет оба вывода и показывает, что для каждого $z\in\Omega^*$ существует $y\in F^*$ с $\overline{z/y}=1$. Ограничений на ранг нормирования нет.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
