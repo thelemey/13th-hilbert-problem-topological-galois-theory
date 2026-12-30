@@ -2503,3 +2503,7 @@ import Septic.CostPlaneSymmetry
 import Septic.CostPlaneResidues
 import Septic.CostPlaneLower
 import Septic.CostPlaneCount
+import Septic.CostSectionIdeal
+import Septic.CostDivided
+import Septic.CostSectionMatrix
+import Septic.CostSectionDet
