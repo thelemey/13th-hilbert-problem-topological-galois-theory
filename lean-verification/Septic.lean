@@ -2405,3 +2405,6 @@ import Septic.MotionsStablePlace
 import Septic.MotionsResidueAction
 import Septic.MotionsCutBasis
 import Septic.MotionsRelativePlace
+import Septic.MotionsSpecializePoly
+import Septic.MotionsSpecializeChart
+import Septic.MotionsCutStep
