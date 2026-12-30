@@ -2533,3 +2533,6 @@ import Septic.MotionsOrbitForms
 import Septic.MotionsOrbitBase
 import Septic.MotionsOrbitHyperplane
 import Septic.MotionsOrbitSeparate
+import Septic.MotionsOrbitSystem
+import Septic.MotionsOrbitFinite
+import Septic.MotionsOrbitCoordinates
