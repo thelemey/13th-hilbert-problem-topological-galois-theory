@@ -843,6 +843,7 @@ import Septic.SignFraction
 import Septic.SignJointRanks
 import Septic.SignCurveRanks
 import Septic.SignFullTable
+import Septic.SignExtend
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
