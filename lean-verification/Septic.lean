@@ -2752,3 +2752,5 @@ import Septic.PriceImageComparison
 import Septic.PriceNormalKernel
 import Septic.PriceThreeDimensions
 import Septic.PriceNoSymSix
+import Septic.PriceLastCases
+import Septic.PriceSixExact
