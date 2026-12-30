@@ -2408,3 +2408,7 @@ import Septic.MotionsRelativePlace
 import Septic.MotionsSpecializePoly
 import Septic.MotionsSpecializeChart
 import Septic.MotionsCutStep
+import Septic.MotionsGenerated
+import Septic.MotionsShrink
+import Septic.MotionsCycle
+import Septic.MotionsExactCycle
