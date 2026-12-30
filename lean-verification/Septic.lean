@@ -69,6 +69,7 @@ import Septic.SheetsGroups
 import Septic.SheetsBlocks
 import Septic.ProjectorLattice
 import Septic.MeridianImage
+import Septic.MilnorCharts
 import Septic.Compression
 import Septic.Invariants
 import Septic.FixedWitness
