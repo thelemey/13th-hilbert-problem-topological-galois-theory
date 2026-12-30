@@ -2594,3 +2594,5 @@ import Septic.MotionsShiftParameters
 import Septic.MotionsIndependentRows
 import Septic.MotionsJoinedScalars
 import Septic.MotionsJoinedRows
+import Septic.MotionsMatrixBertini
+import Septic.MotionsJoinedBertini
