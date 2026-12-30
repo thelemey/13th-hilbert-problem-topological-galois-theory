@@ -52,7 +52,7 @@ theorem PencilModel.section_order (w : Point k M) (i : Label) :
     have hs := (order_neg _ hn).mp ht
     rw [if_pos hp,hr.pole_heights m.shape hs (m.pole_order w.property ht)]
     simp only [hp,true_and,← not_lt]
-    split_ifs <;> first | rfl | contradiction
+    split_ifs <;> rfl
   have hu : w.val s = 1 := le_antisymm
     (le_of_not_gt fun h => hp ((B.poles_mem _).mpr ⟨w.property,order_of_pole _ h⟩))
     (le_of_not_gt fun h => hv (B.zero_iff.mpr ⟨w.property,h⟩))

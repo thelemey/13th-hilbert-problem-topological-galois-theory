@@ -3452,3 +3452,8 @@ import Septic.CurveIndexPencilDivisor
 import Septic.CurveIndexPencilSections
 import Septic.CurveIndexPencilBundle
 import Septic.CurveIndexPencilDiscriminant
+import Septic.CurveIndexPencilSign
+import Septic.CurveIndexPencilSignOrder
+import Septic.CurveIndexPencilAdjunction
+import Septic.CurveIndexPencilEvenBranch
+import Septic.CurveIndexPencilIndex
