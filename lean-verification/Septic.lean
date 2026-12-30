@@ -4,6 +4,7 @@ import Septic.ArnoldPerfect
 import Septic.ArnoldTrace
 import Septic.ArnoldFrame
 import Septic.ArnoldAbelian
+import Septic.ArnoldMeridians
 import Septic.Jacobian
 import Septic.Elliptic
 import Septic.Simple
