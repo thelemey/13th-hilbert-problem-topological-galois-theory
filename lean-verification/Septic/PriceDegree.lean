@@ -19,13 +19,17 @@ theorem pole_degree [FiniteDimensional (adjoin k (Set.range x)) M]
       (adjoin (adjoin k (Set.range x)) (U : Set M)) := by
   obtain ⟨I,_,u,hn,hu⟩ := width_basis hi U
   obtain ⟨A,C,ha,hh⟩ := curve_slope h u hs hz
-  simp only [space_eq] at hh
   rw [← width_degree]
-  apply computed_width (v:=fun w : Point k U => w.val) (d:=fun w => max 1 (w.val z))
-    (A:=cap k A) point_bound hd hp hq hu hn ha (fun t => (hh t).1) (C₀:=0) (C₁:=C)
+  refine computed_width (v:=fun w : Point k U => w.val) (d:=fun w => max 1 (w.val z))
+    (A:=cap k A) point_bound hd hp hq hu hn ha ?_ (C₀:=0) (C₁:=C) ?_ ?_
   · intro t
-    rw [add_zero]
+    rw [← space_eq k A z t]
+    exact (hh t).1
+  · intro t
+    rw [add_zero,← space_eq k A z t]
     exact (hh t).2.1
-  exact fun t => (hh t).2.2
+  intro t
+  rw [← space_eq k A z t]
+  exact (hh t).2.2
 
 end Septic.Price
