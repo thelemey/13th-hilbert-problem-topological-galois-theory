@@ -2268,3 +2268,8 @@ import Septic.MotionsHamilton
 import Septic.MotionsRealize
 import Septic.MotionsSharp
 import Septic.MotionsTable
+import Septic.MotionsCritical
+import Septic.MotionsLogarithmic
+import Septic.MotionsBoundary
+import Septic.MotionsPrescription
+import Septic.MotionsCriticalBasis
