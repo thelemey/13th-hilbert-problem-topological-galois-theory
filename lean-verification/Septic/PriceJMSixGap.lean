@@ -41,7 +41,7 @@ theorem Irred.on_alternating {ι : Type} [Fintype ι] [DecidableEq ι] [Nontrivi
   · have hm : v ∈ (k ∙ v) := Submodule.mem_span_singleton_self _
     rw [h,Submodule.mem_bot] at hm
     exact hv.2 hm
-  have hx := finrank_span_singleton k hv.2
+  have hx : finrank k (k ∙ v) = 1 := finrank_span_singleton hv.2
   rw [h,finrank_top] at hx
   omega
 
