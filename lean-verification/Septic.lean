@@ -3393,3 +3393,4 @@ import Septic.CurveIndexOrbitBundle
 import Septic.CurveIndexOrbitLengths
 import Septic.CurveIndexBundleBounds
 import Septic.CurveIndexMomentFilter
+import Septic.CurveIndexManyValues
