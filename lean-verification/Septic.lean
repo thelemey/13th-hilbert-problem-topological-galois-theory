@@ -3162,3 +3162,4 @@ import Septic.QuarticMotionPlaneSubfield
 import Septic.QuarticMotionSeriesPiece
 import Septic.QuarticMotionSeriesLayer
 import Septic.QuarticMotionSeriesValue
+import Septic.QuarticMotionSeriesOperations
