@@ -2599,3 +2599,5 @@ import Septic.MotionsJoinedBertini
 import Septic.MotionsMatrixBlocks
 import Septic.MotionsMatrixOffColumn
 import Septic.MotionsHyperplaneDomain
+import Septic.MotionsSelectRatios
+import Septic.MotionsRankBertini
