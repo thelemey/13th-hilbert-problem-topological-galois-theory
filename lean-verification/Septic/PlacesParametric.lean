@@ -48,7 +48,8 @@ theorem parametric [Algebra.IsAlgebraic F⟮a,b⟯ k]
   have hs : adjoin H (Set.range (algebraMap k Ω)) = ⊤ := by
     let B := adjoin H (Set.range (algebraMap k Ω))
     apply eq_top_iff.mpr
-    intro x _
+    intro x hx0
+    clear hx0
     have hx : x ∈ adjoin k (Set.range (algebraMap M Ω)) := by rw [hg]; trivial
     induction hx using adjoin_induction with
     | mem z hz =>
