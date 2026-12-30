@@ -3115,3 +3115,4 @@ import Septic.QuarticMotionGradient
 import Septic.QuarticMotionTaylor
 import Septic.QuarticMotionPolynomialInverse
 import Septic.QuarticMotionTangentZero
+import Septic.QuarticMotionTenEquations
