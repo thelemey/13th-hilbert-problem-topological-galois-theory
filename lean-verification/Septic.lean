@@ -3427,3 +3427,4 @@ import Septic.CurveIndexPencilCritical
 import Septic.CurveIndexPencilDouble
 import Septic.CurveIndexPencilReduction
 import Septic.CurveIndexPencilLocalOrder
+import Septic.CurveIndexPencilFiniteCycle
