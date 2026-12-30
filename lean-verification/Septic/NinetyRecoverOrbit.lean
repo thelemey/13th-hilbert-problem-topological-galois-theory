@@ -17,6 +17,7 @@ theorem finite_conjugates [Algebra.IsAlgebraic K Ω] (a : Ω) :
   rintro _ ⟨σ,rfl⟩
   exact ⟨σ.toAlgHom.comp A.val,rfl⟩
 
+omit [Algebra k P] [IsScalarTower k P Ω] in
 theorem finite_orbit_model [Algebra.IsAlgebraic K Ω] {S : Set P} (hs : S.Finite) :
     ∃ V : Set Ω, V.Finite ∧ ∀ (σ : Ω ≃ₐ[K] Ω) (a : P), a ∈ S →
       σ (algebraMap P Ω a) ∈ V := by
