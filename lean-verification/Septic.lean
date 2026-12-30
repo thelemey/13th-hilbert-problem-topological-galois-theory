@@ -3274,3 +3274,4 @@ import Septic.QuarticMotionAnalyticEnumeration
 import Septic.QuarticMotionChartRank
 import Septic.QuarticMotionOffDisc
 import Septic.QuarticMotionDiscGenerators
+import Septic.QuarticMotionSmallParametrization
