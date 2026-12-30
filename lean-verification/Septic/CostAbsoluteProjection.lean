@@ -17,7 +17,7 @@ theorem absolute_projection [IsAlgClosed k] [CharZero k]
     ∃ (V : ValuationSubring Ω) (U : Subgroup (Ω ≃ₐ[K] Ω)) (π : U →* A),
       ConstantUnits k V ∧ Inertial V ((overBase K).comp U.subtype) ∧
       Function.Surjective π ∧ (∀ g : U, ∀ b, g.val (j b) = j (τ (π g) b)) ∧
-      ∀ g, g ∈ U ↔ g ∈ decomposition K V ∧ ∃ a : A, ∀ b, g (j b) = j (τ a b) := by
+      ∀ g, g ∈ U ↔ g ∈ absoluteDecomposition K V ∧ ∃ a : A, ∀ b, g (j b) = j (τ a b) := by
   let y := j ∘ x
   have ha : AlgebraicIndependent k y := (j.algebraicIndependent_iff j.injective).mpr hi
   have hg : K ≤ generated k y := by rw [field_range j ht];exact hk
@@ -29,7 +29,7 @@ theorem absolute_projection [IsAlgClosed k] [CharZero k]
     exact ha.transcendental i (by rw [hz];exact isAlgebraic_zero)
   obtain ⟨V,l,hc,hv⟩ := monomial_place ha
   letI : Algebra k (Resid V) := l.toAlgebra
-  let I := decomposition K V
+  let I := absoluteDecomposition K V
   have hI : Inertial V ((overBase K).comp I.subtype) :=
     decomposition_inertial hc (all_residues hc hn hv)
   let J := pairs ((overBase K).comp I.subtype) τ j
