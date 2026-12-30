@@ -16,6 +16,7 @@ theorem repeated (V : ValuationSubring Ω) {f : ℕ → Ω} {s : Finset ℕ}
   obtain ⟨j,hj,hm⟩ := exists_max_image s (fun i => V.valuation (f i)) ⟨a,ha⟩
   have hh : V.valuation (f j) ≠ 0 :=
     (lt_of_lt_of_le (lt_of_le_of_ne zero_le' ((map_ne_zero _).mpr hf).symm) (hm a ha)).ne'
+  letI : DecidableEq ℕ := fun a b => Classical.propDecidable (a = b)
   have ht : ∃ i ∈ s \ {j}, V.valuation (f i) = V.valuation (f j) := by
     by_contra! h
     have he := V.valuation.map_sum_eq_of_lt hj hh

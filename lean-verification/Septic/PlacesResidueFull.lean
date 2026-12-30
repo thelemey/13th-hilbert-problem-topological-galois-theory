@@ -15,6 +15,8 @@ theorem residue_full (V : ValuationSubring Ω) (ht : Low k (restrictPlace K V)) 
   obtain ⟨j,hj⟩ := restrict_residue K V
   obtain ⟨D,hD⟩ := lifts_basis hj ht
   let T := algebraicClosure D.val Ω
+  letI : IsAlgClosed T := IsAlgClosure.isAlgClosed D.val
+  letI : IsAlgClosed (Resid V) := HasseWitt.residue_closed V
   let B := residueOf T V
   letI : IsAlgClosed B := residueOf.closed T V
   letI := j.toAlgebra

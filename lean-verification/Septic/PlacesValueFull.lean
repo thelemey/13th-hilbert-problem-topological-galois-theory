@@ -21,6 +21,7 @@ theorem power_root (k : Type) [Field k] [Algebra k K] [IsAlgClosed Ω] (b : K)
     norm_num
   let t : D := ⟨b,subset_adjoin k _ (Set.mem_range_self (0 : Fin 1))⟩
   let T := algebraicClosure D Ω
+  letI : IsAlgClosed T := IsAlgClosure.isAlgClosed D
   obtain ⟨y,hy⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap D T t) hn
   have hl : piece Ω (⟨D,hd⟩ : Argument k K) ≤ generation k K Ω := le_iSup (piece Ω) _
   refine ⟨y.val,hl (subset_adjoin K _ (mem_algebraicClosure_iff.mp y.property)),?_⟩
