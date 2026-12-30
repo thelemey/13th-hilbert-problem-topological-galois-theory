@@ -21,6 +21,7 @@ noncomputable def lower (h₀ : ∀ i, 0 < d i) (i : B) : Submodule k (sections 
     rw [Algebra.smul_def,map_mul]
     exact (mul_le_of_le_one_left zero_le' (hv i a)).trans_lt hz
 
+include hv in
 theorem reach [Infinite k] (hs : ∀ i, Size p (v i) (d i))
     (hd : ∀ i, 1 ≤ d i) (hf : {i | 1 < d i}.Finite) :
     ∃ z : D, ∀ i, max 1 (v i z) = d i := by

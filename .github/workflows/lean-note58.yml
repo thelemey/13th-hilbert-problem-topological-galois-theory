@@ -49,3 +49,12 @@ jobs:
         run: |
           set -o pipefail
           lake build $(find Septic -maxdepth 1 -name 'Price*.lean' | grep -Ev '/Price(Drop|Principal|Equation|Reduction|Restriction|Index|Component|Orbit)\.lean$' | sed 's@/@.@g;s/\.lean$//') 2>&1 | grep -v 'LEAN_PATH'
+      - name: Audit the new declarations
+        run: |
+          {
+            grep '^import Septic.Price' Septic.lean | grep -Ev '\.(PriceDrop|PricePrincipal|PriceEquation|PriceReduction|PriceRestriction|PriceIndex|PriceComponent|PriceOrbit)$'
+            tail -n +2 Audit.lean
+          } > "$RUNNER_TEMP/NewAudit.lean"
+          lake env lean "$RUNNER_TEMP/NewAudit.lean"
+      - name: Build all modules and audit axiom dependencies
+        run: python3 tools/check.py
