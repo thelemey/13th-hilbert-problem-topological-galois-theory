@@ -3440,3 +3440,4 @@ import Septic.CurveIndexPencilPoleCycle
 import Septic.CurveIndexPencilInfinity
 import Septic.CurveIndexPencilModel
 import Septic.CurveIndexPencilDegree
+import Septic.CurveIndexPencilOrders
