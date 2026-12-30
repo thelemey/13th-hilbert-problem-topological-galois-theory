@@ -2612,3 +2612,7 @@ import Septic.MotionsPowerBertini
 import Septic.MotionsExtendConstantEmbedding
 import Septic.MotionsRestrictEmbedding
 import Septic.MotionsMatrixConstants
+import Septic.MotionsGeometricBase
+import Septic.MotionsBaseChangePoint
+import Septic.MotionsGeometricSolutions
+import Septic.MotionsGeometricPower
