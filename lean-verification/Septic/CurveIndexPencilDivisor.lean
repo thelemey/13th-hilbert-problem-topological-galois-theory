@@ -16,7 +16,7 @@ variable {w : Place k M} {a b : k} {u : Label → k}
 open Price
 variable (B : PencilLayers k j s)
 
-def PencilLayers.hyperplane (v : Valuation M ℤᵐ⁰) : ℤ :=
+noncomputable def PencilLayers.hyperplane (v : Valuation M ℤᵐ⁰) : ℤ :=
   if v ∈ B.seven then (if j = 1 then -1 else 3) else
   if v ∈ B.poles then (if j = 1 then 1 else -4) else 0
 
