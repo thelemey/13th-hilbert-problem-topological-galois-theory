@@ -32,7 +32,7 @@ theorem aug_rank (k : Type) [Field k] : finrank k (aug k) = 6 := by
   have he : Function.Surjective (total k) := fun c => ⟨_,total_spike 0 c⟩
   have hh := (total k).finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr he,finrank_top,finrank_self,
-    finrank_fintype_fun_eq_card,Letter,Fintype.card_fin] at hh
+    finrank_fintype_fun_eq_card,show Fintype.card Letter = 7 from rfl] at hh
   unfold aug
   omega
 
@@ -47,14 +47,14 @@ theorem synthesis_spike (i : Letter) (u : Letter → V) :
   simp [ite_smul]
 
 theorem Columns.compatible (hu : Columns ρ p χ u) (g : G) (x : Letter → k) :
-    ρ g (synthesis u x) = χ g • synthesis u (x ∘ (p g)⁻¹) := by
+    ρ g (synthesis u x) = χ g • synthesis u (fun i => x ((p g)⁻¹ i)) := by
   change ρ g (∑ i, x i • u i) = χ g • ∑ i, x ((p g)⁻¹ i) • u i
   rw [← (p g).sum_comp (fun i => x ((p g)⁻¹ i) • u i)]
   simp only [map_sum,map_smul,hu _ _,smul_sum,inv_apply_self]
   exact sum_congr rfl fun _ _ => smul_comm _ _ _
 
 theorem aug_moved (p : S) (x : Letter → k) (hx : x ∈ aug k) :
-    x ∘ p⁻¹ ∈ aug k := by
+    (fun i => x (p⁻¹ i)) ∈ aug k := by
   change ∑ i, x (p⁻¹ i) = 0
   exact ((p⁻¹).sum_comp x).trans hx
 

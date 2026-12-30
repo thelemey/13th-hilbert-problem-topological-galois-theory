@@ -12,7 +12,7 @@ variable {ρ : G →* Module.End k V} {p : G →* S} {χ : G →* k} {u : Letter
 
 def StandardModel (ρ : G →* Module.End k V) (p : G →* S) (χ : G →* k) : Prop :=
   ∃ e : aug k ≃ₗ[k] V, ∀ (g : G) (x : aug k),
-    ρ g (e x) = χ g • e ⟨x.val ∘ (p g)⁻¹,aug_moved (p g) x.val x.property⟩
+    ρ g (e x) = χ g • e ⟨(fun i => x.val ((p g)⁻¹ i)),aug_moved (p g) x.val x.property⟩
 
 theorem StandardModel.dimension (h : StandardModel ρ p χ) : finrank k V = 6 := by
   obtain ⟨e,_⟩ := h
@@ -42,7 +42,7 @@ theorem Columns.standard [CharZero k] (hu : Columns ρ p χ u) (hp : EvenAction 
     exact hr.no_line (χ:=χ) hd hi fun g => by rw [hu g i,h (p g i) i]
   let T := (synthesis u).domRestrict (aug k)
   have he (g : G) (x : aug k) :
-      ρ g (T x) = χ g • T ⟨x.val ∘ (p g)⁻¹,aug_moved (p g) x.val x.property⟩ :=
+      ρ g (T x) = χ g • T ⟨(fun i => x.val ((p g)⁻¹ i)),aug_moved (p g) x.val x.property⟩ :=
     hu.compatible g _
   have hm : ∀ g v, v ∈ LinearMap.range T → ρ g v ∈ LinearMap.range T := by
     rintro g _ ⟨x,rfl⟩

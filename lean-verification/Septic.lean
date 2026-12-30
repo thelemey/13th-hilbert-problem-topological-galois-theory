@@ -2834,3 +2834,5 @@ import Septic.PriceJMColumns
 import Septic.PriceJMRelation
 import Septic.PriceJMHyperplane
 import Septic.PriceJMStandard
+import Septic.PriceJMGaps
+import Septic.PriceJMSixGap
