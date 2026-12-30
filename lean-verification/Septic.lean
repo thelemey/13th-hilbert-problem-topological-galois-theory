@@ -3298,3 +3298,4 @@ import Septic.QuarticMotionThirdIrreducible
 import Septic.QuarticMotionConstantQuotient
 import Septic.QuarticMotionDualLift
 import Septic.QuarticMotionDualLabels
+import Septic.QuarticMotionTransportExterior
