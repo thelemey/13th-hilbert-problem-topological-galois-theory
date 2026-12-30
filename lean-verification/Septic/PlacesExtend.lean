@@ -3,7 +3,7 @@ import Septic.HasseResidueSubfield
 
 /-! Записка 59. §§3–4. Вложение полей вычетов и точное продолжение нормирования. -/
 namespace Septic.Places
-open IntermediateField Descent
+open IntermediateField
 open scoped Classical IntermediateField
 variable {k K Ω : Type} [Field k] [Field K] [Field Ω] [Algebra K Ω]
 open HasseWitt IsLocalRing
@@ -35,6 +35,7 @@ theorem restrict_residue (K : Type) [Field K] [Algebra K Ω] (V : ValuationSubri
   refine ⟨j,fun a => ⟨restrictInclusion K V a,rfl,?_⟩⟩
   change q a = j (residue W a)
   simp [j,RingHom.liftOfRightInverse_comp_apply]
+  rfl
 
 theorem restrict_eq (h : ExtendsPlace W V j) : restrictPlace K V = W := by
   ext a

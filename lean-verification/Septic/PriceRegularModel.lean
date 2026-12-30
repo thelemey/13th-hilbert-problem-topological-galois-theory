@@ -39,13 +39,15 @@ theorem value_range (hf : Distinguishes f) (ha : ∀ a, Aligned π (f a)) :
   intro u
   exact aligned_mem _ hw hi he (mem_modelOver.mp u.property).2
 
-theorem regular_model [FiniteDimensional C P] (hf : Distinguishes f)
-    (ha : ∀ a, Aligned π (f a)) (hp : finrank C P = Nat.card G)
-    (hs : Distinguishes (modelOver L π).val)
-    (ht : Algebra.trdeg k (L.comap E.val) ≤ d) : RegularModel E f d := by
-  let R := modelOver L π
-  let D := L.comap E.val
-  obtain ⟨hr,hh⟩ := model_size hs
+omit [CharZero M] [IsAlgClosed M] in
+theorem build_regular_model [FiniteDimensional C P] (D : IntermediateField k E)
+    (R : Subalgebra D (G → M)) [FiniteDimensional D R]
+    (hp : finrank C P = Nat.card G) (ht : Algebra.trdeg k D ≤ d)
+    (hh : finrank D R ≤ Fintype.card G) (hs : Distinguishes R.val)
+    (hl : (evaluate E R.val).range ≤ (evaluate E f).range)
+    (hb : Function.Bijective (evaluate M R.val))
+    (φ : G →* (R ≃ₐ[D] R)) (hφ : ∀ a b i, (φ a b).val i = b.val (i*a)) :
+    RegularModel E f d := by
   have hj : Distinguishes (evaluate E R.val) := by
     intro i j hij
     obtain ⟨a,ha⟩ := hs i j hij
@@ -54,16 +56,24 @@ theorem regular_model [FiniteDimensional C P] (hf : Distinguishes f)
   have h₁ : finrank E (E ⊗[D] R) ≤ Fintype.card G := by rw [model_rank];exact hh
   have h₂ : finrank E (E ⊗[C] P) ≤ Fintype.card G := by
     rw [model_rank,hp,Nat.card_eq_fintype_card]
-  obtain ⟨t,htt⟩ := compare_algebras _ _ hj (value_range hf ha) h₁ h₂
-  let s := AlgEquiv.ofBijective (evaluate M R.val) (value_split hs)
+  obtain ⟨t,htt⟩ := compare_algebras _ _ hj hl h₁ h₂
+  let s := AlgEquiv.ofBijective (evaluate M R.val) hb
   have he (a : R) (i : G) : s ((1:M) ⊗ₜ[D] a) i = a.val i := by
     change evaluate M R.val ((1:M) ⊗ₜ[D] a) i = _
     rw [evaluate_tmul,map_one,one_mul]
     rfl
-  refine ⟨D,ht,R,inferInstance,inferInstance,hr,rightAction L π,s,t,?_,?_⟩
+  refine ⟨D,ht,R,inferInstance,inferInstance,inferInstance,φ,s,t,?_,?_⟩
   · intro a b i
-    rw [he,he];rfl
+    rw [he,he,hφ]
   intro c b i
   rw [htt,he,evaluate_tmul];rfl
+
+theorem regular_model [FiniteDimensional C P] (hf : Distinguishes f)
+    (ha : ∀ a, Aligned π (f a)) (hp : finrank C P = Nat.card G)
+    (hs : Distinguishes (modelOver L π).val)
+    (ht : Algebra.trdeg k (L.comap E.val) ≤ d) : RegularModel E f d := by
+  obtain ⟨hr,hh⟩ := model_size hs
+  exact build_regular_model _ (modelOver L π) hp ht hh hs (value_range hf ha)
+    (value_split hs) (rightAction L π) (fun _ _ _ => rfl)
 
 end Septic.Price
