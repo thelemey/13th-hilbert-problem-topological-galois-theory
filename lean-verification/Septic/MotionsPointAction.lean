@@ -16,7 +16,7 @@ theorem inner_generate (E : Type) [Field E] [Algebra E M] (z : I → M) :
   ext x
   exact ⟨fun hx => ⟨⟨x,hx⟩,trivial,rfl⟩,by rintro ⟨b,_,rfl⟩;exact b.property⟩
 
-theorem point_action (σ : G →* (E ≃ₐ[k] E))
+theorem point_action [Algebra k M] [IsScalarTower k E M] (σ : G →* (E ≃ₐ[k] E))
     (h : ∀ g, ∃ τ : M ≃+* M, (∀ a, τ (algebraMap E M a) = algebraMap E M (σ g a)) ∧
       ∀ i, τ (z i) = z i) :
     let D := adjoin E (Set.range z)
