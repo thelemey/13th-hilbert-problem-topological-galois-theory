@@ -2036,3 +2036,7 @@ import Septic.TorusPrimeAxes
 import Septic.TorusFourierInverse
 import Septic.TorusCyclicAxes
 import Septic.TorusPrimeTable
+import Septic.TorusUltraField
+import Septic.TorusUltraSubfield
+import Septic.TorusUltraAlgebraic
+import Septic.TorusUltraClosed
