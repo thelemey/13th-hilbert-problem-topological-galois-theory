@@ -2454,3 +2454,5 @@ import Septic.CostCombineSmall
 import Septic.CostSingleLift
 import Septic.CostAbsoluteLift
 import Septic.CostDecomposition
+import Septic.CostAbsoluteProjection
+import Septic.CostEmbeddings
