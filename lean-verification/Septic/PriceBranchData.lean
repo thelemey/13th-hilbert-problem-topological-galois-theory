@@ -22,8 +22,8 @@ theorem fiber_weights (h : CurveField k M) (r : Threshold.Ramification D S T) :
   refine ⟨e,fun v hv => ?_⟩
   have hh := he v hv
   have hp : 0 < (T v).card * e v := by rw [hh];exact finrank_pos
-  have hc := Nat.pos_of_mul_pos_right hp
-  obtain ⟨w,hw⟩ := card_pos.mp (Nat.pos_of_mul_pos_left hp)
+  have hc : 0 < e v := Nat.pos_of_mul_pos_left hp
+  obtain ⟨w,hw⟩ := card_pos.mp (Nat.pos_of_mul_pos_right hp)
   refine ⟨hc,⟨w,hw,he' v hv w hw⟩,he' v hv,?_⟩
   have hd : finrank D M / e v = (T v).card := by rw [← hh,Nat.mul_div_cancel _ hc]
   rw [r.weight h hv,hd,Nat.cast_sub (show (T v).card ≤ finrank D M from
@@ -56,7 +56,7 @@ theorem ramification_signature (h : CurveField k M) (r : Threshold.Ramification 
       have hh : e v = 1 := by_contra fun hu => hn (mem_filter.mpr ⟨hv,hu⟩)
       simp [hh]
     have hr := r.formula
-    rw [sum_congr rfl (fun v hv => (he v hv).2.2.2),← Nat.cast_sum] at hr
+    rw [sum_congr rfl (fun v hv => (he v hv).2.2.2)] at hr
     rw [RH,hd]
     zify
     linarith
