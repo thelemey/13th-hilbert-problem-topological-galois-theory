@@ -29,6 +29,7 @@ import Septic.CyclicMargins
 import Septic.CyclicCount
 import Septic.CyclicOrbit
 import Septic.CyclicCaps
+import Septic.CyclicTotals
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
