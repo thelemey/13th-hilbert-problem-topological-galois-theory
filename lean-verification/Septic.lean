@@ -823,6 +823,7 @@ import Septic.SignCrossCriterion
 import Septic.SignShiftJacobian
 import Septic.SignDerivative
 import Septic.SignFraction
+import Septic.SignJointRanks
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
