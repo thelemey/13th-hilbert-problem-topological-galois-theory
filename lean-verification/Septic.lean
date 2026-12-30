@@ -3215,3 +3215,4 @@ import Septic.QuarticMotionCoefficientSupport
 import Septic.QuarticMotionTaylorCanonical
 import Septic.QuarticMotionSharpDivision
 import Septic.QuarticMotionSliceUnique
+import Septic.QuarticMotionTaylorInjective
