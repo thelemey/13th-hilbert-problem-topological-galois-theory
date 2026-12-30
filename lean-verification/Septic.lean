@@ -3351,3 +3351,4 @@ import Septic.CurveIndexTripleBoundary
 import Septic.CurveIndexHookAlternative
 import Septic.CurveIndexTripleModel
 import Septic.CurveIndexSectionArray
+import Septic.CurveIndexAverage
