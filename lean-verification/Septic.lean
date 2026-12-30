@@ -3503,3 +3503,4 @@ import Septic.CurveIndexProjectiveScale
 import Septic.CurveIndexFreeScale
 import Septic.CurveIndexFreeInvariant
 import Septic.CurveIndexStandardCover
+import Septic.CurveIndexStandardMinimum
