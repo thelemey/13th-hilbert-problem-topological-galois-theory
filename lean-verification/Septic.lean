@@ -2708,3 +2708,8 @@ import Septic.PriceFiveWeights
 import Septic.PriceSeriesRestriction
 import Septic.PriceNoPair
 import Septic.PriceKleinTrace
+import Septic.PriceJointIndependent
+import Septic.PriceCubicWeights
+import Septic.PriceFourWeights
+import Septic.PriceTwoTriples
+import Septic.PriceSixElements
