@@ -2252,3 +2252,7 @@ import Septic.MotionsCoefficient
 import Septic.MotionsOperator
 import Septic.MotionsFamily
 import Septic.MotionsReverse
+import Septic.MotionsSimple
+import Septic.MotionsDetect
+import Septic.MotionsLift
+import Septic.MotionsInjective
