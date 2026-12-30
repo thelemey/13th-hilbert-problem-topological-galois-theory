@@ -25,6 +25,7 @@ import Septic.CyclicPoint
 import Septic.CyclicAut
 import Septic.CyclicHurwitz
 import Septic.CyclicCenter
+import Septic.CyclicMargins
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
@@ -2445,3 +2446,6 @@ import Septic.CostValueRank
 import Septic.CostLiftRank
 import Septic.CostFreeValues
 import Septic.CostInertialRank
+import Septic.CostAllOrbits
+import Septic.CostGaloisLimit
+import Septic.CostCombineSmall
