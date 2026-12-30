@@ -9111,6 +9111,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceIncidence](Septic/CurveIndexSurfaceIncidence.lean), [CurveIndexSurfaceColumn](Septic/CurveIndexSurfaceColumn.lean), [CurveIndexSurfaceOver](Septic/CurveIndexSurfaceOver.lean), [CurveIndexSurfaceFixed](Septic/CurveIndexSurfaceFixed.lean), [CurveIndexSurfaceConjugates](Septic/CurveIndexSurfaceConjugates.lean).
 
+### Записка 04. Сопряжённость после замыкания поля констант с матрицей
+
+Для общего сечения конуса r уравнениями доказаны точная трансцендентная степень r точки и независимость остальных столбцов над полем этой точки. Когда размерность образа линейной системы над константами не меньше r+1, критерий Бертини из записки 61 даёт целостность тензорного квадрата. Вложения между полями точек продолжаются с фиксацией всех элементов, алгебраических над полем констант с матрицей.
+
+[CurveIndexSurfaceOffRank](Septic/CurveIndexSurfaceOffRank.lean), [CurveIndexSurfaceFreeColumn](Septic/CurveIndexSurfaceFreeColumn.lean), [CurveIndexSurfaceDomain](Septic/CurveIndexSurfaceDomain.lean), [CurveIndexSurfaceBertini](Septic/CurveIndexSurfaceBertini.lean), [CurveIndexSurfaceGeometric](Septic/CurveIndexSurfaceGeometric.lean), [CurveIndexSurfaceRank](Septic/CurveIndexSurfaceRank.lean), [CurveIndexSurfaceOrbit](Septic/CurveIndexSurfaceOrbit.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

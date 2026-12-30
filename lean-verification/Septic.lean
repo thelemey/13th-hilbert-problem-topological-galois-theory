@@ -3564,3 +3564,10 @@ import Septic.CurveIndexSurfaceColumn
 import Septic.CurveIndexSurfaceOver
 import Septic.CurveIndexSurfaceFixed
 import Septic.CurveIndexSurfaceConjugates
+import Septic.CurveIndexSurfaceOffRank
+import Septic.CurveIndexSurfaceFreeColumn
+import Septic.CurveIndexSurfaceDomain
+import Septic.CurveIndexSurfaceBertini
+import Septic.CurveIndexSurfaceGeometric
+import Septic.CurveIndexSurfaceRank
+import Septic.CurveIndexSurfaceOrbit

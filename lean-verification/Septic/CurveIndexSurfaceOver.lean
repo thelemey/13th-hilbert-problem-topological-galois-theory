@@ -10,7 +10,7 @@ open scoped Classical IntermediateField TensorProduct
 variable {k M I J U : Type} [Field k] [Field M] [Algebra k M] [Fintype I] [Fintype J]
     {A B : I × J → M} {z w : U → M} {H : J → MvPolynomial U k} {j : J}
 
-abbrev fullPoint (k : Type) [Field k] [Algebra k M] (A : I × J → M) (z : U → M) :=
+noncomputable abbrev fullPoint (k : Type) [Field k] [Algebra k M] (A : I × J → M) (z : U → M) :=
   adjoin (cutBase k A) (Set.range z)
 
 noncomputable def fullMatrix (k : Type) [Field k] [Algebra k M] (A : I × J → M)
