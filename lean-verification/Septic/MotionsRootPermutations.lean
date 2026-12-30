@@ -19,13 +19,15 @@ theorem root_permutations (hi : Function.Injective x) (hs : ∀ s i, ∃ j, σ s
   let r : H →* Equiv.Perm (Fin n) := {
     toFun := p
     map_one' := by
-      ext i
+      apply Equiv.ext
+      intro i
       apply hi
       change x (v 1 i) = x i
       rw [← hv,map_one]
       rfl
     map_mul' := fun a b => by
-      ext i
+      apply Equiv.ext
+      intro i
       apply hi
       change x (v (a*b) i) = x (v a (v b i))
       rw [← hv,← hv,← hv,map_mul]
