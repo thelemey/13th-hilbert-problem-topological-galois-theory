@@ -3025,3 +3025,4 @@ import Septic.QuarticMotionMarkedDirections
 import Septic.QuarticMotionEvenProjection
 import Septic.QuarticMotionProjectedOrbit
 import Septic.QuarticMotionBlockPlane
+import Septic.QuarticMotionBlockSymmetry
