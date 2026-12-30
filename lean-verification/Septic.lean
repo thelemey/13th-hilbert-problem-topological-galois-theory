@@ -3304,3 +3304,4 @@ import Septic.QuarticMotionDualOrbit
 import Septic.QuarticMotionBlockCovectors
 import Septic.QuarticMotionBlockWedge
 import Septic.QuarticMotionTangentTriple
+import Septic.QuarticMotionBlockExteriorOrbit
