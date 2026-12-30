@@ -15,7 +15,7 @@ theorem algebraic_coordinates {k U B Ω : Type} [Field k] [Field U] [Field B] [F
     (ha : IsAlgebraic B (φ a)) (x : U) : IsAlgebraic B (φ x) := by
   letI : Algebra.IsAlgebraic B (Algebra.adjoin B {φ a}) :=
     (Subalgebra.isAlgebraic_iff _).mp (Algebra.isAlgebraic_adjoin_singleton_iff.mpr ha)
-  exact (algebraic_image φ hu x).restrictScalars _
+  exact (algebraic_image (B:=B) φ hu x).restrictScalars _
 
 def Secant (t : I → Ω) (f : I → U) (φ : U →ₐ[k] Ω) : Prop :=
   ∑ i, t i * (φ (f i) - algebraMap U Ω (f i)) = 0
@@ -41,7 +41,7 @@ theorem Secant.solve (h : Secant t f φ) (hn : φ (f q) ≠ algebraMap U Ω (f q
     t q = (0 - ∑ i ∈ univ.erase q, t i * (φ (f i) - algebraMap U Ω (f i))) /
       (φ (f q) - algebraMap U Ω (f q)) := by
   rw [eq_div_iff (sub_ne_zero.mpr hn),eq_sub_iff_add_eq]
-  rw [add_sum_erase _ _ (mem_univ q)]
+  rw [add_sum_erase _ (fun i => t i * (φ (f i) - algebraMap U Ω (f i))) (mem_univ q)]
   exact h
 
 end Septic.Price
