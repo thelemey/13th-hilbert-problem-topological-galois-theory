@@ -2944,3 +2944,9 @@ import Septic.QuarticMotionPolynomial
 import Septic.QuarticMotionCollision
 import Septic.QuarticMotionInputs
 import Septic.QuarticMotionLimit
+import Septic.QuarticMotionMoving
+import Septic.QuarticMotionPlace
+import Septic.QuarticMotionEveryPair
+import Septic.QuarticMotionRepeated
+import Septic.QuarticMotionInputCoefficients
+import Septic.QuarticMotionNonconstant
