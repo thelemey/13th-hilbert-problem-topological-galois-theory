@@ -3493,3 +3493,4 @@ import Septic.CurveIndexMarkCritical
 import Septic.CurveIndexMarkFactor
 import Septic.CurveIndexMarkField
 import Septic.CurveIndexMarkBound
+import Septic.CurveIndexOrderedSection
