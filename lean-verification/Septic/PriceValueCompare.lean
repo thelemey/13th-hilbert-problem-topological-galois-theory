@@ -39,6 +39,8 @@ theorem model_size [CharZero M] [IsAlgClosed M]
     (hs : Distinguishes (modelOver L π).val) :
     FiniteDimensional (L.comap E.val) (modelOver L π) ∧
     finrank (L.comap E.val) (modelOver L π) ≤ Fintype.card G := by
+  letI : CharZero (L.comap E.val) :=
+    (RingHom.charZero_iff (algebraMap (L.comap E.val) M).injective).mpr inferInstance
   obtain ⟨w,hw,hi⟩ := primitive_values _ hs
   exact value_rank hw hi
 

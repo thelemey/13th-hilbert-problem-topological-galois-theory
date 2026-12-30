@@ -19,7 +19,7 @@ theorem intersection (hn : ¬ HasCompression k ρ) :
   let N := pile Ω s
   letI : IsGalois K N := ⟨⟩
   have hh : (⟨z,hl⟩ : L) ∈ (⊥ : IntermediateField K L) := by
-    apply IsGalois.mem_bot_iff_fixed.mpr
+    rw [IsGalois.mem_bot_iff_fixed]
     intro g
     obtain ⟨σ,hσ,rfl⟩ := normal_all ρ (exclusion hn s) g
     apply (algebraMap L Ω).injective
