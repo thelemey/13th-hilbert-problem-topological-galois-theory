@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-lean-note58-graphs
+  group: verify-lean-note58-values
   cancel-in-progress: true
 
 jobs:
@@ -44,7 +44,7 @@ jobs:
           lean --version
           python3 - <<'PY' > "$RUNNER_TEMP/needed"
           from pathlib import Path
-          stack = ["Septic.PricePlaneRepresent","Septic.PricePlaneIcosaMatrices","Septic.PricePlaneFanoMatrices"]
+          stack = ["Septic.PricePlaneIcosaAction","Septic.PricePlaneFanoAction","Septic.PricePlaneColumns"]
           seen = set()
           while stack:
               name = stack.pop()
@@ -72,7 +72,7 @@ jobs:
       - name: Build new modules
         run: |
           set -o pipefail
-          lake build Septic.PricePlaneRepresent Septic.PricePlaneIcosaMatrices Septic.PricePlaneFanoMatrices 2>&1 | grep -v 'LEAN_PATH'
+          lake build Septic.PricePlaneIcosaAction Septic.PricePlaneFanoAction Septic.PricePlaneColumns 2>&1 | grep -v 'LEAN_PATH'
       - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
         if: success() || failure()
         with:
@@ -84,7 +84,7 @@ jobs:
       - name: Audit the new declarations
         run: |
           {
-            printf 'import Septic.%s\n' PricePlaneGraph PricePlaneRepresent PricePlaneIcosaGraph PricePlaneFanoGraph PricePlaneQuadratic PricePlaneIcosaMatrices PricePlaneFanoMatrices
+            printf 'import Septic.%s\n' PricePlaneIcosaAction PricePlaneFanoAction PricePlaneColumns
             tail -n +2 Audit.lean
           } > "$RUNNER_TEMP/NewAudit.lean"
           lake env lean "$RUNNER_TEMP/NewAudit.lean"

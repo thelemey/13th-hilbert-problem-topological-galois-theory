@@ -4688,6 +4688,18 @@ $$H_v(x)=\prod_{g\in G}\sum_l v_l(x_{g(l)}-x_{g(i)}).$$
 
 [PricePlaneQuadratic](Septic/PricePlaneQuadratic.lean), [PricePlaneIcosaMatrices](Septic/PricePlaneIcosaMatrices.lean), [PricePlaneFanoMatrices](Septic/PricePlaneFanoMatrices.lean).
 
+### Записка 58. От перестановок к заданным группам
+
+Первая таблица перечисляет A₅, вторая перечисляет GL₃(𝔽₂). Для второй зафиксированы метки семи ненулевых векторов, проверены действие трёх двоичных матриц на них и обратимость матриц.
+
+[PricePlaneIcosaAction](Septic/PricePlaneIcosaAction.lean), [PricePlaneFanoAction](Septic/PricePlaneFanoAction.lean).
+
+### Записка 58. Проверка уравнения на образующих
+
+Вычислено действие на линейном функционале по столбцам матрицы. Циклическая перестановка координат и полуповорот дают два элемента, нужных для разделения орбиты. Инвариантность формы переносится с образующих на всю группу.
+
+[PricePlaneColumns](Septic/PricePlaneColumns.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
