@@ -30,8 +30,9 @@ theorem derivative_J (a b c : M) : derivative (J a b c) = critical 7 (septic a b
   have hh : (3 : M[X]) * C (5/3 : M) = 5 := by
     simpa using congrArg (C : M →+* M[X]) (show (3:M) * (5/3) = 5 by norm_num)
   norm_num [J,critical,septic,derivative_mul,derivative_pow]
-  simp only [show C (2:M) = 2 by simp,show C (3:M) = 3 by simp,
-    show C (4:M) = 4 by simp,show C (7:M) = 7 by simp]
+  have hc (n : ℕ) [n.AtLeastTwo] : C (OfNat.ofNat n : M) = (OfNat.ofNat n : M[X]) :=
+    map_ofNat C _
+  rw [hc 2,hc 3,hc 4,hc 7]
   linear_combination -(C b * X^2) * hh
 
 theorem third_diff (D : Derivation k M M) : D (5/3) = 0 := by
