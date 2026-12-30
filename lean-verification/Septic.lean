@@ -2969,3 +2969,8 @@ import Septic.QuarticMotionExtension
 import Septic.QuarticMotionDescent
 import Septic.QuarticMotionChart
 import Septic.QuarticMotionTheoremOne
+import Septic.QuarticMotionComposite
+import Septic.QuarticMotionDimension
+import Septic.QuarticMotionRank
+import Septic.QuarticMotionSetting
+import Septic.QuarticMotionOriginal
