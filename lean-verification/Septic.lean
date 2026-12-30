@@ -241,6 +241,9 @@ import Septic.PairCriterion
 import Septic.ShiftJordan
 import Septic.ShiftExponential
 import Septic.ShiftEvaluation
+import Septic.TangentCritical
+import Septic.TangentGeneric
+import Septic.TangentRoots
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
