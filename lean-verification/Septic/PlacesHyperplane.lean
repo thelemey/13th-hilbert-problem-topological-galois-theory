@@ -28,7 +28,7 @@ theorem over_char [CharZero k] (h : Over k V) : ringChar (Resid V) = 0 := by
   let i : k →+* V := (algebraMap k K).codRestrict V.toSubring h
   let j := (IsLocalRing.residue V).comp i
   letI : CharZero (Resid V) := (RingHom.charZero_iff j.injective).mp inferInstance
-  exact (ringChar.eq_zero _).mpr inferInstance
+  exact ringChar.eq_zero
 
 variable {Ω : Type} [Field Ω] [Algebra K Ω] [Algebra k Ω] [IsScalarTower k K Ω]
     {L : IntermediateField K Ω} [IsGalois K L] {ρ : A7 ≃* (L ≃ₐ[K] L)}

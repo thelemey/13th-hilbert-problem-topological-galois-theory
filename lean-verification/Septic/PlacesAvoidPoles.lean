@@ -21,7 +21,7 @@ theorem avoid_poles {t : K} (ht : Transcendental k t) {s : Set K} (hs : s.Finite
   letI : Algebra.FiniteType k A := Algebra.FiniteType.adjoin_of_finite (hs.insert t)
   have hn : ¬ IsField A := not_field ht (Algebra.subset_adjoin (Set.mem_insert _ _))
   obtain ⟨I,hI⟩ := Ideal.exists_maximal A
-  obtain ⟨a,ha,hne⟩ := Submodule.nonzero_mem_of_bot_lt (Ideal.bot_lt_of_maximal I hn)
+  obtain ⟨⟨a,ha⟩,hne⟩ := Submodule.nonzero_mem_of_bot_lt (Ideal.bot_lt_of_maximal I hn)
   obtain ⟨V,j,_,hj⟩ := factor_place A.val.toRingHom A.val.injective
     (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
   have he (z : K) (hz : z ∈ A) : z ∈ V := by
@@ -33,7 +33,7 @@ theorem avoid_poles {t : K} (ht : Transcendental k t) {s : Set K} (hs : s.Finite
   have hv := hj a
   rw [Ideal.Quotient.eq_zero_iff_mem.mpr ha,map_zero] at hv
   rcases zero_iff.mp hv with h|h
-  · exact (hne (Subtype.ext h)).elim
+  · exact (hne (Subtype.ext (show a = 0 from Subtype.ext h))).elim
   exact fun e => h (by rw [e];trivial)
 
 end Septic.Places
