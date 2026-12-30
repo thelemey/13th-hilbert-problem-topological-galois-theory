@@ -34,6 +34,7 @@ import Septic.SurfaceCubics
 import Septic.SurfaceRoots
 import Septic.SurfaceTriples
 import Septic.SurfacePairMatrix
+import Septic.SurfaceAffine
 import Septic.PencilRanks
 import Septic.LinearDirections
 import Septic.QuinticFactor
