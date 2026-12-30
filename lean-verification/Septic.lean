@@ -3518,3 +3518,14 @@ import Septic.CurveIndexPencilSectionAction
 import Septic.CurveIndexPencilSectionDescent
 import Septic.CurveIndexPencilStep
 import Septic.CurveIndexPencilSeptic
+import Septic.CurveIndexHurwitzEdges
+import Septic.CurveIndexHurwitzCut
+import Septic.CurveIndexHurwitzFixed
+import Septic.CurveIndexHurwitzFive
+import Septic.CurveIndexHurwitzDouble
+import Septic.CurveIndexHurwitzNormal
+import Septic.CurveIndexHurwitzTables
+import Septic.CurveIndexHurwitzContainment
+import Septic.CurveIndexHurwitzSize
+import Septic.CurveIndexHurwitzOrders
+import Septic.CurveIndexHurwitzTriples

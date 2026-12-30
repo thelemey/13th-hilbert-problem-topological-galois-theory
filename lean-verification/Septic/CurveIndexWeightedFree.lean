@@ -13,10 +13,10 @@ variable {F P T : Type} [Field F] [Field P] [Field T]
     {τ : A7 →* (P ≃ₐ[F] P)} {x : Label → T}
 open Price Pic
 variable {K : Type} [Field K] [Algebra F K] [Algebra P K] [Algebra K T]
-    [IsScalarTower F P K] [IsScalarTower F K T] [IsScalarTower P K T]
+    [IsScalarTower F K T] [IsScalarTower P K T]
     {f : Valuation T ℤᵐ⁰ → ℤ} {m : ℕ}
 
-omit [Algebra F K] [IsScalarTower F P K] [IsScalarTower F K T] in
+omit [Algebra F K] [IsScalarTower F K T] in
 theorem weighted_mem (hx : ∀ i, x i ∈ divisorSpace K f) (a : P) :
     weighted τ x a ∈ divisorSpace K f := by
   rw [weighted_eq]
@@ -24,7 +24,7 @@ theorem weighted_mem (hx : ∀ i, x i ∈ divisorSpace K f) (a : P) :
   rw [IsScalarTower.algebraMap_apply P K T,← Algebra.smul_def]
   exact Submodule.smul_mem _ _ (hx _)
 
-omit [Algebra F K] [IsScalarTower F P K] [IsScalarTower F K T] in
+omit [Algebra F K] [IsScalarTower F K T] in
 theorem weighted_free (hi : Function.Injective τ) (hx : FreeCoordinates K f x)
     (hz : ∀ i, x i ≠ 0) (w : Point K T) : ∃ a : P, AtBound f w (weighted τ x a) := by
   obtain ⟨i,hi'⟩ := hx.2 w
