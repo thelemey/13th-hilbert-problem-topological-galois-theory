@@ -2581,3 +2581,6 @@ import Septic.MotionsSubstitutionCount
 import Septic.MotionsSecantSlopes
 import Septic.MotionsLiftSlopes
 import Septic.MotionsMultipleSecants
+import Septic.MotionsMultipleParameters
+import Septic.MotionsMultipleInclusion
+import Septic.MotionsMultipleBertini
