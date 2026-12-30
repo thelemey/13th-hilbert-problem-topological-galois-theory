@@ -72,7 +72,9 @@ theorem construct_pencil (hj : j = 1 ∨ j = 2) (ht : Transcendental k s) :
   have hr (i : Label) : OnPencil j t (u i) := by
     unfold OnPencil
     apply L.val.injective
-    rw [map_mul,map_pow,map_pow,map_add,map_one,he]
+    rw [map_mul,map_pow,map_pow,map_add,map_one]
+    change (z i)^7 = L.val t * (z i+1)^j
+    rw [he]
     exact hz i
   exact ⟨L,t,u,he,hj,fun ha => ht (he ▸ ha.algHom L.val),
     pencil_factor hl hu hr,labelIn_generate k z⟩

@@ -29,10 +29,10 @@ theorem pencil_infinity (hj : j = 1 ∨ j = 2)
     · exact Nat.dvd_lcm_left _ _
     exact Nat.dvd_lcm_right _ _
   apply Nat.lcm_dvd
-  · obtain ⟨i,hi'⟩ := card_pos.mp (hl.trans_gt (by omega : 0 < 7-j))
+  · obtain ⟨i,hi'⟩ := card_pos.mp (lt_of_lt_of_eq (by omega : 0 < 7-j) hl.symm)
     have hh := (hc i).divides
     rwa [if_pos (mem_filter.mp hi').2] at hh
-  obtain ⟨i,hi'⟩ := card_pos.mp (hu.trans_gt (by omega : 0 < j))
+  obtain ⟨i,hi'⟩ := card_pos.mp (lt_of_lt_of_eq (by omega : 0 < j) hu.symm)
   have hh := (hc i).divides
   rwa [if_neg (mem_filter.mp hi').2.not_gt] at hh
 
