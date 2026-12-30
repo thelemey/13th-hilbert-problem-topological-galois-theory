@@ -2604,3 +2604,8 @@ import Septic.MotionsRankBertini
 import Septic.MotionsFreeColumn
 import Septic.MotionsImageDimension
 import Septic.MotionsIncidenceDomain
+import Septic.MotionsCutGeneration
+import Septic.MotionsCutBertini
+import Septic.MotionsPowerDimension
+import Septic.MotionsPowerImage
+import Septic.MotionsPowerBertini
