@@ -28,7 +28,7 @@ theorem peak_exists (v : Valuation K Γ) (m : MonomialOrder ι) (hp : p ≠ 0) :
     by_cases h : j ∈ p.support
     · exact hu j h
     rw [(not_ne_iff.mp (mt mem_support_iff.mpr h)),map_zero]
-    exact zero_le' _
+    exact zero_le'
   exact hl j (mem_filter.mpr ⟨mem_support_iff.mpr (v.ne_zero_iff.mp (hj.trans_ne h₀)),hj.trans he⟩)
 
 theorem Peak.unique_pair (hp : Peak v m p a) (hq : Peak v m q b)

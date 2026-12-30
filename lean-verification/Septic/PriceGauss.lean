@@ -24,19 +24,19 @@ theorem Peak.product (hp : Peak v m p a) (hq : Peak v m q b) :
   · rw [h]
     apply mul_lt_mul_of_pos_left _ (zero_lt_iff.mpr hp.nz)
     exact (hq.bound d).lt_of_ne (fun h' => hn (mem_singleton.mpr (hp.unique_pair hq hs h h')))
-  exact (mul_le_mul_of_nonneg_left (hq.bound d) (zero_le' _)).trans_lt
+  exact (mul_le_mul_of_nonneg_left (hq.bound d) (zero_le')).trans_lt
     (mul_lt_mul_of_pos_right h (zero_lt_iff.mpr hq.nz))
 
 theorem gauss_bound (m : MonomialOrder ι) (i j : ι →₀ ℕ) {c : Γ}
     (h : ∀ t, v (coeff t (p*q)) ≤ c) :
     v (coeff i p) * v (coeff j q) ≤ c := by
   by_cases hp : p = 0
-  · rw [hp,coeff_zero,map_zero,zero_mul];exact zero_le' _
+  · rw [hp,coeff_zero,map_zero,zero_mul];exact zero_le'
   by_cases hq : q = 0
-  · rw [hq,coeff_zero,map_zero,mul_zero];exact zero_le' _
+  · rw [hq,coeff_zero,map_zero,mul_zero];exact zero_le'
   obtain ⟨a,ha⟩ := peak_exists v m hp
   obtain ⟨b,hb⟩ := peak_exists v m hq
-  exact (mul_le_mul (ha.bound i) (hb.bound j) (zero_le' _) (zero_le' _)).trans
+  exact (mul_le_mul (ha.bound i) (hb.bound j) (zero_le') (zero_le')).trans
     ((ha.product hb).symm.trans_le (h _))
 
 end Septic.Price

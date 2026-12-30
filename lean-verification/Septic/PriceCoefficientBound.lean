@@ -49,9 +49,10 @@ theorem coefficient_bound [FiniteDimensional k V] {u : J → MvPolynomial ι D}
     have h := T.smul_mem (monomial t 1 : R) (he _ (hv i t))
     change j (monomial t 1) * C (coeff t (u i)) ∈ T at h
     rw [show j (monomial t 1) = monomial t 1 from by simp [j]] at h
-    rw [monomial_eq,one_mul,mul_comm] at h
+    rw [monomial_eq,map_one,one_mul,mul_comm] at h
     rw [monomial_eq]
     exact h
+  letI : Module.Finite R T := Module.Finite.span_of_finite R (Set.finite_range y)
   rw [← finrank_span_eq_card hi]
   exact (Submodule.finrank_mono hl).trans ((finrank_range_le_card (R:=R) y).trans_eq
     (Fintype.card_fin _))
