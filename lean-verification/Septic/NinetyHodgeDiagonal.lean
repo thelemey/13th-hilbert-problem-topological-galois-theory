@@ -34,8 +34,9 @@ theorem finite_diagonal [CharZero k] [IsAlgClosed k]
   let b := Basis.ofSpan hh
   let e := b.indexEquiv (Pi.basisFun k ι)
   let v := b.reindex e
-  have hv (i : ι) : v i ∈ S :=
-    Basis.ofSpan_subset hh (Set.mem_range_self (f:=b) (e.symm i))
+  have hv (i : ι) : v i ∈ S := by
+    rw [show v = b.reindex e from rfl,Basis.reindex_apply]
+    exact Basis.ofSpan_subset hh (Set.mem_range_self (f:=b) (e.symm i))
   choose d hd using (show ∀ i, ∃ a : k, T (v i) = a • v i from hv)
   let C : Matrix ι ι k := Matrix.of fun i => v i
   have hu : IsUnit C := Matrix.linearIndependent_rows_iff_isUnit.mp v.linearIndependent
