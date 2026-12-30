@@ -789,6 +789,7 @@ import Septic.LogOverlap
 import Septic.SignInverse
 import Septic.SignAverages
 import Septic.SignExamples
+import Septic.SignBinary
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
