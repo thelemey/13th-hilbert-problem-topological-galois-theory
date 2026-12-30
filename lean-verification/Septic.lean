@@ -2395,3 +2395,5 @@ import Septic.MotionsMovingIntercept
 import Septic.MotionsKeepCoordinates
 import Septic.MotionsKeepBasis
 import Septic.MotionsKeepPencil
+import Septic.MotionsStrictReduction
+import Septic.MotionsKeepRoots
