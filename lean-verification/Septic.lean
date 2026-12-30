@@ -3037,3 +3037,4 @@ import Septic.QuarticMotionMarkedLimit
 import Septic.QuarticMotionLiftRatios
 import Septic.QuarticMotionJetRank
 import Septic.QuarticMotionTheoremTwo
+import Septic.QuarticMotionNoPair
