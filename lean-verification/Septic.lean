@@ -2372,3 +2372,9 @@ import Septic.MotionsRatioProof
 import Septic.MotionsCommonExponent
 import Septic.MotionsCommonFiber
 import Septic.MotionsPowerGenerator
+import Septic.MotionsRationalValue
+import Septic.MotionsRationalPencil
+import Septic.MotionsRationalDegree
+import Septic.MotionsReducedChart
+import Septic.MotionsLinearGenerator
+import Septic.MotionsGeneratorFibers
