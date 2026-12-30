@@ -2489,3 +2489,6 @@ import Septic.CostRatioDimension
 import Septic.CostPlane
 import Septic.CostPlaneReduce
 import Septic.CostPlaneExists
+import Septic.CostPlaneTangent
+import Septic.CostPlaneUpper
+import Septic.CostPlaneFree
