@@ -2936,3 +2936,5 @@ import Septic.QuarticMotionSecond
 import Septic.QuarticMotionIndependent
 import Septic.QuarticMotionMoments
 import Septic.QuarticMotionSupport
+import Septic.QuarticMotionJacobian
+import Septic.QuarticMotionConstants

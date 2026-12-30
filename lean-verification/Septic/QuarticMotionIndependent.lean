@@ -27,7 +27,7 @@ theorem independent (hf : Family k 7 3 (septic a b c)) (hx : RootLabels a b c x)
     omega
   rw [hr,map_zero,zero_mul,zero_add] at hh
   have hn : critical 7 (septic a b c) ≠ 0 :=
-    ne_zero_of_natDegree_gt (by rw [hf.critical_degree];decide)
+    ne_zero_of_natDegree_gt (by rw [hf.critical_degree];exact hf.pos)
   have ht := C_eq_zero.mp ((mul_eq_zero.mp hh).resolve_right hn)
   rw [hr,ht,map_zero,zero_mul,zero_mul,zero_add,zero_add] at h
   exact ⟨hr,ht,C_eq_zero.mp h⟩
