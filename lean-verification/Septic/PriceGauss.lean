@@ -16,14 +16,16 @@ theorem Peak.product (hp : Peak v m p a) (hq : Peak v m q b) :
   apply v.map_sum_eq_of_lt (f:=f) (j:=(a,b)) (mem_antidiagonal.mpr rfl)
     (he.trans_ne (mul_ne_zero hp.nz hq.nz))
   rintro ⟨c,d⟩ hh
-  obtain ⟨hc,hn⟩ := mem_sdiff.mp hh
+  have diff {α : Type} {s : Finset α} {i j : α} (h : i ∈ s \ {j}) : i ∈ s ∧ i ≠ j :=
+    ⟨(mem_sdiff.mp h).1,fun e => (mem_sdiff.mp h).2 (mem_singleton.mpr e)⟩
+  obtain ⟨hc,hn⟩ := diff hh
   have hs : c+d = a+b := mem_antidiagonal.mp hc
   change v (coeff c p * coeff d q) < _
   rw [he,map_mul]
   rcases (hp.bound c).eq_or_lt with h|h
   · rw [h]
     apply mul_lt_mul_of_pos_left _ (zero_lt_iff.mpr hp.nz)
-    exact (hq.bound d).lt_of_ne (fun h' => hn (mem_singleton.mpr (hp.unique_pair hq hs h h')))
+    exact (hq.bound d).lt_of_ne (fun h' => hn (hp.unique_pair hq hs h h'))
   exact (mul_le_mul_of_nonneg_left (hq.bound d) (zero_le')).trans_lt
     (mul_lt_mul_of_pos_right h (zero_lt_iff.mpr hq.nz))
 
