@@ -3277,3 +3277,11 @@ import Septic.QuarticMotionDiscGenerators
 import Septic.QuarticMotionSmallParametrization
 import Septic.QuarticMotionNormalCrossings
 import Septic.QuarticMotionNormalPlane
+import Septic.QuarticMotionCycleClasses
+import Septic.QuarticMotionClassCard
+import Septic.QuarticMotionClassSums
+import Septic.QuarticMotionTripleTrace
+import Septic.QuarticMotionThirdAxes
+import Septic.QuarticMotionThirdCharacter
+import Septic.QuarticMotionThirdProduct
+import Septic.QuarticMotionThirdNorm
