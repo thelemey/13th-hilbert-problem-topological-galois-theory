@@ -3021,3 +3021,8 @@ import Septic.QuarticMotionBig
 import Septic.QuarticMotionRatioVolume
 import Septic.QuarticMotionBigMap
 import Septic.QuarticMotionMarkedRange
+import Septic.QuarticMotionMarkedDirections
+import Septic.QuarticMotionEvenProjection
+import Septic.QuarticMotionProjectedOrbit
+import Septic.QuarticMotionBlockPlane
+import Septic.QuarticMotionBlockSymmetry
