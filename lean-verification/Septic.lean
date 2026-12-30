@@ -256,6 +256,9 @@ import Septic.DominantConstants
 import Septic.SectionPlane
 import Septic.SectionPolynomial
 import Septic.SectionGalois
+import Septic.DiscriminantConstant
+import Septic.DiscriminantRational
+import Septic.DiscriminantProduct
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
