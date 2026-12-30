@@ -41,7 +41,8 @@ theorem quartic_seven {σ : Perm (Fin 7) →* (P ≃ₐ[k] P)}
   obtain ⟨f,hi,_⟩ := Binary.embedding
   have hp := quartic_upper j hu hi
   have he := index_from_order hi
-  rw [Binary.size,Nat.card_perm,Label,Nat.card_fin] at he
+  change f.range.index * Nat.card Binary.J = Nat.card (Perm (Fin 7)) at he
+  rw [Binary.size,Nat.card_perm,Nat.card_fin] at he
   change f.range.index * 168 = 5040 at he
   omega
 
