@@ -2337,3 +2337,5 @@ import Septic.MotionsImageProduct
 import Septic.MotionsSpecialize
 import Septic.MotionsPsi
 import Septic.MotionsDiscriminant
+import Septic.MotionsCriticalDelta
+import Septic.MotionsFixedRoots
