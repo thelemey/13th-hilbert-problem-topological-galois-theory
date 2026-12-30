@@ -3449,3 +3449,4 @@ import Septic.CurveIndexTrinomialLift
 import Septic.CurveIndexTrinomialFactor
 import Septic.CurveIndexBaseFromRatio
 import Septic.CurveIndexTrinomialField
+import Septic.CurveIndexPencilHeights
