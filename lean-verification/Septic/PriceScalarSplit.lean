@@ -8,7 +8,10 @@ open scoped Classical TensorProduct IntermediateField
 namespace Scalar
 variable {k M : Type} [Field k] [Field M] [Algebra k M] {F E D : IntermediateField k M}
 
-variable {G B R : Type} [Group G] [Field B] [CommRing R] [Algebra B M]
+set_option synthInstance.maxHeartbeats 150000
+set_option maxHeartbeats 960000
+
+variable {G B R : Type} [Field B] [CommRing R] [Algebra B M]
     [Algebra B R] {s : M ⊗[B] R ≃ₐ[M] (G → M)}
 
 theorem component_value [Module.Finite B R] (s : M ⊗[B] R ≃ₐ[M] (G → M))
@@ -27,14 +30,14 @@ theorem split_separates (s : M ⊗[B] R ≃ₐ[M] (G → M)) :
     | add z w hz hw => rw [map_add,Pi.add_apply,Pi.add_apply,hz,hw]
     | tmul a b =>
       have he : a ⊗ₜ[B] b = a • ((1:M) ⊗ₜ[B] b) := by
-        rw [← TensorProduct.smul_tmul',smul_eq_mul,mul_one]
+        rw [TensorProduct.smul_tmul',smul_eq_mul,mul_one]
       rw [he,map_smul,Pi.smul_apply,Pi.smul_apply,h b]
   obtain ⟨z,hz⟩ := s.surjective (fun g => if g = i then 1 else 0)
   have he := hh z
   rw [hz] at he
   simp [Ne.symm hij] at he
 
-variable {A P : Type} [Field A] [Field P] [Algebra A P] [Algebra A E]
+variable [Group G] {A P : Type} [Field A] [Field P] [Algebra A P] [Algebra A E]
     [Algebra A M] [IsScalarTower A E M] {π : (M ≃ₐ[E] M) → G}
     {f : P →ₐ[A] (G → M)}
 
