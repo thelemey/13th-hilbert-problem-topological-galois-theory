@@ -3496,3 +3496,4 @@ import Septic.CurveIndexMarkBound
 import Septic.CurveIndexOrderedSection
 import Septic.CurveIndexStandardCases
 import Septic.CurveIndexStandardNinety
+import Septic.CurveIndexStandardSharp
