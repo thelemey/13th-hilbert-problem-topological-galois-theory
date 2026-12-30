@@ -3034,3 +3034,4 @@ import Septic.QuarticMotionBigResponse
 import Septic.QuarticMotionBlockSpecialization
 import Septic.QuarticMotionGeneralJets
 import Septic.QuarticMotionMarkedLimit
+import Septic.QuarticMotionLiftRatios
