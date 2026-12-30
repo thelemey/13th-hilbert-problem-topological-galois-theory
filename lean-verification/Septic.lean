@@ -2626,3 +2626,5 @@ import Septic.MotionsFullImage
 import Septic.MotionsAmbientPower
 import Septic.MotionsCountableBasis
 import Septic.MotionsCountableModel
+import Septic.MotionsFiniteBasis
+import Septic.MotionsMatrixBasis

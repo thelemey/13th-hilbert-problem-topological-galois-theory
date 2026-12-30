@@ -13,6 +13,8 @@ variable {k L M : Type} [Field k] [Field L] [Field M] [Algebra k L]
     {x : Fin n → L} {z : Fin d → M} {l b : Fin n} {p : T}
 variable {K : Type} [Field K] [Algebra k K] [Algebra K M] [IsScalarTower k K M]
 
+set_option synthInstance.maxHeartbeats 85000 in
+set_option maxHeartbeats 800000 in
 theorem QuotientModel.finite_ratios [Infinite k] [CharZero M] [IsAlgClosed M]
     (K : Type) [Field K] [Algebra k K] [Algebra K M] [IsScalarTower k K M]
     (h : QuotientModel G i e T B) {y : Fin n → M} (hy : y b ≠ y l)
@@ -23,6 +25,7 @@ theorem QuotientModel.finite_ratios [Infinite k] [CharZero M] [IsAlgClosed M]
   let R := orbitField y p
   let E := adjoin R (Set.range (normed y l b))
   haveI : FiniteDimensional R E := finite_of_finrank_pos (h.degree hy hp).1
+  letI : Algebra.IsAlgebraic R E := Algebra.IsAlgebraic.of_finite R E
   apply IntermediateField.finiteDimensional_adjoin
   rintro _ ⟨j,rfl⟩
   let a : E := ⟨normed y l b j,subset_adjoin R _ (Set.mem_range_self j)⟩
