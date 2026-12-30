@@ -2280,3 +2280,7 @@ import Septic.MotionsExtend
 import Septic.MotionsEliminate
 import Septic.MotionsFromCurve
 import Septic.MotionsNecessary
+import Septic.MotionsCross
+import Septic.MotionsSufficient
+import Septic.MotionsFullStage
+import Septic.MotionsCriterion
