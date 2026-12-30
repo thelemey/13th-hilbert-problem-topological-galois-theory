@@ -3376,3 +3376,4 @@ import Septic.CurveIndexStarFour
 import Septic.CurveIndexStarZero
 import Septic.CurveIndexBasePlane
 import Septic.CurveIndexOtherPlane
+import Septic.CurveIndexFourSquares
