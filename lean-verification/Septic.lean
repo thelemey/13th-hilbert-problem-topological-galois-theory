@@ -2923,3 +2923,4 @@ import Septic.NinetyHodgeMinors
 import Septic.NinetyHodgeRebuild
 import Septic.NinetyHodgeExterior
 import Septic.NinetyHodgeIntertwine
+import Septic.NinetyHodgeMetric
