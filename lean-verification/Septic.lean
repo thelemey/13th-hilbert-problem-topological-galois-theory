@@ -2839,3 +2839,4 @@ import Septic.PriceJMSixGap
 import Septic.PriceJMSixModel
 import Septic.PriceScalarCosets
 import Septic.PriceScalarEmbeddings
+import Septic.PriceScalarCompare
