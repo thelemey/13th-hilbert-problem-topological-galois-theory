@@ -42,7 +42,7 @@ theorem castel_system [IsAlgClosed k] [CharZero U] [FiniteDimensional k W]
     exact zero_ne_one ((trdeg_eq_zero (R:=k) (A:=U)).symm.trans hc.trdeg)
   have hs : cutSpan k f = W := by
     rw [cutSpan,Submodule.span_insert,hf]
-    exact sup_eq_right.mpr (Submodule.span_singleton_le_iff_mem.mpr ho)
+    exact sup_eq_right.mpr (Submodule.span_le.mpr (Set.singleton_subset_iff.mpr ho))
   rw [← hs] at hw ⊢
   exact castel_coordinates hc he hq hr hw
 

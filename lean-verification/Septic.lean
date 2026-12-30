@@ -2744,3 +2744,4 @@ import Septic.PriceCutEquiv
 import Septic.PriceCutModel
 import Septic.PriceCastelCoordinates
 import Septic.PriceCastelSystem
+import Septic.PriceImageSeries
