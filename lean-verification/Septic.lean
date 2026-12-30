@@ -2956,3 +2956,4 @@ import Septic.QuarticMotionBasePoints
 import Septic.QuarticMotionMinors
 import Septic.QuarticMotionLine
 import Septic.QuarticMotionLineRank
+import Septic.QuarticMotionLemmaFour
