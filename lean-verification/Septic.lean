@@ -2000,3 +2000,13 @@ import Septic.TorusTorsor
 import Septic.TorusUnpaid
 import Septic.TorusDirectUpper
 import Septic.TorusExactProfile
+import Septic.TorusCentral
+import Septic.TorusMatching
+import Septic.TorusDifferences
+import Septic.TorusSparse
+import Septic.TorusInterpolation
+import Septic.TorusRootAction
+import Septic.TorusSubstitution
+import Septic.TorusCompress
+import Septic.TorusPairDescent
+import Septic.TorusOddUpper

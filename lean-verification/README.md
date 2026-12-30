@@ -3106,6 +3106,14 @@ $E_i\cap L=K$ и импликация $w\in E_i(x_j),\ f(w)\in E_i\Rightarrow w\
 2. [TorusProducts](Septic/TorusProducts.lean) оценивает размерность модели через квадратсвободные произведения. [TorusSamples](Septic/TorusSamples.lean) вкладывает алгебру уравнения в функции на ветвях, [TorusSameRange](Septic/TorusSameRange.lean) восстанавливает изоморфизм по размерностям.
 3. [TorusFunctions](Septic/TorusFunctions.lean) и [TorusModel](Septic/TorusModel.lean) строят модель, доказывают её расщепление и отождествляют алгебры над E. [TorusModelShift](Septic/TorusModelShift.lean) строит действие на модели. [TorusTorsor](Septic/TorusTorsor.lean) проверяет регулярное действие на геометрических точках и согласованность обеих нумераций. [TorusDirectUpper](Septic/TorusDirectUpper.lean) собирает верхнюю оценку для любого d, включая нуль.
 
+### Записка 57. Минимум для общего уравнения после нечётной замены базы
+
+В [TorusOddUpper](Septic/TorusOddUpper.lean) доказано равенство ed(Sₙ;2) = ⌊n/2⌋ для алгебры общего уравнения. В частности, для семи корней это ровно 3.
+
+1. Перейдём к полю неподвижных элементов силовской двойки. Степень нечётна. [TorusRootAction](Septic/TorusRootAction.lean) строит действие на корнях. [TorusCentral](Septic/TorusCentral.lean) и [TorusMatching](Septic/TorusMatching.lean) доказывают, что любое действие 2-группы на конечном множестве сохраняет разбиение на пары и не более одного одиночного элемента. Доказательство рекурсивно применяет центральную инволюцию к образу группы на оставшихся точках.
+2. Заменим пару (a,b) на (a−b,b−a), а одиночную точку на нуль. [TorusDifferences](Septic/TorusDifferences.lean) проверяет различимость и эквивариантность, [TorusSparse](Septic/TorusSparse.lean) оставляет у монического многочлена не более ⌊n/2⌋ свободных коэффициентов.
+3. [TorusInterpolation](Septic/TorusInterpolation.lean) восстанавливает исходные корни полиномом с неподвижными коэффициентами. [TorusSubstitution](Septic/TorusSubstitution.lean) и [TorusCompress](Septic/TorusCompress.lean) дают изоморфизм алгебр после расширения скаляров. [TorusPairDescent](Septic/TorusPairDescent.lean) применяет их к разностям над полем неподвижных элементов.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
