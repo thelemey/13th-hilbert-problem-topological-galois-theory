@@ -3081,3 +3081,4 @@ import Septic.QuarticMotionRationalResidue
 import Septic.QuarticMotionRationalMap
 import Septic.QuarticMotionInputChart
 import Septic.QuarticMotionInputUniform
+import Septic.QuarticMotionInputRatios
