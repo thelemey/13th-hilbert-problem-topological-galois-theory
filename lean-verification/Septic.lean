@@ -3330,3 +3330,4 @@ import Septic.CurveIndexFreeSum
 import Septic.CurveIndexSaturation
 import Septic.CurveIndexOutsideDegree
 import Septic.CurveIndexThreeDegree
+import Septic.CurveIndexResidues
