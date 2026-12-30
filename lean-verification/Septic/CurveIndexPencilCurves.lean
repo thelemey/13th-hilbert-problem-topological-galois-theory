@@ -52,7 +52,7 @@ theorem PencilModel.realization [CharZero k] [CharZero M] [IsAlgClosed k]
 
 theorem projective_models (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
     (hj : j = 1 ∨ j = 2) :
-    ∃ (L : IntermediateField k (Ambient k)) (x : Label → L) τ H, ProjectiveModel k j x τ H := by
+    ∃ (L : IntermediateField k (Ambient k)) (x : Label → L) (τ : A7 →* (L ≃ₐ[k] L)) (H : Valuation L ℤᵐ⁰ → ℤ), ProjectiveModel k j x τ H := by
   obtain ⟨L,t,u,_,m⟩ := pencil_exists k hj
   letI : CharZero L := charZero_of_injective_algebraMap (algebraMap k L).injective
   exact ⟨L,_,m.realization⟩
