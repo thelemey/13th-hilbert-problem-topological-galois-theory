@@ -14,7 +14,7 @@ variable {x : Label → D} {ρ : A7 →* (D ≃ₐ[k] D)} {i l : Label}
 
 
 def StandardDegree (k : Type) [Field k] (m : ℕ) : Prop :=
-  ∃ (M : Type) (hM : Field M) (hA : Algebra k M) (ρ : A7 →* (M ≃ₐ[k] M))
+  ∃ (M : Type) (_ : Field M) (_ : Algebra k M) (ρ : A7 →* (M ≃ₐ[k] M))
     (x : Label → M) (f : Valuation M ℤᵐ⁰ → ℤ),
     CurveField k M ∧ Function.Injective ρ ∧ Degree k f m ∧ FreeCoordinates k f x ∧
     (∑ i, x i = 0) ∧ (∃ i l, Transcendental k (x i / x l)) ∧ ProjectiveAction ρ A7.subtype x

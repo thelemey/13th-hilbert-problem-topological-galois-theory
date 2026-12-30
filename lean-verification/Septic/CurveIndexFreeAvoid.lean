@@ -50,6 +50,7 @@ theorem choose_pair [CharZero D] [IsAlgClosed k]
   refine ⟨a,b,hn,pair_degree h hd hp (hl a) (hl b) hn fun v hv => hb v (hs v ?_)⟩
   have hh := (mem_series hn).mp (hl a) v
   rw [at_bound] at hv
+  have ht : placeOrder v.val (L a) + f v.val ≠ 0 := fun he => hv ⟨hn,he⟩
   unfold zeros
   omega
 

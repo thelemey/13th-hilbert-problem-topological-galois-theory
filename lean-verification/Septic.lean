@@ -23,6 +23,7 @@ import Septic.PencilRanks
 import Septic.QuinticFactor
 import Septic.CuspTransport
 import Septic.ExceptionalGluing
+import Septic.SepticCentres
 import Septic.ScottSum
 import Septic.SheetsInduction
 import Septic.SevenExteriorCube
@@ -54,6 +55,7 @@ import Septic.CyclicTotals
 import Septic.CyclicTable
 import Septic.CyclicParity
 import Septic.TubeDiagonal
+import Septic.TubeScales
 import Septic.TubeFactor
 import Septic.TubeRegular
 import Septic.TubeTwists
@@ -820,6 +822,7 @@ import Septic.SignOpenConditions
 import Septic.SignCrossCriterion
 import Septic.SignShiftJacobian
 import Septic.SignDerivative
+import Septic.SignFraction
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
@@ -3502,3 +3505,8 @@ import Septic.CurveIndexStandardCover
 import Septic.CurveIndexStandardMinimum
 import Septic.CurveIndexFreePair
 import Septic.CurveIndexFreeAvoid
+import Septic.CurveIndexWeighted
+import Septic.CurveIndexWeightedFree
+import Septic.CurveIndexPencilConstants
+import Septic.CurveIndexWeightedDescent
+import Septic.CurveIndexWeightedProduct
