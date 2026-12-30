@@ -248,6 +248,11 @@ import Septic.VariationDivision
 import Septic.VariationLabels
 import Septic.VariationFamily
 import Septic.VariationRank
+import Septic.DominantLift
+import Septic.DominantJacobian
+import Septic.DominantFamily
+import Septic.DominantCone
+import Septic.DominantConstants
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
@@ -2315,3 +2320,7 @@ import Septic.MotionsRadical
 import Septic.MotionsInvariantMoments
 import Septic.MotionsRescalePolynomial
 import Septic.MotionsRadicalNormalization
+import Septic.MotionsLinearSection
+import Septic.MotionsMeet
+import Septic.MotionsMeetSharp
+import Septic.MotionsUnique
