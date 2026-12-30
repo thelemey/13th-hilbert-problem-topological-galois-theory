@@ -19,6 +19,7 @@ import Septic.KoszulDescent
 import Septic.DegreeSeparator
 import Septic.LocalDefect
 import Septic.MixedPencil
+import Septic.TraceCopies
 import Septic.StableFrames
 import Septic.EllipticSlices
 import Septic.RankSeptic
