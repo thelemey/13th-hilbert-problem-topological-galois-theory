@@ -26,9 +26,9 @@ theorem geometric_extension [CharZero M]
       r ∘ innerPoint (geometricBase F k A) z = f ∘ cutCoords k A z := by
   let N := cutPoint k A z
   let u : N →ₐ[F] M := (f.restrictScalars k).restrictScalars F
-  letI : IsScalarTower F N M := IsScalarTower.of_algebraMap_eq (S:=N) fun a => by
-    rw [IsScalarTower.algebraMap_apply F k N,← IsScalarTower.algebraMap_apply k N M,
-      ← IsScalarTower.algebraMap_apply F k M]
+  letI := IsScalarTower.of_algebraMap_eq (R:=F) (S:=N) (A:=M) fun a => by
+    rw [IsScalarTower.algebraMap_apply F k N,IsScalarTower.algebraMap_apply F k M]
+    rfl
   have hu : u ∘ cutMatrix k A z = algebraMap N M ∘ cutMatrix k A z :=
     funext fun p => f.commutes (⟨A p,subset_adjoin _ _ (Set.mem_range_self p)⟩ : cutBase k A)
   obtain ⟨T,g,hg,hs⟩ := h.extend u hu

@@ -22,8 +22,8 @@ theorem Incident.free_motion (h : Incident H A z) (hj : aeval z (H j) ≠ 0)
   intro N
   obtain ⟨σ,hs,hv⟩ := tuple_motion (h.exchange hj hi) (h.field_eq hj).symm e.toRingEquiv
   have hc (a : F) : σ (algebraMap F N a) = algebraMap F N a := by
-    rw [IsScalarTower.algebraMap_apply F k N,hs]
-    exact congrArg (algebraMap k N) (e.commutes a)
+    rw [IsScalarTower.algebraMap_apply F k N]
+    exact (hs _).trans (congrArg (algebraMap k N) (e.commutes a))
   refine ⟨AlgEquiv.ofRingEquiv hc,hs,fun i => ?_,fun i q hq => ?_⟩
   · exact hv (i,j) (cutCoords k A z i) (by simp [exchangeColumn];rfl)
   exact hv (i,q) (cutMatrix k A z (i,q)) (by simp [exchangeColumn,hq];rfl)
