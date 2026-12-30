@@ -35,7 +35,9 @@ theorem five_conjugates {s : Perm (Fin 5)} (hs : orderOf s = 5)
   letI : Fact (Nat.Prime 5) := ⟨by decide⟩
   have ht : orderOf (s^(i.val+1)) = 5 := by
     apply orderOf_eq_prime
-    · rw [pow_right_comm,← hs,pow_orderOf_eq_one,one_pow]
+    · have h₀ := pow_orderOf_eq_one s
+      rw [hs] at h₀
+      rw [pow_right_comm,h₀,one_pow]
     intro he
     have hd := orderOf_dvd_of_pow_eq_one he
     rw [hs] at hd

@@ -2707,3 +2707,4 @@ import Septic.PriceMovingEigen
 import Septic.PriceFiveWeights
 import Septic.PriceSeriesRestriction
 import Septic.PriceNoPair
+import Septic.PriceKleinTrace
