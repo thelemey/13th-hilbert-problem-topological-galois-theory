@@ -2746,3 +2746,4 @@ import Septic.PriceCastelCoordinates
 import Septic.PriceCastelSystem
 import Septic.PriceImageSeries
 import Septic.PriceImageDegree
+import Septic.PriceImageScale
