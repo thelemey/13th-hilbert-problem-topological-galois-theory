@@ -2339,3 +2339,7 @@ import Septic.MotionsPsi
 import Septic.MotionsDiscriminant
 import Septic.MotionsCriticalDelta
 import Septic.MotionsFixedRoots
+import Septic.MotionsConstantParameter
+import Septic.MotionsAmbient
+import Septic.MotionsLiftMotion
+import Septic.MotionsFixedPsi
