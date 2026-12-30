@@ -3265,3 +3265,4 @@ import Septic.QuarticMotionLocalSection
 import Septic.QuarticMotionLiftedPoint
 import Septic.QuarticMotionUnbranched
 import Septic.QuarticMotionUnbranchedValues
+import Septic.QuarticMotionUnbranchedDegree
