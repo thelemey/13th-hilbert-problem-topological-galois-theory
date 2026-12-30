@@ -2631,3 +2631,6 @@ import Septic.MotionsMatrixBasis
 import Septic.MotionsFullTransport
 import Septic.MotionsFullGeneric
 import Septic.MotionsFullModel
+import Septic.MotionsEliminationRank
+import Septic.MotionsMatrixRankDrop
+import Septic.MotionsQuotientRankDrop
