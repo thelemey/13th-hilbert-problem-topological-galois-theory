@@ -2846,3 +2846,4 @@ import Septic.PriceScalarAutomorphism
 import Septic.PriceScalarAction
 import Septic.PriceScalarFixed
 import Septic.PriceScalarSplit
+import Septic.PriceScalarValues
