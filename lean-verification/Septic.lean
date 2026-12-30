@@ -2048,3 +2048,11 @@ import Septic.TorusUltraTransform
 import Septic.TorusGenericLift
 import Septic.TorusGenericTransfer
 import Septic.TorusUniversalSplit
+import Septic.TorusNormalLabels
+import Septic.TorusOrientationMove
+import Septic.TorusCohomology
+import Septic.TorusCocycleFinite
+import Septic.TorusCocycleRoots
+import Septic.TorusCocycleWitness
+import Septic.TorusAbsoluteWitness
+import Septic.TorusAbsoluteCriterion
