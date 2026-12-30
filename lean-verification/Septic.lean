@@ -3335,3 +3335,4 @@ import Septic.CurveIndexHookPaths
 import Septic.CurveIndexHookWeight
 import Septic.CurveIndexHookSigns
 import Septic.CurveIndexHookDichotomy
+import Septic.CurveIndexEighteen
