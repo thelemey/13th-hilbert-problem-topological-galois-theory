@@ -2931,3 +2931,4 @@ import Septic.QuarticMotionFlow
 import Septic.QuarticMotionCritical
 import Septic.QuarticMotionPlane
 import Septic.QuarticMotionPrimitive
+import Septic.QuarticMotionFirst
