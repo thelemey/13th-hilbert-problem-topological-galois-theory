@@ -36,7 +36,7 @@ theorem PencilModel.pole_order (hv : CurvePlace k v) (hn : placeOrder v s < 0) :
   have hh : 1 < v s := lt_of_not_ge fun he => hn.not_ge (order_nonneg _ he)
   have he := infinite_index (w:=⟨v,hv⟩) h m.trans hh
   rw [pencil_infinity (w:=⟨v,hv⟩) m.shape h m.trans m.roots m.inj (Ninety.generated m.gen) hh] at he
-  exact eq_neg_of_neg_eq he
+  rw [← he,neg_neg]
 
 theorem PencilModel.finite_size (h : FiniteLayer s a S)
     (ht : ∑ v ∈ S, placeOrder v (algebraMap k M a - s) = (finrank k⟮s⟯ M : ℤ)) :

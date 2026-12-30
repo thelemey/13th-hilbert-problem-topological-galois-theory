@@ -22,6 +22,7 @@ import Septic.PencilRanks
 import Septic.QuinticFactor
 import Septic.CuspTransport
 import Septic.ExceptionalGluing
+import Septic.ScottSum
 import Septic.SheetsInduction
 import Septic.SevenExteriorCube
 import Septic.SheetsCount
@@ -813,6 +814,7 @@ import Septic.SignWedges
 import Septic.SignIdentity
 import Septic.SignLine
 import Septic.SignMinors
+import Septic.SignOpenConditions
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
@@ -3441,3 +3443,9 @@ import Septic.CurveIndexPencilLayers
 import Septic.CurveIndexPencilTerms
 import Septic.CurveIndexPencilGenus
 import Septic.CurveIndexPencilConstruct
+import Septic.CurveIndexTrinomialLift
+import Septic.CurveIndexTrinomialFactor
+import Septic.CurveIndexBaseFromRatio
+import Septic.CurveIndexTrinomialField
+import Septic.CurveIndexPencilHeights
+import Septic.CurveIndexPencilDivisor
