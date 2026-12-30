@@ -1,4 +1,5 @@
 import Septic.MotionsFreeMotion
+import Septic.MotionsOrbitRatios
 import Septic.MotionsQuotientCuts
 import Septic.MotionsSubstitutionField
 
@@ -13,6 +14,7 @@ variable {k L M : Type} [Field k] [Field L] [Field M] [Algebra k L]
     {U : Fin (d+1) → Fin n → L} {A : Fin d × T → M}
     {x : Fin n → L} {z : Fin d → M} {l b : Fin n} {p : T}
 
+omit [Algebra k L] [IsScalarTower k L M] in
 theorem power_permuted {σ : M ≃ₐ[k] M} {g : Equiv.Perm (Fin n)}
     (hx : ∀ l, σ (algebraMap L M (x l)) = algebraMap L M (x (g l)))
     (hz : ∀ j, σ (z j) = z j) :
