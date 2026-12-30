@@ -3027,3 +3027,4 @@ import Septic.QuarticMotionProjectedOrbit
 import Septic.QuarticMotionBlockPlane
 import Septic.QuarticMotionBlockSymmetry
 import Septic.QuarticMotionProjectionTest
+import Septic.QuarticMotionBlockOperators
