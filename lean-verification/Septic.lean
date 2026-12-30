@@ -2463,3 +2463,7 @@ import Septic.CostRestrictedRank
 import Septic.CostCompositeControl
 import Septic.CostProjectedRank
 import Septic.CostAbsoluteIndices
+import Septic.CostTensorField
+import Septic.CostTensorComponent
+import Septic.CostAlgebraicComponent
+import Septic.CostHasComponent
