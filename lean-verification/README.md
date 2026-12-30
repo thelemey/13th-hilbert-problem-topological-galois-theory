@@ -9129,6 +9129,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceMatrix](Septic/CurveIndexSurfaceMatrix.lean), [CurveIndexSurfaceAffine](Septic/CurveIndexSurfaceAffine.lean), [CurveIndexSurfaceInverseData](Septic/CurveIndexSurfaceInverseData.lean), [CurveIndexSurfaceAffineMap](Septic/CurveIndexSurfaceAffineMap.lean), [CurveIndexSurfaceAffinePlane](Septic/CurveIndexSurfaceAffinePlane.lean), [CurveIndexSurfaceAffineSolutions](Septic/CurveIndexSurfaceAffineSolutions.lean), [CurveIndexSurfaceAffineCount](Septic/CurveIndexSurfaceAffineCount.lean).
 
+### Записка 04. Степень 24 при расширении констант
+
+Аффинная система с координатами 1, q, Vx, где q трансцендентен над исходными константами, а V обратима над полем корней, имеет образ размерности хотя бы четыре. Сопоставление трёх строк с системой параметризации и геометрическая сопряжённость дают степень 24 для поля одной точки после расширения констант. Для доминантности на S* надо также контролировать размерность точки над новыми константами.
+
+[CurveIndexSurfaceForms](Septic/CurveIndexSurfaceForms.lean), [CurveIndexSurfaceImage](Septic/CurveIndexSurfaceImage.lean), [CurveIndexSurfaceRows](Septic/CurveIndexSurfaceRows.lean), [CurveIndexSurfaceAffineDegree](Septic/CurveIndexSurfaceAffineDegree.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

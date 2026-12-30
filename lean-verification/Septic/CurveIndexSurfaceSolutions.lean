@@ -32,8 +32,7 @@ theorem Meets.solution (h : Meets H A z) (hj : aeval z (H j) ≠ 0) (hz : Moment
       rw [h',map_zero] at hl
       exact hj hl.symm
     change aeval (g ∘ y) (H j) ≠ 0
-    rw [← comp_aeval_apply]
-    exact (map_ne_zero g).mpr hu
+    exact ne_of_eq_of_ne (comp_aeval_apply y g (H j)).symm ((map_ne_zero g).mpr hu)
   intro i
   have hu : ∑ l, y l ^ (i.val+1) = 0 := by
     apply e.injective

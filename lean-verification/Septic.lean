@@ -3581,3 +3581,7 @@ import Septic.CurveIndexSurfaceAffineMap
 import Septic.CurveIndexSurfaceAffinePlane
 import Septic.CurveIndexSurfaceAffineSolutions
 import Septic.CurveIndexSurfaceAffineCount
+import Septic.CurveIndexSurfaceForms
+import Septic.CurveIndexSurfaceImage
+import Septic.CurveIndexSurfaceRows
+import Septic.CurveIndexSurfaceAffineDegree

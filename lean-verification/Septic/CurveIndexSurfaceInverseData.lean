@@ -36,6 +36,6 @@ theorem inverse_data_independent (hi : AlgebraicIndependent k A) (hv : IsUnit V.
     AlgebraicIndependent k (inverseData A V q) := by
   let D := adjoin k (Set.range (inverseData A V q))
   exact HasseWitt.independent_generators hi (inverse_data_mem (D:=D) hi hv
-    (fun i j => bot_le (hV i j)) (bot_le hq) (fun p => subset_adjoin _ _ (Set.mem_range_self p)))
+    (fun i j => (show (⊥ : IntermediateField k M) ≤ D from bot_le) (hV i j)) ((show (⊥ : IntermediateField k M) ≤ D from bot_le) hq) (fun p => subset_adjoin _ _ (Set.mem_range_self p)))
 
 end Septic.CurveIndex

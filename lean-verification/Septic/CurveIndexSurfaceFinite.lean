@@ -9,6 +9,7 @@ open scoped Classical IntermediateField TensorProduct
 variable {k M I J U : Type} [Field k] [Field M] [Algebra k M] [Fintype I] [Fintype J]
     {A B : I × J → M} {z w : U → M} {H : J → MvPolynomial U k} {j : J}
 
+omit [Fintype I] in
 theorem Meets.upper (h : Meets H A z) (hj : aeval z (H j) ≠ 0)
     (hb : Algebra.trdeg k (adjoin k (Set.range z)) ≤ #I)
     (hg : adjoin k (Set.range A ∪ Set.range z) = ⊤) :
