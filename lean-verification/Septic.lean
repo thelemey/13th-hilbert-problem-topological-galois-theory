@@ -3320,3 +3320,4 @@ import Septic.CurveIndexTenSections
 import Septic.CurveIndexFiveRows
 import Septic.CurveIndexSignature
 import Septic.CurveIndexSmallGenus
+import Septic.CurveIndexCastelDegree
