@@ -27,8 +27,7 @@ theorem Meets.matrix_over_point (h : Meets H A z)
     comp_aeval_apply (innerPoint k z) E.val (H l)
   have hv : Through A v := by
     intro i
-    simp only [he]
-    exact h i
+    exact (sum_congr rfl fun l _ => congrArg (fun a => A (i,l)*a) (he l)).trans (h i)
   have hu : v j = 1 := (algebraMap E M).injective (by rw [he,hj,map_one])
   have ht : AlgebraicIndependent D (fun i => v (s i).val) := by
     apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom D E M)
