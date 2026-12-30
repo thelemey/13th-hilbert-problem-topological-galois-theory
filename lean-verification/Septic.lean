@@ -2330,3 +2330,7 @@ import Septic.MotionsUnique
 import Septic.MotionsImageDegree
 import Septic.MotionsSymmetric
 import Septic.MotionsPencil
+import Septic.MotionsImageProduct
+import Septic.MotionsSpecialize
+import Septic.MotionsPsi
+import Septic.MotionsDiscriminant
