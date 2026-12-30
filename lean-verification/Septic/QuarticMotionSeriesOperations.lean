@@ -25,11 +25,11 @@ theorem mul (h : SeriesValue φ x a) (h' : SeriesValue φ y b) :
   obtain ⟨p,f,g,hf,hg,h₁,hx,he⟩ := h
   obtain ⟨q,c,d,hc,hd,h₂,hy,hu⟩ := h'
   refine ⟨p+q,f*c,g*d,order_product hf hc,order_product hg hd,?_,?_,?_⟩
-  · rw [piece_mul hg hd,map_mul]
+  · rw [series_piece_mul hg hd,map_mul]
     exact mul_ne_zero h₁ h₂
   · rw [map_mul,map_mul,← hx,← hy]
     ac_rfl
-  rw [piece_mul hf hc,piece_mul hg hd,map_mul,map_mul,he,hu]
+  rw [series_piece_mul hf hc,series_piece_mul hg hd,map_mul,map_mul,he,hu]
   ac_rfl
 
 theorem add (h : SeriesValue φ x a) (h' : SeriesValue φ y b) :
@@ -38,11 +38,11 @@ theorem add (h : SeriesValue φ x a) (h' : SeriesValue φ y b) :
   obtain ⟨q,c,d,hc,hd,h₂,hy,hu⟩ := h'
   refine ⟨p+q,f*d+g*c,g*d,le_trans (le_min (order_product hf hd) (order_product hg hc))
     min_order_le_add,order_product hg hd,?_,?_,?_⟩
-  · rw [piece_mul hg hd,map_mul]
+  · rw [series_piece_mul hg hd,map_mul]
     exact mul_ne_zero h₁ h₂
   · rw [map_mul,map_add,map_mul,map_mul,← hx,← hy,add_mul]
     congr 1 <;> ac_rfl
-  rw [piece_add,piece_mul hf hd,piece_mul hg hc,piece_mul hg hd,map_add,map_mul,map_mul,
+  rw [piece_add,series_piece_mul hf hd,series_piece_mul hg hc,series_piece_mul hg hd,map_add,map_mul,map_mul,
     map_mul,he,hu,add_mul]
   congr 1 <;> ac_rfl
 

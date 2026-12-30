@@ -40,7 +40,7 @@ theorem piece_add (p : ℕ) (f g : MvPowerSeries (Fin 3) k) :
   apply MvPolynomial.coe_injective (Fin 3) k
   rw [MvPolynomial.coe_add,piece_coe,piece_coe,piece_coe,map_add]
 
-theorem piece_mul (hf : p ≤ f.order) (hg : q ≤ g.order) :
+theorem series_piece_mul (hf : p ≤ f.order) (hg : q ≤ g.order) :
     piece (p+q) (f*g) = piece p f * piece q g := by
   apply MvPolynomial.coe_injective (Fin 3) k
   rw [MvPolynomial.coe_mul,piece_coe,piece_coe,piece_coe,

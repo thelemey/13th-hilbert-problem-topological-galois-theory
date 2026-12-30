@@ -3172,3 +3172,5 @@ import Septic.QuarticMotionPowerCoefficients
 import Septic.QuarticMotionPowerOrder
 import Septic.QuarticMotionPowerFraction
 import Septic.QuarticMotionFromKummer
+import Septic.QuarticMotionKummerChart
+import Septic.QuarticMotionCollisionChart
