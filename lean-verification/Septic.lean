@@ -2726,3 +2726,5 @@ import Septic.PriceSectionRank
 import Septic.PriceCastelRank
 import Septic.PriceNoMiddle
 import Septic.PriceCurveTensor
+import Septic.PriceCoupled
+import Septic.PriceTensorPair
