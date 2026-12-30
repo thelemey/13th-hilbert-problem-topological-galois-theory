@@ -3229,3 +3229,4 @@ import Septic.QuarticMotionFractionBranch
 import Septic.QuarticMotionFractionSplits
 import Septic.QuarticMotionAnalyticSplitting
 import Septic.QuarticMotionSeriesPoint
+import Septic.QuarticMotionOrderLayers
