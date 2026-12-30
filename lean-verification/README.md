@@ -9351,6 +9351,24 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexLinearWeights](Septic/CurveIndexLinearWeights.lean), [CurveIndexLinearInterpolation](Septic/CurveIndexLinearInterpolation.lean), [CurveIndexLinearCovariance](Septic/CurveIndexLinearCovariance.lean), [CurveIndexLinearBasis](Septic/CurveIndexLinearBasis.lean), [CurveIndexLinearGalois](Septic/CurveIndexLinearGalois.lean).
 
+### Записка 04. Сопряжённость для произвольного простого идеала
+
+Вместо специальных тождеств Ньютона использованы конечные полиномиальные соотношения на каждой группе из r + 1 координат. Их существование равносильно верхней оценке размерности r. Целостность после расширения констант проверена тензорным произведением и специализацией. Над промежуточным полем, содержащим коэффициенты соотношений, любые две точки общего сечения принадлежат одной орбите вложений. Условия леммы о степени и действии группы в этом шаге ещё не используются.
+
+[CurveIndexLinearDomain](Septic/CurveIndexLinearDomain.lean), [CurveIndexLinearVanishing](Septic/CurveIndexLinearVanishing.lean), [CurveIndexLinearSelect](Septic/CurveIndexLinearSelect.lean), [CurveIndexLinearRelations](Septic/CurveIndexLinearRelations.lean), [CurveIndexLinearBound](Septic/CurveIndexLinearBound.lean), [CurveIndexLinearGeneric](Septic/CurveIndexLinearGeneric.lean), [CurveIndexLinearOrbit](Septic/CurveIndexLinearOrbit.lean).
+
+### Записка 04. Доминантность, константы и поле определения общей цели
+
+Для аффинной цели доказаны доминантность обратной проекции и транзитивность на общем сечении после алгебраического замыкания поля констант с матрицей. Проверено, что можно заранее выделить конечный набор констант для определяющих уравнений и соотношений, ограничивающих размерность. Если их включить в данные малой модели, они уже лежат в её поле констант.
+
+[CurveIndexLinearDominance](Septic/CurveIndexLinearDominance.lean), [CurveIndexLinearExtend](Septic/CurveIndexLinearExtend.lean), [CurveIndexLinearSmallConstants](Septic/CurveIndexLinearSmallConstants.lean), [CurveIndexLinearSupport](Septic/CurveIndexLinearSupport.lean), [CurveIndexLinearWitnesses](Septic/CurveIndexLinearWitnesses.lean), [CurveIndexLinearDefining](Septic/CurveIndexLinearDefining.lean).
+
+### Записка 04. Сведение аффинной системы к геометрической степени
+
+Степень задана стандартным числом точек сечения d общими гиперплоскостями с ещё одной формой для нормировки. Для d + 1 аффинных уравнений на конусе доказана эквивалентность нормированной системе с независимыми коэффициентами. Два совместно независимых набора коэффициентов меняются местами автоморфизмом. Это позволяет считать точки для одной системы, используя вспомогательную систему над всеми константами. Учтена произвольная обратимая замена столбцов.
+
+[CurveIndexLinearNormalize](Septic/CurveIndexLinearNormalize.lean), [CurveIndexLinearNormalizeCut](Septic/CurveIndexLinearNormalizeCut.lean), [CurveIndexLinearExchange](Septic/CurveIndexLinearExchange.lean), [CurveIndexLinearDegree](Septic/CurveIndexLinearDegree.lean), [CurveIndexLinearBlock](Septic/CurveIndexLinearBlock.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
