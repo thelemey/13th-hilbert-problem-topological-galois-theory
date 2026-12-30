@@ -2570,3 +2570,7 @@ import Septic.MotionsIncidenceField
 import Septic.MotionsIncidenceTransport
 import Septic.MotionsIncidenceEmbeddings
 import Septic.MotionsIncidenceFinite
+import Septic.MotionsLinearCuts
+import Septic.MotionsFiniteLinearCuts
+import Septic.MotionsQuotientPlane
+import Septic.MotionsQuotientCuts
