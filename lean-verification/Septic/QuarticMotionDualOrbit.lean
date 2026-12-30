@@ -2,14 +2,20 @@ import Septic.QuarticMotionDualThird
 
 /-! Записка 62. §6. Достаточность чётных перестановок при наличии нечётной симметрии. -/
 namespace Septic.QuarticMotion
-open Finset Equiv Module Ninety.Hodge
+open Finset Equiv Equiv.Perm Module Ninety.Hodge
 open scoped Classical TensorProduct
 variable {k : Type} [Field k]
 
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1000000 in
 theorem dual_third_orbit [CharZero k] {x : DualThird k} (hx : x ≠ 0) :
     Submodule.span k (Set.range fun p : Perm Label => dualThirdAction k p x) = ⊤ := by
   let W := Submodule.span k (Set.range fun p : Perm Label => dualThirdAction k p x)
-  have he : identifyThird k x ≠ 0 := (map_ne_zero_iff _ (identifyThird k).injective).mpr hx
+  have he : identifyThird k x ≠ 0 := by
+    intro h
+    apply hx
+    apply (identifyThird k).injective
+    exact h.trans (map_zero (identifyThird k).toLinearMap).symm
   have hh : Submodule.span k (Set.range fun p : Perm Label =>
       thirdAction k p (identifyThird k x)) ≤ W.comap (identifyThird k).symm.toLinearMap := by
     apply Submodule.span_le.mpr
@@ -20,7 +26,7 @@ theorem dual_third_orbit [CharZero k] {x : DualThird k} (hx : x ≠ 0) :
   rw [third_orbit he] at hh
   apply top_unique
   intro v _
-  have hm : (identifyThird k).symm (identifyThird k v) ∈ W := hh (Submodule.mem_top _)
+  have hm : (identifyThird k).symm (identifyThird k v) ∈ W := hh (show identifyThird k v ∈ (⊤ : Submodule k _) from Submodule.mem_top)
   rwa [LinearEquiv.symm_apply_apply] at hm
 
 theorem dual_third_mul (k : Type) [Field k] (p q : Perm Label) (x : DualThird k) :

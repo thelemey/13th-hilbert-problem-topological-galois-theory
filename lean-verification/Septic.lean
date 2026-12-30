@@ -787,6 +787,8 @@ import Septic.LogSplit
 import Septic.SplitLine
 import Septic.LogOverlap
 import Septic.SignInverse
+import Septic.SignAverages
+import Septic.SignExamples
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
@@ -3297,3 +3299,8 @@ import Septic.QuarticMotionDualLabels
 import Septic.QuarticMotionTransportExterior
 import Septic.QuarticMotionDualThird
 import Septic.QuarticMotionDualOrbit
+import Septic.QuarticMotionBlockCovectors
+import Septic.QuarticMotionBlockWedge
+import Septic.QuarticMotionTangentTriple
+import Septic.QuarticMotionBlockExteriorOrbit
+import Septic.QuarticMotionBlockTangent
