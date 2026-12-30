@@ -3132,3 +3132,4 @@ import Septic.QuarticMotionTenTangent
 import Septic.QuarticMotionCenterSystem
 import Septic.QuarticMotionFormalInverse
 import Septic.QuarticMotionConeGerm
+import Septic.QuarticMotionGermChange
