@@ -3099,3 +3099,4 @@ import Septic.QuarticMotionTheoremSeven
 import Septic.QuarticMotionPrincipalPiece
 import Septic.QuarticMotionAllPieces
 import Septic.QuarticMotionIdealRatio
+import Septic.QuarticMotionIdealOrder
