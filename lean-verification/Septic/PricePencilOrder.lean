@@ -36,7 +36,11 @@ theorem pencil_order {V : Type} [AddCommGroup V] [Module k V] [FiniteDimensional
   rw [Subgroup.index_ker,hr] at he
   have hp : 0 < Nat.card τ.ker := Nat.card_pos
   rcases (show Nat.card τ.ker = 1 ∨ Nat.card τ.ker = 2 by omega) with h1|h2
-  · have hu := (MonoidHom.ker_eq_bot_iff τ).mp (Subgroup.eq_bot_iff_card.mpr h1)
+  · haveI : Subsingleton τ.ker := (Nat.card_eq_one_iff_unique.mp h1).1
+    have hu := (MonoidHom.ker_eq_bot_iff τ).mp (show τ.ker = ⊥ by
+      apply le_bot_iff.mp
+      exact fun x hx => Subgroup.mem_bot.mpr
+        (congrArg (fun y : τ.ker => y.val) (Subsingleton.elim ⟨x,hx⟩ 1)))
     have hl := line_no_half h hg hu ho (by omega)
     obtain ⟨t,ht⟩ := exists_prime_orderOf_dvd_card' 2 (show 2 ∣ Nat.card G by omega)
     obtain ⟨c,hc⟩ := scalar_end hl ht f hd
