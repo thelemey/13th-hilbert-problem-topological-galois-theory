@@ -2754,3 +2754,4 @@ import Septic.PriceThreeDimensions
 import Septic.PriceNoSymSix
 import Septic.PriceLastCases
 import Septic.PriceSixExact
+import Septic.PriceJMProjection
