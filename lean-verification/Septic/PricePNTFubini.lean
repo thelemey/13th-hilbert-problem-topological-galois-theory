@@ -29,6 +29,7 @@ theorem pair_int (hf : Measurable f) (hb : ∀ t, |f t| ≤ C) (ha : 0 < a) (B x
     fun_prop
   simp only [Function.uncurry,pair,norm_mul,Complex.norm_exp,Complex.mul_re,Complex.neg_re,
     Complex.ofReal_re,Complex.ofReal_im,mul_zero,sub_zero,argument_re]
+  exact le_rfl
 
 theorem pair_real (f : ℝ → ℝ) (B x a t : ℝ) :
     (∫ u in Ioc (0:ℝ) 1, pair f B x a u t).re =
