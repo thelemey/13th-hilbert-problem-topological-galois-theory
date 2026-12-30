@@ -2826,3 +2826,4 @@ import Septic.PricePNTDecay
 import Septic.PricePNTMask
 import Septic.PricePNTDetect
 import Septic.PricePNTPersistence
+import Septic.PricePNTTauberian
