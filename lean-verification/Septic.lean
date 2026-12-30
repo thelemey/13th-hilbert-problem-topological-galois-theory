@@ -2680,3 +2680,5 @@ import Septic.PriceBranchData
 import Septic.PriceActionSignature
 import Septic.PriceSphericalTriple
 import Septic.PriceSpherical
+import Septic.PriceLineOrder
+import Septic.PriceHalfCharacter
