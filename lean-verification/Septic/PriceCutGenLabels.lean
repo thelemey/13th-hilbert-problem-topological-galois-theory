@@ -24,6 +24,7 @@ theorem transformed (hc : Over R c) (σ : M ≃ₐ[E] M)
   have hh := ht.linear (R (π σ * g)⁻¹)
   have he : σ ∘ R g⁻¹ x = R g⁻¹ (σ ∘ x) := hc.commutes g⁻¹ (σ.restrictScalars k) x
   rw [twist,← Module.End.mul_apply,← map_mul,mul_inv_rev,inv_mul_cancel_right,← he] at hh
+  rw [mul_inv_rev]
   exact hh
 
 theorem label_aligned (hc : Over R c)
