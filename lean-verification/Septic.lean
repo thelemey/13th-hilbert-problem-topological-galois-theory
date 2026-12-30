@@ -793,6 +793,12 @@ import Septic.SignExamples
 import Septic.SignBinary
 import Septic.SignAgreement
 import Septic.SignMinor
+import Septic.SignExtraction
+import Septic.SignIncident
+import Septic.SignWedges
+import Septic.SignIdentity
+import Septic.SignLine
+import Septic.SignMinors
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
@@ -3378,3 +3384,8 @@ import Septic.CurveIndexValueRelations
 import Septic.CurveIndexValueFlip
 import Septic.CurveIndexNo356
 import Septic.CurveIndexNinety
+import Septic.CurveIndexOrbitGcd
+import Septic.CurveIndexBranchIndex
+import Septic.CurveIndexOrbitBundle
+import Septic.CurveIndexOrbitLengths
+import Septic.CurveIndexBundleBounds
