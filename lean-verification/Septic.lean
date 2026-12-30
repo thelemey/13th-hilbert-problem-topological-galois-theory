@@ -2412,3 +2412,7 @@ import Septic.MotionsGenerated
 import Septic.MotionsShrink
 import Septic.MotionsCycle
 import Septic.MotionsExactCycle
+import Septic.MotionsIteration
+import Septic.MotionsParameterAction
+import Septic.MotionsRationalVariables
+import Septic.MotionsFreePolynomial
