@@ -2475,3 +2475,6 @@ import Septic.CostEquivariantImage
 import Septic.CostCompositeGalois
 import Septic.CostGroupInclusion
 import Septic.CostOriginal
+import Septic.CostDomination
+import Septic.CostConeAction
+import Septic.CostCoordinateCut
