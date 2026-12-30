@@ -3213,3 +3213,10 @@ import Septic.QuarticMotionTaylorPower
 import Septic.QuarticMotionTaylorVariable
 import Septic.QuarticMotionCoefficientSupport
 import Septic.QuarticMotionTaylorCanonical
+import Septic.QuarticMotionSharpDivision
+import Septic.QuarticMotionSliceUnique
+import Septic.QuarticMotionTaylorInjective
+import Septic.QuarticMotionMonicBound
+import Septic.QuarticMotionPowerLift
+import Septic.QuarticMotionSliceSlide
+import Septic.QuarticMotionHolomorphicLift
