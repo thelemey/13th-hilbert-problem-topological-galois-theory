@@ -46,13 +46,12 @@ theorem components_sum (v : Fin 3 → standard k) (a b : Label) :
 theorem components_mem (w : Exterior k) : components k w ∈ cube k := by
   have ht : w ∈ Submodule.span k (Set.range (ιMulti k 3 (M:=standard k))) := by
     rw [ιMulti_span]; trivial
-  induction ht using Submodule.span_induction with
-  | mem _ h =>
-    obtain ⟨v,rfl⟩ := h
+  have hl : Submodule.span k (Set.range (ιMulti k 3 (M:=standard k))) ≤
+      (cube k).comap (components k) := by
+    rw [Submodule.span_le]
+    rintro _ ⟨v,rfl⟩
     exact ⟨components_alt v,components_sum v⟩
-  | zero => rw [map_zero]; exact (cube k).zero_mem
-  | add _ _ _ _ hx hy => rw [map_add]; exact (cube k).add_mem hx hy
-  | smul a _ _ hx => rw [map_smul]; exact (cube k).smul_mem a hx
+  exact hl ht
 
 noncomputable def embed (k : Type) [Field k] : Exterior k →ₗ[k] cube k :=
   (components k).codRestrict _ components_mem
