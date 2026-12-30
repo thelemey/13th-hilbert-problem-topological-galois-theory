@@ -2423,3 +2423,8 @@ import Septic.MotionsLiftAction
 import Septic.MotionsFixedDescent
 import Septic.MotionsGaloisSection
 import Septic.MotionsComplexSection
+import Septic.MotionsTangent
+import Septic.MotionsTangentKernel
+import Septic.MotionsTangentBound
+import Septic.MotionsTangentRank
+import Septic.MotionsChartDifferential
