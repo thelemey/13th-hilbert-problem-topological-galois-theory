@@ -3212,3 +3212,4 @@ import Septic.QuarticMotionPowerRemainder
 import Septic.QuarticMotionTaylorPower
 import Septic.QuarticMotionTaylorVariable
 import Septic.QuarticMotionCoefficientSupport
+import Septic.QuarticMotionTaylorCanonical
