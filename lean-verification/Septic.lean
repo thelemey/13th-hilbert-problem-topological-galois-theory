@@ -2938,3 +2938,9 @@ import Septic.QuarticMotionMoments
 import Septic.QuarticMotionSupport
 import Septic.QuarticMotionJacobian
 import Septic.QuarticMotionConstants
+import Septic.QuarticMotionFour
+import Septic.QuarticMotionScale
+import Septic.QuarticMotionPolynomial
+import Septic.QuarticMotionCollision
+import Septic.QuarticMotionInputs
+import Septic.QuarticMotionLimit
