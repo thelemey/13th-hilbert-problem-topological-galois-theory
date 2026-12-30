@@ -58,7 +58,8 @@ theorem reflects_of_odd (J : Module.End k V) (hj : Function.Injective J)
     rw [atZ,atZ,List.getElem?_eq_getElem (by simp [hl,hi]),List.getElem?_eq_getElem
       (show i < p.length by omega)]
     simp
-  rw [hx i hi,he i hi,map_smul,hp,Int.cast_neg,neg_smul]
+  rw [hx i hi,he i hi,map_smul]
+  simp only [hp,Int.cast_neg,neg_smul]
 
 end JM
 

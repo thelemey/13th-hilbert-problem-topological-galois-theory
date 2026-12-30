@@ -34,7 +34,8 @@ theorem line_on_six [CharZero k] [IsAlgClosed k] [FiniteDimensional k V] [Nontri
   have hh : ⊤ ≤ H := by
     rw [← mclosure_swap_castSucc_succ 5,Submonoid.closure_le]
     rintro g ⟨i,rfl⟩
-    change ρ (stabilizer _) v = v ∨ ρ (stabilizer _) v = -v
+    change ρ (stabilizer (swap i.castSucc i.succ)) v = v ∨
+      ρ (stabilizer (swap i.castSucc i.succ)) v = -v
     rw [stabilizer_adj]
     exact he.imp (fun hx => hx _ i.isLt) (fun hx => hx _ i.isLt)
   exact ⟨v,hv,fun g => hh (Submonoid.mem_top g)⟩

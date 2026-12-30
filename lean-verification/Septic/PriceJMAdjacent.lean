@@ -63,7 +63,7 @@ theorem stabilizer_adj (i : Fin 5) : stabilizer (swap i.castSucc i.succ) = adj i
 theorem stabilizer_sign (g : Perm (Fin 6)) : sign (stabilizer g) = sign g := by
   let H : Submonoid (Perm (Fin 6)) := {
     carrier := {g | sign (stabilizer g) = sign g}
-    one_mem' := by change sign (stabilizer 1) = sign 1;rw [map_one]
+    one_mem' := congrArg sign (map_one stabilizer)
     mul_mem' := by
       intro x y hx hy
       change sign (stabilizer (x*y)) = sign (x*y)
@@ -73,7 +73,7 @@ theorem stabilizer_sign (g : Perm (Fin 6)) : sign (stabilizer g) = sign g := by
     rw [← mclosure_swap_castSucc_succ 5,Submonoid.closure_le]
     rintro g ⟨i,rfl⟩
     change sign (stabilizer (swap i.castSucc i.succ)) = sign (swap i.castSucc i.succ)
-    rw [stabilizer_adj,sign_adj (by omega),sign_swap (by omega)]
+    rw [stabilizer_adj,sign_adj (by omega),sign_swap ((by decide : ∀ j : Fin 5, j.castSucc ≠ j.succ) i)]
   exact hh (Submonoid.mem_top g)
 
 end JM
