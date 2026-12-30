@@ -2601,3 +2601,6 @@ import Septic.MotionsMatrixOffColumn
 import Septic.MotionsHyperplaneDomain
 import Septic.MotionsSelectRatios
 import Septic.MotionsRankBertini
+import Septic.MotionsFreeColumn
+import Septic.MotionsImageDimension
+import Septic.MotionsIncidenceDomain
