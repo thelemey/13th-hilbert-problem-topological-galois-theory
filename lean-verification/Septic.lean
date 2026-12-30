@@ -3235,3 +3235,4 @@ import Septic.QuarticMotionChartEmbedding
 import Septic.QuarticMotionAdjoinFractions
 import Septic.QuarticMotionNormalizationChart
 import Septic.QuarticMotionNormalizationSplit
+import Septic.QuarticMotionNormalizationPlane
