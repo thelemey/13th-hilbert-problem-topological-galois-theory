@@ -3206,3 +3206,4 @@ import Septic.QuarticMotionThreeDiagonals
 import Septic.QuarticMotionTaylorProduct
 import Septic.QuarticMotionTaylorHom
 import Septic.QuarticMotionPowerPull
+import Septic.QuarticMotionTracePower
