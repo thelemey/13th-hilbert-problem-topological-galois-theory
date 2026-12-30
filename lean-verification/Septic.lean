@@ -3131,3 +3131,4 @@ import Septic.QuarticMotionTenEquations
 import Septic.QuarticMotionTenTangent
 import Septic.QuarticMotionCenterSystem
 import Septic.QuarticMotionFormalInverse
+import Septic.QuarticMotionConeGerm
