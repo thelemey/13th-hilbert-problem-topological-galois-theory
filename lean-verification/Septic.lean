@@ -3258,3 +3258,12 @@ import Septic.QuarticMotionWholeSpecializations
 import Septic.QuarticMotionWholeDegree
 import Septic.QuarticMotionFiberCard
 import Septic.QuarticMotionDegreeEverywhere
+import Septic.QuarticMotionFiniteGraphs
+import Septic.QuarticMotionEvenGraphs
+import Septic.QuarticMotionLocalSection
+import Septic.QuarticMotionLiftedPoint
+import Septic.QuarticMotionUnbranched
+import Septic.QuarticMotionUnbranchedValues
+import Septic.QuarticMotionUnbranchedDegree
+import Septic.QuarticMotionAssembleChart
+import Septic.QuarticMotionCrossingPlane
