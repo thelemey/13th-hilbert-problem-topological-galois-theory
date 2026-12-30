@@ -3389,3 +3389,11 @@ import Septic.CurveIndexBranchIndex
 import Septic.CurveIndexOrbitBundle
 import Septic.CurveIndexOrbitLengths
 import Septic.CurveIndexBundleBounds
+import Septic.CurveIndexMomentFilter
+import Septic.CurveIndexManyValues
+import Septic.CurveIndexEvenKernel
+import Septic.CurveIndexStarPoint
+import Septic.CurveIndexStarDelta
+import Septic.CurveIndexStarRotations
+import Septic.CurveIndexStarNewton
+import Septic.CurveIndexStarRealize
