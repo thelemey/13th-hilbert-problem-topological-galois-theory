@@ -3326,3 +3326,4 @@ import Septic.CurveIndexActualSignature
 import Septic.CurveIndexBranchOrbit
 import Septic.CurveIndexTwoFive
 import Septic.CurveIndexLastRows
+import Septic.CurveIndexFreeSum
