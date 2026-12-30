@@ -2496,3 +2496,6 @@ import Septic.CostDirections
 import Septic.CostRadialValue
 import Septic.CostDirectionPlace
 import Septic.CostDirectionAction
+import Septic.CostMatrixBase
+import Septic.CostMatrixClosure
+import Septic.CostSymmetricPlace
