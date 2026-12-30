@@ -3282,3 +3282,4 @@ import Septic.QuarticMotionCycleClasses
 import Septic.QuarticMotionClassCard
 import Septic.QuarticMotionClassSums
 import Septic.QuarticMotionTripleTrace
+import Septic.QuarticMotionThirdAxes
