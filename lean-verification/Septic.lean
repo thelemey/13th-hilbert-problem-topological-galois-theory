@@ -9,6 +9,7 @@ import Septic.Elliptic
 import Septic.Simple
 import Septic.SevenCharacters
 import Septic.SheetsInduction
+import Septic.SheetsCount
 import Septic.Bounds
 import Septic.Minors
 import Septic.Tower
@@ -3267,3 +3268,12 @@ import Septic.QuarticMotionUnbranchedValues
 import Septic.QuarticMotionUnbranchedDegree
 import Septic.QuarticMotionAssembleChart
 import Septic.QuarticMotionCrossingPlane
+import Septic.QuarticMotionShrinkDisc
+import Septic.QuarticMotionDiscMap
+import Septic.QuarticMotionAnalyticEnumeration
+import Septic.QuarticMotionChartRank
+import Septic.QuarticMotionOffDisc
+import Septic.QuarticMotionDiscGenerators
+import Septic.QuarticMotionSmallParametrization
+import Septic.QuarticMotionNormalCrossings
+import Septic.QuarticMotionNormalPlane
