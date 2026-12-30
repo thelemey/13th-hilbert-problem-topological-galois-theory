@@ -3509,3 +3509,4 @@ import Septic.CurveIndexStandardCover
 import Septic.CurveIndexStandardMinimum
 import Septic.CurveIndexFreePair
 import Septic.CurveIndexFreeAvoid
+import Septic.CurveIndexWeighted
