@@ -8,6 +8,7 @@ open scoped Classical IntermediateField
 variable {k M I J U V : Type} [Field k] [Field M] [Algebra k M] [Fintype I] [Fintype J]
     {A : I × J → M} {p : J} {y : U → M} {x : V → M} {v : J → M}
 
+set_option maxHeartbeats 650000 in
 theorem rank_tower_le [Fintype U] [Fintype V] {W : Type} [Fintype W]
     (ha : AlgebraicIndependent k x) (t : W → M)
     (ht : Set.range x ⊆ adjoin (adjoin k (Set.range y)) (Set.range t)) :
@@ -23,6 +24,8 @@ theorem rank_tower_le [Fintype U] [Fintype V] {W : Type} [Fintype W]
     unfold T
     rw [restrictScalars_adjoin_eq_sup]
     exact le_sup_left
+  letI : FaithfulSMul X R := (faithfulSMul_iff_algebraMap_injective _ _).mpr (algebraMap X R).injective
+  letI : FaithfulSMul Y T := (faithfulSMul_iff_algebraMap_injective _ _).mpr (algebraMap Y T).injective
   have hh : Algebra.trdeg k X + Algebra.trdeg X R ≤ Algebra.trdeg k Y + #W := by
     rw [trdeg_add_eq k X]
     have hu := add_le_add (le_refl (Algebra.trdeg k Y)) (trdeg_generators Y t)
@@ -46,8 +49,8 @@ theorem recover_from_ratios (hp : v p ≠ 0)
   rintro _ ⟨⟨i,j⟩,rfl⟩
   by_cases hj : j = p
   · subst j
-    have hh := congrArg (fun a => a / v p) (hc i)
-    simp only [sum_div,mul_div_assoc,zero_div] at hh
+    have hh : ∑ j, A (i,j)*(v j / v p) = 0 := by
+      simp only [div_eq_mul_inv,← mul_assoc,← sum_mul,hc,zero_mul]
     rw [← add_sum_erase _ _ (mem_univ p),div_self hp,mul_one] at hh
     rw [eq_neg_of_add_eq_zero_left hh]
     exact R.neg_mem (R.sum_mem fun j hmem =>
