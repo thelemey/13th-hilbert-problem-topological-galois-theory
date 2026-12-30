@@ -35,7 +35,7 @@ theorem small_span (h : CurveField k D)
   have he := value_at_nonzero ha h₀ hw
   have hp := lt_of_le_of_ne zero_le' (val_ne_zero w.val h₀).symm
   have hl : w.val (z/a) ≤ 1 := by
-    rw [map_div₀,div_le_one hp,he]
+    rw [map_div₀,div_le_iff₀ hp,one_mul,he]
     exact hz w
   obtain ⟨c,hc⟩ := h.residue w.property hl
   by_cases hn : z - c • a = 0
