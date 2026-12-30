@@ -2458,3 +2458,6 @@ import Septic.CostAbsoluteLift
 import Septic.CostDecomposition
 import Septic.CostAbsoluteProjection
 import Septic.CostEmbeddings
+import Septic.CostRestrictedAction
+import Septic.CostRestrictedRank
+import Septic.CostCompositeControl
