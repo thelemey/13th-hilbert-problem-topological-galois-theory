@@ -2259,3 +2259,7 @@ import Septic.MotionsInjective
 import Septic.MotionsVelocities
 import Septic.MotionsLost
 import Septic.MotionsQuotient
+import Septic.MotionsValues
+import Septic.MotionsLinear
+import Septic.MotionsNormalize
+import Septic.MotionsEstimate
