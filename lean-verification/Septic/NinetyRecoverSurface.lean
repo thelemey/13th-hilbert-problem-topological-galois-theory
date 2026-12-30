@@ -34,8 +34,8 @@ theorem divisible_surface [CharZero Ω] [Algebra.IsAlgebraic K Ω]
     rw [IsScalarTower.algebraMap_apply k E Ω,IsScalarTower.algebraMap_apply k E M,
       IsScalarTower.algebraMap_apply E M Ω]
   letI : IsScalarTower k D Ω := IsScalarTower.of_algebraMap_eq fun a => by
-    rw [IsScalarTower.algebraMap_apply k M Ω,IsScalarTower.algebraMap_apply k D M,
-      IsScalarTower.algebraMap_apply D M Ω]
+    rw [IsScalarTower.algebraMap_apply k B Ω,IsScalarTower.algebraMap_apply k B D,
+      IsScalarTower.algebraMap_apply B D Ω]
   have hs' : WithRecovery K q l (π.trans β) := prescribed_recovery _ hq hk hl hf'
   exact divisible_primitive π hr hgen (fun g a => hβ (π g) a)
     (algebraicClosure.algebraicClosure_eq_bot B M) hK hs hs'

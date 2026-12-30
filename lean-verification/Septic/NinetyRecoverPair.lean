@@ -20,7 +20,7 @@ theorem Witness.divisibility [IsGalois K L] [Algebra.IsAlgebraic K Ω]
   have hc := hw.1.chain
   have he : extensionDegree K J = extensionDegree (L.restrictScalars k) (J ⊔ L.restrictScalars k) :=
     degree_over_L ρ hc.base hc.full
-  have hp : 0 < extensionDegree K J := finite_coordinates _
+  have hp : 0 < extensionDegree K J := Descent.finite_coordinates _
   have hs : labelField k w ≤ J ⊔ L.restrictScalars k := by
     rw [← ht,sup_comm]
     exact hc.inside
