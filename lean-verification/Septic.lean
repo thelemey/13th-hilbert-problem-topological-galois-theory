@@ -813,6 +813,7 @@ import Septic.DiagramField
 import Septic.SepticDiagrams
 import Septic.DiagramDoubleGraph
 import Septic.DiagramFour
+import Septic.DiagramQuadratic
 import Septic.DiagramNode
 import Septic.RestrictionRank
 import Septic.LogMotion
