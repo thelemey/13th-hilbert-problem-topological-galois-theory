@@ -2369,3 +2369,6 @@ import Septic.MotionsRatioCritical
 import Septic.MotionsFiniteRatioKernel
 import Septic.MotionsFiniteRatioBound
 import Septic.MotionsRatioProof
+import Septic.MotionsCommonExponent
+import Septic.MotionsCommonFiber
+import Septic.MotionsPowerGenerator
