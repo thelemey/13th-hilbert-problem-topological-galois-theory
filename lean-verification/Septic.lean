@@ -3260,3 +3260,4 @@ import Septic.QuarticMotionWholeDegree
 import Septic.QuarticMotionFiberCard
 import Septic.QuarticMotionDegreeEverywhere
 import Septic.QuarticMotionFiniteGraphs
+import Septic.QuarticMotionEvenGraphs
