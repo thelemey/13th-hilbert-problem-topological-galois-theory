@@ -2836,3 +2836,4 @@ import Septic.PriceJMHyperplane
 import Septic.PriceJMStandard
 import Septic.PriceJMGaps
 import Septic.PriceJMSixGap
+import Septic.PriceJMSixModel

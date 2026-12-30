@@ -49,14 +49,14 @@ theorem synthesis_spike (i : Letter) (u : Letter → V) :
 theorem Columns.compatible (hu : Columns ρ p χ u) (g : G) (x : Letter → k) :
     ρ g (synthesis u x) = χ g • synthesis u (fun i => x ((p g)⁻¹ i)) := by
   change ρ g (∑ i, x i • u i) = χ g • ∑ i, x ((p g)⁻¹ i) • u i
-  rw [← (p g).sum_comp (fun i => x ((p g)⁻¹ i) • u i)]
+  rw [← Equiv.sum_comp (p g) (fun i => x ((p g)⁻¹ i) • u i)]
   simp only [map_sum,map_smul,hu _ _,smul_sum,inv_apply_self]
   exact sum_congr rfl fun _ _ => smul_comm _ _ _
 
 theorem aug_moved (p : S) (x : Letter → k) (hx : x ∈ aug k) :
     (fun i => x (p⁻¹ i)) ∈ aug k := by
   change ∑ i, x (p⁻¹ i) = 0
-  exact ((p⁻¹).sum_comp x).trans hx
+  exact (Equiv.sum_comp p⁻¹ x).trans hx
 
 theorem Columns.independent [CharZero k] (hu : Columns ρ p χ u)
     (hp : EvenAction p χ) (hn : ∃ i j, u i ≠ u j) :
