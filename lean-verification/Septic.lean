@@ -3278,3 +3278,4 @@ import Septic.QuarticMotionDiscGenerators
 import Septic.QuarticMotionSmallParametrization
 import Septic.QuarticMotionNormalCrossings
 import Septic.QuarticMotionNormalPlane
+import Septic.QuarticMotionCycleClasses
