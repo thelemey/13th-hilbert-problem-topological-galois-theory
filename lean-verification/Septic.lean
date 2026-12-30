@@ -2980,3 +2980,4 @@ import Septic.QuarticMotionInvariant
 import Septic.QuarticMotionCriterion
 import Septic.QuarticMotionMonic
 import Septic.QuarticMotionDefined
+import Septic.QuarticMotionTestDescent
