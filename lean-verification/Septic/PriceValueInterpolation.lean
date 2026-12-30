@@ -11,6 +11,7 @@ variable {k M G : Type} [Field k] [Field M] [Algebra k M] [Group G]
 open Polynomial Lagrange
 variable [Fintype G]
 
+omit [Group G] in
 theorem interpolation_field (hi : Function.Injective w)
     (hw : ∀ g, w g ∈ L) (hu : ∀ g, u g ∈ L) (j : ℕ) :
     (interpolate univ w u).coeff j ∈ L := by

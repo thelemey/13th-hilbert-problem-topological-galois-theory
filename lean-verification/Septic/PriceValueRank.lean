@@ -11,6 +11,7 @@ variable {k M G : Type} [Field k] [Field M] [Algebra k M] [Group G]
 open Polynomial Lagrange
 variable [Fintype G]
 
+omit [Group G] in
 theorem interp_injective (hi : Function.Injective w) {a b : G → M}
     (h : ∀ i : Fin (Fintype.card G),
       (interpolate univ w a).coeff i = (interpolate univ w b).coeff i) : a = b := by
@@ -20,22 +21,22 @@ theorem interp_injective (hi : Function.Injective w) {a b : G → M}
     · exact h ⟨j,hj⟩
     have hz (v : G → M) : (interpolate univ w v).coeff j = 0 := by
       apply coeff_eq_zero_of_degree_lt
-      have hh := degree_interpolate_lt v hi.injOn
+      have hh := degree_interpolate_lt (s:=univ) v hi.injOn
       rw [card_univ] at hh
       exact hh.trans_le (by exact_mod_cast le_of_not_gt hj)
     rw [hz,hz]
   funext i
-  rw [← eval_interpolate_at_node a hi.injOn (mem_univ i),he,
+  rw [← eval_interpolate_at_node (s:=univ) a hi.injOn (mem_univ i),he,
     eval_interpolate_at_node b hi.injOn (mem_univ i)]
 
-theorem value_rank [CharZero M] [IsAlgClosed M] (hw : w ∈ modelOver L π)
-    (hi : Function.Injective w) :
-    FiniteDimensional (L.comap E.val) (modelOver L π) ∧
-    finrank (L.comap E.val) (modelOver L π) ≤ Fintype.card G := by
-  let R := modelOver L π
-  let D := L.comap E.val
+omit [Group G] in
+theorem interp_rank {D : Type} [Field D] [Algebra D M] (R : Subalgebra D (G → M))
+    (hi : Function.Injective w)
+    (hh : ∀ a : R, ∀ i : Fin (Fintype.card G),
+      ∃ c : D, algebraMap D M c = (interpolate univ w a.val).coeff i) :
+    FiniteDimensional D R ∧ finrank D R ≤ Fintype.card G := by
   let F := algebraMap D M
-  choose c hc using fun (a : R) (i : Fin (Fintype.card G)) => interp_mem hw a.property hi i
+  choose c hc using hh
   let f : R →ₗ[D] (Fin (Fintype.card G) → D) :=
     { toFun := c
       map_add' := by
@@ -43,7 +44,7 @@ theorem value_rank [CharZero M] [IsAlgClosed M] (hw : w ∈ modelOver L π)
         funext i
         apply F.injective
         change F (c (a+b) i) = F (c a i + c b i)
-        rw [show F = algebraMap (L.comap E.val) M from rfl,map_add,hc,hc,hc]
+        rw [show F = algebraMap D M from rfl,map_add,hc,hc,hc]
         change (interpolate univ w (a.val+b.val)).coeff i.val = _
         rw [map_add,coeff_add]
       map_smul' := by
@@ -51,7 +52,7 @@ theorem value_rank [CharZero M] [IsAlgClosed M] (hw : w ∈ modelOver L π)
         funext i
         apply F.injective
         change F (c (t • a) i) = F (t * c a i)
-        rw [show F = algebraMap (L.comap E.val) M from rfl,map_mul,hc,hc]
+        rw [show F = algebraMap D M from rfl,map_mul,hc,hc]
         change (interpolate univ w (F t • a.val)).coeff i.val = _
         rw [map_smul,coeff_smul,smul_eq_mul] }
   have hf : Function.Injective f := by
@@ -63,5 +64,12 @@ theorem value_rank [CharZero M] [IsAlgClosed M] (hw : w ∈ modelOver L π)
   refine ⟨FiniteDimensional.of_injective f hf,?_⟩
   letI := FiniteDimensional.of_injective f hf
   simpa only [finrank_pi,Fintype.card_fin] using LinearMap.finrank_le_finrank_of_injective hf
+
+theorem value_rank [CharZero M] [IsAlgClosed M] (hw : w ∈ modelOver L π)
+    (hi : Function.Injective w) :
+    FiniteDimensional (L.comap E.val) (modelOver L π) ∧
+    finrank (L.comap E.val) (modelOver L π) ≤ Fintype.card G := by
+  apply interp_rank _ hi
+  exact fun a i => interp_mem hw a.property hi i
 
 end Septic.Price

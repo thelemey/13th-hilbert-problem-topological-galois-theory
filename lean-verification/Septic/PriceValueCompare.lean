@@ -1,6 +1,7 @@
 import Septic.PriceValueRank
 import Septic.PricePrimitiveValues
 import Septic.TorusCompress
+import Septic.CostCompare
 
 /-! Записка 58. §4. Всякая согласованная функция с произвольными значениями получается из разделяющей алгебры над E. -/
 namespace Septic.Price
@@ -13,7 +14,7 @@ variable {k M G : Type} [Field k] [Field M] [Algebra k M] [Group G]
 open Polynomial Lagrange
 variable [Fintype G]
 
-omit [Fintype G] in
+omit [Fintype G] [Group G] in
 theorem eval_mem (R : Subalgebra E (G → M)) (hw : w ∈ R) (P : Polynomial E) :
     (fun g => aeval (w g) P) ∈ R := by
   induction P using Polynomial.induction_on' with
