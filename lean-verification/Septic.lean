@@ -3203,3 +3203,4 @@ import Septic.QuarticMotionTraceDivision
 import Septic.QuarticMotionDeltaRules
 import Septic.QuarticMotionSliceCoefficient
 import Septic.QuarticMotionThreeDiagonals
+import Septic.QuarticMotionTaylorProduct
