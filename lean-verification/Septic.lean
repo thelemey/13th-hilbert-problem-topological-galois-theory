@@ -3051,3 +3051,4 @@ import Septic.QuarticMotionDeepIdeal
 import Septic.QuarticMotionParameterFactor
 import Septic.QuarticMotionCotangent
 import Septic.QuarticMotionInitialForm
+import Septic.QuarticMotionInitialUnique
