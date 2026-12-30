@@ -3458,3 +3458,4 @@ import Septic.CurveIndexPencilDiscriminant
 import Septic.CurveIndexPencilSign
 import Septic.CurveIndexPencilSignOrder
 import Septic.CurveIndexPencilAdjunction
+import Septic.CurveIndexPencilEvenBranch
