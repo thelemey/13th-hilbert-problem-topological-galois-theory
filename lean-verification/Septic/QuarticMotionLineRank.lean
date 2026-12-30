@@ -25,7 +25,12 @@ theorem Stable.rank_le (hs : Stable D Y Z) (h₀ : Y 0 = 0) (h₁ : Y 1 = 1)
     exact he l
   have ht := trdeg_le_of_injective (inclusion hh) (inclusion hh).injective
   have hu : Algebra.trdeg k k⟮Y e⟯ ≤ 1 := by
-    simpa using trdeg_generators k (fun _ : Unit => Y e)
+    have heq : Set.range (fun _ : Unit => Y e) = {Y e} := by
+      ext t
+      simp
+    have hu := trdeg_generators k (fun _ : Unit => Y e)
+    rw [heq] at hu
+    simpa using hu
   have heq := ht.trans hu
   rw [← cast_rank] at heq
   exact_mod_cast heq
