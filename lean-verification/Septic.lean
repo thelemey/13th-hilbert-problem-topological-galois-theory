@@ -1987,3 +1987,6 @@ import Septic.TorusTranslations
 import Septic.TorusEven
 import Septic.TorusGenericRank
 import Septic.TorusGenericCost
+import Septic.TorusDirect
+import Septic.TorusDirectMove
+import Septic.TorusDirectCost
