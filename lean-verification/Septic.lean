@@ -2787,3 +2787,5 @@ import Septic.PricePlaneForm
 import Septic.PricePlaneTwist
 import Septic.PricePlanePoint
 import Septic.PricePlaneChart
+import Septic.PricePlaneFrame
+import Septic.PricePlaneUpper
