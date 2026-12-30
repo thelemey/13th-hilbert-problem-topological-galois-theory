@@ -10,7 +10,7 @@ variable {F M k : Type} [Field F] [Field M] [Field k]
 theorem pair_field (x y : M) : adjoin F (Set.range ![y,x]) = F⟮x,y⟯ := by
   congr 1
   ext z
-  simp [eq_comm,or_comm]
+  simp [eq_comm]
 
 theorem pair_map (hi : AlgebraicIndependent F ![h,u])
     (hj : AlgebraicIndependent F ![b,a]) :

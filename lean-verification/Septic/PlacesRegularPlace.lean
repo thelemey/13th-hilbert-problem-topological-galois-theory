@@ -10,6 +10,7 @@ variable {C k M Ω : Type} [Field C] [Field k] [Field M] [Field Ω] [Algebra C M
     [Algebra C k] [Algebra k Ω] [Algebra M Ω] [CharZero C] [Algebra.IsAlgebraic C k]
     {V : ValuationSubring Ω} {t : Ω}
 
+set_option maxHeartbeats 800000 in
 theorem regular_place (j : M →+* Resid V)
     (hj : ∀ a, Reduces V (algebraMap M Ω a) (j a))
     (hc : algebraicClosure C M = ⊥)
@@ -37,10 +38,10 @@ theorem regular_place (j : M →+* Resid V)
     (single_nonzero hn) (single_injective hn hz)
   have hu : ConstantUnits M V := constants_unit (j:=j) hj
   refine ⟨extend_units (j.comp (algebraMap C M)) hr,?_,?_⟩
-  · apply regular_cyclic hm hc ht he
+  · refine regular_cyclic (H:=H) (i:=i) (r:=r) hm hc ht he ?_
     rintro _ ⟨a,rfl⟩ ha
     exact rational_cyclic hu hn hz a.val a.property ha
   intro σ ha hb hd
-  exact regular_preserved hm hc ht he σ hd (coeff_stable hu hn hz ha hb)
+  exact regular_preserved (H:=H) (i:=i) (r:=r) hm hc ht he σ hd (coeff_stable hu hn hz ha hb)
 
 end Septic.Places
