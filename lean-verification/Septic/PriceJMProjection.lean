@@ -47,7 +47,7 @@ theorem averaged [Finite G] [CharZero k] (ρ : G →* Module.End k V) (T : Modul
     refine Fintype.sum_equiv (Equiv.mulLeft x) _ _ (fun y => ?_)
     change ρ x.val * (ρ y.val * hU.projection * ρ y.val⁻¹) =
       ρ (x.val*y.val) * hU.projection * ρ (x.val*y.val)⁻¹ * ρ x.val
-    rw [map_mul,mul_assoc _ (ρ (x.val*y.val)⁻¹),← map_mul,mul_inv_rev,
+    rw [map_mul,mul_assoc _ (ρ (x.val*y.val)⁻¹),← map_mul ρ (x.val*y.val)⁻¹ x.val,mul_inv_rev,
       mul_assoc y.val⁻¹,inv_mul_cancel,mul_one]
     simp only [mul_assoc]
   · intro w

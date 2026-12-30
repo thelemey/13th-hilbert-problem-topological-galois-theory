@@ -2760,3 +2760,5 @@ import Septic.PriceJMCentral
 import Septic.PriceJMWeights
 import Septic.PriceJMExchange
 import Septic.PriceJMNeighbours
+import Septic.PriceJMTriple
+import Septic.PriceJMAnchor

@@ -35,6 +35,7 @@ theorem Chain.exists_weight [FiniteDimensional k V] [IsAlgClosed k] [Nontrivial 
         (hW x).mp hx j hj,map_smul]
     obtain ⟨u,x,hx,he⟩ := eigen_in (X s i) W hs ⟨v,(hW v).mpr hv,hn⟩
     refine ⟨fun j => if j = i then u else c j,x,he.2,fun j hj => ?_⟩
+    change X s j x = (if j = i then u else c j) • x
     split
     · subst j;exact he.apply_eq_smul
     exact (hW x).mp hx j (by omega)
