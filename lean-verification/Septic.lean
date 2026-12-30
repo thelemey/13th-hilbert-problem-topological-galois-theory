@@ -2898,3 +2898,5 @@ import Septic.NinetyHodgeCheck
 import Septic.NinetyHodgeAlternating
 import Septic.NinetyHodgeCoordinates
 import Septic.NinetyHodgeGenerators
+import Septic.NinetyHodgeRepresentation
+import Septic.NinetyHodgeTrace

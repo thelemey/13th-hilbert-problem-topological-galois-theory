@@ -43,7 +43,7 @@ theorem sends_turn (hs : s^2 = -7) : Sends s turn s := by
   have ht : read s (14,0) = 14 := by norm_num [read]
   rw [ht] at hh
   simp only [coeff,action,Matrix.of_apply]
-  simp [Row,Fin.sum_univ_succ]
+  simp [Row,Fin.sum_univ_succ] at hh ⊢
   linear_combination -hh/196
 
 end Hodge
