@@ -2824,3 +2824,4 @@ import Septic.PricePNTFubini
 import Septic.PricePNTUndamp
 import Septic.PricePNTDecay
 import Septic.PricePNTMask
+import Septic.PricePNTDetect
