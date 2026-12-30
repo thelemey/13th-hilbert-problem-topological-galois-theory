@@ -25,6 +25,7 @@ import Septic.CyclicPoint
 import Septic.CyclicAut
 import Septic.CyclicHurwitz
 import Septic.CyclicCenter
+import Septic.CyclicMargins
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
