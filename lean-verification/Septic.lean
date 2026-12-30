@@ -2946,3 +2946,4 @@ import Septic.QuarticMotionInputs
 import Septic.QuarticMotionLimit
 import Septic.QuarticMotionMoving
 import Septic.QuarticMotionPlace
+import Septic.QuarticMotionEveryPair
