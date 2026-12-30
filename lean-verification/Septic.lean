@@ -789,6 +789,8 @@ import Septic.LogOverlap
 import Septic.SignInverse
 import Septic.SignAverages
 import Septic.SignExamples
+import Septic.SignBinary
+import Septic.SignAgreement
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
@@ -3304,3 +3306,12 @@ import Septic.QuarticMotionBlockWedge
 import Septic.QuarticMotionTangentTriple
 import Septic.QuarticMotionBlockExteriorOrbit
 import Septic.QuarticMotionBlockTangent
+import Septic.CurveIndexSecondCoset
+import Septic.CurveIndexOrbitWeight
+import Septic.CurveIndexCosetWeight
+import Septic.CurveIndexSmallWeight
+import Septic.CurveIndexZeroDifference
+import Septic.CurveIndexZeroOrbit
+import Septic.CurveIndexFiveInertia
+import Septic.CurveIndexSixLine
+import Septic.CurveIndexTenSections
