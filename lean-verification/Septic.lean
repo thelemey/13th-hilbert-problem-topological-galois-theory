@@ -3031,3 +3031,4 @@ import Septic.QuarticMotionBlockOperators
 import Septic.QuarticMotionLemmaFive
 import Septic.QuarticMotionBlockTransfer
 import Septic.QuarticMotionBigResponse
+import Septic.QuarticMotionBlockSpecialization
