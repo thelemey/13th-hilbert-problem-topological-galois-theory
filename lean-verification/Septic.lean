@@ -2941,3 +2941,4 @@ import Septic.QuarticMotionConstants
 import Septic.QuarticMotionFour
 import Septic.QuarticMotionScale
 import Septic.QuarticMotionPolynomial
+import Septic.QuarticMotionCollision
