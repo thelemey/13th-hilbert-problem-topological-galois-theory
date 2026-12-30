@@ -3416,3 +3416,4 @@ import Septic.CurveIndexMomentDerivatives
 import Septic.CurveIndexMomentTransverse
 import Septic.CurveIndexTrinomial
 import Septic.CurveIndexTrinomialRatio
+import Septic.CurveIndexPencilZeros
