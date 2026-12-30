@@ -2307,3 +2307,5 @@ import Septic.MotionsFiniteChart
 import Septic.MotionsInvariant
 import Septic.MotionsFrameField
 import Septic.MotionsCompleteChart
+import Septic.MotionsPullback
+import Septic.MotionsPullbackPair
