@@ -3469,3 +3469,4 @@ import Septic.CurveIndexOrbitAffine
 import Septic.CurveIndexOrbitEquation
 import Septic.CurveIndexOrbitIdeal
 import Septic.CurveIndexOrbitQuotient
+import Septic.CurveIndexOrbitKernel
