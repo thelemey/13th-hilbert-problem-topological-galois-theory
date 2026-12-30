@@ -2920,3 +2920,7 @@ import Septic.NinetyHodgeCovariant
 import Septic.NinetyHodgeHom
 import Septic.NinetyHodgeStandard
 import Septic.NinetyHodgeMinors
+import Septic.NinetyHodgeRebuild
+import Septic.NinetyHodgeExterior
+import Septic.NinetyHodgeIntertwine
+import Septic.NinetyHodgeMetric
