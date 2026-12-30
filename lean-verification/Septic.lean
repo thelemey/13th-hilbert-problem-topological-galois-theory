@@ -3149,3 +3149,4 @@ import Septic.QuarticMotionQuotientCenter
 import Septic.QuarticMotionSchemeSix
 import Septic.QuarticMotionBoundedBranches
 import Septic.QuarticMotionSelectBranch
+import Septic.QuarticMotionComparablePlaces
