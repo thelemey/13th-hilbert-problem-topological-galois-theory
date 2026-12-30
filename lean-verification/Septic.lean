@@ -2076,3 +2076,8 @@ import Septic.CostCutReduce
 import Septic.CostLinearize
 import Septic.CostLift
 import Septic.CostFree
+import Septic.CostOrbit
+import Septic.CostCoefficients
+import Septic.CostNormalize
+import Septic.CostCompression
+import Septic.CostUpper
