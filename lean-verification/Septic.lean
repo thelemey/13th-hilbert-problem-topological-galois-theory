@@ -3408,3 +3408,4 @@ import Septic.CurveIndexStarGroup
 import Septic.CurveIndexStarPolygons
 import Septic.CurveIndexStarGcd
 import Septic.CurveIndexMomentMinor
+import Septic.CurveIndexMomentDerivatives
