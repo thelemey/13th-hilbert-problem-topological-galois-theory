@@ -17,7 +17,8 @@ def Occurs (s : ℕ → Module.End k V) (n : ℕ) (p : List ℤ) : Prop :=
 theorem IntWeight.occurs (hw : IntWeight s n z) : Occurs s n (word n z) := by
   obtain ⟨v,hv,he⟩ := hw
   refine ⟨word_length,v,hv,fun i hi => ?_⟩
-  rw [he i hi,at_word hi]
+  change X s i v = (atZ (word n z) i : k) • v
+  rw [at_word hi];exact he i hi
 
 def move (p : List ℤ) (i : ℕ) : List ℤ :=
   if i+1 < p.length ∧ atZ p (i+1) ≠ atZ p i + 1 ∧ atZ p (i+1) ≠ atZ p i - 1

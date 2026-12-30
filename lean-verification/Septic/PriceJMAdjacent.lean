@@ -41,9 +41,6 @@ noncomputable def stabilizer : Perm (Fin 6) →* Perm (Fin 7) := viaEmbeddingHom
 
 theorem stabilizer_inj : Function.Injective stabilizer := viaEmbeddingHom_injective _
 
-theorem stabilizer_sign (g : Perm (Fin 6)) : sign (stabilizer g) = sign g :=
-  sign_extendDomain g (ofInjective firstSix.1 firstSix.2)
-
 theorem stabilizer_adj (i : Fin 5) : stabilizer (swap i.castSucc i.succ) = adj i.val := by
   have he (j : Fin 6) : firstSix j = Fin.ofNat 7 j.val := by
     exact (by decide : ∀ j : Fin 6, firstSix j = Fin.ofNat 7 j.val) j
@@ -58,8 +55,26 @@ theorem stabilizer_adj (i : Fin 5) : stabilizer (swap i.castSucc i.succ) = adj i
   have hl := hn i.castSucc
   have hr := hn i.succ
   rw [he] at hl hr
+  change x ≠ Fin.ofNat 7 i.val at hl
+  change x ≠ Fin.ofNat 7 (i.val+1) at hr
   rw [stabilizer,viaEmbeddingHom_apply,viaEmbedding_apply_of_notMem _ _ _ hx,adj,
     swap_apply_of_ne_of_ne hl hr]
+
+theorem stabilizer_sign (g : Perm (Fin 6)) : sign (stabilizer g) = sign g := by
+  let H : Submonoid (Perm (Fin 6)) := {
+    carrier := {g | sign (stabilizer g) = sign g}
+    one_mem' := by change sign (stabilizer 1) = sign 1;rw [map_one]
+    mul_mem' := by
+      intro x y hx hy
+      change sign (stabilizer (x*y)) = sign (x*y)
+      rw [map_mul,map_mul,map_mul,show sign (stabilizer x) = sign x from hx,
+        show sign (stabilizer y) = sign y from hy] }
+  have hh : ⊤ ≤ H := by
+    rw [← mclosure_swap_castSucc_succ 5,Submonoid.closure_le]
+    rintro g ⟨i,rfl⟩
+    change sign (stabilizer (swap i.castSucc i.succ)) = sign (swap i.castSucc i.succ)
+    rw [stabilizer_adj,sign_adj (by omega),sign_swap (by omega)]
+  exact hh (Submonoid.mem_top g)
 
 end JM
 
