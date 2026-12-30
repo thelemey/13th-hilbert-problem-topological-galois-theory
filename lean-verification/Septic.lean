@@ -2116,3 +2116,6 @@ import Septic.PriceComponent
 import Septic.PriceRestriction
 import Septic.PriceIndex
 import Septic.PriceReduction
+import Septic.PriceDrop
+import Septic.PricePrincipal
+import Septic.PriceEquation
