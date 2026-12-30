@@ -12,7 +12,7 @@ omit [Algebra F Ω] [Algebra B Ω] [IsScalarTower F B Ω] in
 theorem first_pair (hi : AlgebraicIndependent F y) :
     AlgebraicIndependent F ![y 0,y 1] := by
   rw [show ![y 0,y 1] = y ∘ Fin.castSucc by funext i; fin_cases i <;> rfl]
-  exact hi.comp Fin.castSucc Fin.castSucc_injective
+  exact hi.comp Fin.castSucc (Fin.castSucc_injective 2)
 
 theorem dimension_four (hi : AlgebraicIndependent F y) (ha : Transcendental B a) :
     4 ≤ Algebra.trdeg F B⟮a⟯ := by
