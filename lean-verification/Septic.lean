@@ -2829,3 +2829,4 @@ import Septic.PricePNTPersistence
 import Septic.PricePNTTauberian
 import Septic.PricePNTLimit
 import Septic.PricePNTProfile
+import Septic.PriceJMCharacter
