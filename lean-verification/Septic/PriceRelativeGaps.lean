@@ -17,7 +17,7 @@ def LocalOrder (f : Valuation D ℤᵐ⁰ → ℤ) (w : Point k D) (t : ℤ) : P
     ∀ v, CurvePlace k v → v ≠ w.val → 0 ≤ placeOrder v x + f v
 
 noncomputable def missingOrders (f : Valuation D ℤᵐ⁰ → ℤ) (w : Point k D) (n : ℕ) :=
-  (Icc 1 n).filter fun j => ¬ LocalOrder f w (-(j:ℤ))
+  (Icc 1 n).filter fun j : ℕ => ¬ LocalOrder f w (-(j:ℤ))
 
 theorem count_orders [CharZero D] [IsAlgClosed k]
     (h : CurveField k D) (hd : Degree k f m) (hb : b ∈ divisorSpace k f) (hn : b ≠ 0)

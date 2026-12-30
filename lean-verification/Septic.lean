@@ -2703,3 +2703,4 @@ import Septic.PriceSectionJumps
 import Septic.PriceSignedGaps
 import Septic.PriceRelativeGaps
 import Septic.PriceClifford
+import Septic.PriceMovingEigen
