@@ -2567,3 +2567,6 @@ import Septic.MotionsOrbitFieldCriterion
 import Septic.MotionsQuotientField
 import Septic.MotionsIncidence
 import Septic.MotionsIncidenceField
+import Septic.MotionsIncidenceTransport
+import Septic.MotionsIncidenceEmbeddings
+import Septic.MotionsIncidenceFinite
