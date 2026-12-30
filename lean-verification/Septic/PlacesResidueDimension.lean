@@ -17,7 +17,7 @@ theorem residue_dimension [Algebra.IsAlgebraic K Ω] (h : Over k (restrictPlace 
   let W := restrictPlace K V
   let R := residueOf k W
   let i := (algebraMap k K).codRestrict W.toSubring h
-  let r := (residue W).comp i
+  let r := (IsLocalRing.residue W).comp i
   have hr (a : k) : Reduces W (algebraMap k K a) (r a) := ⟨i a,rfl,rfl⟩
   let q := r.codRestrict R.toSubring
     (fun a => show ∃ b, Reduces W (algebraMap k K b) (r a) from ⟨a,hr a⟩)
