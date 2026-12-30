@@ -2584,3 +2584,6 @@ import Septic.MotionsMultipleSecants
 import Septic.MotionsMultipleParameters
 import Septic.MotionsMultipleInclusion
 import Septic.MotionsMultipleBertini
+import Septic.MotionsFreeCoordinate
+import Septic.MotionsParameterSpecialization
+import Septic.MotionsIndependentSpecialization
