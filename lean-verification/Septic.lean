@@ -18,6 +18,7 @@ import Septic.CongruencePeriodic
 import Septic.CongruenceOrbit
 import Septic.CongruenceLattice
 import Septic.ProjectorLattice
+import Septic.MeridianImage
 import Septic.Compression
 import Septic.Invariants
 import Septic.FixedWitness
@@ -2400,3 +2401,6 @@ import Septic.MotionsKeepRoots
 import Septic.MotionsPencilResidue
 import Septic.MotionsStableModel
 import Septic.MotionsStablePlace
+import Septic.MotionsResidueAction
+import Septic.MotionsCutBasis
+import Septic.MotionsRelativePlace
