@@ -3217,3 +3217,4 @@ import Septic.QuarticMotionSharpDivision
 import Septic.QuarticMotionSliceUnique
 import Septic.QuarticMotionTaylorInjective
 import Septic.QuarticMotionMonicBound
+import Septic.QuarticMotionPowerLift
