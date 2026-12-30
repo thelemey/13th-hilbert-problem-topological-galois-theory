@@ -2974,3 +2974,4 @@ import Septic.QuarticMotionDimension
 import Septic.QuarticMotionRank
 import Septic.QuarticMotionSetting
 import Septic.QuarticMotionOriginal
+import Septic.QuarticMotionSpaces
