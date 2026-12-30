@@ -3241,3 +3241,4 @@ import Septic.QuarticMotionFreeze
 import Septic.QuarticMotionFreezeCoefficient
 import Septic.QuarticMotionTaylorCenter
 import Septic.QuarticMotionTaylorSlope
+import Septic.QuarticMotionTaylorPartial
