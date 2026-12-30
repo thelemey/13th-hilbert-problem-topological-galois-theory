@@ -3515,3 +3515,4 @@ import Septic.CurveIndexPencilConstants
 import Septic.CurveIndexWeightedDescent
 import Septic.CurveIndexWeightedProduct
 import Septic.CurveIndexRegularSection
+import Septic.CurveIndexSpecializePencil
