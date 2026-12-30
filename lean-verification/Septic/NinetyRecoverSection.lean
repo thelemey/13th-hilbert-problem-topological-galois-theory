@@ -10,6 +10,8 @@ variable {k P Ω : Type} [Field k] [Field P] [Field Ω] [Algebra k P] [Algebra k
     [Algebra P Ω] [IsScalarTower k P Ω] {K : IntermediateField k Ω}
 variable {l : k} {τ : A7 →* (P ≃ₐ[k] P)}
 
+set_option maxHeartbeats 850000 in
+set_option synthInstance.maxHeartbeats 110000 in
 theorem recovering_section [IsAlgClosed k] [CharZero k] [CharZero P] [Algebra ℚ k]
     [Algebra.IsAlgebraic K Ω] {a : P} (ha : Transcendental k a) (ha' : ∀ g, τ g a = a)
     (hk : Cardinal.aleph0 ≤ Algebra.trdeg ℚ k)

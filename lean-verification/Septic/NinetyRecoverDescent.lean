@@ -15,12 +15,14 @@ def WithRecovery (K : IntermediateField k Ω) (q : B) (l : k) (α : A7 ≃* (P �
       (_ : IsScalarTower k P N) (_ : FiniteDimensional P N) (j : N →ₐ[P] Ω)
       (R : IntermediateField B N) (θ : A7 ≃* (N ≃ₐ[R] N))
       (w : Label → N) (s : labelField k w),
-      finrank B R = 90 ∧ MeetInBase B P R N ∧
+      finrank B R = 90 ∧ finrank P N = 90 ∧ MeetInBase B P R N ∧
       adjoin R (Set.range (algebraMap P N)) = ⊤ ∧
       (∀ g a, θ g (algebraMap P N a) = algebraMap P N (α g a)) ∧
       (∀ g i, θ g (w i) = w (g • i)) ∧ Model l s (labelIn k w) ∧
       adjoin P (Set.range w) = ⊤ ∧ Recovers K (algebraMap B P q) w
 
+set_option maxHeartbeats 850000 in
+set_option synthInstance.maxHeartbeats 110000 in
 theorem prescribed_recovery [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
     [IsGalois B P] [IsAlgClosed k] [CharZero k] [Algebra ℚ k]
     (α : A7 ≃* (P ≃ₐ[B] P)) {q : B} (hq : Transcendental k q)
@@ -44,6 +46,6 @@ theorem prescribed_recovery [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
       ← IsScalarTower.algebraMap_apply k B P]
   let j : N →ₐ[P] Ω := IsAlgClosed.lift
   exact ⟨N,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,inferInstance,j,R,θ,w,s,hd,hm,hg,hθ,hw,m,h.gen,hr⟩
+    inferInstance,inferInstance,inferInstance,j,R,θ,w,s,hd,hn,hm,hg,hθ,hw,m,h.gen,hr⟩
 
 end Septic.Ninety

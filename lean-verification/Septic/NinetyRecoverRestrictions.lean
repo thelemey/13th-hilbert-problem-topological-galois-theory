@@ -31,6 +31,7 @@ theorem finite_restrictions [Algebra.IsAlgebraic K Ω] (hf : (⊤ : Intermediate
       (fun z => (x.val.commutes z).trans (y.val.commutes z).symm) ?_ a
     intro z hz
     exact congrArg Subtype.val (congrFun h (⟨z,hz⟩ : S))
-  exact Set.finite_def.mpr (Finite.of_injective f hi)
+  letI := Finite.of_injective f hi
+  exact Set.toFinite _
 
 end Septic.Ninety

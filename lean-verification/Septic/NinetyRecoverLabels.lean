@@ -11,6 +11,8 @@ variable {F T : Type} [Field F] [Field T] [Algebra F k] [Algebra F Ω] [Algebra 
     [IsScalarTower F k P] {B : IntermediateField F P} [Algebra B T] [Algebra F T]
     [IsScalarTower F B T] {u : Fin 2 → k} {τ : A7 →* (P ≃ₐ[k] P)}
 
+set_option maxHeartbeats 850000 in
+set_option synthInstance.maxHeartbeats 110000 in
 theorem recovering_labels [IsAlgClosed F] [CharZero P] [CharZero T]
     (hu : IsTranscendenceBasis F u) (hb : AlgebraicIndependent B (algebraMap k P ∘ u))
     {C : IntermediateField F Ω}
