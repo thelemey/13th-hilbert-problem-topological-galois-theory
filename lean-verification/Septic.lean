@@ -2384,3 +2384,6 @@ import Septic.MotionsRelativeEstimate
 import Septic.MotionsInterpolation
 import Septic.MotionsRecoverChart
 import Septic.MotionsCoefficientBound
+import Septic.MotionsInvariantClass
+import Septic.MotionsInvariantPair
+import Septic.MotionsInvariantChart
