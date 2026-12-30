@@ -2587,3 +2587,6 @@ import Septic.MotionsMultipleBertini
 import Septic.MotionsFreeCoordinate
 import Septic.MotionsParameterSpecialization
 import Septic.MotionsIndependentSpecialization
+import Septic.MotionsRationalTensorLift
+import Septic.MotionsRationalTensorMap
+import Septic.MotionsRationalTensorDomain
