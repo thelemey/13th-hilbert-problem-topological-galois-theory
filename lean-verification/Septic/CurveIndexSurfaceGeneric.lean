@@ -29,6 +29,7 @@ theorem cone_generic [CharZero M] (hc : (coneIdeal k m r).IsPrime) (hz : Moments
     (hd : (r : Cardinal) ≤ Algebra.trdeg k (adjoin k (Set.range z))) :
     RingHom.ker (aeval z : RootRing k (m+r) →ₐ[k] M) = coneIdeal k m r := by
   rw [coordinate_rank] at hd
+  haveI := RingHom.ker_isPrime (aeval z : RootRing k (m+r) →ₐ[k] M)
   exact cone_full_rank hc ((cone_moments (k:=k) (m:=m) (r:=r) z).mpr hz) hd
 
 theorem cone_conjugate [CharZero M] (hc : (coneIdeal k m r).IsPrime)

@@ -3559,3 +3559,8 @@ import Septic.CurveIndexSurfaceTransport
 import Septic.CurveIndexSurfaceContraction
 import Septic.CurveIndexSurfaceFullRank
 import Septic.CurveIndexSurfaceGeneric
+import Septic.CurveIndexSurfaceIncidence
+import Septic.CurveIndexSurfaceColumn
+import Septic.CurveIndexSurfaceOver
+import Septic.CurveIndexSurfaceFixed
+import Septic.CurveIndexSurfaceConjugates

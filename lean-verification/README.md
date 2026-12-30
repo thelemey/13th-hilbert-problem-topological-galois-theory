@@ -9105,6 +9105,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceGeneric](Septic/CurveIndexSurfaceGeneric.lean).
 
+### Записка 04. Сопряжённость решений над полем матрицы
+
+На конусе S* с тремя общими уравнениями все точки, в которых одна и та же выбранная координата образа ненулевая, переходят друг в друга над полем матрицы. Исключённый столбец независим над полем остальных и восстанавливается по координатам точки. Поэтому эти координаты имеют полную трансцендентную степень три над алгебраическим замыканием поля остальных столбцов, и к ним применим результат о простоте конуса. Отдельно требуется сохранить сопряжённость после алгебраического замыкания поля констант с матрицей.
+
+[CurveIndexSurfaceIncidence](Septic/CurveIndexSurfaceIncidence.lean), [CurveIndexSurfaceColumn](Septic/CurveIndexSurfaceColumn.lean), [CurveIndexSurfaceOver](Septic/CurveIndexSurfaceOver.lean), [CurveIndexSurfaceFixed](Septic/CurveIndexSurfaceFixed.lean), [CurveIndexSurfaceConjugates](Septic/CurveIndexSurfaceConjugates.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
