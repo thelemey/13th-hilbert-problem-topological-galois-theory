@@ -2965,3 +2965,4 @@ import Septic.QuarticMotionConjugate
 import Septic.QuarticMotionStabilizer
 import Septic.QuarticMotionClosed
 import Septic.QuarticMotionLift
+import Septic.QuarticMotionExtension
