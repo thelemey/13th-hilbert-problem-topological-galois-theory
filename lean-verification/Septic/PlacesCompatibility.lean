@@ -27,11 +27,13 @@ theorem pair_compatibility (e : F⟮u,h⟯ ≃ₐ[F] F⟮a,b⟯)
   intro x hx
   induction hx using adjoin_induction with
   | mem x hx =>
-    rcases hx with rfl|hx
-    · rw [show i ⟨u,mem_adjoin_pair_left F u h⟩ = algebraMap M Ω u from
+    rcases hx with hx|hx
+    · subst x
+      rw [show i ⟨u,mem_adjoin_pair_left F u h⟩ = algebraMap M Ω u from
         (congrArg (algebraMap k Ω) hu).trans ha]
       exact ⟨hj _,H.algebraMap_mem _⟩
-    obtain rfl := Set.mem_singleton_iff.mp hx
+    have he := Set.mem_singleton_iff.mp hx
+    subst x
     rw [show i ⟨h,mem_adjoin_pair_right F u h⟩ = t + algebraMap M Ω h from
       (congrArg (algebraMap k Ω) hh).trans hb]
     exact ⟨by simpa only [zero_add] using hz.add (hj h),
@@ -55,7 +57,7 @@ theorem pair_compatibility (e : F⟮u,h⟯ ≃ₐ[F] F⟮a,b⟯)
     by_cases h0 : x = 0
     · subst x
       change Reduces V (i 0)⁻¹ (j 0)⁻¹
-      rw [map_zero,map_zero,inv_zero]
+      rw [map_zero,map_zero,inv_zero,inv_zero]
       exact Reduces.zero V
     exact hx'.1.inv ((map_ne_zero _).mpr h0)
   | mul x y hx hy hx' hy' =>
