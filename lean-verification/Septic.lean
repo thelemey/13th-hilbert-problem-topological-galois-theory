@@ -2986,3 +2986,10 @@ import Septic.QuarticMotionJet
 import Septic.QuarticMotionJetSum
 import Septic.QuarticMotionBlockSums
 import Septic.QuarticMotionBlockJet
+import Septic.QuarticMotionPolynomialJet
+import Septic.QuarticMotionSymmetric
+import Septic.QuarticMotionAlternatingJet
+import Septic.QuarticMotionDelta
+import Septic.QuarticMotionCoeffJet
+import Septic.QuarticMotionSeven
+import Septic.QuarticMotionEight
