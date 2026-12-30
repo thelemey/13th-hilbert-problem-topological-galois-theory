@@ -12,6 +12,7 @@ import Septic.MinimumPairs
 import Septic.BlowupOrbits
 import Septic.TwelveTangencies
 import Septic.DegreeSeparator
+import Septic.LocalDefect
 import Septic.EllipticSlices
 import Septic.OrbitProfiles
 import Septic.OrbitLefschetz
