@@ -918,7 +918,7 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [59-places.tex](../notes/septic/59-places.tex) | `8593d18abcef0014773ec3798f725367a4183e05df2157e6b2cb779614f83845` |
 | [60-parameters.tex](../notes/septic/60-parameters.tex) | `e53ed9f23ee79fc0f90e4d73a7e866653469a3e8511ccd9070036d303d2cfd61` |
 | [61-linearization.tex](../notes/septic/61-linearization.tex) | `0d45f043c625b31b0af83a915c3552da0c1188eff84919446d5817d8d7e10215` |
-| [62-quartic.tex](../notes/septic/62-quartic.tex) | `450aa233f6cf07c4afcd7262c8f622a24fa6a483bb3e71608b9037ecd8975959` |
+| [62-quartic.tex](../notes/septic/62-quartic.tex) | `12bf880a2df07cabcaebd69eae102ac0b2ff65d6fd6d2200c53eed055e1a97b8` |
 | [63-monodromy.tex](../notes/septic/63-monodromy.tex) | `13f735d96e8edf9ec80b5652ae4d1f52b34d4f9720ed5374eb6356313cb786f6` |
 | [threshold_product.cpp](../notes/septic/threshold_product.cpp) | `3802c6ad3aede76d4b4bb98b67e68a77a2cf4279332743725a08a9fe502e85a8` |
 | [verify.py](../notes/septic/verify.py) | `cea7cc67383ece6ee17fedeacde025f850279b490e0af70aa351dd07ddfa3164` |
