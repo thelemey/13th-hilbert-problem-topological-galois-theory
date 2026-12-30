@@ -3143,3 +3143,7 @@ import Septic.QuarticMotionStalkEvaluation
 import Septic.QuarticMotionProperCenter
 import Septic.QuarticMotionStageCenter
 import Septic.QuarticMotionProperSix
+import Septic.QuarticMotionPairStalk
+import Septic.QuarticMotionPairLocalIff
+import Septic.QuarticMotionQuotientCenter
+import Septic.QuarticMotionSchemeSix
