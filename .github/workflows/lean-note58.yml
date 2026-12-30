@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-lean-note58-upper
+  group: verify-lean-note58-values
   cancel-in-progress: true
 
 jobs:
@@ -56,11 +56,19 @@ jobs:
       - name: Build new modules
         run: |
           set -o pipefail
-          lake build Septic.PriceProfile Septic.PlacesApproximation Septic.PlacesGlobal 2>&1 | grep -v 'LEAN_PATH'
+          lake build Septic.PlacesTheoremOne Septic.PlacesPatch 2>&1 | grep -v 'LEAN_PATH'
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        if: success() || failure()
+        with:
+          path: |
+            lean-verification/.lake/build/lib/lean/Septic
+            lean-verification/.lake/build/ir/Septic
+            !lean-verification/.lake/build/ir/Septic/*.setup.json
+          key: lean-58-80be772-${{ github.run_id }}
       - name: Audit the new declarations
         run: |
           {
-            printf 'import Septic.%s\n' PriceEquivariantValues PriceValueInterpolation PriceValueRank PricePrimitiveValues PriceValueCompare PriceRegularModel PriceModelLabels PriceAmbientRestriction PriceEquivariant PriceTorsorUpper PriceProfile PlacesFamily PlacesRelative PlacesExclusion PlacesGlobal PlacesExtend PlacesResidueBasis PlacesResidueFull PlacesValueRelation PlacesValueFull PlacesApproximation
+            printf 'import Septic.%s\n' PlacesTelescoping PlacesPrimeSupport PlacesTests PlacesLocalCriterion PlacesTheoremOne PlacesPatch
             tail -n +2 Audit.lean
           } > "$RUNNER_TEMP/NewAudit.lean"
           lake env lean "$RUNNER_TEMP/NewAudit.lean"

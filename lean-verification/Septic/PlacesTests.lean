@@ -25,7 +25,7 @@ theorem finite_tests (ρ : A7 ≃* (L ≃ₐ[K] L)) :
     exact AlgEquiv.ext fun a => Subtype.ext (h a)
   choose a ha using hm
   let f (g : I) := (ρ g.val (a g)).val - (a g).val
-  refine ⟨Set.range f,Set.finite_range f,?_,fun g hg => ⟨a ⟨g,hg⟩,Set.mem_range_self _⟩⟩
+  refine ⟨Set.range f,Set.finite_range f,?_,fun g hg => ⟨a ⟨g,hg⟩,Set.mem_range_self (⟨g,hg⟩ : I)⟩⟩
   rintro ⟨g,hg⟩
   exact ha g (sub_eq_zero.mp hg)
 
