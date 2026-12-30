@@ -39,13 +39,13 @@ theorem closed_bits : IsClosed (range (bits (Ω:=Ω))) := by
       one_mem' := three_coordinates ht 1 1 1 (fun a _ _ => a = true) (by simp)
       add_mem' := fun {x y} => three_coordinates ht x y (x+y)
         (fun a b c => a = true → b = true → c = true)
-        (fun V => by simp only [bits_iff]; exact V.add_mem)
+        (fun V => by simp only [bits_iff]; exact V.add_mem x y)
       mul_mem' := fun {x y} => three_coordinates ht x y (x*y)
         (fun a b c => a = true → b = true → c = true)
-        (fun V => by simp only [bits_iff]; exact V.mul_mem)
+        (fun V => by simp only [bits_iff]; exact V.mul_mem x y)
       neg_mem' := fun {x} => three_coordinates ht x x (-x)
         (fun a _ c => a = true → c = true)
-        (fun V => by simp only [bits_iff]; exact V.neg_mem)
+        (fun V => by simp only [bits_iff]; exact V.neg_mem x)
       mem_or_inv_mem' := fun x => three_coordinates ht x x x⁻¹
         (fun a _ c => a = true ∨ c = true)
         (fun V => by simp only [bits_iff]; exact V.mem_or_inv_mem x) }

@@ -21,7 +21,6 @@ theorem restrict_twice (L E : IntermediateField K Ω) (V : ValuationSubring Ω) 
     restrictPlace K (restrictPlace (composite L E) V) = restrictPlace K V := by
   ext x
   change algebraMap (composite L E) Ω (algebraMap K (composite L E) x) ∈ V ↔ _
-  rw [← IsScalarTower.algebraMap_apply]
   rfl
 
 theorem local_criterion (h : Tests ρ s) (ha : Approximates s E V)
