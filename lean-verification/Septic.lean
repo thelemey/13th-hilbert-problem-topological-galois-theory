@@ -12,6 +12,7 @@ import Septic.MinimumPairs
 import Septic.BlowupOrbits
 import Septic.TwelveTangencies
 import Septic.LocalRadicals
+import Septic.LocalSymbols
 import Septic.DegreeSeparator
 import Septic.LocalDefect
 import Septic.EllipticSlices
