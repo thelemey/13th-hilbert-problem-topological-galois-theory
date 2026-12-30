@@ -2609,3 +2609,6 @@ import Septic.MotionsCutBertini
 import Septic.MotionsPowerDimension
 import Septic.MotionsPowerImage
 import Septic.MotionsPowerBertini
+import Septic.MotionsExtendConstantEmbedding
+import Septic.MotionsRestrictEmbedding
+import Septic.MotionsMatrixConstants
