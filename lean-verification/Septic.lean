@@ -3382,3 +3382,4 @@ import Septic.CurveIndexLocalObstruction
 import Septic.CurveIndexScaleValues
 import Septic.CurveIndexValueRelations
 import Septic.CurveIndexValueFlip
+import Septic.CurveIndexNo356
