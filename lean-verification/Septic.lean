@@ -2949,3 +2949,4 @@ import Septic.QuarticMotionPlace
 import Septic.QuarticMotionEveryPair
 import Septic.QuarticMotionRepeated
 import Septic.QuarticMotionInputCoefficients
+import Septic.QuarticMotionNonconstant
