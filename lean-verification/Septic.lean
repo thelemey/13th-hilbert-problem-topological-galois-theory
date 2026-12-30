@@ -2550,3 +2550,6 @@ import Septic.MotionsOrbitProjective
 import Septic.MotionsLinearRelations
 import Septic.MotionsFormsBaseChange
 import Septic.MotionsOrbitBaseChange
+import Septic.MotionsOrbitPull
+import Septic.MotionsOrbitAverage
+import Septic.MotionsOrbitStep
