@@ -3205,3 +3205,11 @@ import Septic.QuarticMotionSliceCoefficient
 import Septic.QuarticMotionThreeDiagonals
 import Septic.QuarticMotionTaylorProduct
 import Septic.QuarticMotionTaylorHom
+import Septic.QuarticMotionPowerPull
+import Septic.QuarticMotionTracePower
+import Septic.QuarticMotionShiftCoefficient
+import Septic.QuarticMotionPowerRemainder
+import Septic.QuarticMotionTaylorPower
+import Septic.QuarticMotionTaylorVariable
+import Septic.QuarticMotionCoefficientSupport
+import Septic.QuarticMotionTaylorCanonical
