@@ -17,14 +17,14 @@ theorem MatrixIntegral.extend [CharZero N] (h : MatrixIntegral F A)
         ∃ t : T, t.val = b ∧ g t = b := by
   let D := adjoin F (Set.range A)
   letI : Algebra D Ω := ((algebraMap N Ω).comp (algebraMap D N)).toAlgebra
-  letI : IsScalarTower D N Ω := IsScalarTower.of_algebraMap_eq
+  letI := IsScalarTower.of_algebraMap_eq
     (R:=D) (S:=N) (A:=Ω) fun _ => rfl
   have he : f.comp D.val = (IsScalarTower.toAlgHom F N Ω).comp D.val := by
     apply adjoin_algHom_ext
     rintro _ ⟨i,rfl⟩
     exact congrFun hf i
   let u : N →ₐ[D] Ω := ⟨f.toRingHom,fun a => DFunLike.congr_fun he a⟩
-  obtain ⟨T,g,hg,hs⟩ := extend_constant_embedding h.closed u
+  obtain ⟨T,g,hg,hs⟩ := extend_constant_embedding (C:=D) (N:=N) (Ω:=Ω) h.closed u
   refine ⟨T,g,hg,fun b hb => hs b (algebraic_adjoin_of (E:=F) ?_ ?_ hb)⟩
   · intro a
     rw [IsScalarTower.algebraMap_apply F N Ω]
