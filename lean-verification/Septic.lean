@@ -2058,3 +2058,9 @@ import Septic.TorusAbsoluteWitness
 import Septic.TorusAbsoluteCriterion
 import Septic.CostPrimeDivisor
 import Septic.CostProduct
+import Septic.CostLegendre
+import Septic.CostLogTail
+import Septic.CostLogDivisor
+import Septic.CostLogBounds
+import Septic.CostMinimum
+import Septic.CostAsymptotic
