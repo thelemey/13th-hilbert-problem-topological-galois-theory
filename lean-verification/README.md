@@ -3713,6 +3713,25 @@ $a_m,\ldots,a_1$ и вычисляет $J_{ij}=(w_i^{-1})^{n-m+j}$ с нумер
 [MotionsVandermonde](Septic/MotionsVandermonde.lean) получает точное равенство
 $\det J=\prod_i w_i^{-(n-m)}\prod_{i<j}(w_j^{-1}-w_i^{-1})\ne0$.
 
+### Записка 61. Рациональный дискриминант в §8
+
+Пусть $p_i=P(x_i)$ и $q_i=Q(x_i)$. В [MotionsHomogeneous](Septic/MotionsHomogeneous.lean)
+строится матрица $H_{ij}=p_i^j q_i^{n-1-j}$ с нумерацией от нуля.
+При всех $q_i\ne0$ квадрат её определителя равен дискриминанту значений
+$p_i/q_i$, умноженному на $(\prod_i q_i^{n-1})^2$.
+В [MotionsRatioDelta](Septic/MotionsRatioDelta.lean) эти числитель и знаменатель
+вычисляются как два многочлена от $(1-t)^{-1}$.
+[MotionsFiniteZero](Septic/MotionsFiniteZero.lean) проверяет переход к несократимой дроби
+и неподвижность нуля числителя вне полюсов.
+
+[MotionsGenericFiber](Septic/MotionsGenericFiber.lean) показывает, что на общем слое
+пара порождающих функций разделяет точки. Из тождества линеаризации
+[MotionsRatioMotion](Septic/MotionsRatioMotion.lean) выводит неподвижность каждого значения.
+[MotionsRatioGeneric](Septic/MotionsRatioGeneric.lean) даёт неподвижный и ненулевой
+дискриминант. В [MotionsRatioCritical](Septic/MotionsRatioCritical.lean) над критическим
+значением, отличным от единицы, числитель равен нулю, а знаменатель ненулевой
+для координат без полюсов на этих слоях.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
