@@ -2967,3 +2967,4 @@ import Septic.QuarticMotionClosed
 import Septic.QuarticMotionLift
 import Septic.QuarticMotionExtension
 import Septic.QuarticMotionDescent
+import Septic.QuarticMotionChart
