@@ -14,7 +14,7 @@ variable [Finite H] [CharZero D] [IsAlgClosed k]
 theorem simple_divisor (h : CurveField k D) (hd : Degree k f m)
     (hs : a ∈ divisorSpace k f) (hn : a ≠ 0)
     (ho : SevenLengths H (Point k D) true 2520)
-    (hu : m < 720) (hi : ∀ g : H, ∀ w, zeros f a (g • w) = zeros f a w)
+    (hu : m < 720) (hi : ∀ g : H, ∀ w : Point k D, zeros f a (g • w) = zeros f a w)
     (w : Point k D) : zeros f a w ≤ 1 := by
   obtain ⟨T,ht,he⟩ := zeros_degree h hd hn hs
   by_contra! hh

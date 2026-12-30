@@ -3485,3 +3485,9 @@ import Septic.CurveIndexSmallProduct
 import Septic.CurveIndexSimpleProduct
 import Septic.CurveIndexSimpleCoordinate
 import Septic.CurveIndexNonzeroSixth
+import Septic.CurveIndexMarkTrans
+import Septic.CurveIndexMarkCritical
+import Septic.CurveIndexMarkFactor
+import Septic.CurveIndexMarkField
+import Septic.CurveIndexMarkBound
+import Septic.CurveIndexOrderedSection
