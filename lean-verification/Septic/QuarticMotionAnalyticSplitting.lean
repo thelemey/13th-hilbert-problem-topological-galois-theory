@@ -29,8 +29,7 @@ theorem Above.splits (h : Above p a b) (hi : ∀ x : S, IsIntegral R x)
   let ψ : I → S →+* LocalFrac ℂ := fun i => (intoLocal ℂ).comp (φ i)
   have he (i : I) (r : R) :
       ψ i (algebraMap R S r) = ((ramified ℂ hm).comp ι) (algebraMap R L r) := by
-    rw [RingHom.comp_apply,hι,ramified_series,← hc i]
-    rfl
+    rw [RingHom.comp_apply,RingHom.comp_apply,hι,ramified_series,hc]
   have hj : Injective ψ := by
     intro i j hij
     apply hin
