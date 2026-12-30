@@ -50,7 +50,7 @@ theorem degree_zero_series [CharZero M] [IsAlgClosed k]
   let V := divisorSpace k (timesDiv 0 f)
   have he : Degree k (timesDiv 0 f) 0 := by simpa using hd.times 0
   obtain ⟨hf,hr⟩ := jump_dimension hc he (le_refl V) ⟨v,hv⟩
-  have ht := card_filter_le (range 1) (Occurs V (timesDiv 0 f) ⟨v,hv⟩)
+  have ht := card_filter_le (range (0+1)) (Occurs V (timesDiv 0 f) ⟨v,hv⟩)
   have hm : (1:U) ∈ V := by
     intro w
     simp [timesDiv]
