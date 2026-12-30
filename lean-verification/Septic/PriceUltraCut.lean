@@ -11,7 +11,7 @@ variable {I J M : Type} [Field M] {U : Ultrafilter I}
 theorem germ_sum {A : Type} [Fintype A] (U : Ultrafilter I) (f : I → A → M) :
     germHom U (fun i => ∑ j, f i j) = ∑ j, germHom U (fun i => f i j) := by
   rw [← map_sum]
-  exact congrArg (germHom U) (funext fun i => (Finset.sum_apply _ _ _).symm)
+  exact congrArg (germHom U) (funext fun i => (Finset.sum_apply i Finset.univ (fun j i => f i j)).symm)
 
 theorem family_cut (U : Ultrafilter I) (t : I → Fin (m+1) → M) (x : I → Fin n → M) :
     family U (fun i => cut (t i) ∘ x i) = cut (family U t) ∘ family U x := by

@@ -26,8 +26,8 @@ theorem pencil_degree [CharZero D] [IsAlgClosed k] (h : CurveField k D)
     fun w hw hn => mem_union_right _ (hr x hm w hw hn)
   have hh (w) (hw : w ∈ U) :
       (poleOrder w (a/b) : ℤ) ≤ placeOrder w b + f w := by
-    have hl := (mem_series h₀).mp ha ⟨w,hu w hw⟩
-    have hy := (mem_series h₁).mp hb ⟨w,hu w hw⟩
+    have hl : 0 ≤ placeOrder w a + f w := (mem_series h₀).mp ha ⟨w,hu w hw⟩
+    have hy : 0 ≤ placeOrder w b + f w := (mem_series h₁).mp hb ⟨w,hu w hw⟩
     rw [poleOrder,order_div w h₀ h₁]
     omega
   have hl := sum_le_sum hh

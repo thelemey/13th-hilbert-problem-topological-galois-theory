@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-lean-note58-divisor
+  group: verify-lean-note58-specialize
   cancel-in-progress: true
 
 jobs:
@@ -56,7 +56,7 @@ jobs:
       - name: Build new modules
         run: |
           set -o pipefail
-          lake build Septic.PriceSymmetricCost Septic.PriceBranchLcm 2>&1 | grep -v 'LEAN_PATH'
+          lake build Septic.PriceSmallKernel Septic.PriceSevenAction Septic.PriceAnyLabels 2>&1 | grep -v 'LEAN_PATH'
       - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
         if: success() || failure()
         with:
@@ -68,7 +68,7 @@ jobs:
       - name: Audit the new declarations
         run: |
           {
-            printf 'import Septic.%s\n' PriceCurveSections PricePowerBasis PriceCurveLower PriceCurveSlope PriceMaxPoles PriceDegree PriceBundle PriceLinearized PriceLinearization PriceSource PriceOrbitSum PriceOrbitDegree PriceExponent PriceGeneral PriceSymmetric PriceBranchLcm PriceSymmetricCost
+            printf 'import Septic.%s\n' PriceShortOrbit PriceShortSpectrum PriceDivisorSpace PriceSectionZeros PriceMomentSeven PriceSignedCoordinates PriceStandard PriceSevenAction PricePencil PriceSmallKernel PriceUltraBound PriceUltraCut PriceSpecializeCut PriceGenericCut PriceSpecialField PriceAnyLabels
             tail -n +2 Audit.lean
           } > "$RUNNER_TEMP/NewAudit.lean"
           lake env lean "$RUNNER_TEMP/NewAudit.lean"
