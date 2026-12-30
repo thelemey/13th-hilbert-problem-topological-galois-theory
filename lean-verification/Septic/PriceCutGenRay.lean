@@ -50,7 +50,7 @@ theorem of_cross (hx : x ≠ 0) (hy : y ≠ 0)
     rw [div_mul_eq_mul_div,div_eq_iff hj,mul_comm (y j),h,mul_comm]
   exact ⟨_,fun hc => hy (by rw [← he,hc,zero_smul]),he⟩
 
-theorem of_ratios (hx : x ≠ 0) (hy : y ≠ 0)
+theorem of_ratios (hx : x ≠ 0) (_hy : y ≠ 0)
     (h : ∀ i j, x i / x j = y i / y j) : Ray x y := by
   obtain ⟨j,hj⟩ := Function.ne_iff.mp hx
   change x j ≠ 0 at hj
