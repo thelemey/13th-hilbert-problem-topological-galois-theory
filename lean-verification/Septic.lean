@@ -9,6 +9,7 @@ import Septic.Elliptic
 import Septic.Simple
 import Septic.SevenCharacters
 import Septic.MinimumPairs
+import Septic.TwelveTangencies
 import Septic.SheetsInduction
 import Septic.SevenExteriorCube
 import Septic.SheetsCount
