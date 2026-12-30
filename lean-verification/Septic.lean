@@ -2822,3 +2822,4 @@ import Septic.PricePNTTriangle
 import Septic.PricePNTPhase
 import Septic.PricePNTFubini
 import Septic.PricePNTUndamp
+import Septic.PricePNTDecay
