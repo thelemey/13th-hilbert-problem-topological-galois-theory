@@ -14,13 +14,12 @@ theorem parameter_factor (hh : h ≠ 0) (hi : h ∈ I) (hq : q-1 ∈ I) (hp : I 
     by_contra! ha
     exact hx (deep_zero hh hi hq hp ha)
   have he := Nat.find_spec hn
-  have hm := Nat.find_min hn
   cases hN : Nat.find hn with
   | zero =>
     rw [hN] at he
     exact (he (by simp)).elim
   | succ n =>
-    obtain ⟨b,hb⟩ := not_not.mp (hm (show n < Nat.find hn by rw [hN];exact Nat.lt_succ_self _))
+    obtain ⟨b,hb⟩ := not_not.mp (Nat.find_min hn (show n < Nat.find hn by rw [hN];exact Nat.lt_succ_self _))
     refine ⟨n,b,?_,hb⟩
     intro ht
     obtain ⟨a,ha⟩ := hd b ht
