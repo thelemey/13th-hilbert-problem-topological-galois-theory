@@ -3110,3 +3110,4 @@ import Septic.QuarticMotionCycleRows
 import Septic.QuarticMotionCycleCoefficient
 import Septic.QuarticMotionCycleNorm
 import Septic.QuarticMotionNewton
+import Septic.QuarticMotionNilpotentInverse
