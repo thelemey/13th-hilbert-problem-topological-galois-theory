@@ -2545,3 +2545,5 @@ import Septic.MotionsFormsFinite
 import Septic.MotionsFormsClosed
 import Septic.MotionsOrbitCone
 import Septic.MotionsOrbitImage
+import Septic.MotionsFormsRelations
+import Septic.MotionsOrbitProjective
