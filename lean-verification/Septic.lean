@@ -14,6 +14,8 @@ import Septic.FinitePart
 import Septic.CongruenceSpan
 import Septic.CongruencePower
 import Septic.CongruenceUnipotent
+import Septic.CongruencePeriodic
+import Septic.CongruenceOrbit
 import Septic.Compression
 import Septic.Invariants
 import Septic.FixedWitness
@@ -2387,3 +2389,7 @@ import Septic.MotionsCoefficientBound
 import Septic.MotionsInvariantClass
 import Septic.MotionsInvariantPair
 import Septic.MotionsInvariantChart
+import Septic.MotionsMovingIntercept
+import Septic.MotionsKeepCoordinates
+import Septic.MotionsKeepBasis
+import Septic.MotionsKeepPencil
