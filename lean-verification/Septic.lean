@@ -2682,3 +2682,6 @@ import Septic.PriceSphericalTriple
 import Septic.PriceSpherical
 import Septic.PriceLineOrder
 import Septic.PriceHalfCharacter
+import Septic.PriceDoubleKernel
+import Septic.PriceLinearKernel
+import Septic.PricePencilOrder
