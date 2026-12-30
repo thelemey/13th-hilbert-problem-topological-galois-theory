@@ -2563,3 +2563,5 @@ import Septic.MotionsProjectiveQuotient
 import Septic.MotionsChartPolynomial
 import Septic.MotionsChartFixed
 import Septic.MotionsChartDescent
+import Septic.MotionsOrbitFieldCriterion
+import Septic.MotionsQuotientField
