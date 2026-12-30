@@ -66,7 +66,14 @@ theorem invariant_equation (hu : Function.Injective τ) :
   · intro q
     rw [he,hq]
     rw [he] at ha
-    exact (IsUnit.mul_dvd_cancel_left (isUnit_iff_ne_zero.mpr (left_ne_zero_of_mul ha))).symm
+    have hn : u ≠ 0 := by
+      intro hz
+      rw [hz,map_zero,zero_mul] at ha
+      exact ha rfl
+    have hh : C u * p ∣ p := by
+      refine ⟨C (u⁻¹),?_⟩
+      rw [mul_comm (C u),mul_assoc,← map_mul,mul_inv_cancel₀ hn,map_one,mul_one]
+    exact ⟨hh.trans,fun h => (dvd_mul_left p (C u)).trans h⟩
   intro g
   rw [map_sum]
   simp only [act_mul h hi]
