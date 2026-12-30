@@ -1,5 +1,5 @@
 import Septic.MotionsPolynomialPole
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 
 /-! Записка 61. §4. Равенство двух полиномиальных значений в противоположных координатах определяет точку с точностью до постоянного множителя. -/
 namespace Septic.Motions
@@ -15,12 +15,12 @@ theorem ratio_algebraic (hx : x ≠ 0) (hy : y ≠ 0) (hp : 0 < P.natDegree)
   obtain ⟨V,j,hj,h0⟩ := parameter_place (show Transcendental M (y / x) from ht)
   have hc : ConstantUnits M V := constants_unit (j:=j) hj
   have hh := reduces_zero_iff.mp h0
-  have hpx : 0 < V.valuation x := lt_of_le_of_ne zero_le' ((map_ne_zero _).mpr hx).symm
+  have hpx : 0 < V.valuation x := lt_of_le_of_ne zero_le' ((_root_.map_ne_zero _).mpr hx).symm
   rw [map_div₀,div_lt_one₀ hpx] at hh
   by_cases hu : 1 < V.valuation x
   · exact hh.ne (pole_compare hc hp he hu)
   have hv : V.valuation y < 1 := hh.trans_le (le_of_not_gt hu)
-  have hpy : 0 < V.valuation y := lt_of_le_of_ne zero_le' ((map_ne_zero _).mpr hy).symm
+  have hpy : 0 < V.valuation y := lt_of_le_of_ne zero_le' ((_root_.map_ne_zero _).mpr hy).symm
   have hi : 1 < V.valuation y⁻¹ := by rw [map_inv₀,one_lt_inv₀ hpy];exact hv
   have hr := pole_compare hc hq hf.symm hi
   rw [map_inv₀,map_inv₀] at hr
@@ -47,17 +47,24 @@ theorem scaling_rigid (ht : Transcendental M x) {c : M} {d : ℕ}
     rw [← scale_coeff,hh,mul_one]
   simpa only [pow_succ,h d h₁,one_mul] using h (d+1) h₂
 
-theorem opposite_polynomials [IsAlgClosed M] (ht : Transcendental M x)
+theorem opposite_polynomials (ht : Transcendental M x)
     (hx : x ≠ 0) (hy : y ≠ 0) (hp : 0 < P.natDegree) (hq : 0 < Q.natDegree)
     (he : aeval x P = aeval y P) (hf : aeval x⁻¹ Q = aeval y⁻¹ Q)
     {d : ℕ} (h₁ : P.coeff d ≠ 0) (h₂ : P.coeff (d+1) ≠ 0) : y = x := by
-  have hh : y / x ∈ algebraicClosure M Ω :=
-    mem_algebraicClosure_iff.mpr (ratio_algebraic hx hy hp hq he hf)
-  rw [(IsAlgClosed.algebraicClosure_eq_bot_iff _ _).mpr inferInstance] at hh
-  obtain ⟨c,hc⟩ := IntermediateField.mem_bot.mp hh
-  have hy' := (eq_div_iff hx).mp hc
-  have he' : c = 1 := scaling_rigid ht h₁ h₂ (by rw [hy',he])
-  rw [he',map_one,one_mul] at hy'
+  let T := algebraicClosure M Ω
+  let c : T := ⟨y/x,mem_algebraicClosure_iff.mpr
+    (ratio_algebraic hx hy hp hq he hf)⟩
+  let f := algebraMap M T
+  have hy' : algebraMap T Ω c * x = y := div_mul_cancel₀ _ hx
+  have hh (i : ℕ) (hi : P.coeff i ≠ 0) : (P.map f).coeff i ≠ 0 := by
+    rw [coeff_map]
+    exact (_root_.map_ne_zero _).mpr hi
+  have hm (u : Ω) : aeval u (P.map f) = aeval u P := by
+    rw [aeval_def,eval₂_map,aeval_def]
+    exact congrArg (fun j => eval₂ j u P) (IsScalarTower.algebraMap_eq M T Ω).symm
+  have hc : c = 1 := scaling_rigid ht.algebraicClosure (hh _ h₁) (hh _ h₂)
+    (by rw [hy',hm,hm,he])
+  rw [hc,map_one,one_mul] at hy'
   exact hy'.symm
 
 end Septic.Motions
