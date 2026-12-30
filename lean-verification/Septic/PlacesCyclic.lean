@@ -9,7 +9,7 @@ variable {M Ω : Type} [Field M] [Field Ω] [Algebra M Ω]
 
 theorem power_single (V : ValuationSubring Ω) (t : Ω) (a : Fin 1 →₀ ℕ) :
     powerValue V ![t] a = V.valuation t ^ a 0 := by
-  simp [powerValue,Fin.prod_univ_one,map_pow]
+  simp [powerValue,map_pow]
 
 theorem single_injective (hn : t ≠ 0) (ht : Reduces V t 0) :
     Function.Injective (powerValue V ![t]) := by
@@ -17,8 +17,10 @@ theorem single_injective (hn : t ≠ 0) (ht : Reduces V t 0) :
   rw [power_single,power_single] at he
   have hp : 0 < V.valuation t := lt_of_le_of_ne zero_le' ((map_ne_zero _).mpr hn).symm
   have hh := (pow_right_strictAnti₀ hp (reduces_zero_iff.mp ht)).injective he
-  ext i
-  exact Subsingleton.elim (0 : Fin 1) i ▸ hh
+  apply Finsupp.ext
+  intro i
+  rw [Subsingleton.elim i (0 : Fin 1)]
+  exact hh
 
 theorem single_nonzero (hn : t ≠ 0) (i : Fin 1) : ![t] i ≠ 0 := by
   rw [Subsingleton.elim i (0 : Fin 1)]
