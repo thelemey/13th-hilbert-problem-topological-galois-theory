@@ -2081,3 +2081,7 @@ import Septic.CostCoefficients
 import Septic.CostNormalize
 import Septic.CostCompression
 import Septic.CostUpper
+import Septic.CostPrimeGenerators
+import Septic.CostRank
+import Septic.CostIndices
+import Septic.CostStabilizer
