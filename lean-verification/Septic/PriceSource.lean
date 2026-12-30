@@ -39,6 +39,7 @@ theorem coordinates_degree (ht : generated k x = ⊤) (j : P →ₐ[k] Ω)
   rw [← ha,degree_restrict,IntermediateField.finrank_top'] at hl
   exact hl.symm
 
+omit [Finite G] in
 theorem Compatible.span (hc : Compatible ρ f) (hl : LinearAction ρ x)
     (g : GroupAt j E) (i : Fin n) :
     g ((intoJoin j E ∘ x) i) ∈ Submodule.span k (Set.range (intoJoin j E ∘ x)) := by
@@ -49,6 +50,7 @@ theorem Compatible.span (hc : Compatible ρ f) (hl : LinearAction ρ x)
   rw [Submodule.map_span,← Set.range_comp] at h
   exact h
 
+omit [Finite G] in
 theorem Compatible.bundle [FiniteDimensional E (joinField j E)] [IsAlgClosed k] [CharZero Ω]
     (hc : Compatible ρ f) (hi : AlgebraicIndependent k x) (ht : generated k x = ⊤)
     (hl : LinearAction ρ x) (hp : 0 < sheets j E)

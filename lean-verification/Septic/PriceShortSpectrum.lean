@@ -45,7 +45,7 @@ theorem s7_length (ho : SevenLengths H X false 5040) (x : X) :
   have ht := List.mem_toFinset.mpr he
   rw [order_lists.2.2.2.2] at ht
   simp only [Finset.mem_insert,Finset.mem_singleton] at ht
-  simp only [List.mem_cons,List.mem_singleton]
+  simp only [List.mem_cons]
   rcases ht with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> omega
 
 theorem s7_effective {m : ℕ} (ho : SevenLengths H X false 5040)
@@ -53,10 +53,10 @@ theorem s7_effective {m : ℕ} (ho : SevenLengths H X false 5040)
     m = 420 ∨ m = 504 ∨ m = 720 := by
   have hl (x : X) : 420 ≤ Nat.card (orbit H x) := by
     have := s7_length ho x
-    simp only [List.mem_cons,List.mem_singleton] at this
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at this
     omega
   obtain ⟨x,rfl⟩ := hm.small hp hl hu
-  simpa only [List.mem_cons,List.mem_singleton] using (s7_length ho x).resolve_right (not_le_of_gt hu)
+  simpa only [List.mem_cons,List.not_mem_nil,or_false] using (s7_length ho x).resolve_right (not_le_of_gt hu)
 
 theorem a7_block {m j : ℕ} (ho : SevenLengths H X true 2520) (hp : 0 < m)
     (hu : m < 60) (hj : 0 < j) (hl : j ≤ 6) : ¬ Realized H X (j*m) := by

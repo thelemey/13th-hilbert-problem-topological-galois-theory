@@ -38,7 +38,7 @@ theorem family_sol : Sol (family U x) (family U t) ↔
     ∀ᶠ i in (U : Filter I), Sol (x i) (t i) := by
   unfold Sol
   rw [← family_cut,family_moments,eventually_and]
-  exact and_congr_left' Germ.coe_eq
+  exact and_congr (show family U t 0 = 1 ↔ ∀ᶠ i in (U : Filter I), t i 0 = 1 from Germ.coe_eq) Iff.rfl
 
 theorem family_injective (hi : Function.Injective (family U x)) :
     ∀ᶠ i in (U : Filter I), Function.Injective (x i) := by

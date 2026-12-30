@@ -26,7 +26,7 @@ theorem mem_series (hz : z ≠ 0) : z ∈ divisorSpace k f ↔
   change (∀ w : Point k D, w.val z ≤ WithZero.exp (f w.val)) ↔ _
   apply forall_congr'
   intro w
-  rw [← WithZero.log_le_log (val_ne_zero _ hz) (WithZero.exp_ne_zero _),
+  rw [← WithZero.log_le_log (val_ne_zero _ hz) WithZero.exp_ne_zero,
     WithZero.log_exp,placeOrder]
   omega
 

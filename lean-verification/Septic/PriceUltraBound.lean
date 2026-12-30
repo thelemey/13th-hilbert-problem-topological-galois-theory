@@ -1,3 +1,4 @@
+import Mathlib.Order.Filter.Finite
 import Septic.TorusUltraField
 import Mathlib.Data.Fintype.EquivFin
 
@@ -16,7 +17,7 @@ theorem overflow {A B : Type} [Fintype B] (h : ¬ Nonempty (A ↪ B)) :
     apply Function.Embedding.nonempty_of_card_le
     rw [Fintype.card_fin]
     omega
-  exact ⟨(Fin.valEmbedding _).trans (Infinite.natEmbedding A)⟩
+  exact ⟨Fin.valEmbedding.trans (Infinite.natEmbedding A)⟩
 
 noncomputable def family (U : Ultrafilter I) (x : I → J → M) (j : J) : Ultra U M :=
   germHom U (fun i => x i j)

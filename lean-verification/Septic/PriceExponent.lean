@@ -11,7 +11,7 @@ variable {G : Type} [Group G] {τ : G →* (D ≃ₐ[k] D)}
 
 open MulAction Ninety Pic
 open scoped Septic.Ninety
-variable [Finite G] [IsAlgClosed k] [CharZero k] [CharZero D]
+variable [Finite G] [IsAlgClosed k] [CharZero k]
 
 theorem Bundle.divides (hc : CurveField k D) (hu : Function.Injective τ)
     (h : Bundle τ r) : Nat.card G ∣ r * Monoid.exponent G := by
@@ -34,7 +34,7 @@ theorem Bundle.divides (hc : CurveField k D) (hu : Function.Injective τ)
     have hh := Nat.mul_dvd_mul_left (Nat.card (orbit (D ≃ₐ[F] D) w)) hi
     rw [orbit_card,← Nat.card_congr π.toEquiv] at hh
     exact hh
-  have hs := Nat.mul_dvd_mul_right (Monoid.exponent G) (h.orbits π (fun _ _ => rfl) hd)
+  have hs := Nat.mul_dvd_mul_right (h.orbits π (fun _ _ => rfl) hd) (Monoid.exponent G)
   rwa [Nat.div_mul_cancel he] at hs
 
 theorem Bundle.exponent (hc : CurveField k D) (hu : Function.Injective τ)
