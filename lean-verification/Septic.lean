@@ -30,6 +30,8 @@ import Septic.CyclicCount
 import Septic.CyclicOrbit
 import Septic.CyclicCaps
 import Septic.CyclicTotals
+import Septic.CyclicTable
+import Septic.CyclicParity
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
@@ -2472,3 +2474,6 @@ import Septic.CostEquivariantImage
 import Septic.CostCompositeGalois
 import Septic.CostGroupInclusion
 import Septic.CostOriginal
+import Septic.CostDomination
+import Septic.CostConeAction
+import Septic.CostCoordinateCut
