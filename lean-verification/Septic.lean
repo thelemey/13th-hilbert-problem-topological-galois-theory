@@ -2737,3 +2737,4 @@ import Septic.PriceCutPolynomial
 import Septic.PriceCutIndependent
 import Septic.PriceCutFinite
 import Septic.PriceCutEquation
+import Septic.PriceCutPeak
