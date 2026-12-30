@@ -80,13 +80,13 @@ theorem Columns.constant (hu : Columns ρ p χ u) (hp : EvenAction p χ)
   intro a b
   by_contra he
   obtain ⟨c,_,hca,hcb,_⟩ := spare a b a
-  have hab := (hu.force hp hy he.symm hca hcb).symm.trans (hu.force hp hy he hcb hca)
+  have hab := (hu.force hp hy (Ne.symm he) hca hcb).symm.trans (hu.force hp hy he hcb hca)
   have he' (i) : u i = u a := by
     by_cases hi : i = a
     · exact congrArg u hi
     by_cases hj : i = b
     · exact (congrArg u hj).trans hab.symm
-    exact hu.force hp hy he.symm hi hj
+    exact hu.force hp hy (Ne.symm he) hi hj
   obtain ⟨i,j,hij⟩ := hn
   exact hij ((he' i).trans (he' j).symm)
 

@@ -2832,3 +2832,5 @@ import Septic.PricePNTProfile
 import Septic.PriceJMCharacter
 import Septic.PriceJMColumns
 import Septic.PriceJMRelation
+import Septic.PriceJMHyperplane
+import Septic.PriceJMStandard
