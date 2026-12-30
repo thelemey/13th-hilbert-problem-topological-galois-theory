@@ -43,6 +43,7 @@ import Septic.TubeTwists
 import Septic.TubeSheets
 import Septic.SheetsSeven
 import Septic.SheetsPairs
+import Septic.SheetsGroups
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
