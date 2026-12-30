@@ -7,6 +7,8 @@ open scoped Classical TensorProduct IntermediateField
 namespace Scalar
 variable {k M : Type} [Field k] [Field M] [Algebra k M] {F E D : IntermediateField k M}
 
+set_option synthInstance.maxHeartbeats 130000 in
+set_option maxHeartbeats 850000 in
 theorem positive [CharZero M] (h : F ≤ D) (hp : 0 < extensionDegree F E) :
     0 < extensionDegree D E := by
   let L := adjoin F (E : Set M)
@@ -14,6 +16,7 @@ theorem positive [CharZero M] (h : F ≤ D) (hp : 0 < extensionDegree F E) :
   letI : IsScalarTower F D M := IsScalarTower.of_algebraMap_eq fun _ => rfl
   letI : FiniteDimensional F L := finite_of_finrank_pos hp
   obtain ⟨x,hx⟩ := Field.exists_primitive_element F L
+  letI : Algebra.IsAlgebraic F L := Algebra.IsAlgebraic.of_finite F L
   have ha := ((Algebra.IsAlgebraic.isAlgebraic (R:=F) x).algHom L.val).tower_top D
   have he : adjoin D (E : Set M) = D⟮x.val⟯ := by
     apply le_antisymm
