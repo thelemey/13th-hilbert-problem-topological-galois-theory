@@ -2231,3 +2231,13 @@ import Septic.PlacesPairMap
 import Septic.PlacesCompatibility
 import Septic.PlacesParametric
 import Septic.PlacesTrivialInertia
+import Septic.PlacesCyclicRestriction
+import Septic.PlacesResidueDimension
+import Septic.PlacesDivisorial
+import Septic.PlacesOrbitSet
+import Septic.PlacesPencil
+import Septic.PlacesModelDimension
+import Septic.PlacesFiniteGeneration
+import Septic.PlacesNewDivisor
+import Septic.PlacesProposition
+import Septic.PlacesEscape

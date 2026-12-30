@@ -42,6 +42,12 @@ theorem proposition [Algebra ℂ K] {L E : IntermediateField K Ω}
   obtain ⟨V,hv,hf⟩ := new_divisor (Ω:=M) Ninety.enough_complex_constants hg hd
   exact ⟨⟨π⟩,V,hv,hf.restrict⟩
 
+def NewPlace [Algebra ℂ K] (L E : IntermediateField K Ω) : Prop :=
+  Nonempty (A7 ≃* (composite L E ≃ₐ[E] composite L E)) ∧
+    ∃ V : ValuationSubring (composite L E), Divisorial ℂ (restrictPlace K V) ∧
+      UnramifiedFull E V
+
+set_option maxHeartbeats 600000 in
 omit [Algebra K Ω] in
 theorem septic_proposition [Algebra ℂ Ω] [IsAlgClosed Ω] [CharZero Ω]
     {a b c : Ω} {x : Label → Ω} (hi : AlgebraicIndependent ℂ ![a,b,c])
@@ -49,9 +55,7 @@ theorem septic_proposition [Algebra ℂ Ω] [IsAlgClosed Ω] [CharZero Ω]
     let B := orientedBase ℂ a b c x
     let L := septicField ℂ a b c x
     ∀ E : IntermediateField B Ω, FiniteDimensional B E → E ⊓ L = ⊥ →
-      Nonempty (A7 ≃* (composite L E ≃ₐ[E] composite L E)) ∧
-      ∃ V : ValuationSubring (composite L E), Divisorial ℂ (restrictPlace B V) ∧
-        UnramifiedFull E V := by
+      NewPlace L E := by
   intro B L E hE he
   obtain ⟨_,_,ρ,_⟩ := septic_group hi hx ht
   exact proposition (top_fg (oriented_fg ℂ a b c x)) (oriented_trdeg hi ht x) ρ he
