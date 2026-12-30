@@ -3383,3 +3383,4 @@ import Septic.CurveIndexScaleValues
 import Septic.CurveIndexValueRelations
 import Septic.CurveIndexValueFlip
 import Septic.CurveIndexNo356
+import Septic.CurveIndexNinety
