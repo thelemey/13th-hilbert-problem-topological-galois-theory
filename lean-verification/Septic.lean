@@ -3140,3 +3140,4 @@ import Septic.QuarticMotionProperLift
 import Septic.QuarticMotionStalkConstants
 import Septic.QuarticMotionStalkDimension
 import Septic.QuarticMotionStalkEvaluation
+import Septic.QuarticMotionProperCenter
