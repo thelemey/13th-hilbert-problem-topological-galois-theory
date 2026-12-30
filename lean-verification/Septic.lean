@@ -2863,3 +2863,4 @@ import Septic.PriceCutGenAvoid
 import Septic.PriceCutGenRatio
 import Septic.PriceCutGenOrbit
 import Septic.PriceCutGenPoint
+import Septic.PriceCutGenLabels
