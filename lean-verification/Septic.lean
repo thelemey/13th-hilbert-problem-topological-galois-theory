@@ -3467,3 +3467,4 @@ import Septic.CurveIndexOrbitBase
 import Septic.CurveIndexOrbitWeights
 import Septic.CurveIndexOrbitAffine
 import Septic.CurveIndexOrbitEquation
+import Septic.CurveIndexOrbitIdeal
