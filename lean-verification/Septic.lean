@@ -3108,3 +3108,4 @@ import Septic.QuarticMotionTheoremSevenFull
 import Septic.QuarticMotionFractionOrder
 import Septic.QuarticMotionCycleRows
 import Septic.QuarticMotionCycleCoefficient
+import Septic.QuarticMotionCycleNorm
