@@ -3519,3 +3519,4 @@ import Septic.CurveIndexRegularSection
 import Septic.CurveIndexSpecializePencil
 import Septic.CurveIndexPencilSection
 import Septic.CurveIndexPencilSectionAction
+import Septic.CurveIndexPencilSectionDescent
