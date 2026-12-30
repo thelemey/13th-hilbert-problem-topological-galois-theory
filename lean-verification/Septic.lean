@@ -3199,3 +3199,9 @@ import Septic.QuarticMotionDivideAxis
 import Septic.QuarticMotionBoundedAlgebra
 import Septic.QuarticMotionTraceLimit
 import Septic.QuarticMotionTraceHom
+import Septic.QuarticMotionTraceDivision
+import Septic.QuarticMotionDeltaRules
+import Septic.QuarticMotionSliceCoefficient
+import Septic.QuarticMotionThreeDiagonals
+import Septic.QuarticMotionTaylorProduct
+import Septic.QuarticMotionTaylorHom
