@@ -2974,3 +2974,9 @@ import Septic.QuarticMotionDimension
 import Septic.QuarticMotionRank
 import Septic.QuarticMotionSetting
 import Septic.QuarticMotionOriginal
+import Septic.QuarticMotionSpaces
+import Septic.QuarticMotionDimensions
+import Septic.QuarticMotionInvariant
+import Septic.QuarticMotionCriterion
+import Septic.QuarticMotionMonic
+import Septic.QuarticMotionDefined
