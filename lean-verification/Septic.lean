@@ -2228,3 +2228,6 @@ import Septic.PlacesExtendUnits
 import Septic.PlacesRegularPlace
 import Septic.PlacesIntercept
 import Septic.PlacesPairMap
+import Septic.PlacesCompatibility
+import Septic.PlacesParametric
+import Septic.PlacesTrivialInertia
