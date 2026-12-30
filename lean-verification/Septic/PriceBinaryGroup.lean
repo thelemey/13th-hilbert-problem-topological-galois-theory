@@ -19,6 +19,7 @@ theorem size : Nat.card J = 168 := by
 theorem seven : Fintype.card Points = 7 := by
   rw [Fintype.card_subtype_compl (fun x : V => x = 0),Fintype.card_subtype_eq,
     Fintype.card_fun,ZMod.card,Fintype.card_fin]
+  decide
 
 noncomputable def act : J ≃* (V ≃ₗ[ZMod 2] V) :=
   Matrix.GeneralLinearGroup.toLin.trans (LinearMap.GeneralLinearGroup.generalLinearEquiv _ _)
