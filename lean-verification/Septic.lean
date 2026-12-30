@@ -2844,3 +2844,4 @@ import Septic.PriceScalarDegree
 import Septic.PriceScalarCoordinates
 import Septic.PriceScalarAutomorphism
 import Septic.PriceScalarAction
+import Septic.PriceScalarFixed
