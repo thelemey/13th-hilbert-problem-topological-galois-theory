@@ -3516,3 +3516,4 @@ import Septic.CurveIndexWeightedDescent
 import Septic.CurveIndexWeightedProduct
 import Septic.CurveIndexRegularSection
 import Septic.CurveIndexSpecializePencil
+import Septic.CurveIndexPencilSection
