@@ -12,8 +12,13 @@ namespace Ultra
 
 def diagonal : M →+* Ultra U M := (germHom U).comp (Pi.ringHom (fun _ : I => RingHom.id M))
 
-scoped instance (k : Type) [Field k] [Algebra k M] : Algebra k (Ultra U M) :=
-  ((diagonal U).comp (algebraMap k M)).toAlgebra
+scoped instance (k : Type) [Field k] [Algebra k M] : Algebra k (Ultra U M) where
+  smul c x := c • x
+  algebraMap := (diagonal U).comp (algebraMap k M)
+  commutes' _ _ := mul_comm _ _
+  smul_def' c x := by
+    obtain ⟨f,rfl⟩ := representative U x
+    exact Germ.coe_eq.mpr (Eventually.of_forall fun i => Algebra.smul_def c (f i))
 
 def embed : M →ₐ[k] Ultra U M where
   __ := diagonal U
