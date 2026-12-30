@@ -4,6 +4,7 @@ import Septic.ArnoldPerfect
 import Septic.ArnoldTrace
 import Septic.ArnoldFrame
 import Septic.ArnoldAbelian
+import Septic.ArnoldMeridians
 import Septic.Jacobian
 import Septic.Elliptic
 import Septic.Simple
@@ -19,6 +20,7 @@ import Septic.KoszulDescent
 import Septic.DegreeSeparator
 import Septic.LocalDefect
 import Septic.MixedPencil
+import Septic.TraceCopies
 import Septic.StableFrames
 import Septic.EllipticSlices
 import Septic.RankSeptic
@@ -30,12 +32,20 @@ import Septic.CharacterInterval
 import Septic.ThresholdCone
 import Septic.SurfaceCubics
 import Septic.SurfaceRoots
+import Septic.SurfaceTriples
+import Septic.SurfacePairMatrix
+import Septic.SurfaceAffine
+import Septic.SurfaceMobius
+import Septic.SurfaceJet
+import Septic.SurfaceNoLine
 import Septic.PencilRanks
+import Septic.LinearDirections
 import Septic.QuinticFactor
 import Septic.CuspTransport
 import Septic.ExceptionalGluing
 import Septic.SepticCentres
 import Septic.ScottSum
+import Septic.ScottBounds
 import Septic.SheetsInduction
 import Septic.SevenExteriorCube
 import Septic.SheetsCount
@@ -806,6 +816,12 @@ import Septic.QuarticGenus
 import Septic.DiagramGenus
 import Septic.DiagramField
 import Septic.SepticDiagrams
+import Septic.DiagramDoubleGraph
+import Septic.DiagramFour
+import Septic.DiagramQuadratic
+import Septic.DiagramDescent
+import Septic.DiagramOneValue
+import Septic.DiagramNode
 import Septic.RestrictionRank
 import Septic.LogMotion
 import Septic.LogRank
@@ -839,6 +855,7 @@ import Septic.SignFraction
 import Septic.SignJointRanks
 import Septic.SignCurveRanks
 import Septic.SignFullTable
+import Septic.SignExtend
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
