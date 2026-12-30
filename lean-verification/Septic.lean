@@ -2553,3 +2553,6 @@ import Septic.MotionsOrbitBaseChange
 import Septic.MotionsOrbitPull
 import Septic.MotionsOrbitAverage
 import Septic.MotionsOrbitStep
+import Septic.MotionsInvariantForms
+import Septic.MotionsVeronese
+import Septic.MotionsVeronesePresentation
