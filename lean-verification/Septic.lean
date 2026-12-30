@@ -3191,3 +3191,8 @@ import Septic.QuarticMotionTrivialCover
 import Septic.QuarticMotionRemovableSlice
 import Septic.QuarticMotionSliceBound
 import Septic.QuarticMotionUniformSlice
+import Septic.QuarticMotionPolyDomain
+import Septic.QuarticMotionAxisValue
+import Septic.QuarticMotionFillAxis
+import Septic.QuarticMotionFilledPolydisc
+import Septic.QuarticMotionDivideAxis
