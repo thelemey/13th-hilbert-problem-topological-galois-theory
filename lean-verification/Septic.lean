@@ -1975,3 +1975,15 @@ import Septic.TorusDivisibility
 import Septic.TorusBaseCost
 import Septic.TorusPrepay
 import Septic.TorusProfile
+import Septic.TorusDiagonal
+import Septic.TorusDiagonalCost
+import Septic.TorusWeight
+import Septic.TorusRealize
+import Septic.TorusAxes
+import Septic.TorusAxesCost
+import Septic.TorusWalsh
+import Septic.TorusBlocks
+import Septic.TorusTranslations
+import Septic.TorusEven
+import Septic.TorusGenericRank
+import Septic.TorusGenericCost
