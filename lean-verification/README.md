@@ -9117,6 +9117,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceOffRank](Septic/CurveIndexSurfaceOffRank.lean), [CurveIndexSurfaceFreeColumn](Septic/CurveIndexSurfaceFreeColumn.lean), [CurveIndexSurfaceDomain](Septic/CurveIndexSurfaceDomain.lean), [CurveIndexSurfaceBertini](Septic/CurveIndexSurfaceBertini.lean), [CurveIndexSurfaceGeometric](Septic/CurveIndexSurfaceGeometric.lean), [CurveIndexSurfaceRank](Septic/CurveIndexSurfaceRank.lean), [CurveIndexSurfaceOrbit](Septic/CurveIndexSurfaceOrbit.lean).
 
+### Записка 04. Число точек и степень поля сечения
+
+Установлена конечность над полем матрицы и построена биекция между решениями на выбранной карте и вложениями поля одной точки. Если выполнено условие Бертини на размерность образа, после расширения констант до алгебраического замыкания поля матрицы над исходными константами степень по-прежнему равна числу решений.
+
+[CurveIndexSurfaceFinite](Septic/CurveIndexSurfaceFinite.lean), [CurveIndexSurfaceSolutions](Septic/CurveIndexSurfaceSolutions.lean), [CurveIndexSurfaceLength](Septic/CurveIndexSurfaceLength.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

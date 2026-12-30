@@ -37,7 +37,7 @@ theorem Meets.free (h : Meets H A z) (hj : aeval z (H j) ≠ 0)
   have hh := (column_card I j).trans ha.cardinalMk_le_trdeg
   rw [← trdeg_add_eq k E (A:=T)] at hh
   have hu := hh.trans (add_le_add_right hr (Algebra.trdeg E T))
-  rw [add_comm,add_comm (#I)] at hu
+  rw [add_comm (#I),add_comm (#I)] at hu
   exact independent_by_size ((add_le_add_iff_of_lt_aleph0 mk_lt_aleph0).mp hu)
 
 theorem Meets.rank_lower (h : Meets H A z) (hj : aeval z (H j) ≠ 0)

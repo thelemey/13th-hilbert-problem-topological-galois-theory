@@ -19,8 +19,7 @@ theorem column_card (I : Type) (j : J) : #I + #(I × {l : J // l ≠ j}) ≤ #(I
     · exact fun _ hh => (q.property hh.symm).elim
     · exact fun _ hh => (l.property hh).elim
     exact fun h₁ h₂ => ⟨h₁,Subtype.ext h₂⟩
-  rw [← mk_sum]
-  exact mk_le_of_injective he
+  simpa only [mk_sum,lift_id] using mk_le_of_injective he
 
 omit [Fintype I] in
 theorem Meets.matrix_mem (h : Meets H A z) (hj : aeval z (H j) ≠ 0) (p : I × J) :
@@ -28,7 +27,7 @@ theorem Meets.matrix_mem (h : Meets H A z) (hj : aeval z (H j) ≠ 0) (p : I × 
   let E := adjoin k (Set.range z)
   let T := adjoin E (Set.range (offColumn A j))
   exact h.in_field (D:=T.restrictScalars k) hj
-    (fun q => subset_adjoin _ _ (Set.mem_range_self q))
+    (fun q => subset_adjoin E (Set.range (offColumn A j)) (Set.mem_range_self q))
     (fun i => T.algebraMap_mem (⟨_,subset_adjoin k _ (Set.mem_range_self i)⟩ : E)) p
 
 omit [Fintype I] in

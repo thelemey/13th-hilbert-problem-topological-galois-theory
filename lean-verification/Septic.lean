@@ -3571,3 +3571,6 @@ import Septic.CurveIndexSurfaceBertini
 import Septic.CurveIndexSurfaceGeometric
 import Septic.CurveIndexSurfaceRank
 import Septic.CurveIndexSurfaceOrbit
+import Septic.CurveIndexSurfaceFinite
+import Septic.CurveIndexSurfaceSolutions
+import Septic.CurveIndexSurfaceLength
