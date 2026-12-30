@@ -15,9 +15,12 @@ variable [IsAlgClosed k] [CharZero k] [FiniteDimensional (generated k x) Ω]
   [IsGalois (generated k x) Ω]
 include ha hy
 
-theorem normal_bound {u : List ℕ}
-    (h : Dominates (generated k x) (generated k y) u) : n ≤ u.sum := by
-  let K := generated k x
+theorem full_inertia :
+    let K := generated k x
+    ∃ (V : ValuationSubring Ω) (I : Subgroup (Ω ≃ₐ[K] Ω)) (π : Projection I n),
+      ConstantUnits k V ∧ (2 : Resid V) ≠ 0 ∧ Inertial V ((overBase K).comp I.subtype) ∧
+        ∀ g : I, ∀ i, g.val (y i) = signed (π.p g i) (y i) := by
+  intro K
   let L := generated k y
   have he : K ≤ L := by
     apply adjoin_le_iff.mpr
@@ -44,13 +47,22 @@ theorem normal_bound {u : List ℕ}
     obtain ⟨g,hg,hb⟩ := inertia_signs ha hy hc hi b
     exact ⟨⟨g,hg⟩,hb⟩
   obtain ⟨π,hπ⟩ := projection_signs (radical_ne ha hy) hs hu
+  exact ⟨V,I,π,constants_unit hc,h₂,hr,hπ⟩
+
+theorem normal_bound {u : List ℕ}
+    (h : Dominates (generated k x) (generated k y) u) : n ≤ u.sum := by
+  let K := generated k x
+  obtain ⟨V,I,π,hc,h₂,hr,hπ⟩ := full_inertia ha hy
+  let σ := (overBase K).comp I.subtype
+  have hf : Fixes σ K := fun g => overBase_fixes K g.val
+  have hs (g : I) (i) : σ g (y i) = signed (π.p g i) (y i) := hπ g i
   obtain ⟨E,ht,hl⟩ := h
-  refine ht.inertia_bound (constants_unit hc) h₂ hr hf π ?_
+  refine ht.inertia_bound hc h₂ hr hf π ?_
   intro g hg
   funext i
   apply signed_injective _ (radical_ne ha hy i)
   change signed (π.p g i) (y i) = signed 0 (y i)
-  rw [← hπ,hg (y i) (hl (inside k y i).property)]
+  rw [← hs,hg (y i) (hl (inside k y i).property)]
   simp [signed]
 
 end Septic.Torus

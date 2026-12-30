@@ -22,19 +22,23 @@ theorem restrict_galois (N : IntermediateField K Ω) [FiniteDimensional K N] [Is
   exact ⟨FiniteDimensional.of_finrank_pos (by rw [← hd];exact Module.finrank_pos),
     IsGalois.of_equiv_equiv (f:=f) (g:=g) he⟩
 
-theorem Route.hull [IsAlgClosed Ω] [CharZero Ω] (h : Route K E u) :
+theorem finite_hull [IsAlgClosed Ω] [CharZero Ω] (h : K ≤ E) (hd : 0 < extensionDegree K E) :
     ∃ (M : IntermediateField k Ω) (hl : E ≤ M),
-      FiniteDimensional (restrict (h.le.trans hl)) M ∧ IsGalois (restrict (h.le.trans hl)) M := by
-  let A := extendScalars h.le
+      FiniteDimensional (restrict (h.trans hl)) M ∧ IsGalois (restrict (h.trans hl)) M := by
+  let A := extendScalars h
   let N := normalClosure K A Ω
-  have hd := h.degree
-  rw [degree_eq h.le] at hd
+  rw [degree_eq h] at hd
   letI : FiniteDimensional K A := FiniteDimensional.of_finrank_pos hd
   letI : IsNormalClosure K A N := Algebra.IsAlgebraic.isNormalClosure_normalClosure
     (fun _ => IsAlgClosed.splits_codomain _)
   letI : Normal K N := IsNormalClosure.normal (K:=A)
   letI : IsGalois K N := ⟨⟩
   have hl : E ≤ N.restrictScalars k := fun _ hz => le_normalClosure A hz
-  exact ⟨_,hl,restrict_galois N (h.le.trans hl)⟩
+  exact ⟨_,hl,restrict_galois N (h.trans hl)⟩
+
+theorem Route.hull [IsAlgClosed Ω] [CharZero Ω] (h : Route K E u) :
+    ∃ (M : IntermediateField k Ω) (hl : E ≤ M),
+      FiniteDimensional (restrict (h.le.trans hl)) M ∧ IsGalois (restrict (h.le.trans hl)) M := by
+  exact finite_hull h.le h.degree
 
 end Septic.Torus

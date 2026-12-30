@@ -1968,3 +1968,10 @@ import Septic.TorusSquareMaps
 import Septic.TorusFormalEtale
 import Septic.TorusEtale
 import Septic.TorusCollision
+import Septic.TorusIndex
+import Septic.TorusOrbitCost
+import Septic.TorusGaloisCost
+import Septic.TorusDivisibility
+import Septic.TorusBaseCost
+import Septic.TorusPrepay
+import Septic.TorusProfile
