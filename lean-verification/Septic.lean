@@ -2966,6 +2966,10 @@ import Septic.QuarticTop
 import Septic.QuarticTopFive
 import Septic.QuarticTopNine
 import Septic.QuarticTopBase
+import Septic.QuarticSpans
+import Septic.QuarticSpansFive
+import Septic.QuarticSpansNine
+import Septic.QuarticSpansBase
 import Septic.QuarticSubstitution
 import Septic.QuarticSubstitutionFive
 import Septic.QuarticSubstitutionNine
