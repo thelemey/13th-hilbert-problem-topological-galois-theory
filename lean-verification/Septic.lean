@@ -2090,3 +2090,8 @@ import Septic.CostPairs
 import Septic.CostDiagonal
 import Septic.CostFixed
 import Septic.CostHull
+import Septic.CostFourier
+import Septic.CostSimultaneous
+import Septic.CostLinear
+import Septic.CostTensor
+import Septic.CostTheoremTwo
