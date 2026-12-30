@@ -32,6 +32,7 @@ import Septic.CyclicCaps
 import Septic.CyclicTotals
 import Septic.CyclicTable
 import Septic.CyclicParity
+import Septic.TubeDiagonal
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
@@ -2477,3 +2478,6 @@ import Septic.CostOriginal
 import Septic.CostDomination
 import Septic.CostConeAction
 import Septic.CostCoordinateCut
+import Septic.CostConeIdeal
+import Septic.CostConeBase
+import Septic.CostConeDimension
