@@ -2710,3 +2710,5 @@ import Septic.PriceNoPair
 import Septic.PriceKleinTrace
 import Septic.PriceJointIndependent
 import Septic.PriceCubicWeights
+import Septic.PriceFourWeights
+import Septic.PriceTwoTriples
