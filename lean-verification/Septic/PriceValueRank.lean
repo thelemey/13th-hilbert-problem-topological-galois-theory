@@ -56,8 +56,7 @@ theorem interp_rank {D : Type} [Field D] [Algebra D M] (R : Subalgebra D (G → 
         have hs : (t • a : R).val = F t • a.val := by
           funext g
           exact (Algebra.smul_def t (a.val g)).trans (smul_eq_mul (F t) (a.val g)).symm
-        rw [hs,map_smul,coeff_smul,smul_eq_mul]
-        rfl }
+        rw [hs,map_smul,coeff_smul,smul_eq_mul] }
   have hf : Function.Injective f := by
     intro a b h
     apply Subtype.ext

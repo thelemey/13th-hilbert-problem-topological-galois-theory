@@ -33,7 +33,7 @@ theorem piece_stable (D : Argument k K) (σ : Ω ≃ₐ[K] Ω) {z : Ω}
   | mem z hz =>
     exact subset_adjoin K _ (show IsAlgebraic D.val (σ z) from
       (show IsAlgebraic D.val z from hz).algHom (σ.restrictScalars D.val).toAlgHom)
-  | algebraMap a => rw [σ.commutes];exact algebraMap_mem _ _
+  | algebraMap a => rw [σ.commutes];exact IntermediateField.algebraMap_mem _ _
   | add z w _ _ hz hw => rw [map_add];exact add_mem hz hw
   | inv z _ hz => rw [map_inv₀];exact inv_mem hz
   | mul z w _ _ hz hw => rw [map_mul];exact mul_mem hz hw
@@ -50,7 +50,8 @@ instance piece_galois (D : Argument k K) : IsGalois K (piece Ω D) := by
   rw [(mem_fixingSubgroup_iff _ _).mp hs _ (piece_stable D τ.symm hx),τ.apply_symm_apply]
 
 instance pile_normal (s : Finset (Argument k K)) : Normal K (pile Ω s) := by
-  unfold pile
+  have he : pile Ω s = ⨆ D : ↥s, piece Ω D.val := by simp [pile,iSup_subtype]
+  rw [he]
   infer_instance
 
 instance generation_normal : Normal K (generation k K Ω) := by

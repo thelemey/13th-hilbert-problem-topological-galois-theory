@@ -25,7 +25,8 @@ theorem distinguish_labels (hi : Function.Injective α) (hy : Function.Injective
   let v (g : G) := y (α g i)
   have hv : v ∈ modelOver L π := by
     refine ⟨fun _ => hl _,fun σ g => ?_⟩
-    rw [v,v,he,map_mul,Equiv.Perm.mul_apply]
+    unfold v
+    rw [he,map_mul,Equiv.Perm.mul_apply]
   exact ⟨⟨v,hv⟩,fun h => hi' (hy h)⟩
 
 theorem label_field [CharZero M] (E : IntermediateField k M) (hy : Function.Injective y)
