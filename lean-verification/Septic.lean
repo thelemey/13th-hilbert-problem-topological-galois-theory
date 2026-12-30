@@ -816,6 +816,7 @@ import Septic.SignLine
 import Septic.SignMinors
 import Septic.SignOpenConditions
 import Septic.SignCrossCriterion
+import Septic.SignShiftJacobian
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
