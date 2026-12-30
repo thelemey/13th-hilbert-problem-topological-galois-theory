@@ -28,6 +28,8 @@ import Septic.CyclicCenter
 import Septic.CyclicMargins
 import Septic.CyclicCount
 import Septic.CyclicOrbit
+import Septic.CyclicCaps
+import Septic.CyclicTotals
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
@@ -2459,3 +2461,5 @@ import Septic.CostEmbeddings
 import Septic.CostRestrictedAction
 import Septic.CostRestrictedRank
 import Septic.CostCompositeControl
+import Septic.CostProjectedRank
+import Septic.CostAbsoluteIndices
