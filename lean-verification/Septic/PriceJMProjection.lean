@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Projection
 
 /-! Записка 58. §8. Усреднение проекции и отсутствие присоединённых векторов. -/
 namespace Septic.Price
-open Module Module.End Finset Equiv
+open Submodule Module Module.End Finset Equiv
 open scoped Classical
 namespace JM
 variable {k V G : Type} [Field k] [AddCommGroup V] [Module k V] [Group G]
