@@ -16,10 +16,10 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] {n : ℕ}
 theorem finite_diagonal [CharZero k] [IsAlgClosed k]
     (A : Matrix ι ι k) (hn : 0 < n) (ha : A^n = 1) :
     ∃ (C : Matrix ι ι k) (d : ι → k), C.det ≠ 0 ∧ C * A = diagonal d * C := by
-  let T := A.transpose.toLin'
+  let T : Module.End k (ι → k) := A.transpose.toLin'
   have ht : T^n = 1 := by
     rw [show T = A.transpose.toLin' from rfl,← Matrix.toLin'_pow,← transpose_pow,ha]
-    simp
+    simp [Module.End.one_eq_id]
   have hs : T.IsSemisimple := by
     have hh : (X^n - 1 : k[X]).Separable :=
       X_pow_sub_one_separable_iff.mpr (by exact_mod_cast hn.ne')
@@ -35,11 +35,11 @@ theorem finite_diagonal [CharZero k] [IsAlgClosed k]
   let e := b.indexEquiv (Pi.basisFun k ι)
   let v := b.reindex e
   have hv (i : ι) : v i ∈ S :=
-    Basis.ofSpan_subset hh (Set.mem_range_self (e.symm i))
+    Basis.ofSpan_subset hh (Set.mem_range_self (f:=b) (e.symm i))
   choose d hd using (show ∀ i, ∃ a : k, T (v i) = a • v i from hv)
   let C : Matrix ι ι k := Matrix.of fun i => v i
   have hu : IsUnit C := Matrix.linearIndependent_rows_iff_isUnit.mp v.linearIndependent
-  refine ⟨C,d,isUnit_iff_ne_zero.mp (Matrix.isUnit_iff_isUnit_det.mp hu),?_⟩
+  refine ⟨C,d,isUnit_iff_ne_zero.mp (C.isUnit_iff_isUnit_det.mp hu),?_⟩
   ext i j
   rw [Matrix.diagonal_mul]
   have hi := congrFun (hd i) j

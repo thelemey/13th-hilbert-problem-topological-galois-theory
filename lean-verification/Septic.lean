@@ -2901,3 +2901,4 @@ import Septic.NinetyHodgeGenerators
 import Septic.NinetyHodgeRepresentation
 import Septic.NinetyHodgeTrace
 import Septic.NinetyHodgeDiagonal
+import Septic.NinetyHodgeMoments
