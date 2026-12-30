@@ -1,6 +1,5 @@
 import Septic.PriceSevenSylow
 import Septic.PriceFiftySix
-import Mathlib.Tactic.NormNum
 
 /-! Записка 58. §6. Полный список допустимых порядков и чисел силовских семёрок. -/
 namespace Septic.Price
@@ -36,7 +35,11 @@ theorem seven_even_counts (ht : IsPretransitive H Label) (ha : H ≤ A7) :
   have hh : Nat.card (Sylow 7 H) = 1 ∨ Nat.card (Sylow 7 H) = 8 ∨
       Nat.card (Sylow 7 H) = 120 := by
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hc
-    rcases hc with h|h|h|h <;> rw [h] at he <;> norm_num at he <;> omega
+    rcases hc with h|h|h|h <;> rw [h] at he
+    · exact Or.inl (Nat.eq_of_mul_eq_mul_right (show 0 < 7 by decide) he)
+    · exact Or.inl (Nat.eq_of_mul_eq_mul_right (show 0 < 21 by decide) he)
+    · exact Or.inr (Or.inl (Nat.eq_of_mul_eq_mul_right (show 0 < 21 by decide) he))
+    · exact Or.inr (Or.inr (Nat.eq_of_mul_eq_mul_right (show 0 < 21 by decide) he))
   rcases hh with h|h|h <;> rw [h] <;> decide
 
 end Septic.Price
