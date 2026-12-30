@@ -23,7 +23,8 @@ theorem Family.lift [Algebra.IsAlgebraic M A] (h : Family k n m f) :
   apply (h.basis.1.map' j.injective).isTranscendenceBasis_of_trdeg_le_of_finite
   rw [← trdeg_add_eq k M (A:=A),trdeg_eq_zero (R:=M),add_zero,h.basis.cardinalMk_eq_trdeg]
 
-theorem lift_coefficients {d : Derivation k A A} (h : ExtendsDerivation D d) (P : M[X]) :
+omit [IsScalarTower k M A] in
+theorem lift_coefficients {d : Derivation k A A} (h : ∀ a, d (algebraMap M A a) = algebraMap M A (D a)) (P : M[X]) :
     diff d (P.map (algebraMap M A)) = (diff D P).map (algebraMap M A) := by
   ext i
   rw [coeff_diff,coeff_map,coeff_map,coeff_diff,h]
@@ -34,7 +35,8 @@ theorem lift_critical (n : ℕ) (f : M[X]) :
   ext i
   rw [critical_coeff,coeff_map,coeff_map,critical_coeff,map_mul,map_sub,map_natCast,map_natCast]
 
-theorem lift_flow {d : Derivation k A A} (h : ExtendsDerivation D d) (n : ℕ) (f P : M[X]) :
+omit [IsScalarTower k M A] in
+theorem lift_flow {d : Derivation k A A} (h : ∀ a, d (algebraMap M A a) = algebraMap M A (D a)) (n : ℕ) (f P : M[X]) :
     flow d n (f.map (algebraMap M A)) (P.map (algebraMap M A)) =
       (flow D n f P).map (algebraMap M A) := by
   rw [flow_apply,flow_apply,lift_critical,lift_coefficients h,lift_coefficients h,
