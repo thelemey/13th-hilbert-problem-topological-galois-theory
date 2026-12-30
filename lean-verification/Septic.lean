@@ -2988,3 +2988,4 @@ import Septic.QuarticMotionTestDescent
 import Septic.QuarticMotionDirectionTest
 import Septic.QuarticMotionJet
 import Septic.QuarticMotionJetSum
+import Septic.QuarticMotionBlockSums
