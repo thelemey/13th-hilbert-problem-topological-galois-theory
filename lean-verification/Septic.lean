@@ -3152,3 +3152,4 @@ import Septic.QuarticMotionBoundedBranches
 import Septic.QuarticMotionSelectBranch
 import Septic.QuarticMotionComparablePlaces
 import Septic.QuarticMotionExactBranch
+import Septic.QuarticMotionBranchResidue
