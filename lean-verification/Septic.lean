@@ -2590,3 +2590,7 @@ import Septic.MotionsIndependentSpecialization
 import Septic.MotionsRationalTensorLift
 import Septic.MotionsRationalTensorMap
 import Septic.MotionsRationalTensorDomain
+import Septic.MotionsShiftParameters
+import Septic.MotionsIndependentRows
+import Septic.MotionsJoinedScalars
+import Septic.MotionsJoinedRows

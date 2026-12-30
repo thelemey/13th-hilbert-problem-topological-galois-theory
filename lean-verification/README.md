@@ -4204,6 +4204,10 @@ $$H_v(x)=\prod_{g\in G}\sum_l v_l(x_{g(l)}-x_{g(i)}).$$
 
 Если тензорный квадрат E над F цел, то квадрат E(t) над F(t) тоже цел для алгебраически независимого над E семейства t произвольной мощности. [MotionsRationalTensorLift](Septic/MotionsRationalTensorLift.lean) строит два вложения с общими новыми переменными. [MotionsRationalTensorMap](Septic/MotionsRationalTensorMap.lean) вкладывает кольцо многочленов над исходным квадратом в новый квадрат. [MotionsRationalTensorDomain](Septic/MotionsRationalTensorDomain.lean) выражает элементы нового квадрата дробями со знаменателями, не являющимися делителями нуля.
 
+### Записка 61. Независимость строк общей матрицы
+
+[MotionsShiftParameters](Septic/MotionsShiftParameters.lean) допускает специализацию параметров в любой точке над полем определения. В [MotionsIndependentRows](Septic/MotionsIndependentRows.lean) строки общей матрицы специализированы в строки, выбирающие независимые координаты. Отсюда те же линейные комбинации с общими коэффициентами независимы над полем этих коэффициентов вместе с ещё одной фиксированной координатой. В [MotionsJoinedScalars](Septic/MotionsJoinedScalars.lean) и [MotionsJoinedRows](Septic/MotionsJoinedRows.lean) проверено совместное присоединение двух блоков параметров.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
