@@ -2218,3 +2218,16 @@ import Septic.PlacesResidueDrop
 import Septic.PlacesHyperplane
 import Septic.PlacesAvoidPoles
 import Septic.PlacesNoncompact
+import Septic.PlacesInitial
+import Septic.PlacesCyclic
+import Septic.PlacesMaximum
+import Septic.PlacesExpansion
+import Septic.PlacesRegularBasis
+import Septic.PlacesRationalAction
+import Septic.PlacesExtendUnits
+import Septic.PlacesRegularPlace
+import Septic.PlacesIntercept
+import Septic.PlacesPairMap
+import Septic.PlacesCompatibility
+import Septic.PlacesParametric
+import Septic.PlacesTrivialInertia
