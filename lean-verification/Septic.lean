@@ -2628,3 +2628,6 @@ import Septic.MotionsCountableBasis
 import Septic.MotionsCountableModel
 import Septic.MotionsFiniteBasis
 import Septic.MotionsMatrixBasis
+import Septic.MotionsFullTransport
+import Septic.MotionsFullGeneric
+import Septic.MotionsFullModel
