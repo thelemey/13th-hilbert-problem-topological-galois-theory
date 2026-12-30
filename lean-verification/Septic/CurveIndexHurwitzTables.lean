@@ -7,8 +7,8 @@ open scoped Classical
 variable {a b c g : Perm Label} {i j u v : Label}
 open Threshold.Fano
 
-def relabel (d : Label) : Perm Label := if d = 1 then swap 4 5 else swap 5 6
-def diagram (d : Label) : Table := relabel d • base
+def fanoRelabel (d : Label) : Perm Label := if d = 1 then swap 4 5 else swap 5 6
+def diagram (d : Label) : Table := fanoRelabel d • base
 
 def firstSeven : List (Label × Label × Label) :=
   [(0,1,2),(0,3,5),(0,4,6),(1,3,4),(1,5,6),(2,3,6),(2,4,5)]
@@ -28,8 +28,8 @@ theorem diagram_stable {d : Label} (hd : d = 1 ∨ d = 2) :
     apply funext <;> intro i <;> apply funext <;> intro j <;> revert j i <;> decide +kernel
 
 theorem preserves_base {d : Label} (hd : d = 1 ∨ d = 2) :
-    (relabel d)⁻¹ * bridge d * relabel d ∈ H ∧
-    (relabel d)⁻¹ * doubleThree * relabel d ∈ H := by
+    (fanoRelabel d)⁻¹ * bridge d * fanoRelabel d ∈ H ∧
+    (fanoRelabel d)⁻¹ * doubleThree * fanoRelabel d ∈ H := by
   obtain ⟨ha,hb⟩ := diagram_stable hd
   unfold diagram at ha hb
   constructor

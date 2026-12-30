@@ -11,7 +11,9 @@ import Septic.SevenCharacters
 import Septic.MinimumPairs
 import Septic.BlowupOrbits
 import Septic.TwelveTangencies
+import Septic.LocalRadicals
 import Septic.DegreeSeparator
+import Septic.LocalDefect
 import Septic.EllipticSlices
 import Septic.OrbitProfiles
 import Septic.OrbitLefschetz
@@ -823,6 +825,7 @@ import Septic.SignCrossCriterion
 import Septic.SignShiftJacobian
 import Septic.SignDerivative
 import Septic.SignFraction
+import Septic.SignJointRanks
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
@@ -3529,3 +3532,16 @@ import Septic.CurveIndexHurwitzContainment
 import Septic.CurveIndexHurwitzSize
 import Septic.CurveIndexHurwitzOrders
 import Septic.CurveIndexHurwitzTriples
+import Septic.CurveIndexSlicePolynomial
+import Septic.CurveIndexSliceValues
+import Septic.CurveIndexSliceDouble
+import Septic.CurveIndexSlicePoles
+import Septic.CurveIndexSliceMinimal
+import Septic.CurveIndexSliceTransitive
+import Septic.CurveIndexSliceFiber
+import Septic.CurveIndexSliceSwap
+import Septic.CurveIndexSliceSimple
+import Septic.CurveIndexSliceModel
+import Septic.CurveIndexSliceConstruct
+import Septic.CurveIndexSliceDegree
+import Septic.CurveIndexSliceLine

@@ -13,7 +13,7 @@ theorem pair_conjugate (ha : TwoEdges a) (hb : b.cycleType = {3,3}) (h : Crosses
     ∃ p : Perm Label, ∀ g ∈ generatedPair a b, p*g*p⁻¹ ∈ H := by
   obtain ⟨p,d,hd,he,hf⟩ := hurwitz_normal ha hb h
   obtain ⟨h₁,h₂⟩ := preserves_base hd
-  let q := (relabel d)⁻¹ * p
+  let q := (fanoRelabel d)⁻¹ * p
   have hh : generatedPair a b ≤ H.comap (MulAut.conj q).toMonoidHom := by
     apply (Subgroup.closure_le _).mpr
     rintro g (rfl|hg)
