@@ -10,6 +10,7 @@ variable {C₀ E M I G : Type} [Field C₀] [Field E] [Field M] [Group G]
     [Algebra C₀ E] [Algebra E M] [Algebra C₀ M] [IsScalarTower C₀ E M]
     {x : I → M} {σ : E ≃ₐ[C₀] E} {τ : M ≃ₐ[C₀] M} {π : Equiv.Perm I}
 
+omit [IsScalarTower C₀ E M] in
 theorem permuted_mem (hs : ∀ a, τ (algebraMap E M a) = algebraMap E M (σ a))
     (hx : ∀ i, τ (x i) = x (π i)) :
     ∀ a ∈ adjoin E (Set.range x), τ a ∈ adjoin E (Set.range x) := by

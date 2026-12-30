@@ -9239,6 +9239,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceRootMotion](Septic/CurveIndexSurfaceRootMotion.lean), [CurveIndexSurfaceRestrict](Septic/CurveIndexSurfaceRestrict.lean), [CurveIndexSurfacePermutedAction](Septic/CurveIndexSurfacePermutedAction.lean), [CurveIndexSurfaceSection](Septic/CurveIndexSurfaceSection.lean).
 
+### Записка 04. Выбор матрицы в исходном поле констант
+
+Для поля с семью различными метками и тремя независимыми инвариантами выбрана малая модель, над которой 33 коэффициента трёх строк независимы. Матрица перемены координат есть транспонированная матрица Вандермонда. Четыре вспомогательные строки вводятся в большем поле лишь для подсчёта решений. В утверждении choose_section остались условия на само поле, его константы и действие группы.
+
+[CurveIndexSurfaceCompletion](Septic/CurveIndexSurfaceCompletion.lean), [CurveIndexSurfaceModel](Septic/CurveIndexSurfaceModel.lean), [CurveIndexSurfaceSmall](Septic/CurveIndexSurfaceSmall.lean), [CurveIndexSurfaceChoose](Septic/CurveIndexSurfaceChoose.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

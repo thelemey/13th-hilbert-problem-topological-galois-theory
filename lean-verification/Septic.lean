@@ -3616,3 +3616,7 @@ import Septic.CurveIndexSurfaceRootMotion
 import Septic.CurveIndexSurfaceRestrict
 import Septic.CurveIndexSurfacePermutedAction
 import Septic.CurveIndexSurfaceSection
+import Septic.CurveIndexSurfaceCompletion
+import Septic.CurveIndexSurfaceModel
+import Septic.CurveIndexSurfaceSmall
+import Septic.CurveIndexSurfaceChoose
