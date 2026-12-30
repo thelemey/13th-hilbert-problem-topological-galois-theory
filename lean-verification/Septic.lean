@@ -3296,3 +3296,4 @@ import Septic.QuarticMotionAveragedComplement
 import Septic.QuarticMotionNormOne
 import Septic.QuarticMotionThirdIrreducible
 import Septic.QuarticMotionConstantQuotient
+import Septic.QuarticMotionDualLift
