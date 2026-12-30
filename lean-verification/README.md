@@ -9369,6 +9369,18 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexLinearNormalize](Septic/CurveIndexLinearNormalize.lean), [CurveIndexLinearNormalizeCut](Septic/CurveIndexLinearNormalizeCut.lean), [CurveIndexLinearExchange](Septic/CurveIndexLinearExchange.lean), [CurveIndexLinearDegree](Septic/CurveIndexLinearDegree.lean), [CurveIndexLinearBlock](Septic/CurveIndexLinearBlock.lean).
 
+### Записка 04. Число решений и размерность образа в лемме 4
+
+Для системы с координатами 1, Wz и q, где W обратима над полем определения корней, проверены две величины. Образ имеет размерность не меньше r + 1 при r независимых параметрах базы. Для конуса размерности r = d + 1 число точек сечения совпадает с геометрической степенью проективной цели.
+
+[CurveIndexLinearForms](Septic/CurveIndexLinearForms.lean), [CurveIndexLinearImage](Septic/CurveIndexLinearImage.lean), [CurveIndexLinearExpansion](Septic/CurveIndexLinearExpansion.lean), [CurveIndexLinearLength](Septic/CurveIndexLinearLength.lean).
+
+### Записка 04. Степень и доминантность над исходной базой в лемме 4
+
+Все точки общего сечения сопряжены над исходным полем корней. Получены равенство степени поля одной точки числу решений и полное описание идеала её соотношений над полем констант. Аргумент применим к произвольной неприводимой аффинной цели при наличии требуемых независимых инвариантов.
+
+[CurveIndexLinearRootOrbit](Septic/CurveIndexLinearRootOrbit.lean), [CurveIndexLinearRootCone](Septic/CurveIndexLinearRootCone.lean), [CurveIndexLinearRootLength](Septic/CurveIndexLinearRootLength.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

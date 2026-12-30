@@ -3663,3 +3663,10 @@ import Septic.CurveIndexLinearNormalizeCut
 import Septic.CurveIndexLinearExchange
 import Septic.CurveIndexLinearDegree
 import Septic.CurveIndexLinearBlock
+import Septic.CurveIndexLinearForms
+import Septic.CurveIndexLinearImage
+import Septic.CurveIndexLinearExpansion
+import Septic.CurveIndexLinearLength
+import Septic.CurveIndexLinearRootOrbit
+import Septic.CurveIndexLinearRootCone
+import Septic.CurveIndexLinearRootLength
