@@ -3222,3 +3222,4 @@ import Septic.QuarticMotionPowerLift
 import Septic.QuarticMotionSliceSlide
 import Septic.QuarticMotionHolomorphicLift
 import Septic.QuarticMotionCoverValues
+import Septic.QuarticMotionSheetValues
