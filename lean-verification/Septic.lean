@@ -2486,3 +2486,6 @@ import Septic.CostOpenTest
 import Septic.CostOpenDense
 import Septic.CostRatioBound
 import Septic.CostRatioDimension
+import Septic.CostPlane
+import Septic.CostPlaneReduce
+import Septic.CostPlaneExists
