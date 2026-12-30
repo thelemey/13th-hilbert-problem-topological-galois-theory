@@ -33,6 +33,7 @@ import Septic.CyclicTotals
 import Septic.CyclicTable
 import Septic.CyclicParity
 import Septic.TubeDiagonal
+import Septic.TubeFactor
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
