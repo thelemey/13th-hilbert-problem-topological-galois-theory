@@ -38,7 +38,7 @@ theorem cut_finite (hc : CurveField k U)
   apply fg_over
   have hu : U.FG := by
     obtain ⟨s,hs,he⟩ := fg_def.mp hc.fg
-    exact fg_def.mpr ⟨U.val '' s,hs.image _,by rw [← lift_adjoin,he,lift_top]⟩
+    exact fg_def.mpr ⟨Subtype.val '' s,hs.image _,by rw [← lift_adjoin,he,lift_top]⟩
   rw [← joined_cut (P:=adjoin k (Set.range t)) hm
     (fun i => subset_adjoin _ _ (Set.mem_range_self i))]
   exact fg_sup hu (fg_adjoin_of_finite (Set.finite_range _))
@@ -56,7 +56,7 @@ theorem cut_primitive [IsAlgClosed k] [CharZero M]
     NoMiddle (adjoin k (Set.range (cutCoords t f))) M := by
   letI := cut_finite hc ht hm (cut_independent ht ha)
   letI := finite_parameter hc.fg hc.trdeg ha
-  exact generic_primitive ht hm (q:=q) inferInstance hg
+  exact generic_primitive (f:=f) ht hm (q:=q) inferInstance hg
     (fun i => subset_adjoin _ _ ⟨i.succ,by simp [cutCoords]⟩)
     (subset_adjoin _ _ ⟨0,by simp [cutCoords]⟩)
 

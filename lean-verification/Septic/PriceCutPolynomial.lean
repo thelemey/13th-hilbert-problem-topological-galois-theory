@@ -18,6 +18,7 @@ theorem cut_coeff_zero (f : Fin n → U) :
 theorem cut_coeff_succ (f : Fin n → U) (i : Fin n) :
     coeff (Finsupp.single i.succ 1) (cutPolynomial f) = -f i := by
   simp [cutPolynomial,coeff_sum,coeff_C_mul,coeff_X',Finsupp.single_eq_single_iff]
+  exact (Fin.succ_ne_zero i).symm
 
 theorem cut_tail {c : Fin (n+1) →₀ ℕ}
     (hc : c ∈ (∑ i, C (f i) * X i.succ : MvPolynomial (Fin (n+1)) U).support) :
