@@ -9215,6 +9215,24 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceShift](Septic/CurveIndexSurfaceShift.lean), [CurveIndexSurfaceFrame](Septic/CurveIndexSurfaceFrame.lean), [CurveIndexSurfaceFrameRank](Septic/CurveIndexSurfaceFrameRank.lean), [CurveIndexSurfaceSwap](Septic/CurveIndexSurfaceSwap.lean), [CurveIndexSurfaceSpecial](Septic/CurveIndexSurfaceSpecial.lean), [CurveIndexSurfaceReverse](Septic/CurveIndexSurfaceReverse.lean).
 
+### Записка 04. Доминантность на конус и продолжение сопряжённости
+
+В каждой точке сечения выбраны три координаты, независимые над полем корней. После обмена с тремя параметрами базы матрица остаётся независимой над малым полем координат точки. Поэтому эти три координаты независимы и после алгебраического замыкания поля констант с матрицей. Над этим замыканием идеал соотношений точки в точности равен идеалу конуса. Для конечного поля точки проверено продолжение вложения до автоморфизма объемлющего алгебраически замкнутого поля.
+
+[CurveIndexSurfaceDominance](Septic/CurveIndexSurfaceDominance.lean), [CurveIndexSurfaceFrameDominance](Septic/CurveIndexSurfaceFrameDominance.lean), [CurveIndexSurfaceLift](Septic/CurveIndexSurfaceLift.lean).
+
+### Записка 04. Транзитивность на 24 точках и перестановки
+
+Проверено, что любые два решения расширенной системы сопряжены автоморфизмом над геометрической базой. Для дальнейшего спуска получены формула степени одной конечной орбиты и совместимость системы с полулинейными перестановками семи координат.
+
+[CurveIndexSurfaceOrbitLength](Septic/CurveIndexSurfaceOrbitLength.lean), [CurveIndexSurfacePermute](Septic/CurveIndexSurfacePermute.lean), [CurveIndexSurfaceFrameOrbit](Septic/CurveIndexSurfaceFrameOrbit.lean).
+
+### Записка 04. Возврат исходных констант
+
+При выборе коэффициентов трёх строк в качестве базиса трансцендентности поля констант все 24 решения сопряжены над исходным полем корней. Получены степень 24 именно над ним и полное описание идеала соотношений выбранной точки над исходными константами. Для вывода о расширении инвариантного поля требуется построить действие и взять неподвижное поле.
+
+[CurveIndexSurfaceReturn](Septic/CurveIndexSurfaceReturn.lean), [CurveIndexSurfaceRootDegree](Septic/CurveIndexSurfaceRootDegree.lean), [CurveIndexSurfaceRootDominance](Septic/CurveIndexSurfaceRootDominance.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

@@ -3603,3 +3603,12 @@ import Septic.CurveIndexSurfaceFrameRank
 import Septic.CurveIndexSurfaceSwap
 import Septic.CurveIndexSurfaceSpecial
 import Septic.CurveIndexSurfaceReverse
+import Septic.CurveIndexSurfaceDominance
+import Septic.CurveIndexSurfaceFrameDominance
+import Septic.CurveIndexSurfaceLift
+import Septic.CurveIndexSurfaceOrbitLength
+import Septic.CurveIndexSurfacePermute
+import Septic.CurveIndexSurfaceFrameOrbit
+import Septic.CurveIndexSurfaceReturn
+import Septic.CurveIndexSurfaceRootDegree
+import Septic.CurveIndexSurfaceRootDominance
