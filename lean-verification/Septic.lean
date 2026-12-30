@@ -2773,3 +2773,5 @@ import Septic.PriceJMAdjacent
 import Septic.PriceJMInduce
 import Septic.PriceJMSymmetric
 import Septic.PriceJMAlternating
+import Septic.PriceNoStableLine
+import Septic.PriceNoSeven
