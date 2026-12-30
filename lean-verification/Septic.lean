@@ -2697,3 +2697,5 @@ import Septic.PriceSmallDefect
 import Septic.PriceBundleHurwitz
 import Septic.PricePlaneLower
 import Septic.PriceBinaryGroup
+import Septic.PriceTableAction
+import Septic.PriceThreeGaps
