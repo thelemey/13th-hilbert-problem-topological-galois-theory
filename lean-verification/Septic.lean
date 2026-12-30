@@ -3351,3 +3351,11 @@ import Septic.CurveIndexTripleBoundary
 import Septic.CurveIndexHookAlternative
 import Septic.CurveIndexTripleModel
 import Septic.CurveIndexSectionArray
+import Septic.CurveIndexAverage
+import Septic.CurveIndexParity
+import Septic.CurveIndexFixedOrder
+import Septic.CurveIndexTurns
+import Septic.CurveIndexTurnCounts
+import Septic.CurveIndexCycleForms
+import Septic.CurveIndexTurnCost
+import Septic.CurveIndexLastResidues
