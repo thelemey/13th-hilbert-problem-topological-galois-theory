@@ -3064,3 +3064,4 @@ import Septic.QuarticMotionFiniteUniform
 import Septic.QuarticMotionPointEquations
 import Septic.QuarticMotionPointQuartic
 import Septic.QuarticMotionInputPoint
+import Septic.QuarticMotionOutputParameter
