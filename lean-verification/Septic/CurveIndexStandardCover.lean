@@ -31,7 +31,7 @@ theorem permuted_lower (h : CurveField k D) (hi : Function.Injective ρ)
   have ho := lengths_from_action (φ:=φ) (alt:=true) h
     (Subtype.val_injective.comp π.symm.injective) (fun _ g => (π.symm g).property)
   rw [Nat.card_congr π.symm.toEquiv,order_A7] at ho
-  refine standard_sharp h hd (signed_action (φ:=φ) hx ?_ ?_) ho hz hp ht
+  refine standard_sharp h hd (Price.signed_action (φ:=φ) hx ?_ ?_) ho hz hp ht
   · intro g w
     have hh : g • w = translate (ρ (π.symm g.symm)) w := by
       apply Subtype.ext
