@@ -2256,3 +2256,6 @@ import Septic.MotionsSimple
 import Septic.MotionsDetect
 import Septic.MotionsLift
 import Septic.MotionsInjective
+import Septic.MotionsVelocities
+import Septic.MotionsLost
+import Septic.MotionsQuotient
