@@ -3489,3 +3489,4 @@ import Septic.CurveIndexSimpleProduct
 import Septic.CurveIndexSimpleCoordinate
 import Septic.CurveIndexNonzeroSixth
 import Septic.CurveIndexMarkTrans
+import Septic.CurveIndexMarkCritical
