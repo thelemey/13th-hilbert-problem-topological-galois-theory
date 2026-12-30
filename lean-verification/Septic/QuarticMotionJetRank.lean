@@ -34,7 +34,7 @@ theorem jet_independent {z : Fin 3 → M} {p : Fin 3 → k} {b' : Fin 3 → Resi
   obtain ⟨e,he⟩ := select_coordinates (I:=Fin 3) (v:=z) (F:=k) (by
     rw [mk_fin,← cast_rank,Nat.cast_le]
     exact hh)
-  let g := Equiv.ofBijective e (Finite.bijective_of_injective e e.injective)
+  let g := Equiv.ofBijective e ⟨e.injective,Finite.surjective_of_injective e.injective⟩
   have heq : z ∘ e ∘ g.symm = z := funext fun i => congrArg z (g.apply_symm_apply i)
   rw [← heq]
   exact he.comp g.symm g.symm.injective
