@@ -2960,3 +2960,4 @@ import Septic.QuarticMotionLemmaFour
 import Septic.QuarticMotionFlat
 import Septic.QuarticMotionUnique
 import Septic.QuarticMotionModular
+import Septic.QuarticMotionDirection
