@@ -15,8 +15,8 @@ include π
 theorem sheet_prime {b : ℤ} (he : Nat.Prime e)
     (hw : Nat.card (inertia F w) = e)
     (hb : ∀ {g : A7}, orderOf g = e → b ≤ score g) :
-    ((sheet F w).card : ℤ) * ((e-1:ℕ) * b) ≤
-      ∑ y ∈ sheet F w, weight (localGroup π y) := by
+    ((sheet F w).card : ℤ) * (((e-1:ℕ):ℤ) * b) ≤
+      ∑ y ∈ sheet F w, Threshold.weight (localGroup π y) := by
   apply weight_bound
   intro y hy
   exact weight_prime he ((Nat.card_congr (localEquiv π y).toEquiv).trans
@@ -34,7 +34,8 @@ theorem two_five [CharZero k] [CharZero D] [IsAlgClosed k]
   have h₃ := sheet_prime π (by decide : Nat.Prime 2) hw score_two
   have h₄ := sheet_prime π (by decide : Nat.Prime 5) hu score_five
   have ht := upper π h hg (sheet F w ∪ sheet F u)
-  rw [sum_union (disjoint_sheet (by omega))] at ht
+  have ha : Disjoint (sheet F w) (sheet F u) := disjoint_sheet (by omega)
+  rw [sum_union ha] at ht
   norm_num at h₃ h₄
   omega
 
