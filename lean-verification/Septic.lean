@@ -2962,6 +2962,10 @@ import Septic.QuarticMotionUnique
 import Septic.QuarticMotionModular
 import Septic.QuarticCheck53
 import Septic.QuarticTraces
+import Septic.QuarticTop
+import Septic.QuarticTopFive
+import Septic.QuarticTopNine
+import Septic.QuarticTopBase
 import Septic.QuarticSubstitution
 import Septic.QuarticSubstitutionFive
 import Septic.QuarticSubstitutionNine
