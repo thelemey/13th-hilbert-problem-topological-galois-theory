@@ -28,7 +28,8 @@ theorem plane_sevens (hc : Nat.card H = 168) : 48 ≤ Nat.card {g : H // orderOf
 
 theorem simple_plane (hc : Nat.card H = 168) : IsSimpleGroup H := by
   letI : Fact (Nat.Prime 7) := ⟨by decide⟩
-  letI : Nontrivial H := Nat.one_lt_card_iff_nontrivial.mp (by omega)
+  letI : Nontrivial H := Fintype.one_lt_card_iff_nontrivial.mp
+    (by rw [← Nat.card_eq_fintype_card,hc];decide)
   letI : IsPretransitive H Label := transitive_of_seven (by rw [hc];decide)
   letI : IsPreprimitive H Label := IsPreprimitive.of_prime_card (by rw [Nat.card_fin];decide)
   constructor
@@ -71,7 +72,7 @@ theorem simple_plane (hc : Nat.card H = 168) : IsSimpleGroup H := by
     rw [inv_inv,← mul_assoc,inv_mul_cancel_left,inv_mul_cancel_right] at hh'
     exact hh'
   let f : {g : H // orderOf g = 7} → N := fun g => ⟨g.val,hm g.val g.property⟩
-  have hi : Function.Injective f := fun _ _ he => Subtype.ext (congrArg Subtype.val he)
+  have hi : Function.Injective f := fun _ _ he => Subtype.ext (congrArg (fun g : N => g.val) he)
   have hw := (plane_sevens hc).trans (Nat.card_le_card_of_injective f hi)
   have hs := Nat.card_le_card_of_injective N.subtype N.subtype_injective
   simp only [List.mem_cons,List.not_mem_nil,or_false] at hl
