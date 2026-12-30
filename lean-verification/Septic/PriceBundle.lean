@@ -26,7 +26,7 @@ def Bundle (τ : G →* (D ≃ₐ[k] D)) (r : ℕ) : Prop :=
 theorem Bundle.multiple (h : Bundle τ r) (s : ℕ) : Bundle τ (r*s) := by
   obtain ⟨f,T,ht,he,hi,b,hb,hs⟩ := h
   refine ⟨fun v => (s:ℤ)*f v,T,⟨ht.valid,fun w hw =>
-    ht.cover w (right_ne_zero_of_mul hw)⟩,?_,fun g w => by rw [hi],b^s,pow_ne_zero _ hb,?_⟩
+    ht.cover w (right_ne_zero_of_mul hw)⟩,?_,fun g w => congrArg ((s:ℤ)*·) (hi g w),b^s,pow_ne_zero _ hb,?_⟩
   · rw [← mul_sum,he,Nat.cast_mul,mul_comm]
   intro w
   have hh : placeOrder w.val (b^s) = s * placeOrder w.val b := by
