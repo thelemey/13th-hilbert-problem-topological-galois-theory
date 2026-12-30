@@ -44,7 +44,7 @@ jobs:
           lean --version
           python3 - <<'PY' > "$RUNNER_TEMP/needed"
           from pathlib import Path
-          stack = ["Septic.CurveIndexPencilCurves"]
+          stack = ["Septic.CurveIndexNonzeroSixth"]
           seen = set()
           while stack:
               name = stack.pop()
@@ -72,7 +72,7 @@ jobs:
       - name: Build new modules
         run: |
           set -o pipefail
-          lake build Septic.CurveIndexPencilCurves 2>&1 | grep -v 'LEAN_PATH'
+          lake build Septic.CurveIndexNonzeroSixth 2>&1 | grep -v 'LEAN_PATH'
       - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
         if: success() || failure()
         with:
@@ -84,7 +84,7 @@ jobs:
       - name: Audit the new declarations
         run: |
           {
-            printf 'import Septic.%s\n' CurveIndexOrbitVieta CurveIndexOrbitNewton CurveIndexOrbitMoments CurveIndexOrbitFinite CurveIndexPencilIntegral CurveIndexPencilCurves
+            printf 'import Septic.%s\n' CurveIndexRemoveOrbit CurveIndexSmallProduct CurveIndexSimpleProduct CurveIndexSimpleCoordinate CurveIndexNonzeroSixth
             tail -n +2 Audit.lean
           } > "$RUNNER_TEMP/NewAudit.lean"
           lake env lean "$RUNNER_TEMP/NewAudit.lean"

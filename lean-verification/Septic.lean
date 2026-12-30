@@ -9,6 +9,7 @@ import Septic.Elliptic
 import Septic.Simple
 import Septic.SevenCharacters
 import Septic.MinimumPairs
+import Septic.BlowupOrbits
 import Septic.TwelveTangencies
 import Septic.DegreeSeparator
 import Septic.EllipticSlices
@@ -39,6 +40,7 @@ import Septic.CongruenceLattice
 import Septic.CongruencePullback
 import Septic.PeriodRank
 import Septic.PeriodSymmetry
+import Septic.PeriodWeights
 import Septic.CyclicOvergroup
 import Septic.CyclicPoint
 import Septic.CyclicAut
@@ -3478,3 +3480,8 @@ import Septic.CurveIndexOrbitMoments
 import Septic.CurveIndexOrbitFinite
 import Septic.CurveIndexPencilIntegral
 import Septic.CurveIndexPencilCurves
+import Septic.CurveIndexRemoveOrbit
+import Septic.CurveIndexSmallProduct
+import Septic.CurveIndexSimpleProduct
+import Septic.CurveIndexSimpleCoordinate
+import Septic.CurveIndexNonzeroSixth
