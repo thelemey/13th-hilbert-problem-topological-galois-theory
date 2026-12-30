@@ -3252,3 +3252,4 @@ import Septic.QuarticMotionChartImage
 import Septic.QuarticMotionMarkedJacobian
 import Septic.QuarticMotionImmersion
 import Septic.QuarticMotionIntegralPoint
+import Septic.QuarticMotionSeparateValues
