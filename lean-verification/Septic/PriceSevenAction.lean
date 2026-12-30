@@ -26,7 +26,7 @@ theorem lengths_from_action (h : CurveField k D) (hi : Function.Injective φ)
   exact orbit_card F w
 
 omit [FiniteDimensional F D] [IsAlgClosed k] [CharZero k] in
-theorem signed_action (hx : ∀ i, x i ∈ series k f)
+theorem signed_action (hx : ∀ i, x i ∈ divisorSpace k f)
     (hf : ∀ (g : D ≃ₐ[F] D) (w : Place k D), f (g • w).val = f w.val)
     (hσ : ∀ g : D ≃ₐ[F] D, (∀ i, g (x i) = x (φ g i)) ∨ (∀ i, g (x i) = -x (φ g i))) :
     SignedCoordinates (k:=k) (D ≃ₐ[F] D) f x := by
@@ -40,7 +40,7 @@ theorem signed_action (hx : ∀ i, x i ∈ series k f)
 theorem standard_bound [CharZero D] (h : CurveField k D)
     (hi : Function.Injective φ) (hs : alt = true → ∀ g, Perm.sign (φ g) = 1)
     (hb : Nat.card (D ≃ₐ[F] D) = if alt then 2520 else 5040)
-    (hd : Degree k f m) (hp : 0 < m) (hx : ∀ i, x i ∈ series k f)
+    (hd : Degree k f m) (hp : 0 < m) (hx : ∀ i, x i ∈ divisorSpace k f)
     (hf : ∀ (g : D ≃ₐ[F] D) (w : Place k D), f (g • w).val = f w.val)
     (hσ : ∀ g : D ≃ₐ[F] D, (∀ i, g (x i) = x (φ g i)) ∨ (∀ i, g (x i) = -x (φ g i)))
     (hz : ∀ i, x i ≠ 0) {i j : Fin 7} (ht : Transcendental k (x i / x j)) :

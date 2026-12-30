@@ -12,7 +12,7 @@ variable {H : Type} [Group H] [MulAction H (Point k D)]
 /-- Разрешается общий скаляр единичного нормирования, в частности знак. -/
 def SignedCoordinates (H : Type) [Group H] [MulAction H (Point k D)]
     (f : Valuation D ℤᵐ⁰ → ℤ) (x : Fin 7 → D) : Prop :=
-  (∀ i, x i ∈ series k f) ∧ (∀ g : H, ∀ w : Point k D, f (g • w).val = f w.val) ∧
+  (∀ i, x i ∈ divisorSpace k f) ∧ (∀ g : H, ∀ w : Point k D, f (g • w).val = f w.val) ∧
   ∀ g : H, ∀ w : Point k D, ∃ (σ : D →+* D) (p : Equiv.Perm (Fin 7)) (c : D),
     (∀ a, (g • w).val a = w.val (σ a)) ∧ w.val c = 1 ∧ ∀ i, σ (x i) = c * x (p i)
 

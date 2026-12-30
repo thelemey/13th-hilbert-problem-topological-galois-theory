@@ -11,6 +11,9 @@ variable {G : Type} [Group G] [Finite G] [Algebra k P]
     {j : P →ₐ[k] Ω} {ρ : G →* (P ≃ₐ[k] P)}
 variable {n : ℕ} {x : Fin n → P} {f : GroupAt j E →* G}
 
+set_option synthInstance.maxHeartbeats 150000
+set_option maxHeartbeats 1000000
+
 theorem coordinates_degree (ht : generated k x = ⊤) (j : P →ₐ[k] Ω)
     (E : IntermediateField k Ω) :
     finrank (generated k (intoJoin j E ∘ x)) (joinField j E) = sheets j E := by
@@ -40,7 +43,9 @@ theorem Compatible.span (hc : Compatible ρ f) (hl : LinearAction ρ x)
     (g : GroupAt j E) (i : Fin n) :
     g ((intoJoin j E ∘ x) i) ∈ Submodule.span k (Set.range (intoJoin j E ∘ x)) := by
   rw [Function.comp_apply,← hc g]
-  have h := Submodule.mem_map_of_mem (intoJoin j E).toLinearMap (hl (f g) i)
+  have h : intoJoin j E (ρ (f g) (x i)) ∈
+      (Submodule.span k (Set.range x)).map (intoJoin j E).toLinearMap :=
+    Submodule.mem_map_of_mem (hl (f g) i)
   rw [Submodule.map_span,← Set.range_comp] at h
   exact h
 
@@ -51,7 +56,8 @@ theorem Compatible.bundle [FiniteDimensional E (joinField j E)] [IsAlgClosed k] 
     ∃ τ : GroupAt j E →* (U ≃ₐ[k] U), Function.Injective τ ∧
       Over (downstairs (M:=joinField j E) (B:=E) k) τ ∧ Bundle τ (sheets j E) := by
   rw [← coordinates_degree ht] at hp ⊢
-  letI := finite_of_finrank_pos hp
+  letI : FiniteDimensional (generated k (intoJoin j E ∘ x)) (joinField j E) :=
+    finite_of_finrank_pos hp
   exact h.bundle ((intoJoin j E).algebraicIndependent_iff (intoJoin j E).injective |>.mpr hi) (hc.span hl)
 
 end Septic.Price

@@ -25,7 +25,7 @@ theorem fixed_function_degree
 
 theorem kernel_bound [CharZero D] [IsAlgClosed k] (h : CurveField k D)
     (hd : Degree k f m) (hi : Function.Injective τ)
-    {W : Submodule k D} (hw : W ≤ series k f) (ha : a ∈ W) (hb : b ∈ W)
+    {W : Submodule k D} (hw : W ≤ divisorSpace k f) (ha : a ∈ W) (hb : b ∈ W)
     (hn : b ≠ 0) (hl : ∀ c : k, a ≠ c • b)
     (hs : ∀ g : H, ∃ c : k, c ≠ 0 ∧ ∀ x ∈ W, τ g x = c • x) :
     Nat.card H ≤ m := by

@@ -11,7 +11,7 @@ open scoped IntermediateField
 variable {b : D} {H : Type} [Group H] [Finite H] {τ : H →* (D ≃ₐ[k] D)}
 
 theorem pencil_degree [CharZero D] [IsAlgClosed k] (h : CurveField k D)
-    (hd : Degree k f m) (ha : a ∈ series k f) (hb : b ∈ series k f)
+    (hd : Degree k f m) (ha : a ∈ divisorSpace k f) (hb : b ∈ divisorSpace k f)
     (ht : Transcendental k (a/b)) : finrank k⟮a/b⟯ D ≤ m := by
   have hn : a/b ≠ 0 := fun he => ht (he.symm ▸ isAlgebraic_zero)
   have h₀ : a ≠ 0 := fun he => hn (by rw [he,zero_div])

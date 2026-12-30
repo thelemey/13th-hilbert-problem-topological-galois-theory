@@ -18,10 +18,10 @@ theorem Degree.times (h : Degree k f m) (n : ℕ) : Degree k (timesDiv n f) (n*m
   rw [show (∑ w ∈ S, timesDiv n f w) = (n:ℤ)*∑ w ∈ S, f w from (mul_sum ..).symm,
     hh,Nat.cast_mul]
 
-noncomputable def series (k : Type) [Field k] [Algebra k D] (f : Valuation D ℤᵐ⁰ → ℤ) :=
+noncomputable def divisorSpace (k : Type) [Field k] [Algebra k D] (f : Valuation D ℤᵐ⁰ → ℤ) :=
   sections k (fun w : Point k D => w.val) point_bound (fun w => WithZero.exp (f w.val))
 
-theorem mem_series (hz : z ≠ 0) : z ∈ series k f ↔
+theorem mem_series (hz : z ≠ 0) : z ∈ divisorSpace k f ↔
     ∀ w : Point k D, 0 ≤ placeOrder w.val z + f w.val := by
   change (∀ w : Point k D, w.val z ≤ WithZero.exp (f w.val)) ↔ _
   apply forall_congr'
@@ -30,14 +30,14 @@ theorem mem_series (hz : z ≠ 0) : z ∈ series k f ↔
     WithZero.log_exp,placeOrder]
   omega
 
-theorem series_pow (ha : a ∈ series k f) (n : ℕ) : a^n ∈ series k (timesDiv n f) := by
+theorem series_pow (ha : a ∈ divisorSpace k f) (n : ℕ) : a^n ∈ divisorSpace k (timesDiv n f) := by
   intro w
   dsimp only [timesDiv]
   rw [map_pow,← nsmul_eq_mul,WithZero.exp_nsmul]
   exact pow_le_pow_left₀ zero_le' (ha w) n
 
-theorem series_prod {ι : Type} [Fintype ι] {x : ι → D} (hx : ∀ i, x i ∈ series k f) :
-    (∏ i, x i) ∈ series k (timesDiv (Fintype.card ι) f) := by
+theorem series_prod {ι : Type} [Fintype ι] {x : ι → D} (hx : ∀ i, x i ∈ divisorSpace k f) :
+    (∏ i, x i) ∈ divisorSpace k (timesDiv (Fintype.card ι) f) := by
   intro w
   dsimp only [timesDiv]
   rw [map_prod,← nsmul_eq_mul,WithZero.exp_nsmul]

@@ -12,7 +12,7 @@ noncomputable def zeros (f : Valuation D ℤᵐ⁰ → ℤ) (z : D) (w : Point k
   (placeOrder w.val z + f w.val).toNat
 
 theorem zeros_degree [CharZero D] [IsAlgClosed k] (h : CurveField k D)
-    (hd : Degree k f m) (hz : z ≠ 0) (hs : z ∈ series k f) :
+    (hd : Degree k f m) (hz : z ≠ 0) (hs : z ∈ divisorSpace k f) :
     ∃ T : Finset (Point k D), (∀ w, 0 < zeros f z w → w ∈ T) ∧ ∑ w ∈ T, zeros f z w = m := by
   obtain ⟨S,hS,he⟩ := hd
   obtain ⟨R,hR,hr⟩ := h.support {z}
@@ -23,7 +23,7 @@ theorem zeros_degree [CharZero D] [IsAlgClosed k] (h : CurveField k D)
   have ht : Supported k U z :=
     fun w hw hn => mem_union_right _ (hr z (mem_singleton_self _) w hw hn)
   let i : U ↪ Point k D := ⟨fun w => ⟨w.val,hu _ w.property⟩,
-    fun _ _ he => Subtype.ext (congrArg Subtype.val he)⟩
+    fun _ _ he => Subtype.ext (congrArg (fun w : Point k D => w.val) he)⟩
   refine ⟨U.attach.map i,?_,?_⟩
   · intro w hw
     have hm : w.val ∈ U := by
@@ -44,14 +44,14 @@ open MulAction
 variable {H : Type} [Group H] [MulAction H (Point k D)]
 
 theorem realizes [CharZero D] [IsAlgClosed k] (h : CurveField k D) (hd : Degree k f m)
-    (hz : z ≠ 0) (hs : z ∈ series k f) (hi : ∀ g : H, ∀ w : Point k D, f (g • w).val = f w.val)
+    (hz : z ≠ 0) (hs : z ∈ divisorSpace k f) (hi : ∀ g : H, ∀ w : Point k D, f (g • w).val = f w.val)
     (ho : ∀ g : H, ∀ w : Point k D, (g • w).val z = w.val z) :
     Realized H (Point k D) m := by
   obtain ⟨T,ht,he⟩ := zeros_degree h hd hz hs
   exact ⟨zeros f z,T,fun g w => by rw [zeros,zeros,hi,placeOrder,ho,placeOrder],ht,he⟩
 
 theorem base_point_free [Finite H] [CharZero D] [IsAlgClosed k] (h : CurveField k D)
-    (hd : Degree k f m) {W : Submodule k D} (hle : W ≤ series k f) (hn : W ≠ ⊥)
+    (hd : Degree k f m) {W : Submodule k D} (hle : W ≤ divisorSpace k f) (hn : W ≠ ⊥)
     (hor : ∀ w : Point k D, m < Nat.card (orbit H w))
     (hst : ∀ w : Point k D, (∀ a ∈ W, a ≠ 0 → 0 < zeros f a w) →
       ∀ g : H, ∀ a ∈ W, a ≠ 0 → 0 < zeros f a (g • w)) (w : Point k D) :
