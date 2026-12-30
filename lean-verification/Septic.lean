@@ -3635,3 +3635,9 @@ import Septic.CurveIndexLinearRelations
 import Septic.CurveIndexLinearBound
 import Septic.CurveIndexLinearGeneric
 import Septic.CurveIndexLinearOrbit
+import Septic.CurveIndexLinearDominance
+import Septic.CurveIndexLinearExtend
+import Septic.CurveIndexLinearSmallConstants
+import Septic.CurveIndexLinearSupport
+import Septic.CurveIndexLinearWitnesses
+import Septic.CurveIndexLinearDefining

@@ -9263,6 +9263,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexLinearDomain](Septic/CurveIndexLinearDomain.lean), [CurveIndexLinearVanishing](Septic/CurveIndexLinearVanishing.lean), [CurveIndexLinearSelect](Septic/CurveIndexLinearSelect.lean), [CurveIndexLinearRelations](Septic/CurveIndexLinearRelations.lean), [CurveIndexLinearBound](Septic/CurveIndexLinearBound.lean), [CurveIndexLinearGeneric](Septic/CurveIndexLinearGeneric.lean), [CurveIndexLinearOrbit](Septic/CurveIndexLinearOrbit.lean).
 
+### Записка 04. Доминантность, константы и поле определения общей цели
+
+Для аффинной цели доказаны доминантность обратной проекции и транзитивность на общем сечении после алгебраического замыкания поля констант с матрицей. Проверено, что можно заранее выделить конечный набор констант для определяющих уравнений и соотношений, ограничивающих размерность. Если их включить в данные малой модели, они уже лежат в её поле констант.
+
+[CurveIndexLinearDominance](Septic/CurveIndexLinearDominance.lean), [CurveIndexLinearExtend](Septic/CurveIndexLinearExtend.lean), [CurveIndexLinearSmallConstants](Septic/CurveIndexLinearSmallConstants.lean), [CurveIndexLinearSupport](Septic/CurveIndexLinearSupport.lean), [CurveIndexLinearWitnesses](Septic/CurveIndexLinearWitnesses.lean), [CurveIndexLinearDefining](Septic/CurveIndexLinearDefining.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

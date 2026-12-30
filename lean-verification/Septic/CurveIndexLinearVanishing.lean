@@ -2,8 +2,8 @@ import Septic.CurveIndexLinearDomain
 
 /-! Записка 04. §7, лемма 4. Простота идеала всех соотношений над произвольным подполем объемлющего поля. -/
 namespace Septic.CurveIndex
-set_option maxHeartbeats 1400000
-set_option synthInstance.maxHeartbeats 180000
+set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 55000
 open MvPolynomial
 open scoped Classical TensorProduct
 variable {k M D I : Type} [Field k] [Field M] [Field D] [Algebra k M] [Algebra D M]
@@ -36,14 +36,15 @@ theorem universal_ideal {T : Type} [CommRing T] [IsDomain T] [Algebra M T]
     rwa [hv,eq_comm] at hu
   rw [he]
   exact RingHom.ker_isPrime _
+
 theorem geometric_vanishing_top [Finite I]
     [IsAlgClosed k] [IsAlgClosed M] (hp : P.IsPrime) :
     (vanishingIdeal M (zeroLocus M P)).IsPrime := by
-  let A := MvPolynomial I k ⧸ P
-  let T := M ⊗[k] A
-  letI : IsDomain T := left_tensor_domain k M A
-  exact universal_ideal (T:=T) (universalTuple M P)
-    (fun _ h => universal_kills M h) (fun _ h => universal_eval h)
+  letI := left_tensor_domain k M (MvPolynomial I k ⧸ P)
+  have he (q : MvPolynomial I k) (h : q ∈ P) := universal_kills (P:=P) (p:=q) M h
+  have hh (x : I → M) (h : x ∈ zeroLocus M P) := universal_eval (P:=P) (x:=x) h
+  exact universal_ideal (k:=k) (M:=M) (P:=P) (T:=M ⊗[k] (MvPolynomial I k ⧸ P))
+    (universalTuple M P) he hh
 
 theorem geometric_vanishing (D : Type) [Field D] [Algebra D M] [Finite I]
     [IsAlgClosed k] [IsAlgClosed M] (hp : P.IsPrime) :
