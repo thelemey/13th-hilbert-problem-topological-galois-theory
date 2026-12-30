@@ -2869,3 +2869,4 @@ import Septic.PriceElementaryValues
 import Septic.PriceElementaryDivisor
 import Septic.PriceElementaryNormalize
 import Septic.PriceElementaryCount
+import Septic.PriceElementaryBounds
