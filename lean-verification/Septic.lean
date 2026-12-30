@@ -2718,3 +2718,5 @@ import Septic.PriceThreeCases
 import Septic.PriceAltSixLower
 import Septic.PriceProductShift
 import Septic.PriceProductGrowth
+import Septic.PriceProductPowers
+import Septic.PriceCastelSum
