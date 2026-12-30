@@ -3500,3 +3500,4 @@ import Septic.CurveIndexStandardNinety
 import Septic.CurveIndexStandardSharp
 import Septic.CurveIndexArtinSum
 import Septic.CurveIndexProjectiveScale
+import Septic.CurveIndexFreeScale
