@@ -3545,3 +3545,12 @@ import Septic.CurveIndexSliceModel
 import Septic.CurveIndexSliceConstruct
 import Septic.CurveIndexSliceDegree
 import Septic.CurveIndexSliceLine
+import Septic.CurveIndexSurfaceSeparation
+import Septic.CurveIndexSurfaceScale
+import Septic.CurveIndexSurfacePrefix
+import Septic.CurveIndexSurfacePrimeStep
+import Septic.CurveIndexSurfacePrime
+import Septic.CurveIndexSurfaceMoments
+import Septic.CurveIndexSurfaceDimension
+import Septic.CurveIndexSurfaceFaithful
+import Septic.CurveIndexSurfaceDegree
