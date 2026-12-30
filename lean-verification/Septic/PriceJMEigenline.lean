@@ -51,7 +51,7 @@ theorem Chain.eigenline [CharZero k] [FiniteDimensional k V] [IsAlgClosed k] [No
   right
   intro i hit
   rw [hf i hit,hi _ (by omega),hi _ (by omega),
-    show ((-(↑(i+1:ℕ) : ℤ)) : k) - (-(↑i : ℤ)) = -1 by push_cast;ring,neg_one_smul]
+    Int.cast_neg,Int.cast_neg,show ((-(↑(i+1:ℕ) : ℤ)) : k) - (-(↑i : ℤ)) = -1 by push_cast;ring,neg_one_smul]
 
 end JM
 

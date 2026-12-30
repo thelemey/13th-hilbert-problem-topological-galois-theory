@@ -11,10 +11,10 @@ variable {k V G : Type} [Field k] [AddCommGroup V] [Module k V] [Group G]
 open Equiv.Perm
 variable (ρ : alternatingGroup (Fin 7) →* Module.End k V)
 
-noncomputable def liftSign (a : ℤˣ) : Perm (Fin 7) := (sign_surjective a).choose
+noncomputable def liftSign (a : ℤˣ) : Perm (Fin 7) := (sign_surjective (Fin 7) a).choose
 
 theorem liftSign_eq (a : ℤˣ) : sign (liftSign a) = a :=
-  (sign_surjective a).choose_spec
+  (sign_surjective (Fin 7) a).choose_spec
 
 noncomputable def factor (a : ℤˣ) (g : Perm (Fin 7)) : alternatingGroup (Fin 7) :=
   ⟨liftSign a * g * (liftSign (a*sign g))⁻¹,by
@@ -52,7 +52,7 @@ noncomputable def induce : Perm (Fin 7) →* Module.End k (ℤˣ → V) where
 
 noncomputable def parity : Module.End k (ℤˣ → V) where
   toFun := fun x a => if a = 1 then x a else -x a
-  map_add' := by intro x y;funext a;by_cases ha : a = 1 <;> simp [ha]
+  map_add' := by intro x y;funext a;by_cases ha : a = 1 <;> simp [ha,add_comm]
   map_smul' := by intro r x;funext a;by_cases ha : a = 1 <;> simp [ha]
 
 theorem parity_apply (x : ℤˣ → V) (a : ℤˣ) :
