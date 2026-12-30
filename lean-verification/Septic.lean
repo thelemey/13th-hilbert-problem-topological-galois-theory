@@ -3209,3 +3209,4 @@ import Septic.QuarticMotionPowerPull
 import Septic.QuarticMotionTracePower
 import Septic.QuarticMotionShiftCoefficient
 import Septic.QuarticMotionPowerRemainder
+import Septic.QuarticMotionTaylorPower
