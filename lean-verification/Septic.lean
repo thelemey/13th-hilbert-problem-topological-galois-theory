@@ -3454,3 +3454,4 @@ import Septic.CurveIndexPencilHeights
 import Septic.CurveIndexPencilDivisor
 import Septic.CurveIndexPencilSections
 import Septic.CurveIndexPencilBundle
+import Septic.CurveIndexPencilDiscriminant
