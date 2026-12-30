@@ -72,3 +72,22 @@ jobs:
             tail -n +2 Audit.lean
           } > "$RUNNER_TEMP/NewAudit.lean"
           lake env lean "$RUNNER_TEMP/NewAudit.lean"
+      - name: Check that the proof uses the discriminant without the other kernel theorem
+        run: |
+          cat > "$RUNNER_TEMP/IndependentProof.lean" <<'ENDLEAN'
+          import Septic.MotionsDiscriminantProof
+          import Lean.Util.CollectAxioms
+          
+          open Lean in
+          run_cmd do
+            let env ← getEnv
+            let (_, state) := ((CollectAxioms.collect ``Septic.Motions.Family.bound_by_delta).run env).run {}
+            for name in #[``Septic.Motions.Family.kernel, ``Septic.Motions.Family.closed_kernel,
+                ``Septic.Motions.Family.theorem_one, ``Septic.Motions.Family.detect_joint] do
+              if state.visited.contains name then throwError "Unexpected dependency {name}"
+            for name in #[``Septic.Motions.Family.fixed_delta, ``Septic.Motions.Family.psi_minpoly,
+                ``Septic.Motions.Family.detect_delta, ``Septic.Motions.Family.critical_delta] do
+              unless state.visited.contains name do throwError "Missing dependency {name}"
+            logInfo m!"Independent proof from the discriminant. Axioms: {state.axioms}"
+          ENDLEAN
+          lake env lean "$RUNNER_TEMP/IndependentProof.lean"
