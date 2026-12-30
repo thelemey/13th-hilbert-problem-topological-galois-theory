@@ -16,6 +16,7 @@ import Septic.LocalSymbols
 import Septic.KoszulDescent
 import Septic.DegreeSeparator
 import Septic.LocalDefect
+import Septic.MixedPencil
 import Septic.EllipticSlices
 import Septic.OrbitProfiles
 import Septic.OrbitLefschetz
