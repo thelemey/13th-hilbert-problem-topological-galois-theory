@@ -23,7 +23,9 @@ theorem symmetric_columns [CharZero k] [IsAlgClosed k] [FiniteDimensional k V] [
   let D (i : Letter) := swap 6 i
   let u (i : Letter) := χ (D i) • ρ (D i) v
   refine ⟨χ,u,hχ,?_,?_⟩
-  · simpa [u,D] using hv
+  · have hh : D 6 = 1 := by exact Perm.ext fun i => by simp [D]
+    rw [show u 6 = χ (D 6) • ρ (D 6) v from rfl,hh,map_one,map_one,Module.End.one_apply,one_smul]
+    exact hv
   intro g i
   change ρ g (u i) = χ g • u (g i)
   let t := (D (g i))⁻¹ * (g * D i)
