@@ -29,7 +29,7 @@ theorem pencil_equiv (e : U ≃ₐ[k] D) (z : U) :
 
 theorem cutSpan_map (e : U ≃ₐ[k] D) (f : Fin n → U) :
     (cutSpan k f).map e.toLinearEquiv.toLinearMap = cutSpan k (e ∘ f) := by
-  rw [cutSpan,Submodule.map_span,Set.image_insert]
+  rw [cutSpan,Submodule.map_span,Set.image_insert_eq]
   change Submodule.span k (insert (e 1) (e '' Set.range f)) = _
   rw [map_one,← Set.range_comp]
   rfl
