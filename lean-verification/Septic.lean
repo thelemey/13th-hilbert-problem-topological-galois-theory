@@ -2349,3 +2349,7 @@ import Septic.MotionsFixedPsi
 import Septic.MotionsDeltaProduct
 import Septic.MotionsFixedDelta
 import Septic.MotionsDiscriminantProof
+import Septic.MotionsFirstDerivative
+import Septic.MotionsBinomial
+import Septic.MotionsPartials
+import Septic.MotionsVandermonde
