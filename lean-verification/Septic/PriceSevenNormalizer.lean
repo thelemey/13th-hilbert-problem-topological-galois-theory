@@ -16,15 +16,15 @@ theorem prime_conjugate {G : Type*} [Group G] {P : Subgroup G} {r : ℕ} [Fact r
   · intro hx
     obtain ⟨n,hn⟩ := Subgroup.mem_zpowers_iff.mp
       (mem_zpowers_of_prime_card (g':=⟨x,hx⟩) hP hs)
-    have he : (s : G)^n = x := by simpa only [Subgroup.coe_zpow] using
-      congrArg (fun z : P => (z : G)) hn
+    have he : (s : G)^n = x := by
+      simpa only [Subgroup.coe_zpow] using congrArg (fun z : P => (z : G)) hn
     rw [← he,map_zpow,hg]
     exact P.zpow_mem t.property _
   · intro hx
     obtain ⟨n,hn⟩ := Subgroup.mem_zpowers_iff.mp
       (mem_zpowers_of_prime_card (g':=⟨MulAut.conj g x,hx⟩) hP ht)
-    have he : (t : G)^n = MulAut.conj g x := by simpa only [Subgroup.coe_zpow] using
-      congrArg (fun z : P => (z : G)) hn
+    have he : (t : G)^n = MulAut.conj g x := by
+      simpa only [Subgroup.coe_zpow] using congrArg (fun z : P => (z : G)) hn
     rw [← hg,← map_zpow] at he
     rw [← (MulAut.conj g).injective he]
     exact P.zpow_mem s.property _
