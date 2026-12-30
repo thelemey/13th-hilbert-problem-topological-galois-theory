@@ -2023,3 +2023,9 @@ import Septic.TorusTwoSylow
 import Septic.TorusFourier
 import Septic.TorusSignals
 import Septic.TorusPrimeUpper
+import Septic.TorusRankMap
+import Septic.TorusCyclicVector
+import Septic.TorusCyclicUnit
+import Septic.TorusCyclicValues
+import Septic.TorusCyclicRank
+import Septic.TorusPrimeCost
