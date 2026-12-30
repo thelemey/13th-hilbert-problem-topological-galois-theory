@@ -41,7 +41,9 @@ theorem no_simple_two [IsSimpleGroup G] (hz : Subgroup.center G = ⊥)
   intro hi
   have hd : (f t).det = 1 := trivial_character hz (detMonoidHom.comp f) t
   have hm : f t * f t = 1 := by
-    rw [← map_mul,← pow_two,← ht,pow_orderOf_eq_one,map_one]
+    have he := pow_orderOf_eq_one t
+    rw [ht] at he
+    rw [← map_mul,← pow_two,he,map_one]
   have hs := scalar_involution hd hm
   have hc : t ∈ Subgroup.center G := by
     apply Subgroup.mem_center_iff.mpr

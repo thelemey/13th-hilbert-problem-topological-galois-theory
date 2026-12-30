@@ -2675,3 +2675,4 @@ import Septic.PriceInvolution
 import Septic.PriceTwoTimesFive
 import Septic.PriceCentralProduct
 import Septic.PriceTwoDimensional
+import Septic.PriceLinearFive
