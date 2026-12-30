@@ -19,6 +19,7 @@ import Septic.LocalDefect
 import Septic.MixedPencil
 import Septic.StableFrames
 import Septic.EllipticSlices
+import Septic.RankSeptic
 import Septic.OrbitProfiles
 import Septic.OrbitLefschetz
 import Septic.CharacterJets
