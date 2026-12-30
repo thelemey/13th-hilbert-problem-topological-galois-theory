@@ -60,10 +60,11 @@ theorem stable_all (p : Perm Label) : Stable k p := by
     intro s _
     have hu : sign flip = -1 := sign_swap (by decide)
     simpa [nextRoot,hu] using sends_flip s
-  have hl : Subgroup.closure ({turn,flip} : Set (Perm Label)) ≤ G :=
-    Subgroup.closure_le.mpr (Set.insert_subset ht (Set.singleton_subset_iff.mpr hf))
+  have hl : Subgroup.closure ({turn,flip} : Set (Perm Label)) ≤ G := by
+    rw [Subgroup.closure_le]
+    exact Set.insert_subset ht (Set.singleton_subset_iff.mpr hf)
   rw [he] at hl
-  exact hl (show p ∈ (⊤ : Subgroup (Perm Label)) from trivial)
+  exact hl (show p ∈ (⊤ : Subgroup (Perm Label)) from True.intro)
 
 theorem sends_even (hs : s^2 = -7) (hp : sign p = 1) : Sends s p s := by
   simpa only [nextRoot,hp,if_true] using stable_all p s hs
