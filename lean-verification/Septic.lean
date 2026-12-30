@@ -3280,3 +3280,4 @@ import Septic.QuarticMotionNormalCrossings
 import Septic.QuarticMotionNormalPlane
 import Septic.QuarticMotionCycleClasses
 import Septic.QuarticMotionClassCard
+import Septic.QuarticMotionClassSums
