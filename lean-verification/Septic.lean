@@ -3470,3 +3470,4 @@ import Septic.CurveIndexOrbitEquation
 import Septic.CurveIndexOrbitIdeal
 import Septic.CurveIndexOrbitQuotient
 import Septic.CurveIndexOrbitKernel
+import Septic.CurveIndexOrbitRealization
