@@ -29,6 +29,7 @@ theorem pencil_section [IsAlgClosed k] [CharZero k] [CharZero P] [Algebra ℚ k]
   have hc (g : A7) (a : B) : τ g (algebraMap B P a) = algebraMap B P (σ g a) := (he g a).symm
   exact specialize_pencil hu hb hP hc hq hq' hj hw hin hy hr hd ha
 
+omit [IsScalarTower k P N] in
 theorem PencilSection.trans [IsAlgClosed k] (h : PencilSection τ j y w) : Transcendental k y := by
   intro ha
   have hj := h.shape
@@ -42,6 +43,7 @@ theorem PencilSection.trans [IsAlgClosed k] (h : PencilSection τ j y w) : Trans
   rw [hg,← hc,ν.commutes,hc] at hh
   exact (by decide : (0:Label) ≠ 1) (h.inj hh)
 
+omit [IsScalarTower k P N] in
 theorem PencilSection.model [IsAlgClosed k] (h : PencilSection τ j y w) :
     ∃ t : labelField k w, t.val = y ∧ PencilModel k j t (labelIn k w) :=
   pencil_subfield h.shape h.trans h.equation
