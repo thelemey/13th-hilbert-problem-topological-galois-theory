@@ -22,7 +22,7 @@ theorem avoid_poles {t : K} (ht : Transcendental k t) {s : Set K} (hs : s.Finite
   have hn : ¬ IsField A := not_field ht (Algebra.subset_adjoin (Set.mem_insert _ _))
   obtain ⟨I,hI⟩ := Ideal.exists_maximal A
   obtain ⟨⟨a,ha⟩,hne⟩ := Submodule.nonzero_mem_of_bot_lt (Ideal.bot_lt_of_maximal I hn)
-  obtain ⟨V,j,_,hj⟩ := factor_place A.val.toRingHom A.val.injective
+  obtain ⟨V,j,_,hj⟩ := factor_place A.val.toRingHom (show Function.Injective A.val from Subtype.val_injective)
     (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
   have he (z : K) (hz : z ∈ A) : z ∈ V := by
     obtain ⟨x,hx,_⟩ := hj ⟨z,hz⟩
