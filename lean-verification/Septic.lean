@@ -9,6 +9,7 @@ import Septic.Elliptic
 import Septic.Simple
 import Septic.SevenCharacters
 import Septic.SheetsInduction
+import Septic.SevenExteriorCube
 import Septic.SheetsCount
 import Septic.Bounds
 import Septic.Minors
@@ -3285,3 +3286,14 @@ import Septic.QuarticMotionThirdAxes
 import Septic.QuarticMotionThirdCharacter
 import Septic.QuarticMotionThirdProduct
 import Septic.QuarticMotionThirdNorm
+import Septic.QuarticMotionAverageProjector
+import Septic.QuarticMotionEndomorphismTrace
+import Septic.QuarticMotionAveragedComplement
+import Septic.QuarticMotionNormOne
+import Septic.QuarticMotionThirdIrreducible
+import Septic.QuarticMotionConstantQuotient
+import Septic.QuarticMotionDualLift
+import Septic.QuarticMotionDualLabels
+import Septic.QuarticMotionTransportExterior
+import Septic.QuarticMotionDualThird
+import Septic.QuarticMotionDualOrbit
