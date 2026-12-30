@@ -3256,3 +3256,4 @@ import Septic.QuarticMotionSeparateValues
 import Septic.QuarticMotionWholePrimitive
 import Septic.QuarticMotionWholeSpecializations
 import Septic.QuarticMotionWholeDegree
+import Septic.QuarticMotionFiberCard
