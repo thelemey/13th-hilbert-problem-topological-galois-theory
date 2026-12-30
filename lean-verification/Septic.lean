@@ -3324,3 +3324,4 @@ import Septic.CurveIndexCastelDegree
 import Septic.CurveIndexSmallImage
 import Septic.CurveIndexActualSignature
 import Septic.CurveIndexBranchOrbit
+import Septic.CurveIndexTwoFive
