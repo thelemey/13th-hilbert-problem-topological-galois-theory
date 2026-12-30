@@ -2692,3 +2692,6 @@ import Septic.PriceSeriesBasis
 import Septic.PriceRatioAction
 import Septic.PriceTwoSheets
 import Septic.PriceFiveCases
+import Septic.PriceTriangleLcm
+import Septic.PriceSmallDefect
+import Septic.PriceBundleHurwitz
