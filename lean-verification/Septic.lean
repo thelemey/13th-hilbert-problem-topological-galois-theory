@@ -3522,3 +3522,4 @@ import Septic.CurveIndexPencilSectionAction
 import Septic.CurveIndexPencilSectionDescent
 import Septic.CurveIndexPencilStep
 import Septic.CurveIndexPencilSeptic
+import Septic.CurveIndexHurwitzEdges
