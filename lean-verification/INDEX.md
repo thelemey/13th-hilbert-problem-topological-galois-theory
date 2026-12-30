@@ -904,7 +904,7 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [45-signs.tex](../notes/septic/45-signs.tex) | `983ede95dac94c635997816fa0513dc5917065c3f421025349de17d048f6aa5f` |
 | [46-parity.tex](../notes/septic/46-parity.tex) | `d99ca657c3c7aaaa5603497f8d70294e48550ae2b020e2660cabe282f5ce5bd1` |
 | [47-diagrams.tex](../notes/septic/47-diagrams.tex) | `c12198cd4fbb0cb63b30351fa89551611760a88e447845dd39cb3373f514cf26` |
-| [48-sign-test.tex](../notes/septic/48-sign-test.tex) | `369f94721aef1c70cf7116da031ada4bacc26225a8f58ba670c14286ff598efc` |
+| [48-sign-test.tex](../notes/septic/48-sign-test.tex) | `6d91c944201ef94189001e00ef3800ce4037993e46b7cd5cbdb7100b33a796c9` |
 | [49-quarter.tex](../notes/septic/49-quarter.tex) | `1bb9e6c5f879f800e5d6b3da135f590ffa63e87012291b262ce533eef484ae15` |
 | [50-descent.tex](../notes/septic/50-descent.tex) | `36cf65f042aa9a8aae2f5283be3290016d6441735b45936db8af1cd622a7fabe` |
 | [51-poles.tex](../notes/septic/51-poles.tex) | `adc6fe1a626565c552267e80505175bbdfeda4d21f765aebf4707f81897c5640` |
