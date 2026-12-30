@@ -9,6 +9,8 @@ variable {k : Type} [Field k]
 
 variable [CharZero k]
 
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1000000 in
 noncomputable def thirdCoordinates (k : Type) [Field k] [CharZero k] :
     Exterior k ≃ₗ[k] (Fin 20 → k) :=
   LinearEquiv.ofBijective (readThird k) (by
@@ -16,8 +18,8 @@ noncomputable def thirdCoordinates (k : Type) [Field k] [CharZero k] :
     · exact (restrict_injective (k:=k)).comp (exteriorEquiv k).injective
     intro f
     refine ⟨∑ i, f i • thirdAxis k i,?_⟩
-    rw [map_sum]
-    simp only [map_smul,read_axis]
+    rw [Ninety.Hodge.apply_terms (readThird k) f (thirdAxis k)]
+    simp only [read_axis]
     funext j
     simp [Finset.sum_apply,Pi.single_apply,mul_ite])
 
