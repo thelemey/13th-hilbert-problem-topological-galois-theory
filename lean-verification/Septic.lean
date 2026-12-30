@@ -2973,3 +2973,4 @@ import Septic.QuarticMotionComposite
 import Septic.QuarticMotionDimension
 import Septic.QuarticMotionRank
 import Septic.QuarticMotionSetting
+import Septic.QuarticMotionOriginal
