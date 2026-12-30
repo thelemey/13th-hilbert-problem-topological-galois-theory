@@ -20,7 +20,7 @@ theorem rows_independent (hi : AlgebraicIndependent k A) :
   apply hi.comp (fun p : Fin 3 × Option (Option (Fin 7)) => (p.1.castAdd 4,p.2))
   rintro ⟨i,l⟩ ⟨j,r⟩ h
   exact Prod.ext (Fin.ext (congrArg (fun p : Fin 7 × Option (Option (Fin 7)) => p.1.val) h))
-    (congrArg Prod.snd h)
+    (congrArg (fun p : Fin 7 × Option (Option (Fin 7)) => p.2) h)
 
 theorem rows_solutions (A : Fin 7 × Option (Option (Fin 7)) → M)
     (V : Matrix (Fin 7) (Fin 7) k) (q : k) :

@@ -13,6 +13,7 @@ variable {k M : Type} [Field k] [Field M] [Algebra k M] {q : k}
 variable {F : Type} [Field F] [Algebra F k] [Algebra F M] [IsScalarTower F k M]
     [CharZero k] [CharZero M] [IsAlgClosed M] [IsAlgClosed F]
 
+omit [CharZero M] in
 theorem rows_solution (hi : AlgebraicIndependent k A)
     (hv : IsUnit V.det) (q : k) :
     ∃ z, z ∈ coneSolutions 4 (chartForms V q) (threeRows A) none := by

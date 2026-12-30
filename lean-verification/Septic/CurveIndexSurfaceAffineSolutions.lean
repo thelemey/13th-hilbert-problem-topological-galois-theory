@@ -20,7 +20,8 @@ theorem five_independent (hi : AlgebraicIndependent k A) (hv : IsUnit V.det)
     AlgebraicIndependent k (fiveColumns A V q) := by
   apply (inverse_data_independent hi hv hV hq).comp (fun p : Fin 7 × Fin 5 => (p.1,fiveSlots p.2))
   rintro ⟨i,l⟩ ⟨i',l'⟩ ha
-  exact Prod.ext (congrArg Prod.fst ha) (slots_injective (congrArg Prod.snd ha))
+  exact Prod.ext (congrArg (fun p : Fin 7 × Option (Option (Fin 7)) => p.1) ha)
+    (slots_injective (congrArg (fun p : Fin 7 × Option (Option (Fin 7)) => p.2) ha))
 
 theorem plane_inverse (A : Fin 7 × Option (Option (Fin 7)) → M)
     (V : Matrix (Fin 7) (Fin 7) M) (q : M) (ht : t 0 = 1) :

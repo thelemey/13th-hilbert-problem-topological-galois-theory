@@ -9135,6 +9135,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceForms](Septic/CurveIndexSurfaceForms.lean), [CurveIndexSurfaceImage](Septic/CurveIndexSurfaceImage.lean), [CurveIndexSurfaceRows](Septic/CurveIndexSurfaceRows.lean), [CurveIndexSurfaceAffineDegree](Septic/CurveIndexSurfaceAffineDegree.lean).
 
+### Записка 04. Система с тремя параметрами базы и восстановление матрицы
+
+В расширенной матрице два новых столбца умножаются на второй и третий параметры. Треугольная замена свободного члена сохраняет независимость коэффициентов и сводит подсчёт точек к предыдущей системе. Для расширенной системы проверены нижняя оценка размерности образа и степень 24 с геометрическими константами. Для обратной проекции доказаны обмен независимых семейств и критерий независимости всей матрицы над полем точки по независимости выделенных координат линейной системы.
+
+[CurveIndexSurfaceShift](Septic/CurveIndexSurfaceShift.lean), [CurveIndexSurfaceFrame](Septic/CurveIndexSurfaceFrame.lean), [CurveIndexSurfaceFrameRank](Septic/CurveIndexSurfaceFrameRank.lean), [CurveIndexSurfaceSwap](Septic/CurveIndexSurfaceSwap.lean), [CurveIndexSurfaceSpecial](Septic/CurveIndexSurfaceSpecial.lean), [CurveIndexSurfaceReverse](Septic/CurveIndexSurfaceReverse.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

@@ -3585,3 +3585,9 @@ import Septic.CurveIndexSurfaceForms
 import Septic.CurveIndexSurfaceImage
 import Septic.CurveIndexSurfaceRows
 import Septic.CurveIndexSurfaceAffineDegree
+import Septic.CurveIndexSurfaceShift
+import Septic.CurveIndexSurfaceFrame
+import Septic.CurveIndexSurfaceFrameRank
+import Septic.CurveIndexSurfaceSwap
+import Septic.CurveIndexSurfaceSpecial
+import Septic.CurveIndexSurfaceReverse
