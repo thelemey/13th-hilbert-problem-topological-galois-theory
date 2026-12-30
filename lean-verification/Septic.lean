@@ -32,6 +32,7 @@ import Septic.CharacterInterval
 import Septic.ThresholdCone
 import Septic.SurfaceCubics
 import Septic.SurfaceRoots
+import Septic.SurfaceTriples
 import Septic.PencilRanks
 import Septic.LinearDirections
 import Septic.QuinticFactor
