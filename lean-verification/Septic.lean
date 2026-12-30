@@ -3187,3 +3187,4 @@ import Septic.QuarticMotionSheetDescent
 import Septic.QuarticMotionLogTube
 import Septic.QuarticMotionDiskPower
 import Septic.QuarticMotionLogShift
+import Septic.QuarticMotionTrivialCover
