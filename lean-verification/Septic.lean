@@ -2656,3 +2656,4 @@ import Septic.PriceSevenIndex
 import Septic.PriceSevenCycle
 import Septic.PriceSevenNormalizer
 import Septic.PriceSevenResidue
+import Septic.PriceSevenEven
