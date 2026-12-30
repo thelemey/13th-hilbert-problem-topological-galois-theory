@@ -1990,3 +1990,13 @@ import Septic.TorusGenericCost
 import Septic.TorusDirect
 import Septic.TorusDirectMove
 import Septic.TorusDirectCost
+import Septic.TorusProducts
+import Septic.TorusSamples
+import Septic.TorusSameRange
+import Septic.TorusFunctions
+import Septic.TorusModel
+import Septic.TorusModelShift
+import Septic.TorusTorsor
+import Septic.TorusUnpaid
+import Septic.TorusDirectUpper
+import Septic.TorusExactProfile
