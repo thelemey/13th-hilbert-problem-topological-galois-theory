@@ -2755,3 +2755,5 @@ import Septic.PriceNoSymSix
 import Septic.PriceLastCases
 import Septic.PriceSixExact
 import Septic.PriceJMProjection
+import Septic.PriceJMOperators
+import Septic.PriceJMCentral
