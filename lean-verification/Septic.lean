@@ -3188,3 +3188,4 @@ import Septic.QuarticMotionLogTube
 import Septic.QuarticMotionDiskPower
 import Septic.QuarticMotionLogShift
 import Septic.QuarticMotionTrivialCover
+import Septic.QuarticMotionRemovableSlice
