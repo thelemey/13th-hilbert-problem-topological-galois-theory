@@ -44,7 +44,7 @@ theorem small_span (h : CurveField k D)
     rw [← smaller_iff hn,← he,Algebra.smul_def,
       show z - algebraMap k D c * a = (z/a - algebraMap k D c)*a by
         rw [sub_mul,div_mul_cancel₀ _ h₀],map_mul]
-    exact mul_lt_of_lt_one_left₀ hp hc
+    exact mul_lt_of_lt_one_left hp hc
   have hs := (divisorSpace k f).sub_mem hz ((divisorSpace k f).smul_mem c ha)
   obtain ⟨d,hd'⟩ := proportional_at_zero h hd hm hg hs hb h₁ hx hu
   exact ⟨c,d,by rw [← hd',add_sub_cancel]⟩

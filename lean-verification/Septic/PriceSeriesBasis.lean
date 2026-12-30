@@ -19,7 +19,7 @@ theorem independent_at_zero (ha : a ∈ divisorSpace k f) (h₀ : a ≠ 0) (h₁
   intro he
   have hx : w.val a ≤ w.val b := by
     rw [he,Algebra.smul_def,map_mul]
-    exact mul_le_of_le_one_left₀ zero_le' (w.property.2 c)
+    exact mul_le_of_le_one_left zero_le' (w.property.2 c)
   exact (not_lt_of_ge hx) ((smaller_iff h₁).mpr hu |>.trans_eq (value_at_nonzero ha h₀ hw).symm)
 
 theorem series_basis {V : Submodule k D} (ha : a ∈ V) (hb : b ∈ V) (hn : b ≠ 0)
