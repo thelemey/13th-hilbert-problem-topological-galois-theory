@@ -28,7 +28,8 @@ theorem weighted_cos (y : ℝ) :
   rw [intervalIntegral.integral_mul_const] at h
   simp [primitive] at h
   simp only [weight,mul_assoc,intervalIntegral.integral_const_mul]
-  rw [mul_assoc,← show (∫ u in (0:ℝ)..1, (1-u)*cos (y*u)) * y^2 = 1 - cos y by linarith]
+  rw [h]
+  ring
 
 theorem cosine_identity (x : ℝ) :
     (∫ u in Set.Ioc (0:ℝ) 1, weight u * cos (2*x*u)) = K x := by
@@ -37,7 +38,9 @@ theorem cosine_identity (x : ℝ) :
   · subst x
     simp only [K,sinc_zero,weight,mul_zero,zero_mul,cos_zero,mul_one,one_pow]
     rw [intervalIntegral.integral_const_mul,intervalIntegral.integral_sub
-      (intervalIntegrable_const) (by exact continuous_id.intervalIntegrable _ _)]
+      (show IntervalIntegrable (fun _ : ℝ => (1:ℝ)) volume 0 1 from
+        continuous_const.intervalIntegrable _ _)
+      (show IntervalIntegrable (fun x : ℝ => x) volume 0 1 from continuous_id.intervalIntegrable _ _)]
     norm_num
   have h := weighted_cos (2*x)
   rw [cos_two_mul] at h

@@ -2819,3 +2819,4 @@ import Septic.PricePNTLaplace
 import Septic.PricePNTBoundary
 import Septic.PricePNTKernel
 import Septic.PricePNTTriangle
+import Septic.PricePNTPhase
