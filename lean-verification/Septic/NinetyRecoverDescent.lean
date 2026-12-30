@@ -19,7 +19,7 @@ def WithRecovery (K : IntermediateField k Ω) (q : B) (l : k) (α : A7 ≃* (P �
       adjoin R (Set.range (algebraMap P N)) = ⊤ ∧
       (∀ g a, θ g (algebraMap P N a) = algebraMap P N (α g a)) ∧
       (∀ g i, θ g (w i) = w (g • i)) ∧ Model l s (labelIn k w) ∧
-      adjoin P (Set.range w) = ⊤ ∧ Recovers K (algebraMap B P q) w
+      adjoin P (Set.range w) = ⊤ ∧ Recovers K (algebraMap B P q) w ∧ Function.Injective j
 
 set_option maxHeartbeats 850000 in
 set_option synthInstance.maxHeartbeats 110000 in
@@ -46,6 +46,6 @@ theorem prescribed_recovery [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
       ← IsScalarTower.algebraMap_apply k B P]
   let j : N →ₐ[P] Ω := IsAlgClosed.lift
   exact ⟨N,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,inferInstance,j,R,θ,w,s,hd,hn,hm,hg,hθ,hw,m,h.gen,hr⟩
+    inferInstance,inferInstance,inferInstance,j,R,θ,w,s,hd,hn,hm,hg,hθ,hw,m,h.gen,hr,j.injective⟩
 
 end Septic.Ninety

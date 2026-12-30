@@ -56,10 +56,10 @@ theorem compositum_dvd [CharZero Ω] [IsAlgClosed Ω] (P : Type)
     (hp : 0 < extensionDegree F Y) :
     extensionDegree (compositumWith F P) Y ∣ extensionDegree F Y := by
   letI := normal_compositum P h
-  have hd := index_change (base_compositum P F) Y
+  have hd := Price.Scalar.index_change (base_compositum P F) Y
   have hh : 0 < extensionDegree (compositumWith F P) (compositumWith F P ⊔ Y) := by
     rw [degree_sup]
-    exact positive (base_compositum P F) hp
+    exact Price.Scalar.positive (base_compositum P F) hp
   rwa [fix_index le_sup_left hh,fix_index hy hp,degree_sup] at hd
 
 end Septic.Ninety

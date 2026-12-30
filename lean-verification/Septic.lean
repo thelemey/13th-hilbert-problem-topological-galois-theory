@@ -2881,3 +2881,5 @@ import Septic.NinetyRecoverDescent
 import Septic.NinetyRecoverRestrictions
 import Septic.NinetyRecoverSeparator
 import Septic.NinetyRecoverNormal
+import Septic.NinetyRecoverRegular
+import Septic.NinetyRecoverDegree
