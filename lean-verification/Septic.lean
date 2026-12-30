@@ -3400,3 +3400,4 @@ import Septic.CurveIndexStarDelta
 import Septic.CurveIndexStarRotations
 import Septic.CurveIndexStarNewton
 import Septic.CurveIndexStarRealize
+import Septic.CurveIndexStarSubgroup
