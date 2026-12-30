@@ -2064,3 +2064,8 @@ import Septic.CostLogDivisor
 import Septic.CostLogBounds
 import Septic.CostMinimum
 import Septic.CostAsymptotic
+import Septic.CostNewton
+import Septic.CostMoments
+import Septic.CostSpecial
+import Septic.CostSimple
+import Septic.CostInverseSum
