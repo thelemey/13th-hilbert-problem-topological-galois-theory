@@ -3175,3 +3175,6 @@ import Septic.QuarticMotionFromKummer
 import Septic.QuarticMotionKummerChart
 import Septic.QuarticMotionCollisionChart
 import Septic.QuarticMotionKummerPlane
+import Septic.QuarticMotionSheets
+import Septic.QuarticMotionSheetPeriod
+import Septic.QuarticMotionSheetDescent
