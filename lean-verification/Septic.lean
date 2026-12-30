@@ -2293,3 +2293,8 @@ import Septic.MotionsPrime
 import Septic.MotionsSmallRatio
 import Septic.MotionsRationalJoint
 import Septic.MotionsRationalKernel
+import Septic.MotionsRationalFlow
+import Septic.MotionsRationalLower
+import Septic.MotionsMobius
+import Septic.MotionsProjective
+import Septic.MotionsTheoremTwo
