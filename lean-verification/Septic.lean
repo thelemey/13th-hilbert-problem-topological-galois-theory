@@ -2203,3 +2203,14 @@ import Septic.PlacesResidueFull
 import Septic.PlacesValueRelation
 import Septic.PlacesValueFull
 import Septic.PlacesApproximation
+import Septic.PlacesTelescoping
+import Septic.PlacesPrimeSupport
+import Septic.PlacesTests
+import Septic.PlacesLocalCriterion
+import Septic.PlacesTheoremOne
+import Septic.PlacesPatch
+import Septic.PlacesPatchOpen
+import Septic.PlacesCompactTests
+import Septic.PlacesOriginal
+import Septic.PlacesTower
+import Septic.PlacesTheoremTwo
