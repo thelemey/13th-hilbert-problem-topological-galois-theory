@@ -30,11 +30,14 @@ theorem polyCoeff_variable (d : TriIndex) (j : Fin 3) :
     by_cases h : j = i
     · subst j
       simp only [axisCoeff_variable,Finsupp.single_eq_same,if_true]
-    simp only [axisCoeff_fixed (trace_other h),Finsupp.single_eq_of_ne h.symm,h,if_false]
+    simp only [axisCoeff_fixed (trace_other h),Finsupp.single_eq_of_ne (Ne.symm h),h,if_false]
   have ho (i : Fin 3) := axisCoeff_fixed (map_one (axisTrace i))
   rw [polyCoeff_apply]
   simp only [triIndex_eq]
-  fin_cases j <;> simp [he,apply_ite,axisCoeff_zero,ho,Finsupp.single_apply,ite_and]
+  have hi (i : Fin 3) (n : ℕ) (p : Prop) [Decidable p] (x : boundedAlgebra) :
+      axisCoeff i n (if p then x else 0) = if p then axisCoeff i n x else 0 := by
+    split <;> simp [axisCoeff_zero]
+  fin_cases j <;> simp [he,hi,ho,ite_and]
 
 theorem taylor_variable (z : punctured) (i : Fin 3) :
     taylorMap z (axisX i) = X i := by
