@@ -37,6 +37,7 @@ import Septic.TubeFactor
 import Septic.TubeRegular
 import Septic.TubeTwists
 import Septic.TubeSheets
+import Septic.SheetsSeven
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
