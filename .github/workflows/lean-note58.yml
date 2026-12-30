@@ -44,7 +44,7 @@ jobs:
           lean --version
           python3 - <<'PY' > "$RUNNER_TEMP/needed"
           from pathlib import Path
-          stack = ["Septic.CurveIndexSurfaceLength"]
+          stack = ["Septic.CurveIndexSurfaceLength","Septic.CurveIndexSurfaceAffineCount"]
           seen = set()
           while stack:
               name = stack.pop()
@@ -72,7 +72,7 @@ jobs:
       - name: Build new modules
         run: |
           set -o pipefail
-          lake build Septic.CurveIndexSurfaceLength 2>&1 | grep -v 'LEAN_PATH'
+          lake build Septic.CurveIndexSurfaceLength Septic.CurveIndexSurfaceAffineCount 2>&1 | grep -v 'LEAN_PATH'
       - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
         if: success() || failure()
         with:
@@ -84,7 +84,7 @@ jobs:
       - name: Audit the new declarations
         run: |
           {
-            printf 'import Septic.%s\n' CurveIndexSurfaceTransport CurveIndexSurfaceContraction CurveIndexSurfaceFullRank CurveIndexSurfaceGeneric CurveIndexSurfaceIncidence CurveIndexSurfaceColumn CurveIndexSurfaceOver CurveIndexSurfaceFixed CurveIndexSurfaceConjugates CurveIndexSurfaceOffRank CurveIndexSurfaceFreeColumn CurveIndexSurfaceDomain CurveIndexSurfaceBertini CurveIndexSurfaceGeometric CurveIndexSurfaceRank CurveIndexSurfaceOrbit CurveIndexSurfaceFinite CurveIndexSurfaceSolutions CurveIndexSurfaceLength
+            printf 'import Septic.%s\n' CurveIndexSurfaceTransport CurveIndexSurfaceContraction CurveIndexSurfaceFullRank CurveIndexSurfaceGeneric CurveIndexSurfaceIncidence CurveIndexSurfaceColumn CurveIndexSurfaceOver CurveIndexSurfaceFixed CurveIndexSurfaceConjugates CurveIndexSurfaceOffRank CurveIndexSurfaceFreeColumn CurveIndexSurfaceDomain CurveIndexSurfaceBertini CurveIndexSurfaceGeometric CurveIndexSurfaceRank CurveIndexSurfaceOrbit CurveIndexSurfaceFinite CurveIndexSurfaceSolutions CurveIndexSurfaceLength CurveIndexSurfaceMatrix CurveIndexSurfaceAffine CurveIndexSurfaceInverseData CurveIndexSurfaceAffineMap CurveIndexSurfaceAffinePlane CurveIndexSurfaceAffineSolutions CurveIndexSurfaceAffineCount
             tail -n +2 Audit.lean
           } > "$RUNNER_TEMP/NewAudit.lean"
           lake env lean "$RUNNER_TEMP/NewAudit.lean"

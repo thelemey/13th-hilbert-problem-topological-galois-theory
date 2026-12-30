@@ -3574,3 +3574,10 @@ import Septic.CurveIndexSurfaceOrbit
 import Septic.CurveIndexSurfaceFinite
 import Septic.CurveIndexSurfaceSolutions
 import Septic.CurveIndexSurfaceLength
+import Septic.CurveIndexSurfaceMatrix
+import Septic.CurveIndexSurfaceAffine
+import Septic.CurveIndexSurfaceInverseData
+import Septic.CurveIndexSurfaceAffineMap
+import Septic.CurveIndexSurfaceAffinePlane
+import Septic.CurveIndexSurfaceAffineSolutions
+import Septic.CurveIndexSurfaceAffineCount

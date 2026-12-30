@@ -9123,6 +9123,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceFinite](Septic/CurveIndexSurfaceFinite.lean), [CurveIndexSurfaceSolutions](Septic/CurveIndexSurfaceSolutions.lean), [CurveIndexSurfaceLength](Septic/CurveIndexSurfaceLength.lean).
 
+### Записка 04. Три аффинных уравнения на конусе S*
+
+Семь общих строк задают обратимую аффинную замену. Прообраз подпространства, в котором первые три координаты равны нулю, параметризуется свободным членом и четырьмя столбцами обратной матрицы. Независимость этих пяти столбцов следует из восстановления исходных данных. Построенная биекция с линейным сечением из записки 60 даёт ровно 24 решения для трёх строк, в том числе над незамкнутым полем коэффициентов после перехода к геометрическим точкам.
+
+[CurveIndexSurfaceMatrix](Septic/CurveIndexSurfaceMatrix.lean), [CurveIndexSurfaceAffine](Septic/CurveIndexSurfaceAffine.lean), [CurveIndexSurfaceInverseData](Septic/CurveIndexSurfaceInverseData.lean), [CurveIndexSurfaceAffineMap](Septic/CurveIndexSurfaceAffineMap.lean), [CurveIndexSurfaceAffinePlane](Septic/CurveIndexSurfaceAffinePlane.lean), [CurveIndexSurfaceAffineSolutions](Septic/CurveIndexSurfaceAffineSolutions.lean), [CurveIndexSurfaceAffineCount](Septic/CurveIndexSurfaceAffineCount.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

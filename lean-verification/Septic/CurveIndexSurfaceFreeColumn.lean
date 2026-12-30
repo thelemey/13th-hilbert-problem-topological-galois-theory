@@ -1,3 +1,4 @@
+import Septic.MotionsSelectRatios
 import Septic.CurveIndexSurfaceOffRank
 
 /-! Записка 04. §7. Независимость всех оставшихся коэффициентов над полем точки. -/
@@ -11,20 +12,12 @@ variable {k M I J U : Type} [Field k] [Field M] [Algebra k M] [Fintype I] [Finty
 
 theorem independent_by_size {ι : Type} [Finite ι] {y : ι → M}
     (ht : #ι ≤ Algebra.trdeg k (adjoin k (Set.range y))) : AlgebraicIndependent k y := by
-  let D := adjoin k (Set.range y)
-  let Y := innerPoint k y
-  have he : adjoin k (Set.range Y) = ⊤ := by
-    apply IntermediateField.map_injective D.val
-    rw [adjoin_map,← Set.range_comp]
-    rw [show D.val ∘ Y = y from rfl]
-    change D = _
-    ext z
-    exact ⟨fun hz => ⟨⟨z,hz⟩,trivial,rfl⟩,by rintro ⟨a,_,rfl⟩;exact a.property⟩
-  have ha : Algebra.IsAlgebraic (adjoin k (Set.range Y)) D :=
-    ⟨fun b => algebraic_mem_of (show b ∈ adjoin k (Set.range Y) by rw [he];trivial)⟩
-  letI := IntermediateField.isAlgebraic_adjoin_iff_top.mp ha
-  have hu := (Algebra.IsAlgebraic.isTranscendenceBasis_of_le_trdeg_of_finite k Y ht).1
-  exact (D.val.algebraicIndependent_iff D.val.injective).mpr hu
+  obtain ⟨f,hf⟩ := select_coordinates ht
+  let e := Equiv.ofBijective f ⟨f.injective,Finite.surjective_of_injective f.injective⟩
+  have he : (y ∘ f) ∘ e.symm = y := by
+    funext i
+    exact congrArg y (e.apply_symm_apply i)
+  exact he ▸ hf.comp e.symm e.symm.injective
 
 theorem Meets.free (h : Meets H A z) (hj : aeval z (H j) ≠ 0)
     (hi : AlgebraicIndependent k A) (hr : Algebra.trdeg k (adjoin k (Set.range z)) ≤ #I) :
