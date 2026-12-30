@@ -15,7 +15,7 @@ theorem one_in_power (ha : (1:L) ∈ A) (i : ℕ) : (1:L) ∈ A^i := by
 
 theorem power_growth (h : NoMiddle K L) (ha : (1:L) ∈ A) {r : ℕ}
     (hr : 2 ≤ r) (hd : r ≤ finrank K A) (i : ℕ) :
-    min (finrank K L) ((i+1)*(r-1)+1) ≤ finrank K (A^(i+1)) := by
+    min (finrank K L) ((i+1)*(r-1)+1) ≤ finrank K ↥(A^(i+1)) := by
   induction i with
   | zero => rw [zero_add,one_mul,pow_one];omega
   | succ i ih =>
