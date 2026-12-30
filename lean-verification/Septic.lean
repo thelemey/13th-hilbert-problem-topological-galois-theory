@@ -2378,3 +2378,9 @@ import Septic.MotionsRationalDegree
 import Septic.MotionsReducedChart
 import Septic.MotionsLinearGenerator
 import Septic.MotionsGeneratorFibers
+import Septic.MotionsParameterBase
+import Septic.MotionsRelativeRank
+import Septic.MotionsRelativeEstimate
+import Septic.MotionsInterpolation
+import Septic.MotionsRecoverChart
+import Septic.MotionsCoefficientBound
