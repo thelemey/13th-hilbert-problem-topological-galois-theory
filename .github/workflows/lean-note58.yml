@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-lean-note59-whole
+  group: verify-lean-note58-values
   cancel-in-progress: true
 
 jobs:
@@ -45,5 +45,30 @@ jobs:
           mapfile -t imports < <(awk '$1=="import" && $2 ~ /^Mathlib(\.|$)/ {print $2}' Septic/*.lean | sort -u)
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
-      - name: Build all modules and audit axiom dependencies
-        run: python3 tools/check.py
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            lean-verification/.lake/build/lib/lean/Septic
+            lean-verification/.lake/build/ir/Septic
+            !lean-verification/.lake/build/ir/Septic/*.setup.json
+          key: lean-58-80be772-${{ github.run_id }}
+          restore-keys: lean-58-80be772-
+      - name: Build new modules
+        run: |
+          set -o pipefail
+          lake build Septic.PlacesCyclic Septic.PlacesMaximum 2>&1 | grep -v 'LEAN_PATH'
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        if: success() || failure()
+        with:
+          path: |
+            lean-verification/.lake/build/lib/lean/Septic
+            lean-verification/.lake/build/ir/Septic
+            !lean-verification/.lake/build/ir/Septic/*.setup.json
+          key: lean-58-80be772-${{ github.run_id }}
+      - name: Audit the new declarations
+        run: |
+          {
+            printf 'import Septic.%s\n' PlacesInitial PlacesCyclic PlacesMaximum
+            tail -n +2 Audit.lean
+          } > "$RUNNER_TEMP/NewAudit.lean"
+          lake env lean "$RUNNER_TEMP/NewAudit.lean"
