@@ -248,6 +248,11 @@ import Septic.VariationDivision
 import Septic.VariationLabels
 import Septic.VariationFamily
 import Septic.VariationRank
+import Septic.DominantLift
+import Septic.DominantJacobian
+import Septic.DominantFamily
+import Septic.DominantCone
+import Septic.DominantConstants
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
