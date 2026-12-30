@@ -2273,3 +2273,7 @@ import Septic.MotionsLogarithmic
 import Septic.MotionsBoundary
 import Septic.MotionsPrescription
 import Septic.MotionsCriticalBasis
+import Septic.MotionsExtend
+import Septic.MotionsEliminate
+import Septic.MotionsFromCurve
+import Septic.MotionsNecessary
