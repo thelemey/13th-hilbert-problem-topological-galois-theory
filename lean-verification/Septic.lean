@@ -2182,6 +2182,10 @@ import Septic.PriceSpecializeCut
 import Septic.PriceGenericCut
 import Septic.PriceSpecialField
 import Septic.PriceAnyLabels
+import Septic.PlacesFamily
+import Septic.PlacesRelative
+import Septic.PlacesExclusion
+import Septic.PlacesGlobal
 import Septic.PriceEquivariantValues
 import Septic.PriceValueInterpolation
 import Septic.PriceValueRank
@@ -2193,7 +2197,9 @@ import Septic.PriceAmbientRestriction
 import Septic.PriceEquivariant
 import Septic.PriceTorsorUpper
 import Septic.PriceProfile
-import Septic.PlacesFamily
-import Septic.PlacesRelative
-import Septic.PlacesExclusion
-import Septic.PlacesGlobal
+import Septic.PlacesExtend
+import Septic.PlacesResidueBasis
+import Septic.PlacesResidueFull
+import Septic.PlacesValueRelation
+import Septic.PlacesValueFull
+import Septic.PlacesApproximation

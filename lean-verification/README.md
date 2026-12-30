@@ -3332,6 +3332,12 @@ $$u_i=\frac{(\sum_j w_j^2)^{10}}{\det\operatorname{Vand}(w)}\,w_i.$$
 
 При $d=1$ это даёт $(n-2)!$ для алгебры корней. Для верхней оценки в формулировке о полном торсоре требуется также перенести регулярное действие на спущенную модель.
 
+### Записка 59. Глобальная группа первого поколения
+
+[PlacesFamily](Septic/PlacesFamily.lean) задаёт $F=K(\bigcup_D\overline D)$ внутри $\Omega$ и доказывает нормальность композитов. Индексами служат все подполя $k\subseteq D\subseteq K$ со степенью трансцендентности меньше трёх. [PlacesRelative](Septic/PlacesRelative.lean) выводит из отсутствия сжатия, что относительное алгебраическое замыкание каждого $D$ в $K$ уже алгебраически замкнуто в $L$. [PlacesExclusion](Septic/PlacesExclusion.lean) применяет спуск из записки 42 и тривиальность центра $A_7$ по индукции.
+
+[PlacesGlobal](Septic/PlacesGlobal.lean) доказывает $F\cap L=K$ по одному элементу пересечения за раз. Каждый такой элемент лежит в конечном композите, над которым поднимается любой автоморфизм $L/K$. Для каждого $K\subseteq E\subseteq F$ получен изоморфизм $A_7\simeq\operatorname{Gal}(LE/E)$ с точной формулой ограничения на $L$. Использована гипотеза §2 об отсутствии сжатия над $k$ для исходного поля. Геометрическая проверка этой гипотезы для конкретной септики относится к записке 02.
+
 ### Записка 58. Спуск полного торсора и границы минимума
 
 [PriceTorsorUpper](Septic/PriceTorsorUpper.lean) даёт верхнюю оценку $(n-d-1)!$ для полного торсора любой конечной группы с точным действием на $n$ буквах при $1\le d\le n-2$. Поля имеют характеристику нуль, вычисления ведутся в алгебраически замкнутом надполе. [PriceProfile](Septic/PriceProfile.lean) определяет минимум с сохранением действия. Для $S_n$ и точного линейного источника над алгебраически замкнутым полем при $n\ge3$ минимум при $d=1$ делится на $n!/\operatorname{lcm}(1,\ldots,n)$ и не превосходит $(n-2)!$.
@@ -3340,11 +3346,13 @@ $$u_i=\frac{(\sum_j w_j^2)^{10}}{\det\operatorname{Vand}(w)}\,w_i.$$
 * [PricePrimitiveValues](Septic/PricePrimitiveValues.lean) находит одну разделяющую функцию $w$. [PriceValueInterpolation](Septic/PriceValueInterpolation.lean) и [PriceValueRank](Septic/PriceValueRank.lean) доказывают, что для $u=P(w)$ интерполяционный многочлен имеет коэффициенты в $D$ и что размерность алгебры не больше $|G|$.
 * [PriceValueCompare](Septic/PriceValueCompare.lean) и [PriceRegularModel](Septic/PriceRegularModel.lean) строят изоморфизм после расширения до $E$ с заданной нумерацией всех точек над алгебраическим замыканием. [PriceModelLabels](Septic/PriceModelLabels.lean) и [PriceEquivariant](Septic/PriceEquivariant.lean) переносят на весь торсор оценку степени трансцендентности поля коэффициентов новых меток.
 
-### Записка 59. Глобальная группа первого поколения
+### Записка 59. Все вычеты и все значения
 
-[PlacesFamily](Septic/PlacesFamily.lean) задаёт $F=K(\bigcup_D\overline D)$ внутри $\Omega$ и доказывает нормальность композитов. Индексами служат все подполя $k\subseteq D\subseteq K$ со степенью трансцендентности меньше трёх. [PlacesRelative](Septic/PlacesRelative.lean) выводит из отсутствия сжатия, что относительное алгебраическое замыкание каждого $D$ в $K$ уже алгебраически замкнуто в $L$. [PlacesExclusion](Septic/PlacesExclusion.lean) применяет спуск из записки 42 и тривиальность центра $A_7$ по индукции.
+[PlacesExtend](Septic/PlacesExtend.lean) проверяет точное продолжение произвольного кольца нормирования и вложение полей вычетов. Пусть $V$ на алгебраическом замыкании $\Omega$ продолжает $v$ на $K$, причём $\operatorname{trdeg}_{\kappa(v|_k)}\kappa(v)<3$.
 
-[PlacesGlobal](Septic/PlacesGlobal.lean) доказывает $F\cap L=K$ по одному элементу пересечения за раз. Каждый такой элемент лежит в конечном композите, над которым поднимается любой автоморфизм $L/K$. Для каждого $K\subseteq E\subseteq F$ получен изоморфизм $A_7\simeq\operatorname{Gal}(LE/E)$ с точной формулой ограничения на $L$. Использована гипотеза §2 об отсутствии сжатия над $k$ для исходного поля. Геометрическая проверка этой гипотезы для конкретной септики относится к записке 02.
+1. [PlacesResidueBasis](Septic/PlacesResidueBasis.lean) поднимает базис трансцендентности вычетов в одно поле аргументов $D$. В [PlacesResidueFull](Septic/PlacesResidueFull.lean) алгебраическая замкнутость вычетов $\overline D$ даёт $\kappa(V|_F)=\kappa(V)$ и алгебраическую замкнутость последнего поля.
+2. [PlacesValueRelation](Septic/PlacesValueRelation.lean) доказывает, что в алгебраическом соотношении максимальное мультипликативное значение достигается дважды. [PlacesValueFull](Septic/PlacesValueFull.lean) получает $V(F^*)=V(\Omega^*)$, извлекая корень нужной степени из элемента $K$. Этот шаг работает без ограничения на вычеты.
+3. [PlacesApproximation](Septic/PlacesApproximation.lean) объединяет оба вывода и показывает, что для каждого $z\in\Omega^*$ существует $y\in F^*$ с $\overline{z/y}=1$. Ограничений на ранг нормирования нет.
 
 ## Два ядра в поле образующего
 
