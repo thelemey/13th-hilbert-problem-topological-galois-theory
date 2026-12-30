@@ -3040,3 +3040,4 @@ import Septic.QuarticMotionTheoremTwo
 import Septic.QuarticMotionNoPair
 import Septic.QuarticMotionClose
 import Septic.QuarticMotionMixRing
+import Septic.QuarticMotionRegularMix
