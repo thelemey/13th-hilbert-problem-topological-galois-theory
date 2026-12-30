@@ -2999,3 +2999,4 @@ import Septic.QuarticMotionSeven
 import Septic.QuarticMotionEight
 import Septic.QuarticMotionAverages
 import Septic.QuarticMotionSplitting
+import Septic.QuarticMotionCubic
