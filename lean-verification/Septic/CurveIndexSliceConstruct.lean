@@ -59,6 +59,7 @@ theorem construct_slice (hj : j = 1 ∨ j = 2) (ht : Transcendental k s) :
   have hu : Function.Injective u := fun _ _ he => hi (congrArg L.val he)
   have hr (i : Label) : sliceValue j (u i) = t := by
     apply L.val.injective
+    change L.val (sliceValue j (u i)) = L.val t
     rw [he,sliceValue,map_add,map_pow,map_pow]
     exact hz i
   exact ⟨L,t,u,he,hj,fun ha => ht (he ▸ ha.algHom L.val),
