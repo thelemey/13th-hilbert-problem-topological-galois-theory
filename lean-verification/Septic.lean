@@ -816,6 +816,7 @@ import Septic.SepticDiagrams
 import Septic.DiagramDoubleGraph
 import Septic.DiagramFour
 import Septic.DiagramQuadratic
+import Septic.DiagramDescent
 import Septic.DiagramOneValue
 import Septic.DiagramNode
 import Septic.RestrictionRank
