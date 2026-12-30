@@ -3016,3 +3016,4 @@ import Septic.QuarticMotionFourChart
 import Septic.QuarticMotionVolumeSpan
 import Septic.QuarticMotionMarkedOrbit
 import Septic.QuarticMotionFree
+import Septic.QuarticMotionMinor
