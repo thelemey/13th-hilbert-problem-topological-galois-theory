@@ -2010,3 +2010,8 @@ import Septic.TorusSubstitution
 import Septic.TorusCompress
 import Septic.TorusPairDescent
 import Septic.TorusOddUpper
+import Septic.TorusSparseSeven
+import Septic.TorusBalance
+import Septic.TorusMoment
+import Septic.TorusEvenPairs
+import Septic.TorusAlternatingTwo

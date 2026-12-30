@@ -57,15 +57,14 @@ theorem root_action {p : Polynomial k}
   change x (f (g*h) i) = x (f g (f h i))
   rw [← hf,← hf,AlgEquiv.mul_apply,hf h]
 
-theorem ordered_field [CharZero Ω] (k : Type) [Field k] [Algebra k Ω] {x : Fin n → Ω}
+theorem ordered_above [CharZero Ω] {K : IntermediateField k Ω} (h : unorderedField k x ≤ K)
     (hi : Function.Injective x) :
-    let K := unorderedField k x
     let L := generated K x
     FiniteDimensional K L ∧ IsGalois K L ∧
       ∃ π : (L ≃ₐ[K] L) →* Equiv.Perm (Fin n), ∀ g i, g (inside K x i) = inside K x (π g i) := by
-  intro K L
+  intro L
   have hp : pointsPolynomial univ x ∈ lifts (algebraMap K Ω) :=
-    (lifts_iff_coeff_lifts _).mpr (fun d => ⟨⟨_,subset_adjoin k _ (Set.mem_range_self d)⟩,rfl⟩)
+    (lifts_iff_coeff_lifts _).mpr (fun d => ⟨⟨_,h (subset_adjoin k _ (Set.mem_range_self d))⟩,rfl⟩)
   obtain ⟨p,he⟩ := (lifts_iff_set_range _).mp hp
   have hh : p.map (algebraMap K L) = pointsPolynomial univ (inside K x) := by
     apply Polynomial.map_injective L.val.toRingHom L.val.injective
@@ -75,5 +74,13 @@ theorem ordered_field [CharZero Ω] (k : Type) [Field k] [Algebra k Ω] {x : Fin
   letI := IsSplittingField.finiteDimensional L p
   letI : Normal K L := Normal.of_isSplittingField p
   exact ⟨inferInstance,⟨⟩,root_action hh (fun i j he => hi (congrArg Subtype.val he))⟩
+
+theorem ordered_field [CharZero Ω] (k : Type) [Field k] [Algebra k Ω] {x : Fin n → Ω}
+    (hi : Function.Injective x) :
+    let K := unorderedField k x
+    let L := generated K x
+    FiniteDimensional K L ∧ IsGalois K L ∧
+      ∃ π : (L ≃ₐ[K] L) →* Equiv.Perm (Fin n), ∀ g i, g (inside K x i) = inside K x (π g i) := by
+  exact ordered_above (k:=k) le_rfl hi
 
 end Septic.Torus
