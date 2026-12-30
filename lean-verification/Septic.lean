@@ -2574,3 +2574,7 @@ import Septic.MotionsLinearCuts
 import Septic.MotionsFiniteLinearCuts
 import Septic.MotionsQuotientPlane
 import Septic.MotionsQuotientCuts
+import Septic.MotionsSubstitutionPlane
+import Septic.MotionsSubstitutionField
+import Septic.MotionsSubstitutionCuts
+import Septic.MotionsSubstitutionCount
