@@ -42,7 +42,7 @@ theorem recovering_labels [IsAlgClosed F] [CharZero P] [CharZero T]
     rw [IsScalarTower.algebraMap_apply F P N,IsScalarTower.algebraMap_apply F k P,
       IsScalarTower.algebraMap_apply k P N]
   letI : FiniteDimensional B⟮r⟯ T := finite_of_finrank_pos (by rw [hd]; decide)
-  refine ⟨N,i y,i ∘ w,?_,recovers_of_intercept hc hC q (r:=r) i hvalue hw⟩
+  refine ⟨N,i y,i ∘ w,?_,recovers_of_intercept hc hC q (r:=r) i (fun a => i.commutes a) hvalue hw⟩
   refine ⟨hdeg,labels_generate i hw hg,i.injective.comp hi,?_,?_,?_⟩
   · have hh := congrArg (algebraMap F k) hl
     simpa only [map_sub,map_mul,map_pow,map_ofNat,map_zero] using hh

@@ -10,7 +10,7 @@ variable {k P Ω : Type} [Field k] [Field P] [Field Ω] [Algebra k P] [Algebra k
 
 variable {F T N : Type} [Field F] [Field T] [Field N] [Algebra F Ω] [Algebra F P]
     [Algebra P N] {B : IntermediateField F P} [Algebra B T] [Algebra B N]
-    [IsScalarTower B P N] {C : IntermediateField F Ω} {u : Fin 2 → k}
+    {C : IntermediateField F Ω} {u : Fin 2 → k}
 
 def Recovers (K : IntermediateField k Ω) (q : P) (w : Label → N) : Prop :=
   ∀ (j : N →ₐ[P] Ω) (η : Ω ≃ₐ[K] Ω), (∀ a, η (j (w a)) = j (w a)) →
@@ -19,6 +19,7 @@ def Recovers (K : IntermediateField k Ω) (q : P) (w : Label → N) : Prop :=
 theorem recovers_of_intercept (hc : AlgebraicIndependent C (algebraMap k Ω ∘ u))
     (hC : ∀ (η : Ω ≃ₐ[K] Ω) (a : B), η (algebraMap P Ω a.val) ∈ C)
     (q : B) {r : T} (i : T →ₐ[B] N)
+    (hi : ∀ a : B, i (algebraMap B T a) = algebraMap P N a.val)
     (e : i r + algebraMap P N (algebraMap k P (u 1)) * algebraMap P N q.val =
       algebraMap P N (algebraMap k P (u 0)))
     {w : Label → T} (gen : adjoin B (Set.range w) = ⊤)
@@ -40,8 +41,7 @@ theorem recovers_of_intercept (hc : AlgebraicIndependent C (algebraMap k Ω ∘ 
     exact h
   have hp (a : B) : p (algebraMap B T a) = algebraMap P Ω a.val := by
     change j (i (algebraMap B T a)) = _
-    rw [i.commutes,IsScalarTower.algebraMap_apply B P N,j.commutes]
-    rfl
+    rw [hi,j.commutes]
   have hi : AlgebraicIndependent C ![b,t] := by
     rw [show ![b,t] = algebraMap k Ω ∘ u by funext a; fin_cases a <;> rfl]
     exact hc
