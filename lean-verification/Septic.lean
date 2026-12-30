@@ -3029,3 +3029,4 @@ import Septic.QuarticMotionBlockSymmetry
 import Septic.QuarticMotionProjectionTest
 import Septic.QuarticMotionBlockOperators
 import Septic.QuarticMotionLemmaFive
+import Septic.QuarticMotionBlockTransfer
