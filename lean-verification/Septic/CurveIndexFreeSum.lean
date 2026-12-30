@@ -1,0 +1,46 @@
+import Septic.PriceOrbitSum
+
+/-! Записка 04. §6. Целочисленная сумма на свободных орбитах вне исключительного множества. -/
+namespace Septic.CurveIndex
+open Finset MulAction
+open scoped Classical
+
+theorem free_sum {X H : Type} [Group H] [Finite H] [MulAction H X]
+    (f : X → ℤ) (hf : ∀ g : H, ∀ x, f (g • x) = f x) {S : Finset X}
+    (hd : ∀ x ∈ S, Nat.card (orbit H x) = Nat.card H)
+    (hs : ∀ x ∈ S, f x ≠ 0 → ∀ g : H, g • x ∈ S) :
+    (Nat.card H : ℤ) ∣ ∑ x ∈ S, f x := by
+  induction S using Finset.strongInductionOn with
+  | _ S ih =>
+    by_cases hz : ∀ x ∈ S, f x = 0
+    · rw [sum_eq_zero hz];exact dvd_zero _
+    push Not at hz
+    obtain ⟨x,hx,h₀⟩ := hz
+    let O := orbit H x
+    letI : Finite O := Finite.finite_mulAction_orbit x
+    letI : Fintype O := Fintype.ofFinite O
+    let T := O.toFinset
+    have hm (y) : y ∈ T ↔ ∃ g : H, g • x = y := by
+      rw [show T = O.toFinset from rfl,Set.mem_toFinset];rfl
+    have hl : T ⊆ S := by
+      intro y hy
+      obtain ⟨g,rfl⟩ := (hm y).mp hy
+      exact hs _ hx h₀ g
+    have ht : S \ T ⊂ S := by
+      refine ⟨sdiff_subset,fun h => ?_⟩
+      exact (mem_sdiff.mp (h hx)).2 ((hm x).mpr ⟨1,one_smul _ _⟩)
+    have hv (y) (hy : y ∈ S \ T) (hn : f y ≠ 0) (g : H) : g • y ∈ S \ T := by
+      obtain ⟨hy',he⟩ := mem_sdiff.mp hy
+      refine mem_sdiff.mpr ⟨hs _ hy' hn g,fun hh => he ?_⟩
+      obtain ⟨r,hr⟩ := (hm _).mp hh
+      exact (hm _).mpr ⟨g⁻¹*r,by rw [mul_smul,hr,inv_smul_smul]⟩
+    rw [← sum_sdiff hl]
+    refine dvd_add (ih _ ht (fun y hy => hd _ (mem_sdiff.mp hy).1) hv) ?_
+    have he (y) (hy : y ∈ T) : f y = f x := by
+      obtain ⟨g,rfl⟩ := (hm _).mp hy
+      exact hf g _
+    have hc : T.card = Nat.card O := by simp [T,Nat.card_eq_fintype_card]
+    rw [sum_congr rfl he,sum_const,nsmul_eq_mul,hc,show Nat.card O = Nat.card H from hd _ hx]
+    exact dvd_mul_right _ _
+
+end Septic.CurveIndex

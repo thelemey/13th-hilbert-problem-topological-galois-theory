@@ -18,6 +18,7 @@ theorem small_kernel (e : G ≃* A7) (hm : m < 90) : NoSmallKernel G m := by
   rw [A7,nat_card_alternatingGroup,Nat.card_fin]
   exact hm.trans_le (by decide)
 
+omit [CharZero D] in
 theorem low_image_top {U : IntermediateField k D} {σ : G →* (U ≃ₐ[k] U)}
     {d : ℕ} (e : G ≃* A7) (hu : CurveField k U) (hi : Function.Injective σ)
     (hb : Bundle σ d) (hp : 0 < d) (hf : 0 < finrank U D)
