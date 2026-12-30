@@ -3190,3 +3190,4 @@ import Septic.QuarticMotionLogShift
 import Septic.QuarticMotionTrivialCover
 import Septic.QuarticMotionRemovableSlice
 import Septic.QuarticMotionSliceBound
+import Septic.QuarticMotionUniformSlice
