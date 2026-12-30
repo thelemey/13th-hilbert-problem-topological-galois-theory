@@ -23,6 +23,8 @@ import Septic.PeriodSymmetry
 import Septic.CyclicOvergroup
 import Septic.CyclicPoint
 import Septic.CyclicAut
+import Septic.CyclicHurwitz
+import Septic.CyclicCenter
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
@@ -2436,3 +2438,6 @@ import Septic.MotionsChartDifferential
 import Septic.MotionsPinnedRows
 import Septic.MotionsSliceRank
 import Septic.MotionsSliceRepresentative
+import Septic.CostAllCharacters
+import Septic.CostFixedValues
+import Septic.CostCharacterInjection
