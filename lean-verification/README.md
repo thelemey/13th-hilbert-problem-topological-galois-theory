@@ -9155,6 +9155,66 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceDegree](Septic/CurveIndexSurfaceDegree.lean).
 
+### Записка 04. Перенос по идеалу соотношений
+
+Совпадение всех полиномиальных соотношений двух кортежей даёт вложение поля первого кортежа, переводящее каждую координату в соответствующую координату второго. Утверждение не требует независимости координат.
+
+[CurveIndexSurfaceTransport](Septic/CurveIndexSurfaceTransport.lean).
+
+### Записка 04. Полнота соотношений по последним коэффициентам
+
+Если идеал конуса прост и в большем идеале оставшиеся коэффициенты всё ещё независимы, то стягивания к симметрическим многочленам совпадают. Целость морфизма Виета исключает строгое включение.
+
+[CurveIndexSurfaceContraction](Septic/CurveIndexSurfaceContraction.lean).
+
+### Записка 04. Соотношения точки полной размерности
+
+Факторкольцо конечно над подалгеброй последних коэффициентов. Нижней оценки на трансцендентную степень достаточно для их независимости и совпадения простых идеалов.
+
+[CurveIndexSurfaceFullRank](Septic/CurveIndexSurfaceFullRank.lean).
+
+### Записка 04. Вложение между полями общих точек
+
+Для двух точек на конусе степенных сумм с простым идеалом при полной трансцендентной степени получено вложение по координатам. Оно используется для сравнения решений одного и того же общего аффинного сечения.
+
+[CurveIndexSurfaceGeneric](Septic/CurveIndexSurfaceGeneric.lean).
+
+### Записка 04. Сопряжённость решений над полем матрицы
+
+На конусе S* с тремя общими уравнениями все точки, в которых одна и та же выбранная координата образа ненулевая, переходят друг в друга над полем матрицы. Исключённый столбец независим над полем остальных и восстанавливается по координатам точки. Поэтому эти координаты имеют полную трансцендентную степень три над алгебраическим замыканием поля остальных столбцов, и к ним применим результат о простоте конуса. Отдельно требуется сохранить сопряжённость после алгебраического замыкания поля констант с матрицей.
+
+[CurveIndexSurfaceIncidence](Septic/CurveIndexSurfaceIncidence.lean), [CurveIndexSurfaceColumn](Septic/CurveIndexSurfaceColumn.lean), [CurveIndexSurfaceOver](Septic/CurveIndexSurfaceOver.lean), [CurveIndexSurfaceFixed](Septic/CurveIndexSurfaceFixed.lean), [CurveIndexSurfaceConjugates](Septic/CurveIndexSurfaceConjugates.lean).
+
+### Записка 04. Сопряжённость после замыкания поля констант с матрицей
+
+Для общего сечения конуса r уравнениями доказаны точная трансцендентная степень r точки и независимость остальных столбцов над полем этой точки. Когда размерность образа линейной системы над константами не меньше r+1, критерий Бертини из записки 61 даёт целостность тензорного квадрата. Вложения между полями точек продолжаются с фиксацией всех элементов, алгебраических над полем констант с матрицей.
+
+[CurveIndexSurfaceOffRank](Septic/CurveIndexSurfaceOffRank.lean), [CurveIndexSurfaceFreeColumn](Septic/CurveIndexSurfaceFreeColumn.lean), [CurveIndexSurfaceDomain](Septic/CurveIndexSurfaceDomain.lean), [CurveIndexSurfaceBertini](Septic/CurveIndexSurfaceBertini.lean), [CurveIndexSurfaceGeometric](Septic/CurveIndexSurfaceGeometric.lean), [CurveIndexSurfaceRank](Septic/CurveIndexSurfaceRank.lean), [CurveIndexSurfaceOrbit](Septic/CurveIndexSurfaceOrbit.lean).
+
+### Записка 04. Число точек и степень поля сечения
+
+Установлена конечность над полем матрицы и построена биекция между решениями на выбранной карте и вложениями поля одной точки. Если выполнено условие Бертини на размерность образа, после расширения констант до алгебраического замыкания поля матрицы над исходными константами степень по-прежнему равна числу решений.
+
+[CurveIndexSurfaceFinite](Septic/CurveIndexSurfaceFinite.lean), [CurveIndexSurfaceSolutions](Septic/CurveIndexSurfaceSolutions.lean), [CurveIndexSurfaceLength](Septic/CurveIndexSurfaceLength.lean).
+
+### Записка 04. Три аффинных уравнения на конусе S*
+
+Семь общих строк задают обратимую аффинную замену. Прообраз подпространства, в котором первые три координаты равны нулю, параметризуется свободным членом и четырьмя столбцами обратной матрицы. Независимость этих пяти столбцов следует из восстановления исходных данных. Построенная биекция с линейным сечением из записки 60 даёт ровно 24 решения для трёх строк, в том числе над незамкнутым полем коэффициентов после перехода к геометрическим точкам.
+
+[CurveIndexSurfaceMatrix](Septic/CurveIndexSurfaceMatrix.lean), [CurveIndexSurfaceAffine](Septic/CurveIndexSurfaceAffine.lean), [CurveIndexSurfaceInverseData](Septic/CurveIndexSurfaceInverseData.lean), [CurveIndexSurfaceAffineMap](Septic/CurveIndexSurfaceAffineMap.lean), [CurveIndexSurfaceAffinePlane](Septic/CurveIndexSurfaceAffinePlane.lean), [CurveIndexSurfaceAffineSolutions](Septic/CurveIndexSurfaceAffineSolutions.lean), [CurveIndexSurfaceAffineCount](Septic/CurveIndexSurfaceAffineCount.lean).
+
+### Записка 04. Степень 24 при расширении констант
+
+Аффинная система с координатами 1, q, Vx, где q трансцендентен над исходными константами, а V обратима над полем корней, имеет образ размерности хотя бы четыре. Сопоставление трёх строк с системой параметризации и геометрическая сопряжённость дают степень 24 для поля одной точки после расширения констант. Для доминантности на S* надо также контролировать размерность точки над новыми константами.
+
+[CurveIndexSurfaceForms](Septic/CurveIndexSurfaceForms.lean), [CurveIndexSurfaceImage](Septic/CurveIndexSurfaceImage.lean), [CurveIndexSurfaceRows](Septic/CurveIndexSurfaceRows.lean), [CurveIndexSurfaceAffineDegree](Septic/CurveIndexSurfaceAffineDegree.lean).
+
+### Записка 04. Система с тремя параметрами базы и восстановление матрицы
+
+В расширенной матрице два новых столбца умножаются на второй и третий параметры. Треугольная замена свободного члена сохраняет независимость коэффициентов и сводит подсчёт точек к предыдущей системе. Для расширенной системы проверены нижняя оценка размерности образа и степень 24 с геометрическими константами. Для обратной проекции доказаны обмен независимых семейств и критерий независимости всей матрицы над полем точки по независимости выделенных координат линейной системы.
+
+[CurveIndexSurfaceShift](Septic/CurveIndexSurfaceShift.lean), [CurveIndexSurfaceFrame](Septic/CurveIndexSurfaceFrame.lean), [CurveIndexSurfaceFrameRank](Septic/CurveIndexSurfaceFrameRank.lean), [CurveIndexSurfaceSwap](Septic/CurveIndexSurfaceSwap.lean), [CurveIndexSurfaceSpecial](Septic/CurveIndexSurfaceSpecial.lean), [CurveIndexSurfaceReverse](Septic/CurveIndexSurfaceReverse.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
