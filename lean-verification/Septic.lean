@@ -3418,3 +3418,4 @@ import Septic.CurveIndexTrinomial
 import Septic.CurveIndexTrinomialRatio
 import Septic.CurveIndexPencilZeros
 import Septic.CurveIndexPencilMinimal
+import Septic.CurveIndexPencilLabels
