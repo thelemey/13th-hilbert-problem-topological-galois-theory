@@ -4,6 +4,8 @@ import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 /-! Записка 04. §4. Конечность морфизма к плоскости коэффициентов и размерность конуса. -/
 namespace Septic.CurveIndex
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 180000
 open Finset Polynomial
 open scoped Classical
 variable {k M R S : Type} [Field k] [Field M] [Algebra k M] [CommRing R] [CommRing S]
@@ -24,8 +26,9 @@ theorem universal_finite [Nontrivial (RootQuotient k j)] (hj : j = 1 ∨ j = 2) 
     rintro _ ⟨i,rfl⟩
     obtain ⟨p,hp,ha,_⟩ := (universal_descends (k:=k) hj).equation (mem_univ i)
     exact ⟨p,hp,ha⟩
-  letI : Module.Finite A B := Algebra.finite_adjoin_of_finite_of_isIntegral (Set.finite_range t) hi
-  exact Module.Finite.of_surjective B.val.toLinearMap (fun x => ⟨⟨x,by rw [he];trivial⟩,rfl⟩)
+  have hf : B.toSubmodule.FG := fg_adjoin_of_finite (Set.finite_range t) hi
+  rw [he] at hf
+  exact Module.finite_def.mpr hf
 
 theorem universal_independent (hj : j = 1 ∨ j = 2)
     (he : orderedPoly t = sparse j a b) (hi : AlgebraicIndependent k (twoCoeffs a b)) :
