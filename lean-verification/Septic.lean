@@ -2214,3 +2214,7 @@ import Septic.PlacesCompactTests
 import Septic.PlacesOriginal
 import Septic.PlacesTower
 import Septic.PlacesTheoremTwo
+import Septic.PlacesResidueDrop
+import Septic.PlacesHyperplane
+import Septic.PlacesAvoidPoles
+import Septic.PlacesNoncompact
