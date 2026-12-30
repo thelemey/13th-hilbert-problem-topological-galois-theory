@@ -2015,3 +2015,8 @@ import Septic.TorusBalance
 import Septic.TorusMoment
 import Septic.TorusEvenPairs
 import Septic.TorusAlternatingTwo
+import Septic.TorusFullAction
+import Septic.TorusCycles
+import Septic.TorusCyclicChar
+import Septic.TorusOddSylow
+import Septic.TorusTwoSylow
