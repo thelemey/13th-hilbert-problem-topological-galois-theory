@@ -11,6 +11,7 @@ import Septic.SevenCharacters
 import Septic.MinimumPairs
 import Septic.TwelveTangencies
 import Septic.DegreeSeparator
+import Septic.EllipticSlices
 import Septic.SheetsInduction
 import Septic.SevenExteriorCube
 import Septic.SheetsCount
@@ -3407,3 +3408,8 @@ import Septic.CurveIndexStarGcd
 import Septic.CurveIndexMomentMinor
 import Septic.CurveIndexMomentDerivatives
 import Septic.CurveIndexMomentTransverse
+import Septic.CurveIndexTrinomial
+import Septic.CurveIndexTrinomialRatio
+import Septic.CurveIndexPencilZeros
+import Septic.CurveIndexPencilMinimal
+import Septic.CurveIndexPencilLabels
