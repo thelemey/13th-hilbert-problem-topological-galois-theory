@@ -44,6 +44,7 @@ theorem Limits.scheme_six (h : Limits (ρ.comp (algebraMap k (constants D))) X U
         Spec.map (CommRingCat.ofHom (algebraMap E M)) ≫ η ∧
         NoJointValues hb hg ![A,B,Z',delta X] ![U,W,Z] := by
   obtain ⟨b,hb,g,hg,he,hn⟩ := h.proper_six s hU hW hZ hr hi ht hρ hs hd η hη
+  letI : CharZero (Resid V) := residue_charZero ρ
   obtain ⟨_,_,_,_,_,_,_,_,_,_,ha,hb',hc,hδ,_⟩ :=
     h.contact s.labels hi ht hρ (s.outputs hU hW hZ).2 hs
   have hm (l : Fin 4) : ![A,B,Z',delta X] l ∈ V := by
