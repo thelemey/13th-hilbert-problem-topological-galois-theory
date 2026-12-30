@@ -30,7 +30,7 @@ theorem divisible_primitive [IsAlgClosed k] [CharZero Ω] [Algebra.IsAlgebraic K
     [FiniteDimensional B D] {α : A7 ≃* (D ≃ₐ[B] D)}
     (he : ∀ g (a : D), (α g a : M) = π g a)
     (hD : algebraicClosure D M = ⊥)
-    (hK : ∀ a ∈ K, ∃ m : M, algebraMap M Ω m = a) {q : B} (hs : Separates K q)
+    (hK : ∀ a ∈ K, ∃ m : M, algebraMap M Ω m = a) {q : B} (hsep : Separates K q)
     {l : k} (h : WithRecovery K q l α) : DivisiblePrimitive B K π l := by
   obtain ⟨N,_,_,_,_,_,_,_,_,j,R,θ,w,s,hd,hnd,_,hg,hθ,hw,m,hwg,hrc,_⟩ := h
   letI : FiniteDimensional B N := FiniteDimensional.trans B D N
@@ -57,7 +57,7 @@ theorem divisible_primitive [IsAlgClosed k] [CharZero Ω] [Algebra.IsAlgebraic K
     exact ⟨σ.restrictScalars k,hσ⟩
   obtain ⟨t,_,ht⟩ := model_inside m.parameter (v.injective.comp hi) hv hs
   letI : CharZero D := charZero_of_injective_algebraMap (algebraMap B D).injective
-  have hdv := multiple_section hD hK hs j hwg hrc hnd
+  have hdv := multiple_section hD hK hsep j hwg hrc hnd
   exact ⟨r z,v ∘ w,t,hdv,ha,hdeg.trans hd,ht,fun i => regular_inside j hg hr (w i),act⟩
 
 end Septic.Ninety
