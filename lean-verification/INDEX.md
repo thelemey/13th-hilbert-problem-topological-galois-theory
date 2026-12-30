@@ -481,7 +481,7 @@
 - §6 [Исчезновение вклада при постоянной конфигурации](../notes/septic/36-tangential.tex#L139)
 - §7 [Условие на перестановки центров](../notes/septic/36-tangential.tex#L153) — [Лемма 4](../notes/septic/36-tangential.tex#L167)
 - §8 [Сопоставление с листами расширения](../notes/septic/36-tangential.tex#L172) — [Теорема 5](../notes/septic/36-tangential.tex#L181)
-- [Источники и продолжение](../notes/septic/36-tangential.tex#L191)
+- [Источники и продолжение](../notes/septic/36-tangential.tex#L196)
 
 ## 37 · Сохранение первых когомологий при роде фактора три
 
@@ -865,7 +865,7 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [33-orbit-genus.tex](../notes/septic/33-orbit-genus.tex) | `3636d99164c13290361fa40551ce0c97bcf79347e574068bc9c68deb1d88249c` |
 | [34-cyclic-targets.tex](../notes/septic/34-cyclic-targets.tex) | `5268dcc6df1c205c34c8455c4423c33d38d7de0b318849a473cc99fb8e8faa2e` |
 | [35-local-global.tex](../notes/septic/35-local-global.tex) | `8d7611dc1fd528df47f594e0cbfdc7a5cfd347af8eb22a7afb60d0b09873ff12` |
-| [36-tangential.tex](../notes/septic/36-tangential.tex) | `6e7fb0e827a6679c9db4e5d050f31c41d9e664cd0887e5fca977135dc638a0ab` |
+| [36-tangential.tex](../notes/septic/36-tangential.tex) | `8c604e63536f70c82a1e9824fba67f3c2239f6d816f756ec7af8c97c6bf37622` |
 | [37-genus-three.tex](../notes/septic/37-genus-three.tex) | `e6287f62d0486a2b36fc0df9be15e017afbc1762735903bb645a1991218c6e0c` |
 | [38-sheets.tex](../notes/septic/38-sheets.tex) | `e68eebe4b68ce3cfad5bda8a1d1dd8952536721765ac1f32c3fc31eeadb5dfb2` |
 | [39-seven-sheets.tex](../notes/septic/39-seven-sheets.tex) | `93aae9fd8cbceead84691dba7e80ddafdb192c108b2d7a419b4b55bbf3cd3c0c` |
