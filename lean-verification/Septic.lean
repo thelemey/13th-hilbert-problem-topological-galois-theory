@@ -259,6 +259,7 @@ import Septic.SectionGalois
 import Septic.DiscriminantConstant
 import Septic.DiscriminantRational
 import Septic.DiscriminantProduct
+import Septic.DiscriminantCollision
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
