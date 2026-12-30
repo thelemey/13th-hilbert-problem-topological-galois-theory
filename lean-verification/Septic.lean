@@ -3105,3 +3105,4 @@ import Septic.QuarticMotionInputSpans
 import Septic.QuarticMotionExceptionalOrder
 import Septic.QuarticMotionMultiplicity
 import Septic.QuarticMotionTheoremSevenFull
+import Septic.QuarticMotionFractionOrder
