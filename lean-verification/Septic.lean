@@ -3530,3 +3530,4 @@ import Septic.CurveIndexHurwitzDouble
 import Septic.CurveIndexHurwitzNormal
 import Septic.CurveIndexHurwitzTables
 import Septic.CurveIndexHurwitzContainment
+import Septic.CurveIndexHurwitzSize
