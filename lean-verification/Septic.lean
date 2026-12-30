@@ -2484,3 +2484,5 @@ import Septic.CostConeDimension
 import Septic.CostConeMoments
 import Septic.CostOpenTest
 import Septic.CostOpenDense
+import Septic.CostRatioBound
+import Septic.CostRatioDimension
