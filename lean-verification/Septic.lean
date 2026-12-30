@@ -3227,3 +3227,4 @@ import Septic.QuarticMotionFormalSheets
 import Septic.QuarticMotionManyEmbeddings
 import Septic.QuarticMotionFractionBranch
 import Septic.QuarticMotionFractionSplits
+import Septic.QuarticMotionAnalyticSplitting
