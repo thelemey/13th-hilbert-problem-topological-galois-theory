@@ -3347,3 +3347,4 @@ import Septic.CurveIndexHookJoint
 import Septic.CurveIndexTailFixed
 import Septic.CurveIndexTripleArray
 import Septic.CurveIndexTripleSigns
+import Septic.CurveIndexTripleBoundary
