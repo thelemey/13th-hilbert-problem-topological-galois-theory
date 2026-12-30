@@ -3355,3 +3355,4 @@ import Septic.CurveIndexAverage
 import Septic.CurveIndexParity
 import Septic.CurveIndexFixedOrder
 import Septic.CurveIndexTurns
+import Septic.CurveIndexTurnCounts
