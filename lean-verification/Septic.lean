@@ -3097,3 +3097,4 @@ import Septic.QuarticMotionPlaneSection
 import Septic.QuarticMotionFormulaNine
 import Septic.QuarticMotionTheoremSeven
 import Septic.QuarticMotionPrincipalPiece
+import Septic.QuarticMotionAllPieces
