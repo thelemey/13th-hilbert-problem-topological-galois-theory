@@ -2390,3 +2390,7 @@ import Septic.MotionsCoefficientBound
 import Septic.MotionsInvariantClass
 import Septic.MotionsInvariantPair
 import Septic.MotionsInvariantChart
+import Septic.MotionsMovingIntercept
+import Septic.MotionsKeepCoordinates
+import Septic.MotionsKeepBasis
+import Septic.MotionsKeepPencil
