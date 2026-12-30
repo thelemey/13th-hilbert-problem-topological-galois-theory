@@ -3,7 +3,7 @@ import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 /-! Записка 58. §3. Поле координат точки произвольной аффинной карты. -/
 namespace Septic.Price
-open Cost Torus Descent Finset Module IntermediateField
+open Cost Descent Finset Module IntermediateField
 open scoped Classical IntermediateField
 namespace CutGen
 variable {k M : Type} [Field k] [Field M] [Algebra k M] {n s : ℕ}
@@ -26,6 +26,7 @@ theorem field_bound {A : Type} [CommRing A] [Algebra k A] (ht : Algebra.trdeg k 
   refine ⟨i.fieldRange,?_,fun a => ?_⟩
   · have hh := trdeg_add_eq k B (A:=K)
     rw [trdeg_eq_zero (R:=B),add_zero] at hh
+    change Algebra.trdeg k i.range ≤ 1
     rw [← (AlgEquiv.ofInjectiveField i).trdeg_eq,← hh]
     exact hb
   let b : B := ⟨f a,⟨a,rfl⟩⟩

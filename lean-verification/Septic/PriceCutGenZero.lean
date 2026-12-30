@@ -3,7 +3,7 @@ import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 /-! Записка 58. §3. Конечность координат на собственном замкнутом подмножестве кривой. -/
 namespace Septic.Price
-open Cost Torus Descent Finset Module IntermediateField
+open Cost Descent Finset Module IntermediateField
 open scoped Classical IntermediateField
 namespace CutGen
 variable {k M : Type} [Field k] [Field M] [Algebra k M] {n s : ℕ}
@@ -29,6 +29,7 @@ theorem eliminate (ht : Algebra.trdeg k A ≤ 1) (hz : z ≠ 0) (w : A) :
   refine ⟨p,?_,?_⟩
   · rintro rfl
     exact ha (Subtype.ext (hp.symm.trans (map_zero _)))
+  change aeval w p = a.val at hp
   rw [hp]
   exact hd
 
@@ -46,9 +47,10 @@ theorem finite_zeros (M : Type) [Field M] [Algebra k M] (ht : Algebra.trdeg k A 
     Set.Finite {x : Fin n → M | ∃ f : A →ₐ[k] M, f z = 0 ∧ f ∘ w = x} := by
   let S (i : Fin n) := {y : M | ∃ f : A →ₐ[k] M, f z = 0 ∧ f (w i) = y}
   have hh : ∀ i, (S i).Finite := fun i => finite_values M ht hz _
-  apply (Set.finite_pi' hh).subset
-  rintro _ ⟨f,hf,rfl⟩ i
-  exact ⟨f,hf,rfl⟩
+  letI : ∀ i, Finite (S i) := fun i => (hh i).to_subtype
+  apply (Set.finite_range (fun b : ∀ i, S i => fun i => (b i).val)).subset
+  rintro _ ⟨f,hf,rfl⟩
+  exact ⟨fun i => ⟨f (w i),f,hf,rfl⟩,rfl⟩
 
 end CutGen
 
