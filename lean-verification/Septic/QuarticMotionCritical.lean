@@ -42,7 +42,7 @@ theorem coprime (hf : Family k 7 3 f) (ht : t ≠ 0)
       rw [eval_map] at hh
       exact hh
     have hh := congrArg (aeval z) he
-    rw [flow_apply,map_sub,map_mul,hz,zero_mul,zero_sub,map_mul,aeval_C] at hh
+    rw [flow_apply,map_sub,map_mul,hz,zero_mul,zero_sub,map_mul (aeval z) (C t) f,aeval_C] at hh
     intro hu
     rw [hu,neg_zero] at hh
     exact (mul_ne_zero (show algebraMap M Ω t ≠ 0 from fun e => ht ((algebraMap M Ω).injective (e.trans (map_zero _).symm))) hn)
