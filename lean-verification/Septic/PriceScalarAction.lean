@@ -39,6 +39,7 @@ theorem Extends.faithful (h : Extends ρ σ) (hu : Function.Injective ρ) :
   apply AlgEquiv.ext
   intro a
   apply (intoJoin j C).injective
+  change intoJoin j C (ρ g a) = intoJoin j C (ρ b a)
   rw [← h,← h,he]
 
 theorem Extends.linear (h : Extends ρ σ) (hl : LinearAction ρ x) :
