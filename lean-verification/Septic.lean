@@ -25,6 +25,7 @@ import Septic.RankBranch
 import Septic.OrbitProfiles
 import Septic.OrbitLefschetz
 import Septic.CharacterJets
+import Septic.CharacterInterval
 import Septic.ThresholdCone
 import Septic.SurfaceCubics
 import Septic.SurfaceRoots
