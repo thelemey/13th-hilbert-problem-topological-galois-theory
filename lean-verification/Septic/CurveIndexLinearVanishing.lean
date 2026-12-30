@@ -10,8 +10,8 @@ variable {k M D I : Type} [Field k] [Field M] [Field D] [Algebra k M] [Algebra D
     {P : Ideal (MvPolynomial I k)}
 
 theorem universal_ideal {T : Type} [CommRing T] [IsDomain T] [Algebra M T]
-    [Algebra k T] [IsScalarTower k M T] [IsAlgClosed M] [Algebra.FiniteType M T]
-    (y : I → T) (hk : ∀ q ∈ P, aeval y q = 0)
+    [IsAlgClosed M] [Algebra.FiniteType M T]
+    (y : I → T) (hk : ∀ f : T →ₐ[M] M, (fun i => f (y i)) ∈ zeroLocus M P)
     (huv : ∀ x ∈ zeroLocus M P, ∃ f : T →ₐ[M] M, ∀ i, f (y i) = x i) :
     (vanishingIdeal M (zeroLocus M P)).IsPrime := by
   have he : vanishingIdeal M (zeroLocus M P) =
@@ -22,12 +22,7 @@ theorem universal_ideal {T : Type} [CommRing T] [IsDomain T] [Algebra M T]
     · intro h
       by_contra hn
       obtain ⟨f,hf⟩ := finite_evaluation_ne (k:=M) (A:=T) (a:=aeval y p) hn
-      have hh : (fun i => f (y i)) ∈ zeroLocus M P := by
-        intro q hq
-        have hu := comp_aeval_apply y (f.restrictScalars k) q
-        rw [show aeval y q = 0 from hk q hq,map_zero] at hu
-        exact hu.symm
-      exact hf ((comp_aeval_apply y f p).trans (h _ hh))
+      exact hf ((comp_aeval_apply y f p).trans (h _ (hk f)))
     intro h x hx
     obtain ⟨f,hf⟩ := huv x hx
     have hu := comp_aeval_apply y f p
@@ -37,14 +32,36 @@ theorem universal_ideal {T : Type} [CommRing T] [IsDomain T] [Algebra M T]
   rw [he]
   exact RingHom.ker_isPrime _
 
+theorem tensor_ideal {A : Type} [CommRing A] [IsDomain A] [Algebra k A]
+    [IsAlgClosed k] [IsAlgClosed M] [Algebra.FiniteType k A]
+    (a : I → A) (ha : ∀ f : A →ₐ[k] M, (fun i => f (a i)) ∈ zeroLocus M P)
+    (hx : ∀ x ∈ zeroLocus M P, ∃ f : A →ₐ[k] M, ∀ i, f (a i) = x i) :
+    (vanishingIdeal M (zeroLocus M P)).IsPrime := by
+  letI := left_tensor_domain k M A
+  let u : A →ₐ[k] M ⊗[k] A := Algebra.TensorProduct.includeRight
+  refine universal_ideal (T:=M ⊗[k] A) (fun i => u (a i)) ?_ ?_
+  · intro f
+    exact ha ((f.restrictScalars k).comp u)
+  intro x h
+  obtain ⟨f,hf⟩ := hx x h
+  let r := Algebra.TensorProduct.lift (AlgHom.id M M) f (fun _ _ => Commute.all _ _)
+  refine ⟨r,fun i => ?_⟩
+  change (1:M) * f (a i) = x i
+  rw [one_mul,hf]
+
 theorem geometric_vanishing_top [Finite I]
     [IsAlgClosed k] [IsAlgClosed M] (hp : P.IsPrime) :
     (vanishingIdeal M (zeroLocus M P)).IsPrime := by
-  letI := left_tensor_domain k M (MvPolynomial I k ⧸ P)
-  have he (q : MvPolynomial I k) (h : q ∈ P) := universal_kills (P:=P) (p:=q) M h
-  have hh (x : I → M) (h : x ∈ zeroLocus M P) := universal_eval (P:=P) (x:=x) h
-  exact universal_ideal (k:=k) (M:=M) (P:=P) (T:=M ⊗[k] (MvPolynomial I k ⧸ P))
-    (universalTuple M P) he hh
+  let a := fun i => Ideal.Quotient.mk P (X i)
+  refine tensor_ideal (A:=MvPolynomial I k ⧸ P) a ?_ ?_
+  · intro f p h
+    have he : aeval (fun i => f (a i)) = f.comp (Ideal.Quotient.mkₐ k P) := by
+      ext i
+      rw [aeval_X]
+      rfl
+    rw [he,AlgHom.comp_apply,Ideal.Quotient.mkₐ_eq_mk,Ideal.Quotient.eq_zero_iff_mem.mpr h,map_zero]
+  intro x hx
+  exact ⟨Ideal.Quotient.liftₐ P (aeval x) (mem_zeroLocus_iff.mp hx),fun i => aeval_X x i⟩
 
 theorem geometric_vanishing (D : Type) [Field D] [Algebra D M] [Finite I]
     [IsAlgClosed k] [IsAlgClosed M] (hp : P.IsPrime) :

@@ -4,7 +4,7 @@ import Mathlib.Algebra.MvPolynomial.Eval
 namespace Septic.CurveIndex
 open MvPolynomial
 open scoped Classical
-variable {C₀ I J : Type} [Field C₀] {P : Ideal (MvPolynomial I C₀)} {r : ℕ}
+variable {C₀ I J : Type} [Field C₀]
 
 def DefinedOverSet (T : Set C₀) (p : MvPolynomial I C₀) : Prop :=
   ∀ (F : Type) [Field F] [Algebra F C₀], T ⊆ Set.range (algebraMap F C₀) →

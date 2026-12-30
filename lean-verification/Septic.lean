@@ -3641,3 +3641,8 @@ import Septic.CurveIndexLinearSmallConstants
 import Septic.CurveIndexLinearSupport
 import Septic.CurveIndexLinearWitnesses
 import Septic.CurveIndexLinearDefining
+import Septic.CurveIndexLinearNormalize
+import Septic.CurveIndexLinearNormalizeCut
+import Septic.CurveIndexLinearExchange
+import Septic.CurveIndexLinearDegree
+import Septic.CurveIndexLinearBlock
