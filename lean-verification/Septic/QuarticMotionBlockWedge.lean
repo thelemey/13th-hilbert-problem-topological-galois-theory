@@ -11,7 +11,7 @@ variable {k : Type} [Field k] [CharZero k] {q : Label → k} {a b : Label}
 noncomputable def blockWedge (e : Fin 4 ≃ Blocks q) :=
   ιMulti k 3 (blockCovector e)
 
-theorem block_pairing (e : Fin 4 ≃ Blocks q) :
+theorem block_wedge_pairing (e : Fin 4 ≃ Blocks q) :
     pairingDual k (ModConstants k Label) 3 (blockWedge e)
       (ιMulti k 3 (blockUnit e)) = 1 := by
   rw [blockWedge,pairingDual_ιMulti_ιMulti]
@@ -23,7 +23,7 @@ theorem block_pairing (e : Fin 4 ≃ Blocks q) :
 
 theorem block_wedge_ne (e : Fin 4 ≃ Blocks q) : blockWedge e ≠ 0 := by
   intro hh
-  have he := block_pairing e
+  have he := block_wedge_pairing e
   rw [hh,map_zero,LinearMap.zero_apply] at he
   exact zero_ne_one he
 
