@@ -37,6 +37,7 @@ import Septic.CuspTransport
 import Septic.ExceptionalGluing
 import Septic.SepticCentres
 import Septic.ScottSum
+import Septic.ScottBounds
 import Septic.SheetsInduction
 import Septic.SevenExteriorCube
 import Septic.SheetsCount
