@@ -253,6 +253,9 @@ import Septic.DominantJacobian
 import Septic.DominantFamily
 import Septic.DominantCone
 import Septic.DominantConstants
+import Septic.SectionPlane
+import Septic.SectionPolynomial
+import Septic.SectionGalois
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
@@ -2331,3 +2334,5 @@ import Septic.MotionsImageProduct
 import Septic.MotionsSpecialize
 import Septic.MotionsPsi
 import Septic.MotionsDiscriminant
+import Septic.MotionsCriticalDelta
+import Septic.MotionsFixedRoots
