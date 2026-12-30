@@ -8,6 +8,7 @@ import Septic.Jacobian
 import Septic.Elliptic
 import Septic.Simple
 import Septic.SevenCharacters
+import Septic.SheetsInduction
 import Septic.Bounds
 import Septic.Minors
 import Septic.Tower
