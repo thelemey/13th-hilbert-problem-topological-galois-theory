@@ -13,7 +13,7 @@ def AtPoint (e : A →ₐ[K] K) (D : A →ₗ[K] K) :=
 
 theorem AtPoint.one (hd : AtPoint e D) : D 1 = 0 := by
   have he := hd 1 1
-  rw [one_mul,map_one e,one_mul,one_mul] at he
+  rw [one_mul,map_one e,one_mul] at he
   linear_combination -he
 
 theorem AtPoint.constant (hd : AtPoint e D) (a : K) : D (algebraMap K A a) = 0 := by
