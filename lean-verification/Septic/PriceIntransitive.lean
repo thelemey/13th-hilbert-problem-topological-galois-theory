@@ -43,7 +43,7 @@ theorem large_intransitive (hn : ¬ IsPretransitive H Label) (hh : 120 < Nat.car
     (∃ s : Set Label, s.ncard = 3 ∧ H = splitPerms s ∧ Nat.card H = 144) := by
   obtain ⟨a,ha⟩ := short_orbit hn
   let s := orbit H a
-  have hp : 0 < s.ncard := Set.ncard_pos.mpr ⟨a,mem_orbit_self a⟩
+  have hp : 0 < s.ncard := (Set.ncard_pos (Set.toFinite s)).mpr ⟨a,mem_orbit_self a⟩
   have hl : H ≤ splitPerms s := orbit_split H a
   have hc := split_card s
   rw [Nat.card_fin] at hc
