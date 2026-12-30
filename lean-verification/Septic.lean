@@ -2850,3 +2850,5 @@ import Septic.PriceScalarValues
 import Septic.PriceScalarDescent
 import Septic.PriceScalarCost
 import Septic.PriceScalarBounds
+import Septic.PriceCutGenZero
+import Septic.PriceCutGenField

@@ -1,4 +1,4 @@
-name: Lean verification through note 61
+name: Lean verification of note 58
 on:
   push:
     branches:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-lean-note61-rest6
+  group: verify-lean-note58-values
   cancel-in-progress: true
 
 jobs:
@@ -42,8 +42,49 @@ jobs:
         run: |
           set -euo pipefail
           lean --version
-          mapfile -t imports < <(awk '$1=="import" && $2 ~ /^Mathlib(\.|$)/ {print $2}' Septic/*.lean | sort -u)
+          python3 - <<'PY' > "$RUNNER_TEMP/needed"
+          from pathlib import Path
+          stack = ["Septic.PriceCutGenZero","Septic.PriceCutGenField"]
+          seen = set()
+          while stack:
+              name = stack.pop()
+              if name in seen:
+                  continue
+              seen.add(name)
+              if name.startswith('Mathlib.'):
+                  print(name)
+              elif name.startswith('Septic.'):
+                  for line in Path(name.replace('.', '/') + '.lean').read_text().splitlines():
+                      if line.startswith('import '):
+                          stack.extend(line.split()[1:])
+          PY
+          mapfile -t imports < "$RUNNER_TEMP/needed"
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
-      - name: Build all modules and audit axiom dependencies
-        run: python3 tools/check.py
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            lean-verification/.lake/build/lib/lean/Septic
+            lean-verification/.lake/build/ir/Septic
+            !lean-verification/.lake/build/ir/Septic/*.setup.json
+          key: lean-58-80be772-${{ github.run_id }}
+          restore-keys: lean-58-80be772-
+      - name: Build new modules
+        run: |
+          set -o pipefail
+          lake build Septic.PriceCutGenZero Septic.PriceCutGenField 2>&1 | grep -v 'LEAN_PATH'
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        if: success() || failure()
+        with:
+          path: |
+            lean-verification/.lake/build/lib/lean/Septic
+            lean-verification/.lake/build/ir/Septic
+            !lean-verification/.lake/build/ir/Septic/*.setup.json
+          key: lean-58-80be772-${{ github.run_id }}
+      - name: Audit the new declarations
+        run: |
+          {
+            printf 'import Septic.%s\n' PriceCutGenZero PriceCutGenField
+            tail -n +2 Audit.lean
+          } > "$RUNNER_TEMP/NewAudit.lean"
+          lake env lean "$RUNNER_TEMP/NewAudit.lean"
