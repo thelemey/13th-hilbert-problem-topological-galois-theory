@@ -35,6 +35,9 @@ theorem bounded_numbers [Algebra ℚ k] (hk : Cardinal.aleph0 ≤ Algebra.trdeg 
   letI : Algebra.IsAlgebraic K Ω := algebraic_after_three hK ht
   have hn : Algebra.Transcendental k K := trdeg_ne_zero_iff.mp (by rw [hK]; norm_num)
   obtain ⟨v,hv⟩ := Algebra.Transcendental.transcendental (R:=k) (A:=K)
+  letI : IsScalarTower k L Ω := IsScalarTower.of_algebraMap_eq fun a => by
+    rw [IsScalarTower.algebraMap_apply k K Ω,IsScalarTower.algebraMap_apply k K L,
+      IsScalarTower.algebraMap_apply K L Ω]
   have hc : WithRecovery K v l ρ := prescribed_recovery ρ hv hk hl
     (finite_stage_fg L (oriented_fg k a b c x))
   obtain ⟨E,w,s,hE,hdeg,ha,m,hn',he⟩ := hc.compression (X:=X) hρ (fun _ => rfl) hx.inj
