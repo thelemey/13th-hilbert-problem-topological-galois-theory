@@ -3004,3 +3004,8 @@ import Septic.QuarticMotionDiagonal
 import Septic.QuarticMotionJacobianIso
 import Septic.QuarticMotionQuotient
 import Septic.QuarticMotionOrder
+import Septic.QuarticMotionLimitsOverBase
+import Septic.QuarticMotionProjected
+import Septic.QuarticMotionLeading
+import Septic.QuarticMotionOutputJet
+import Septic.QuarticMotionContact
