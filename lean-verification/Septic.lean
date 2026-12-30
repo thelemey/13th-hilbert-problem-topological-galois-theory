@@ -2263,3 +2263,8 @@ import Septic.MotionsValues
 import Septic.MotionsLinear
 import Septic.MotionsNormalize
 import Septic.MotionsEstimate
+import Septic.MotionsTheoremOne
+import Septic.MotionsHamilton
+import Septic.MotionsRealize
+import Septic.MotionsSharp
+import Septic.MotionsTable
