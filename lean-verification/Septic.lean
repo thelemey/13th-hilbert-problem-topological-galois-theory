@@ -3523,3 +3523,4 @@ import Septic.CurveIndexPencilSectionDescent
 import Septic.CurveIndexPencilStep
 import Septic.CurveIndexPencilSeptic
 import Septic.CurveIndexHurwitzEdges
+import Septic.CurveIndexHurwitzCut
