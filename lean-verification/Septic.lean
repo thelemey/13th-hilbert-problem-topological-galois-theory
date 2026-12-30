@@ -2556,3 +2556,7 @@ import Septic.MotionsOrbitStep
 import Septic.MotionsInvariantForms
 import Septic.MotionsVeronese
 import Septic.MotionsVeronesePresentation
+import Septic.MotionsInvariantScaling
+import Septic.MotionsInvariantSeparation
+import Septic.MotionsInvariantImage
+import Septic.MotionsProjectiveQuotient
