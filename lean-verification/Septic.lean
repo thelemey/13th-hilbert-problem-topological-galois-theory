@@ -3113,3 +3113,6 @@ import Septic.QuarticMotionNewton
 import Septic.QuarticMotionNilpotentInverse
 import Septic.QuarticMotionGradient
 import Septic.QuarticMotionTaylor
+import Septic.QuarticMotionPolynomialInverse
+import Septic.QuarticMotionTangentZero
+import Septic.QuarticMotionTenEquations
