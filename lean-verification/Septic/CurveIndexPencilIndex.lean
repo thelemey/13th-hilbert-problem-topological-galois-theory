@@ -32,7 +32,7 @@ theorem pencil_index_arithmetic {b : ℕ} (hj : j = 1 ∨ j = 2)
       rcases hj with rfl|rfl <;> decide
     rw [hc]
     exact Nat.dvd_gcd hu hd
-  rw [Nat.dvd_div_iff_mul_dvd hh]
+  rw [Nat.dvd_div_iff_mul_dvd hh,mul_comm b]
   have hx : pencilIndex j * evenBound j ∣ 2520 := by rcases hj with rfl|rfl <;> decide
   exact (Nat.mul_dvd_mul_left (pencilIndex j) hb).trans hx
 
