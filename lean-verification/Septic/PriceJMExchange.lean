@@ -29,7 +29,7 @@ theorem Joint.exchange (hv : Joint s n c v) (h : Chain s n) (hi : i+1 < n) :
   module
 
 theorem Joint.fixed (hv : Joint s n c v) (h : Chain s n) (hi : i+1 < n)
-    (hf : ¬ Weight s n (exchange c i)) : s i v = (c (i+1) - c i) • v := by
+    (hf : ¬ Weight s n (JM.exchange c i)) : s i v = (c (i+1) - c i) • v := by
   have he : (c (i+1) - c i) • s i v - v = 0 := by
     by_contra hn
     exact hf ⟨_,hn,hv.exchange h hi⟩
@@ -38,16 +38,16 @@ theorem Joint.fixed (hv : Joint s n c v) (h : Chain s n) (hi : i+1 < n)
   exact ht.symm
 
 theorem Weight.step (hw : Weight s n c) (h : Chain s n) (hi : i+1 < n)
-    (hf : ¬ Weight s n (exchange c i)) :
+    (hf : ¬ Weight s n (JM.exchange c i)) :
     c (i+1) = c i + 1 ∨ c (i+1) = c i - 1 := by
   obtain ⟨v,hn,hv⟩ := hw
   have he : ((c (i+1) - c i) ^ 2 - 1) • v = 0 := by
-    rw [sub_smul,one_smul,pow_two,← mul_smul,← hv.fixed h hi hf,
+    rw [sub_smul,one_smul,pow_two,mul_smul,← hv.fixed h hi hf,
       ← map_smul,← hv.fixed h hi hf,← Module.End.mul_apply,h.sq i hi,Module.End.one_apply,
       sub_self]
   rcases sq_eq_one_iff.mp (sub_eq_zero.mp ((smul_eq_zero.mp he).resolve_right hn)) with hu|hu
-  · exact Or.inl (by rw [add_comm];exact sub_eq_iff_eq_add.mp hu)
-  exact Or.inr (by rw [sub_eq_add_neg,add_comm];exact sub_eq_iff_eq_add.mp hu)
+  · exact Or.inl (by rw [add_comm (c i)];exact sub_eq_iff_eq_add.mp hu)
+  exact Or.inr (by rw [sub_eq_add_neg,add_comm (c i)];exact sub_eq_iff_eq_add.mp hu)
 
 end JM
 
