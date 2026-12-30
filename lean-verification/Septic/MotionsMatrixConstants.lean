@@ -17,7 +17,8 @@ theorem MatrixIntegral.extend [CharZero N] (h : MatrixIntegral F A)
         ∃ t : T, t.val = b ∧ g t = b := by
   let D := adjoin F (Set.range A)
   letI : Algebra D Ω := ((algebraMap N Ω).comp (algebraMap D N)).toAlgebra
-  letI : IsScalarTower D N Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  letI : IsScalarTower D N Ω := IsScalarTower.of_algebraMap_eq
+    (R:=D) (S:=N) (A:=Ω) fun _ => rfl
   have he : f.comp D.val = (IsScalarTower.toAlgHom F N Ω).comp D.val := by
     apply adjoin_algHom_ext
     rintro _ ⟨i,rfl⟩
