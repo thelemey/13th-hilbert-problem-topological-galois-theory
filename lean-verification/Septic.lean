@@ -2811,3 +2811,5 @@ import Septic.PricePlanePSLOrder
 import Septic.PricePlanePSLTable
 import Septic.PricePlanePSLHom
 import Septic.PricePlanePSLExact
+import Septic.PricePNTLcm
+import Septic.PricePNTPsi
