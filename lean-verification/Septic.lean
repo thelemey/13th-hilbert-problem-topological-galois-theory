@@ -3292,3 +3292,4 @@ import Septic.QuarticMotionThirdProduct
 import Septic.QuarticMotionThirdNorm
 import Septic.QuarticMotionAverageProjector
 import Septic.QuarticMotionEndomorphismTrace
+import Septic.QuarticMotionAveragedComplement
