@@ -1,4 +1,4 @@
-import Mathlib.Data.Nat.Basic
+import Mathlib.FieldTheory.Galois.Basic
 
 /-! Записка 58. §2. Определение наклона линейного роста по приращениям размерностей. -/
 namespace Septic.Price
