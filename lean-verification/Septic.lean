@@ -3184,3 +3184,4 @@ import Septic.QuarticMotionKummerPlane
 import Septic.QuarticMotionSheets
 import Septic.QuarticMotionSheetPeriod
 import Septic.QuarticMotionSheetDescent
+import Septic.QuarticMotionLogTube
