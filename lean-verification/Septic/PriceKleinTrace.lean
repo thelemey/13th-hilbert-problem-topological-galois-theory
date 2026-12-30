@@ -53,6 +53,7 @@ theorem trace_transport {x a : G} (hc : x*a = s*x)
       ← pow_two]
     simpa only [add_mul,one_mul,zero_mul] using congrArg (· * f x) hh
   have := congrArg (f x⁻¹ * ·) hv
+  dsimp only at this
   rwa [← mul_assoc,← map_mul,inv_mul_cancel,map_one,one_mul,mul_zero] at this
 
 theorem Rotates.nonzero {x y z : G} (h : Rotates s x y z) (hi : Function.Injective f) :
