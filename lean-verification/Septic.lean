@@ -2815,3 +2815,5 @@ import Septic.PricePNTLcm
 import Septic.PricePNTPsi
 import Septic.PricePNTAux
 import Septic.PricePNTLogShift
+import Septic.PricePNTLaplace
+import Septic.PricePNTBoundary
