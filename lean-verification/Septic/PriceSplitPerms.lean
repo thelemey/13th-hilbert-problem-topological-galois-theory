@@ -1,6 +1,7 @@
 import Mathlib.GroupTheory.Perm.Subgroup
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.Data.Set.Card
+import Septic.PricePrimeSwap
 
 /-! Записка 58. §§5–7. Стабилизатор подмножества и два симметрических сомножителя. -/
 namespace Septic.Price
@@ -33,7 +34,9 @@ theorem mem_split {s : Set α} {g : Perm α} :
   rw [Perm.subtypeCongr.right_apply u v hx];rfl
 
 noncomputable def splitEquiv (s : Set α) : (Perm s × Perm (↥(sᶜ))) ≃* splitPerms s :=
-  MulEquiv.ofInjective (subtypeCongrHom (· ∈ s)) (subtypeCongrHom_injective _)
+  MulEquiv.ofBijective (subtypeCongrHom (· ∈ s)).rangeRestrict
+    ⟨fun _ _ h => subtypeCongrHom_injective _ (congrArg Subtype.val h),
+      (subtypeCongrHom (· ∈ s)).rangeRestrict_surjective⟩
 
 theorem split_card [Finite α] (s : Set α) :
     Nat.card (splitPerms s) = s.ncard.factorial * (Nat.card α - s.ncard).factorial := by
