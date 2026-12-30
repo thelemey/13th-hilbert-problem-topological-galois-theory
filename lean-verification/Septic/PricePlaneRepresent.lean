@@ -16,7 +16,7 @@ theorem Correct.represent (ht : T.Correct p) (e : Fin n ≃ G)
     ∃ R : G →* B, (∀ j, R (g j) = M j) ∧
       ∀ P : B → Prop, P 1 → (∀ j a, P a → P (M j * a)) → ∀ u, P (R u) := by
   let F (u : G) := f (e.symm u)
-  have he' (i : Fin n) : F (e i) = f i := by rw [F,e.symm_apply_apply]
+  have he' (i : Fin n) : F (e i) = f i := by simp only [F,e.symm_apply_apply]
   have h₁ : F 1 = 1 := by rw [← he,he',h₀]
   have hm (j : Fin 3) (a : G) : F (g j*a) = M j * F a := by
     obtain ⟨i,rfl⟩ := e.surjective a

@@ -4682,6 +4682,12 @@ $$H_v(x)=\prod_{g\in G}\sum_l v_l(x_{g(l)}-x_{g(i)}).$$
 
 [PricePlaneIcosaGraph](Septic/PricePlaneIcosaGraph.lean), [PricePlaneFanoGraph](Septic/PricePlaneFanoGraph.lean).
 
+### Записка 58. Матрицы над квадратичными полями
+
+Для t² = t + 1 и t² = −t − 2 матрицы записаны парами целых чисел с общим знаменателем два. Проверены все 180 и 504 левых произведения с образующими. Переход от целочисленной проверки к линейным операторам доказан над произвольным полем характеристики нуль с указанным корнем.
+
+[PricePlaneQuadratic](Septic/PricePlaneQuadratic.lean), [PricePlaneIcosaMatrices](Septic/PricePlaneIcosaMatrices.lean), [PricePlaneFanoMatrices](Septic/PricePlaneFanoMatrices.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
