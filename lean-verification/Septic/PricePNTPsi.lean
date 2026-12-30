@@ -33,7 +33,7 @@ theorem divisor_dvd (n : ℕ) : divisor n 1 ∣ n ! / L n := by
   omega
 
 theorem psi_upper (n : ℕ) : psi n ≤ (2 + log 4) * n := by
-  have hd := Nat.mul_dvd_mul_right (L n) (divisor_dvd n)
+  have hd := Nat.mul_dvd_mul (divisor_dvd n) (dvd_refl (L n))
   rw [Nat.div_mul_cancel (lcm_factorial n)] at hd
   have he := log_le_log (Nat.cast_pos (α:=ℝ) |>.mpr (Nat.mul_pos (divisor_pos n 1) (lcm_pos n)))
     (Nat.cast_le.mpr (Nat.le_of_dvd (Nat.factorial_pos n) hd))

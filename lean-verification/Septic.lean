@@ -2813,3 +2813,5 @@ import Septic.PricePlanePSLHom
 import Septic.PricePlanePSLExact
 import Septic.PricePNTLcm
 import Septic.PricePNTPsi
+import Septic.PricePNTAux
+import Septic.PricePNTLogShift

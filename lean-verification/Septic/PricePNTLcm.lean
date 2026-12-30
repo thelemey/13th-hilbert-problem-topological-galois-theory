@@ -17,7 +17,7 @@ def L (n : ℕ) := (Icc 1 n).lcm id
 noncomputable def psi (n : ℕ) := ∑ d ∈ Icc 1 n, Λ d
 
 theorem lcm_pos (n : ℕ) : 0 < L n :=
-  Nat.pos_of_ne_zero ((lcm_ne_zero_iff (s:=Icc 1 n) (f:=id)).mpr fun x h => Nat.ne_of_gt (mem_Icc.mp h).1)
+  Nat.pos_of_ne_zero ((lcm_ne_zero_iff (s:=Icc 1 n) (f:=id)).mpr fun _ h => Nat.ne_of_gt (mem_Icc.mp h).1)
 
 theorem lcm_factorial (n : ℕ) : L n ∣ n ! :=
   Finset.lcm_dvd (f:=id) fun _ h => Nat.dvd_factorial (mem_Icc.mp h).1 (mem_Icc.mp h).2
