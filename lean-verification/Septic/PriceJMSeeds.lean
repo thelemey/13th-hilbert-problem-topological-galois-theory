@@ -1,3 +1,4 @@
+import Mathlib.Data.List.Dedup
 import Septic.PriceJMDescent
 
 /-! Записка 58. §8. Полный список исходных весов для последующего перебора. -/
@@ -20,7 +21,7 @@ theorem at_word (hi : i < n) : atZ (word n z) i = z i := by
   simp [word]
 
 def candidates (w : List ℤ) : List ℤ :=
-  if w = [] then [0] else (w.flatMap (fun x => [x+1,x-1])).eraseDups
+  if w = [] then [0] else (w.flatMap (fun x => [x+1,x-1])).reverse.dedup.reverse
 
 def allowed (i : ℕ) (w : List ℤ) (a : ℤ) : Bool :=
   decide ((0 < i → a ≠ atZ w (i-1) ∧ a ≤ atZ w (i-1) + 1) ∧
@@ -45,7 +46,7 @@ theorem IntWeight.next_value [CharZero k] (hw : IntWeight s n z) (h : Chain s n)
       omega
     unfold IntWeight at hw
     obtain ⟨j,hj,hc⟩ := hw.anchor h hr hi
-    rw [candidates,if_neg hn,List.mem_eraseDups]
+    rw [candidates,if_neg hn,List.mem_reverse,List.mem_dedup,List.mem_reverse]
     refine List.mem_flatMap.mpr ⟨z j,List.mem_map.mpr ⟨j,List.mem_range.mpr (by omega),rfl⟩,?_⟩
     simp only [List.mem_cons,List.not_mem_nil,or_false]
     rcases hc with ha | ha

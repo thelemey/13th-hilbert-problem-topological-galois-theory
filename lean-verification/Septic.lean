@@ -2769,3 +2769,4 @@ import Septic.PriceJMWidth
 import Septic.PriceJMCertificate
 import Septic.PriceJMSmall
 import Septic.PriceJMEigenline
+import Septic.PriceJMAdjacent
