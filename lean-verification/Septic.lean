@@ -3535,3 +3535,4 @@ import Septic.CurveIndexHurwitzOrders
 import Septic.CurveIndexHurwitzTriples
 import Septic.CurveIndexSlicePolynomial
 import Septic.CurveIndexSliceValues
+import Septic.CurveIndexSliceDouble
