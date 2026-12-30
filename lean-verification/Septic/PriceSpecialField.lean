@@ -28,10 +28,11 @@ theorem GoodCut.field (h : GoodCut y m) (hk : unorderedField k y ≤ K) :
 omit [CharZero M] [CharZero k] [IsAlgClosed M] in
 theorem transform_equivariant {a : Fin n → M} (ha : ∀ i, a i ∈ K) (σ : M ≃ₐ[K] M)
     (g : Equiv.Perm (Fin n)) (hg : ∀ i, σ (x i) = x (g i)) (i) :
-    σ (transform x a i) = transform x a (g i) := by
+    σ (Torus.transform x a i) = Torus.transform x a (g i) := by
   have he (j) : σ (a j) = a j := σ.commutes (⟨a j,ha j⟩ : K)
-  simp only [transform,map_sum,map_mul,map_pow,hg,he]
+  simp only [Torus.transform,map_sum,map_mul,map_pow,hg,he]
 
+set_option maxHeartbeats 650000 in
 theorem bounded_labels {d : ℕ} (hi : Function.Injective x) (hk : unorderedField k x ≤ K)
     (hd : 1 ≤ d) (hu : d ≤ n-2) :
     ∃ (E : IntermediateField k M) (z : Fin n → M), K ≤ E ∧
@@ -45,14 +46,14 @@ theorem bounded_labels {d : ℕ} (hi : Function.Injective x) (hk : unorderedFiel
   obtain ⟨a,ha,hg⟩ := generic_cut K hi e (by omega) (by omega)
   have hy := (transform_field hk hi ha hg.1).1
   obtain ⟨t,E,hs,hj,hn,hw,hl,ht,hp,hb⟩ := hg.field hy
-  refine ⟨E,normalized (cut t ∘ transform x a),hl,hp,hb,normalized_injective hj hw,
+  refine ⟨E,Cost.normalized (cut t ∘ Torus.transform x a),hl,hp,hb,normalized_injective hj hw,
     normalized_trdeg k hd he hs.2 hn hw,?_⟩
   intro σ g hσ
   let f := σ.toRingEquiv.toRingHom
   have hf : f ∘ t = t := funext fun j => σ.commutes (⟨_,ht j⟩ : E)
-  refine normalized_action f g ?_
+  refine normalized_action (x:=cut t ∘ Torus.transform x a) f g ?_
   intro i
-  have h₀ : f (transform x a i) = transform x a (g i) :=
+  have h₀ : f (Torus.transform x a i) = Torus.transform x a (g i) :=
     transform_equivariant (fun j => hl (ha j)) σ g hσ i
   rw [Function.comp_apply,cut_map,hf,h₀]
   rfl
