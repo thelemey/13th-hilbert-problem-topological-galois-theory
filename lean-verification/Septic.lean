@@ -2511,3 +2511,8 @@ import Septic.CostSupport
 import Septic.CostSectionKernel
 import Septic.CostSectionProduct
 import Septic.CostSectionLength
+import Septic.CostPerturb
+import Septic.CostPerturbFinite
+import Septic.CostPlaneRegular
+import Septic.CostPlaneSpecialization
+import Septic.CostPlanePersistence
