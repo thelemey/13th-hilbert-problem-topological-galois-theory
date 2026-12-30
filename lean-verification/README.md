@@ -5194,6 +5194,12 @@ $$H_v(x)=\prod_{g\in G}\sum_l v_l(x_{g(l)}-x_{g(i)}).$$
 
 [NinetyHodgeTable](Septic/NinetyHodgeTable.lean), [NinetyHodgeCheck](Septic/NinetyHodgeCheck.lean).
 
+### Записка 52. Действие на знакопеременных функциях
+
+Тождества на возрастающих тройках продолжаются на все тройки. Получены матричная формула композиции, сохранение выбранной половины семициклом и обмен половин при транспозиции последних двух букв.
+
+[NinetyHodgeAlternating](Septic/NinetyHodgeAlternating.lean), [NinetyHodgeCoordinates](Septic/NinetyHodgeCoordinates.lean), [NinetyHodgeGenerators](Septic/NinetyHodgeGenerators.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

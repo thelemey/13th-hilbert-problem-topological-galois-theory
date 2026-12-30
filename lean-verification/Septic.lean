@@ -2895,3 +2895,6 @@ import Septic.NinetyRecoverNumbers
 import Septic.NinetyRecoverBounded
 import Septic.NinetyHodgeTable
 import Septic.NinetyHodgeCheck
+import Septic.NinetyHodgeAlternating
+import Septic.NinetyHodgeCoordinates
+import Septic.NinetyHodgeGenerators
