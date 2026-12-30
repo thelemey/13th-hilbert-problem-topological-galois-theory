@@ -2547,3 +2547,6 @@ import Septic.MotionsOrbitCone
 import Septic.MotionsOrbitImage
 import Septic.MotionsFormsRelations
 import Septic.MotionsOrbitProjective
+import Septic.MotionsLinearRelations
+import Septic.MotionsFormsBaseChange
+import Septic.MotionsOrbitBaseChange
