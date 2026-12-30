@@ -3136,3 +3136,4 @@ import Septic.QuarticMotionGermChange
 import Septic.QuarticMotionLimitGerm
 import Septic.QuarticMotionLocalImage
 import Septic.QuarticMotionPairRegular
+import Septic.QuarticMotionProperLift
