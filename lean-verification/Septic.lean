@@ -21,6 +21,8 @@ import Septic.CongruencePullback
 import Septic.PeriodRank
 import Septic.PeriodSymmetry
 import Septic.CyclicOvergroup
+import Septic.CyclicPoint
+import Septic.CyclicAut
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
