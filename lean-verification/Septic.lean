@@ -1954,3 +1954,7 @@ import Septic.TorusBoundedSeparator
 import Septic.TorusLiftInertia
 import Septic.TorusInertiaSigns
 import Septic.TorusNormalBound
+import Septic.TorusTransport
+import Septic.TorusHull
+import Septic.TorusLower
+import Septic.TorusLength
