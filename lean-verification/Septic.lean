@@ -793,6 +793,7 @@ import Septic.SignExamples
 import Septic.SignBinary
 import Septic.SignAgreement
 import Septic.SignMinor
+import Septic.SignExtraction
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
