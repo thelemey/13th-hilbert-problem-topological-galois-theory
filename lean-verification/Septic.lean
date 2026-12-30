@@ -3317,3 +3317,4 @@ import Septic.CurveIndexZeroOrbit
 import Septic.CurveIndexFiveInertia
 import Septic.CurveIndexSixLine
 import Septic.CurveIndexTenSections
+import Septic.CurveIndexFiveRows
