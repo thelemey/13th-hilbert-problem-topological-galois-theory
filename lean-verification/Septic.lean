@@ -18,6 +18,9 @@ import Septic.CongruencePeriodic
 import Septic.CongruenceOrbit
 import Septic.CongruenceLattice
 import Septic.CongruencePullback
+import Septic.PeriodRank
+import Septic.PeriodSymmetry
+import Septic.CyclicOvergroup
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
@@ -2428,3 +2431,6 @@ import Septic.MotionsTangentKernel
 import Septic.MotionsTangentBound
 import Septic.MotionsTangentRank
 import Septic.MotionsChartDifferential
+import Septic.MotionsPinnedRows
+import Septic.MotionsSliceRank
+import Septic.MotionsSliceRepresentative
