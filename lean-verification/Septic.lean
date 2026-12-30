@@ -1958,3 +1958,13 @@ import Septic.TorusTransport
 import Septic.TorusHull
 import Septic.TorusLower
 import Septic.TorusLength
+import Septic.TorusRing
+import Septic.TorusDenominators
+import Septic.TorusNormalRing
+import Septic.TorusEvaluation
+import Septic.TorusLiftSquare
+import Septic.TorusFiniteRing
+import Septic.TorusSquareMaps
+import Septic.TorusFormalEtale
+import Septic.TorusEtale
+import Septic.TorusCollision
