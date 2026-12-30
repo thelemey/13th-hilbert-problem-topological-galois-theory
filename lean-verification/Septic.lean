@@ -244,6 +244,10 @@ import Septic.ShiftEvaluation
 import Septic.TangentCritical
 import Septic.TangentGeneric
 import Septic.TangentRoots
+import Septic.VariationDivision
+import Septic.VariationLabels
+import Septic.VariationFamily
+import Septic.VariationRank
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
@@ -2305,3 +2309,9 @@ import Septic.MotionsFrameField
 import Septic.MotionsCompleteChart
 import Septic.MotionsPullback
 import Septic.MotionsPullbackPair
+import Septic.MotionsFirstMoment
+import Septic.MotionsCenterScale
+import Septic.MotionsRadical
+import Septic.MotionsInvariantMoments
+import Septic.MotionsRescalePolynomial
+import Septic.MotionsRadicalNormalization

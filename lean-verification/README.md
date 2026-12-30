@@ -3474,6 +3474,14 @@ $|S|=d$ и $P=A/A(x_j)$ с $j\notin S$. Получены $d$ нулей и ед�
 многочленом Гамильтона. [MotionsTable](Septic/MotionsTable.lean) проверяет все шесть
 минимумов $3,3,3,2,1,0$ и утверждение о сохранении трёх параметров при степени 1, 2 или 3.
 
+### Записка 61. Ранг дифференциала при тождественной подстановке
+
+В [§6, абзац о доминантности](../notes/septic/61-linearization.tex#L175) рассматриваем $1\le m<n$, $d\ge1$, $n\le m+d+1$. Для $R(0)\ne0$, $\deg R=m$ пишем $\delta f=XU$. В [VariationDivision](Septic/VariationDivision.lean) проверено нулевое ядро $RQ-X^2U$ при $\deg U<m$ (`kernel`). Для любого многочлена $Y$ степени не выше $m+d$ уравнение $RQ-X^2U=Y$ решено с $\deg Q\le d$, $\deg U<m$ посредством тождества Безу и деления с остатком (`solve`).
+
+Для каждой инъективной нумерации корней $x$ и каждой желаемой скорости $y$ интерполируем значения $R(x_i)y_i$ (`Lagrange.interpolate` в [VariationLabels](Septic/VariationLabels.lean), `prescribe`). Две младшие степени $Q$ переносятся в сдвиг и масштаб (`remove_affine`, `full_differential`). Для `Motions.Family k n m f` над полем характеристики нуль [VariationFamily](Septic/VariationFamily.lean) выводит существование настоящего $k$-дифференцирования $D$ с $Df=\delta f$ из независимости параметров (`realize_variation`), проверяет ненулевые знаменатели (`regular_input`) и доказывает $Dx_i+\delta P(x_i)=y_i+\alpha x_i+\beta$ (`tangent_surjective`).
+
+В [VariationRank](Septic/VariationRank.lean) пространство вариаций подстановки ограничено нулевыми коэффициентами при $1,X$. Скорости значений берутся по модулю $\langle 1,x\rangle$. Проверены сюръективность линейного отображения (`onto`) и точная размерность образа $n-2$ (`rank`). Этот блок касается дифференциала. Отдельной проверки требуют переход к доминантности и дальнейшие геометрические сечения.
+
 ### Записка 61. Критические значения и равенство в оценке
 
 [MotionsCritical](Septic/MotionsCritical.lean) проверяет $f(w)\ne0$ и
@@ -3566,6 +3574,21 @@ $\sum_{r=0}^d p_r A^r B^{d-r}$, где $A,B$ линейны. Проверены 
 при $B\ne0$ и $B=0$ и оценка степени. [MotionsPullbackPair](Septic/MotionsPullbackPair.lean)
 доказывает взаимную простоту подставленной пары при невырожденной дробно-линейной
 замене входа, включая её полюс, и выводит ту же нижнюю границу при любом $0<d<n$.
+
+### Записка 61. Конструктивная радикальная нормировка §7
+
+Для полной семёрки положительного аффинного ранга
+[MotionsFirstMoment](Septic/MotionsFirstMoment.lean) даёт первый ненулевой центрированный
+момент $s_j$ с $2\le j\le6$. Если первые шесть сумм исчезли, то по тождествам Ньютона
+из записок 58 и 60 седьмые степени центрированных значений равны. Тогда аффинный класс
+алгебраичен. [MotionsInvariantMoments](Septic/MotionsInvariantMoments.lean) проверяет
+принадлежность среднего и моментов полю этапа.
+[MotionsRadical](Septic/MotionsRadical.lean) присоединяет $u^j=s_j$ одним допустимым шагом
+степени не выше 6, сохраняя группу. [MotionsCenterScale](Septic/MotionsCenterScale.lean)
+доказывает алгебраичность $(y_i-\bar y)/u$ над полем аффинного класса и точное равенство рангов.
+[MotionsRescalePolynomial](Septic/MotionsRescalePolynomial.lean) и
+[MotionsRadicalNormalization](Septic/MotionsRadicalNormalization.lean) строят новую подстановку
+той же степени на следующем полном этапе. Это прямой переход от аффинного критерия к обычному.
 
 ## Два ядра в поле образующего
 
