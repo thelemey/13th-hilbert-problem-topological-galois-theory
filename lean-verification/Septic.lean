@@ -3159,3 +3159,6 @@ import Septic.QuarticMotionPlaneDominates
 import Septic.QuarticMotionRatioAction
 import Septic.QuarticMotionFaithfulRatios
 import Septic.QuarticMotionPlaneSubfield
+import Septic.QuarticMotionSeriesPiece
+import Septic.QuarticMotionSeriesLayer
+import Septic.QuarticMotionSeriesValue
