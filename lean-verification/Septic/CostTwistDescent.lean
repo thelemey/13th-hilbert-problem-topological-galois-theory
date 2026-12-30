@@ -12,6 +12,7 @@ variable {k : Type} [Field k] [Algebra k M] {V : ValuationSubring M}
 variable {d : ℕ} {E : IntermediateField k M}
 variable [CharZero M] [IsAlgClosed M]
 
+omit [CharZero M] [IsAlgClosed M] in
 theorem permutes_coefficients (hi : Function.Injective x) (he : unorderedField k x ≤ E) :
     PermutesRoots E x := root_permutation hi he
 
