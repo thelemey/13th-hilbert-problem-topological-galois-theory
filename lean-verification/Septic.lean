@@ -2442,3 +2442,7 @@ import Septic.MotionsSliceRepresentative
 import Septic.CostAllCharacters
 import Septic.CostFixedValues
 import Septic.CostCharacterInjection
+import Septic.CostValueRank
+import Septic.CostLiftRank
+import Septic.CostFreeValues
+import Septic.CostInertialRank
