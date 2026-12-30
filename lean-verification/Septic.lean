@@ -2848,3 +2848,4 @@ import Septic.PriceScalarFixed
 import Septic.PriceScalarSplit
 import Septic.PriceScalarValues
 import Septic.PriceScalarDescent
+import Septic.PriceScalarCost
