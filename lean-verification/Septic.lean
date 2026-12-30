@@ -3200,3 +3200,4 @@ import Septic.QuarticMotionBoundedAlgebra
 import Septic.QuarticMotionTraceLimit
 import Septic.QuarticMotionTraceHom
 import Septic.QuarticMotionTraceDivision
+import Septic.QuarticMotionDeltaRules
