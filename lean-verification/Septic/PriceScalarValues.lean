@@ -36,6 +36,8 @@ theorem field_of_values (hf : RegularModel E f d) (ha : ∀ a, Aligned π (f a))
     exact tensor_aligned ha _
   exact ⟨⟨w,hw⟩,hb'⟩
 
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 1200000 in
 theorem small_over_constants {C L : IntermediateField k M} (h : C ≤ L)
     (ht : Algebra.trdeg k L ≤ d) : Algebra.trdeg C (extendScalars h) ≤ d := by
   letI : Algebra C L := (inclusion h).toAlgebra
