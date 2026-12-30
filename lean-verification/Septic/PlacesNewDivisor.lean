@@ -51,7 +51,7 @@ theorem new_divisor [CharZero k] [IsAlgClosed k] [Algebra ℚ k] [FiniteDimensio
       ← IsScalarTower.algebraMap_apply k K Ω]
     rfl
   rw [ht] at hn hz hc hσ
-  have hp (σ : Ω ≃ₐ[K] Ω) := hσ σ.toRingEquiv (model_stable (hst σ)) (σ.commutes t)
+  have hp (σ : Ω ≃ₐ[K] Ω) := hσ σ.toRingEquiv (model_stable (k:=k) (F:=F) (σ:=σ) (hst σ)) (σ.commutes t)
     (over_constants σ)
   exact ⟨V,divisorial hd hf hm j hr hk' hn hz hc,
     full_decomposition (fun σ => (hp σ).1),fun σ h => AlgEquiv.ext ((hp σ).2 h)⟩
