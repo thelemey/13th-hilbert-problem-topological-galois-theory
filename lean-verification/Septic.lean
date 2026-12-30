@@ -2449,3 +2449,6 @@ import Septic.CostInertialRank
 import Septic.CostAllOrbits
 import Septic.CostGaloisLimit
 import Septic.CostCombineSmall
+import Septic.CostSingleLift
+import Septic.CostAbsoluteLift
+import Septic.CostDecomposition
