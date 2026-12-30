@@ -3344,3 +3344,4 @@ import Septic.CurveIndexInvolutionCost
 import Septic.CurveIndexOddCoefficient
 import Septic.CurveIndexOnly356
 import Septic.CurveIndexHookJoint
+import Septic.CurveIndexTailFixed
