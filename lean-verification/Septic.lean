@@ -3102,3 +3102,4 @@ import Septic.QuarticMotionIdealRatio
 import Septic.QuarticMotionIdealOrder
 import Septic.QuarticMotionIdealFirst
 import Septic.QuarticMotionInputSpans
+import Septic.QuarticMotionExceptionalOrder
