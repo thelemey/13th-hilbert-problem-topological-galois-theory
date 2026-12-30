@@ -3417,3 +3417,4 @@ import Septic.CurveIndexMomentTransverse
 import Septic.CurveIndexTrinomial
 import Septic.CurveIndexTrinomialRatio
 import Septic.CurveIndexPencilZeros
+import Septic.CurveIndexPencilMinimal
