@@ -2929,3 +2929,4 @@ import Septic.NinetyHodgeVolume
 import Septic.NinetyHodgeIdentity
 import Septic.QuarticMotionFlow
 import Septic.QuarticMotionCritical
+import Septic.QuarticMotionPlane
