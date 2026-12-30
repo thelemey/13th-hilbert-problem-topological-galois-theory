@@ -2904,3 +2904,4 @@ import Septic.NinetyHodgeDiagonal
 import Septic.NinetyHodgeMoments
 import Septic.NinetyHodgeSpectrum
 import Septic.NinetyHodgePeriod
+import Septic.NinetyHodgeConjugacy
