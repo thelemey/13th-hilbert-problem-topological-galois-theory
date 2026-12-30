@@ -1,4 +1,4 @@
-import Septic.Cost
+import Septic.PriceScalarCost
 import Septic.PriceSevenExact
 
 /-! Записка 58. §4. Границы для Sₙ и оба точных значения в характеристике нуль. -/
