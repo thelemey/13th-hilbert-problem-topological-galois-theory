@@ -3350,3 +3350,4 @@ import Septic.CurveIndexTripleSigns
 import Septic.CurveIndexTripleBoundary
 import Septic.CurveIndexHookAlternative
 import Septic.CurveIndexTripleModel
+import Septic.CurveIndexSectionArray
