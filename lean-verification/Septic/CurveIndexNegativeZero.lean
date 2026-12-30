@@ -22,7 +22,7 @@ theorem negative_zero (h : CurveField k D)
   by_contra hl
   have hm := zeros_order (w:=w) hz hs
   have ha : placeOrder w.val z = 2 * (placeOrder w.val z / 2) := by omega
-  rw [ha,zpow_mul,show χ t ^ (2:ℤ) = 1 by simpa using hc,one_zpow] at hu
+  rw [ha,zpow_mul,show χ t ^ (2:ℤ) = 1 by exact (zpow_natCast (χ t) 2).trans hc,one_zpow] at hu
   norm_num at hu
 
 omit [IsAlgClosed k] [CharZero k] [FiniteDimensional F D] in

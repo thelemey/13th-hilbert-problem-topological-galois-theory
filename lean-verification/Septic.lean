@@ -3340,3 +3340,6 @@ import Septic.CurveIndexManySwaps
 import Septic.CurveIndexConjugators
 import Septic.CurveIndexInvolutions
 import Septic.CurveIndexNegativeZero
+import Septic.CurveIndexInvolutionCost
+import Septic.CurveIndexOddCoefficient
+import Septic.CurveIndexOnly356
