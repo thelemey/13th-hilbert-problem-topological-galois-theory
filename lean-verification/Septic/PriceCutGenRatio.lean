@@ -38,7 +38,7 @@ theorem project [Infinite k] {W : Submodule k (Vec n M)}
     (hb : dotProduct b x ≠ 0) (t : Fin s → Vec n M) :
     ∃ a ∈ W, ∀ i, dotProduct b (t i) ≠ 0 → value a b x = value a b (t i) → Ray x (t i) := by
   let B := Set.range (fun i => difference b x (t i)) \ {0}
-  have hf : B.Finite := (Set.finite_range _).diff _
+  have hf : B.Finite := (Set.finite_range _).diff
   have hn : ∀ v ∈ B, v ≠ 0 := fun _ h => h.2
   obtain ⟨a,ha,_,he⟩ := avoid hw hf hn (p:=1) one_ne_zero
   refine ⟨a,ha,?_⟩

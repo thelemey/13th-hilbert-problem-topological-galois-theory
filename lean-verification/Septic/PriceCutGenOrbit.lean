@@ -1,4 +1,5 @@
 import Septic.PriceCutGenForms
+import Septic.FieldDegrees
 
 /-! Записка 58. §3. Степень элемента с ограниченной орбитой в надполе. -/
 namespace Septic.Price
