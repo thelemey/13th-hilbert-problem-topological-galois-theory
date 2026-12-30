@@ -2909,3 +2909,7 @@ import Septic.NinetyHodgeRealize
 import Septic.NinetyHodgeComplement
 import Septic.NinetyHodgeEuler
 import Septic.NinetyHodgeCube
+import Septic.NinetyHodgeDimension
+import Septic.NinetyHodgeSynthesis
+import Septic.NinetyHodgeSplit
+import Septic.NinetyHodgeOperator
