@@ -3357,3 +3357,4 @@ import Septic.CurveIndexFixedOrder
 import Septic.CurveIndexTurns
 import Septic.CurveIndexTurnCounts
 import Septic.CurveIndexCycleForms
+import Septic.CurveIndexTurnCost
