@@ -3342,3 +3342,4 @@ import Septic.CurveIndexInvolutions
 import Septic.CurveIndexNegativeZero
 import Septic.CurveIndexInvolutionCost
 import Septic.CurveIndexOddCoefficient
+import Septic.CurveIndexOnly356
