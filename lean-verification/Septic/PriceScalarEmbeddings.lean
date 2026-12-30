@@ -19,7 +19,7 @@ theorem extend_embedding [IsAlgClosed M] [FiniteDimensional k E] (t : E →ₐ[k
   let h : E ≤ C := fun a ha' => ha E.val ⟨a,ha'⟩
   letI : Algebra E C := (inclusion h).toAlgebra
   letI : IsScalarTower k E C := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let s := t.codRestrict C.toSubalgebra (ha t)
+  let s : E →ₐ[k] C := t.codRestrict C.toSubalgebra (ha t)
   let σ := AlgEquiv.ofBijective (s.liftNormal C) (AlgHom.normal_bijective k C C _)
   obtain ⟨τ,hτ⟩ := extend_ambient (M:=M) σ.toRingEquiv
   have hc (a : k) : τ (algebraMap k M a) = algebraMap k M a := by
@@ -33,7 +33,7 @@ def fix (F E : IntermediateField k M) : Subgroup (M ≃ₐ[F] M) where
   carrier := {σ | ∀ a ∈ E, σ a = a}
   one_mem' := fun _ _ => rfl
   mul_mem' := fun {σ τ} h g a ha => (congrArg σ (g a ha)).trans (h a ha)
-  inv_mem' := fun {σ} h a ha => σ.injective (by rw [AlgEquiv.apply_symm_apply,h a ha])
+  inv_mem' := fun {σ} h a ha => σ.injective ((σ.apply_symm_apply a).trans (h a ha).symm)
 
 theorem fix_index [CharZero M] [IsAlgClosed M] (he : F ≤ E)
     (hp : 0 < extensionDegree F E) : (fix F E).index = extensionDegree F E := by
