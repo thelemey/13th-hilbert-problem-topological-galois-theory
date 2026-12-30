@@ -15,6 +15,7 @@ import Septic.EllipticSlices
 import Septic.OrbitProfiles
 import Septic.OrbitLefschetz
 import Septic.CharacterJets
+import Septic.ThresholdCone
 import Septic.SheetsInduction
 import Septic.SevenExteriorCube
 import Septic.SheetsCount
