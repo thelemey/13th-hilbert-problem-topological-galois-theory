@@ -3232,3 +3232,4 @@ import Septic.QuarticMotionSeriesPoint
 import Septic.QuarticMotionOrderLayers
 import Septic.QuarticMotionOrderExact
 import Septic.QuarticMotionChartEmbedding
+import Septic.QuarticMotionAdjoinFractions
