@@ -2433,3 +2433,6 @@ import Septic.MotionsTangentKernel
 import Septic.MotionsTangentBound
 import Septic.MotionsTangentRank
 import Septic.MotionsChartDifferential
+import Septic.MotionsPinnedRows
+import Septic.MotionsSliceRank
+import Septic.MotionsSliceRepresentative
