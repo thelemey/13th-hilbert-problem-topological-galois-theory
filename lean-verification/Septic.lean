@@ -33,6 +33,12 @@ import Septic.CyclicTotals
 import Septic.CyclicTable
 import Septic.CyclicParity
 import Septic.TubeDiagonal
+import Septic.TubeFactor
+import Septic.TubeRegular
+import Septic.TubeTwists
+import Septic.TubeSheets
+import Septic.SheetsSeven
+import Septic.SheetsPairs
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
@@ -3178,3 +3184,7 @@ import Septic.QuarticMotionKummerPlane
 import Septic.QuarticMotionSheets
 import Septic.QuarticMotionSheetPeriod
 import Septic.QuarticMotionSheetDescent
+import Septic.QuarticMotionLogTube
+import Septic.QuarticMotionDiskPower
+import Septic.QuarticMotionLogShift
+import Septic.QuarticMotionTrivialCover
