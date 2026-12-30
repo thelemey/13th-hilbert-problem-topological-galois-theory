@@ -24,6 +24,7 @@ theorem Limits.uniform (h : Limits (σ.comp (algebraMap k F)) X U W Z t p)
     (hy : values X (quartic U W Z) 1 ≠ values X (quartic U W Z) 0)
     (hf : ∀ l, normed (values X (quartic U W Z)) 0 1 l ∈ F) :
     Uniform σ (outputDifference X ![U,W,Z] 1) (adjoin F (coordinateSet X ![U,W,Z])) := by
+  letI : DecidableEq F := fun _ _ => Classical.propDecidable _
   let ι := algebraMap k F
   have hc : (univ.image (ι ∘ t)).card = 4 := by
     have hh := h.four
