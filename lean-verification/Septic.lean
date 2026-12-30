@@ -2890,3 +2890,5 @@ import Septic.NinetyRecoverSurface
 import Septic.NinetyRecoverReach
 import Septic.NinetyRecoverPair
 import Septic.NinetyRecoverAdmissible
+import Septic.NinetyRecoverCanonical
+import Septic.NinetyRecoverNumbers
