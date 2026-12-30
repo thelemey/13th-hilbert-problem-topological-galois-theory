@@ -3309,3 +3309,4 @@ import Septic.QuarticMotionTangentTriple
 import Septic.QuarticMotionBlockExteriorOrbit
 import Septic.QuarticMotionBlockTangent
 import Septic.CurveIndexSecondCoset
+import Septic.CurveIndexOrbitWeight
