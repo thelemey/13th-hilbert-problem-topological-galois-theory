@@ -3238,3 +3238,4 @@ import Septic.QuarticMotionNormalizationChart
 import Septic.QuarticMotionNormalizationSplit
 import Septic.QuarticMotionNormalizationPlane
 import Septic.QuarticMotionFreeze
+import Septic.QuarticMotionFreezeCoefficient
