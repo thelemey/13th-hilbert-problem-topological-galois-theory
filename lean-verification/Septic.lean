@@ -3623,3 +3623,8 @@ import Septic.CurveIndexSurfaceChoose
 import Septic.CurveIndexSurfaceProjective
 import Septic.CurveIndexSurfaceStep
 import Septic.CurveIndexSurfaceSeptic
+import Septic.CurveIndexLinearWeights
+import Septic.CurveIndexLinearInterpolation
+import Septic.CurveIndexLinearCovariance
+import Septic.CurveIndexLinearBasis
+import Septic.CurveIndexLinearGalois
