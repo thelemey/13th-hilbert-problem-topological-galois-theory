@@ -9245,6 +9245,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceCompletion](Septic/CurveIndexSurfaceCompletion.lean), [CurveIndexSurfaceModel](Septic/CurveIndexSurfaceModel.lean), [CurveIndexSurfaceSmall](Septic/CurveIndexSurfaceSmall.lean), [CurveIndexSurfaceChoose](Septic/CurveIndexSurfaceChoose.lean).
 
+### Записка 04. Расширение степени 24 с отображением на S*
+
+Теорема complex_surface применяет построение к полю разложения общей нормальной септики. Неподвижное поле R имеет степень 24 над K, пересечение R с L равно K, а композит LR имеет группу A₇ над R. Семь координат переставляются заданным действием и порождают LR над L. Над ℂ идеал их соотношений есть идеал конуса S*, все координаты ненулевые, поле отношений имеет трансцендентную степень два, проективный стабилизатор общей точки тривиален. Это даёт доминантную эквивариантную карту. Построение не устанавливает существования башни алгебраических функций двух переменных.
+
+[CurveIndexSurfaceProjective](Septic/CurveIndexSurfaceProjective.lean), [CurveIndexSurfaceStep](Septic/CurveIndexSurfaceStep.lean), [CurveIndexSurfaceSeptic](Septic/CurveIndexSurfaceSeptic.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

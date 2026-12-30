@@ -18,7 +18,7 @@ theorem extra_variables (E I : Type) [Field E] :
   let M := AlgebraicClosure L
   have hi := (MvPolynomial.algebraicIndependent_X I E).map'
     (f:=IsScalarTower.toAlgHom E R L) (IsFractionRing.injective _ _)
-  exact ⟨M,_,_,_,_,hi.map' (f:=IsScalarTower.toAlgHom E L M) (algebraMap L M).injective⟩
+  exact ⟨M,_,inferInstance,_,_,hi.map' (f:=IsScalarTower.toAlgHom E L M) (algebraMap L M).injective⟩
 
 def rowChoice (p : Fin 7 × FrameSlot) : (Fin 7 × FrameSlot) ⊕ (Fin 3 × FrameSlot) :=
   if h : p.1.val < 3 then .inr (⟨p.1.val,h⟩,p.2) else .inl p

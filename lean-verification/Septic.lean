@@ -3620,3 +3620,6 @@ import Septic.CurveIndexSurfaceCompletion
 import Septic.CurveIndexSurfaceModel
 import Septic.CurveIndexSurfaceSmall
 import Septic.CurveIndexSurfaceChoose
+import Septic.CurveIndexSurfaceProjective
+import Septic.CurveIndexSurfaceStep
+import Septic.CurveIndexSurfaceSeptic
