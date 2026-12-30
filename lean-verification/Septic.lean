@@ -776,6 +776,7 @@ import Septic.LogField
 import Septic.LogSplit
 import Septic.SplitLine
 import Septic.LogOverlap
+import Septic.SignInverse
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
