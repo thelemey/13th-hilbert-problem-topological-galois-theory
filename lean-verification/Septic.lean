@@ -3186,3 +3186,4 @@ import Septic.QuarticMotionSheetPeriod
 import Septic.QuarticMotionSheetDescent
 import Septic.QuarticMotionLogTube
 import Septic.QuarticMotionDiskPower
+import Septic.QuarticMotionLogShift
