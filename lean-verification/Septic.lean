@@ -3013,3 +3013,4 @@ import Septic.QuarticMotionVolumes
 import Septic.QuarticMotionFourVolumes
 import Septic.QuarticMotionFourMoves
 import Septic.QuarticMotionFourChart
+import Septic.QuarticMotionVolumeSpan
