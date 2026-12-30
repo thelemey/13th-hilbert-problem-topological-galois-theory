@@ -1,5 +1,6 @@
 import Septic.PricePlaneBounds
 import Septic.PriceSevenExact
+import Septic.PriceAltSixLower
 
 /-! Записка 58. §§3–4. Три оставшихся равенства из таблицы §1. -/
 namespace Septic.Price
