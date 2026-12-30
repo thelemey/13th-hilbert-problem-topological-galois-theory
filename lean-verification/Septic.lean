@@ -23,6 +23,7 @@ import Septic.PeriodSymmetry
 import Septic.CyclicOvergroup
 import Septic.CyclicPoint
 import Septic.CyclicAut
+import Septic.CyclicHurwitz
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
