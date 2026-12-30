@@ -30,7 +30,7 @@ theorem SeriesValue.unique (h : SeriesValue φ x a) (h' : SeriesValue φ x b) : 
     ac_rfl
   have hh := congrArg (fun z => φ (piece (p+q) z)) hm
   dsimp only at hh
-  rw [piece_mul hf hd,add_comm p q,piece_mul hc hg,map_mul,map_mul,he,hu] at hh
+  rw [series_piece_mul hf hd,add_comm p q,series_piece_mul hc hg,map_mul,map_mul,he,hu] at hh
   apply mul_right_cancel₀ (mul_ne_zero h₁ h₂)
   rw [← mul_assoc,hh]
   ac_rfl
