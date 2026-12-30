@@ -3156,3 +3156,4 @@ import Septic.QuarticMotionBranchResidue
 import Septic.QuarticMotionFiniteStage
 import Septic.QuarticMotionRationalSplitting
 import Septic.QuarticMotionPlaneDominates
+import Septic.QuarticMotionRatioAction
