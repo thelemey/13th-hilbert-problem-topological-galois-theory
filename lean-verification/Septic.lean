@@ -3537,3 +3537,13 @@ import Septic.CurveIndexHurwitzTriples
 import Septic.CurveIndexSlicePolynomial
 import Septic.CurveIndexSliceValues
 import Septic.CurveIndexSliceDouble
+import Septic.CurveIndexSlicePoles
+import Septic.CurveIndexSliceMinimal
+import Septic.CurveIndexSliceTransitive
+import Septic.CurveIndexSliceFiber
+import Septic.CurveIndexSliceSwap
+import Septic.CurveIndexSliceSimple
+import Septic.CurveIndexSliceModel
+import Septic.CurveIndexSliceConstruct
+import Septic.CurveIndexSliceDegree
+import Septic.CurveIndexSliceLine
