@@ -238,6 +238,9 @@ import Septic.SepticFixed
 import Septic.CurveCriterion
 import Septic.CurvePolynomial
 import Septic.PairCriterion
+import Septic.ShiftJordan
+import Septic.ShiftExponential
+import Septic.ShiftEvaluation
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
@@ -2281,3 +2284,9 @@ import Septic.MotionsCross
 import Septic.MotionsSufficient
 import Septic.MotionsFullStage
 import Septic.MotionsCriterion
+import Septic.MotionsFiber
+import Septic.MotionsFunctionDegree
+import Septic.MotionsPrime
+import Septic.MotionsSmallRatio
+import Septic.MotionsRationalJoint
+import Septic.MotionsRationalKernel
