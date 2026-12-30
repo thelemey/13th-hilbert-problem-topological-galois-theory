@@ -7,6 +7,7 @@ import Septic.ArnoldAbelian
 import Septic.Jacobian
 import Septic.Elliptic
 import Septic.Simple
+import Septic.SevenCharacters
 import Septic.Bounds
 import Septic.Minors
 import Septic.Tower
@@ -3227,3 +3228,11 @@ import Septic.QuarticMotionManyEmbeddings
 import Septic.QuarticMotionFractionBranch
 import Septic.QuarticMotionFractionSplits
 import Septic.QuarticMotionAnalyticSplitting
+import Septic.QuarticMotionSeriesPoint
+import Septic.QuarticMotionOrderLayers
+import Septic.QuarticMotionOrderExact
+import Septic.QuarticMotionChartEmbedding
+import Septic.QuarticMotionAdjoinFractions
+import Septic.QuarticMotionNormalizationChart
+import Septic.QuarticMotionNormalizationSplit
+import Septic.QuarticMotionNormalizationPlane
