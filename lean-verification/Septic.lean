@@ -3330,3 +3330,13 @@ import Septic.CurveIndexFreeSum
 import Septic.CurveIndexSaturation
 import Septic.CurveIndexOutsideDegree
 import Septic.CurveIndexThreeDegree
+import Septic.CurveIndexResidues
+import Septic.CurveIndexHookPaths
+import Septic.CurveIndexHookWeight
+import Septic.CurveIndexHookSigns
+import Septic.CurveIndexHookDichotomy
+import Septic.CurveIndexEighteen
+import Septic.CurveIndexManySwaps
+import Septic.CurveIndexConjugators
+import Septic.CurveIndexInvolutions
+import Septic.CurveIndexNegativeZero
