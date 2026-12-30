@@ -2542,3 +2542,6 @@ import Septic.MotionsOrbitDegree
 import Septic.MotionsFormsBound
 import Septic.MotionsFormsInduction
 import Septic.MotionsFormsFinite
+import Septic.MotionsFormsClosed
+import Septic.MotionsOrbitCone
+import Septic.MotionsOrbitImage
