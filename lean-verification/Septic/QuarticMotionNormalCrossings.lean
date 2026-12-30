@@ -28,6 +28,6 @@ theorem NormalCrossingsAt.crossing (h : NormalCrossingsAt e) : CrossingAt e := b
   refine ⟨discMap hr hsc,⟨?_⟩,hu.unbranched hr hsc hn⟩
   subst e
   obtain ⟨D,hd,ht,hi⟩ := small_parametrization ho hf hg hgf hsc hn
-  exact ⟨fun v => χ (c • v) ∘ affineLabel ℂ x,D,hd,by rw [smul_zero],ht,hi,fun _ _ => rfl⟩
+  exact ⟨fun v => χ (c • v) ∘ affineLabel ℂ x,D,hd,by simp only [smul_zero],ht,hi,fun _ _ => rfl⟩
 
 end Septic.QuarticMotion
