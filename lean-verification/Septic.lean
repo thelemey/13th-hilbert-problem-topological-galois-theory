@@ -11,6 +11,9 @@ import Septic.Bounds
 import Septic.Minors
 import Septic.Tower
 import Septic.FinitePart
+import Septic.CongruenceSpan
+import Septic.CongruencePower
+import Septic.CongruenceUnipotent
 import Septic.Compression
 import Septic.Invariants
 import Septic.FixedWitness
