@@ -3333,3 +3333,4 @@ import Septic.CurveIndexThreeDegree
 import Septic.CurveIndexResidues
 import Septic.CurveIndexHookPaths
 import Septic.CurveIndexHookWeight
+import Septic.CurveIndexHookSigns
