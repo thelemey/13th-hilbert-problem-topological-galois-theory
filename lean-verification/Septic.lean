@@ -8,6 +8,7 @@ import Septic.Jacobian
 import Septic.Elliptic
 import Septic.Simple
 import Septic.SevenCharacters
+import Septic.SheetsInduction
 import Septic.Bounds
 import Septic.Minors
 import Septic.Tower
@@ -3250,3 +3251,10 @@ import Septic.QuarticMotionJacobianParameters
 import Septic.QuarticMotionChartImage
 import Septic.QuarticMotionMarkedJacobian
 import Septic.QuarticMotionImmersion
+import Septic.QuarticMotionIntegralPoint
+import Septic.QuarticMotionSeparateValues
+import Septic.QuarticMotionWholePrimitive
+import Septic.QuarticMotionWholeSpecializations
+import Septic.QuarticMotionWholeDegree
+import Septic.QuarticMotionFiberCard
+import Septic.QuarticMotionDegreeEverywhere
