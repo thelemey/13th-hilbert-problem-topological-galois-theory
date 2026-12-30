@@ -3510,3 +3510,10 @@ import Septic.CurveIndexWeightedFree
 import Septic.CurveIndexPencilConstants
 import Septic.CurveIndexWeightedDescent
 import Septic.CurveIndexWeightedProduct
+import Septic.CurveIndexRegularSection
+import Septic.CurveIndexSpecializePencil
+import Septic.CurveIndexPencilSection
+import Septic.CurveIndexPencilSectionAction
+import Septic.CurveIndexPencilSectionDescent
+import Septic.CurveIndexPencilStep
+import Septic.CurveIndexPencilSeptic

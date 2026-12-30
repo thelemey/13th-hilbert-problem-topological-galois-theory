@@ -4,6 +4,8 @@ import Septic.NinetySeparate
 
 /-! Записка 04. §7. Отсутствие базисных точек у инвариантных гиперплоскостей. -/
 namespace Septic.CurveIndex
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 180000
 open Finset Module IntermediateField Ninety
 open scoped Classical IntermediateField WithZero
 variable {F P T : Type} [Field F] [Field P] [Field T]
