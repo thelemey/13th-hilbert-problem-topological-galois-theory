@@ -2119,3 +2119,15 @@ import Septic.PriceReduction
 import Septic.PriceDrop
 import Septic.PricePrincipal
 import Septic.PriceEquation
+import Septic.PriceCastel
+import Septic.PriceSignatures
+import Septic.PriceGenusRange
+import Septic.PriceRow
+import Septic.PriceTable
+import Septic.PriceGenusTables
+import Septic.PriceShapes
+import Septic.PriceHooks
+import Septic.PriceCycleOrders
+import Septic.PriceAffineSeven
+import Septic.PriceNormalizer
+import Septic.PriceSmallNumbers
