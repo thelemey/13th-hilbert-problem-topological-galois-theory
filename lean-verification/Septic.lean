@@ -2461,3 +2461,5 @@ import Septic.CostEmbeddings
 import Septic.CostRestrictedAction
 import Septic.CostRestrictedRank
 import Septic.CostCompositeControl
+import Septic.CostProjectedRank
+import Septic.CostAbsoluteIndices
