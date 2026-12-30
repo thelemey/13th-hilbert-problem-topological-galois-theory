@@ -27,7 +27,7 @@ theorem not_critical (hj : j = 1 ∨ j = 2) (ht : Transcendental k s) :
     s ≠ criticalParameter j M := by
   intro he
   have hh : s = algebraMap k M (criticalParameter j k) := by
-    rcases hj with rfl|rfl <;> simpa [criticalParameter] using he
+    rcases hj with rfl|rfl <;> simpa [criticalParameter,map_ofNat] using he
   exact ht (hh.symm ▸ isAlgebraic_algebraMap (A:=M) (criticalParameter j k))
 
 variable (m : PencilModel k j s z)
@@ -36,7 +36,7 @@ include m
 theorem PencilModel.inj [CharZero M] : Function.Injective z := by
   intro i l he
   by_contra hn
-  have hm := pencil_simple m.shape (fun h => m.trans (h.symm ▸ isAlgebraic_zero))
+  have hm := pencil_simple (s:=s) m.shape (fun h => m.trans (h.symm ▸ isAlgebraic_zero))
     (not_critical m.shape m.trans) (pencil_at m.roots l)
   have hc : 1 < (univ.filter fun q => z q = z l).card :=
     one_lt_card.mpr ⟨i,mem_filter.mpr ⟨mem_univ _,he⟩,l,mem_filter.mpr ⟨mem_univ _,rfl⟩,hn⟩
