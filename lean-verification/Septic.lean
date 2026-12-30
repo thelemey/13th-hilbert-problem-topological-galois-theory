@@ -2652,3 +2652,4 @@ import Septic.MotionsGaloisQuotientSection
 import Septic.MotionsComplexQuotientSection
 import Septic.PriceCosetFixed
 import Septic.PricePrimeSwap
+import Septic.PriceSevenIndex
