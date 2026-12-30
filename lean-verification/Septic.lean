@@ -3201,3 +3201,4 @@ import Septic.QuarticMotionTraceLimit
 import Septic.QuarticMotionTraceHom
 import Septic.QuarticMotionTraceDivision
 import Septic.QuarticMotionDeltaRules
+import Septic.QuarticMotionSliceCoefficient
