@@ -3109,3 +3109,7 @@ import Septic.QuarticMotionFractionOrder
 import Septic.QuarticMotionCycleRows
 import Septic.QuarticMotionCycleCoefficient
 import Septic.QuarticMotionCycleNorm
+import Septic.QuarticMotionNewton
+import Septic.QuarticMotionNilpotentInverse
+import Septic.QuarticMotionGradient
+import Septic.QuarticMotionTaylor
