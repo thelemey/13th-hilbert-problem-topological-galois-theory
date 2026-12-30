@@ -60,7 +60,7 @@ theorem clifford (h : CurveField k D) (hd : Degree k f m) :
       le_sup (f:=id) ((h.finite_gaps w.property).mem_toFinset.mpr hi)
     have hl := missing_lower h hd hb hn ht
     by_cases hm : (missingOrders f w n).Nonempty
-    · have := missing_upper h ha hm
+    · have := missing_upper h (m:=m) ⟨i,hi⟩ hm
       omega
     rw [not_nonempty_iff_eq_empty.mp hm,card_empty] at hl
     omega

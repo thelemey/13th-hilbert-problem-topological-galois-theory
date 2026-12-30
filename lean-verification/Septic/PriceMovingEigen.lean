@@ -15,7 +15,7 @@ theorem eigen_in (T : Module.End k V) (W : Submodule k V)
     ∃ (u : k) (v : V), v ∈ W ∧ T.HasEigenvector u v := by
   obtain ⟨x,hx,hx'⟩ := hn
   letI : Nontrivial W := ⟨⟨⟨x,hx⟩,0,fun h => hx' (congrArg Subtype.val h)⟩⟩
-  obtain ⟨u,hu⟩ := (T.restrict (fun _ hx => hs _ hx)).exists_eigenvalue
+  obtain ⟨u,hu⟩ := Module.End.exists_eigenvalue (T.restrict (fun _ hx => hs _ hx))
   obtain ⟨v,hv⟩ := hu.exists_hasEigenvector
   exact ⟨u,v.val,v.property,mem_eigenspace_iff.mpr (congrArg Subtype.val hv.apply_eq_smul),
     fun hh => hv.2 (Subtype.ext hh)⟩
