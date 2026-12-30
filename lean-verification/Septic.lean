@@ -3374,3 +3374,4 @@ import Septic.CurveIndexOrbitValues
 import Septic.CurveIndexBoundaryValues
 import Septic.CurveIndexStarFour
 import Septic.CurveIndexStarZero
+import Septic.CurveIndexBasePlane
