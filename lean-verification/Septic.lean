@@ -2438,3 +2438,6 @@ import Septic.MotionsChartDifferential
 import Septic.MotionsPinnedRows
 import Septic.MotionsSliceRank
 import Septic.MotionsSliceRepresentative
+import Septic.CostAllCharacters
+import Septic.CostFixedValues
+import Septic.CostCharacterInjection
