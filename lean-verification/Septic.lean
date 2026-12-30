@@ -253,6 +253,9 @@ import Septic.DominantJacobian
 import Septic.DominantFamily
 import Septic.DominantCone
 import Septic.DominantConstants
+import Septic.SectionPlane
+import Septic.SectionPolynomial
+import Septic.SectionGalois
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
