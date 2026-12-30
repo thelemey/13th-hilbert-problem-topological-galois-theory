@@ -2865,3 +2865,6 @@ import Septic.PriceCutGenOrbit
 import Septic.PriceCutGenPoint
 import Septic.PriceCutGenLabels
 import Septic.PriceCutGenUpper
+import Septic.PriceElementaryValues
+import Septic.PriceElementaryDivisor
+import Septic.PriceElementaryNormalize
