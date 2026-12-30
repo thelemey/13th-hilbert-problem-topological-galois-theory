@@ -16,6 +16,7 @@ import Septic.CongruencePower
 import Septic.CongruenceUnipotent
 import Septic.CongruencePeriodic
 import Septic.CongruenceOrbit
+import Septic.CongruenceLattice
 import Septic.Compression
 import Septic.Invariants
 import Septic.FixedWitness
@@ -2393,3 +2394,5 @@ import Septic.MotionsMovingIntercept
 import Septic.MotionsKeepCoordinates
 import Septic.MotionsKeepBasis
 import Septic.MotionsKeepPencil
+import Septic.MotionsStrictReduction
+import Septic.MotionsKeepRoots
