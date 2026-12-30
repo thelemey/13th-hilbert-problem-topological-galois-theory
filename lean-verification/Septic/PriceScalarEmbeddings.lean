@@ -32,7 +32,7 @@ theorem extend_embedding [IsAlgClosed M] [FiniteDimensional k E] (t : E →ₐ[k
 def fix (F E : IntermediateField k M) : Subgroup (M ≃ₐ[F] M) where
   carrier := {σ | ∀ a ∈ E, σ a = a}
   one_mem' := fun _ _ => rfl
-  mul_mem' := fun {σ τ} h g a ha => (congrArg σ (g a ha)).trans (h a ha)
+  mul_mem' := fun {σ _τ} h g a ha => (congrArg σ (g a ha)).trans (h a ha)
   inv_mem' := fun {σ} h a ha => σ.injective ((σ.apply_symm_apply a).trans (h a ha).symm)
 
 theorem fix_index [CharZero M] [IsAlgClosed M] (he : F ≤ E)
