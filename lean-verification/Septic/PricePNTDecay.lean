@@ -25,7 +25,7 @@ theorem test_decay (F : ℂ → ℂ) (hB : 0 < B) :
   rw [Real.fourierIntegral_real_eq_integral_exp_smul,test,← integral_indicator measurableSet_Ioc]
   apply integral_congr_ae
   refine Eventually.of_forall fun u => ?_
-  have hi : -2 * π * u * -(B*x/π) = 2*B*u*x := by field_simp;ring
+  have hi : -2 * π * u * -(B*x/π) = 2*B*u*x := by field_simp
   by_cases hu : u ∈ Ioc (0:ℝ) 1
   · simp only [smul_eq_mul,g,indicator_of_mem hu,hi,band,wave]
     ring

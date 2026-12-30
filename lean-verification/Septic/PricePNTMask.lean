@@ -24,7 +24,7 @@ theorem mask_int (ε C R : ℝ) : Integrable (mask ε C R) := by
   refine (K_integrable.const_mul (|ε|+|C|)).mono' ?_
     (Eventually.of_forall (mask_bound ε C R))
   refine Measurable.aestronglyMeasurable (Measurable.mul ?_ K_continuous.measurable)
-  exact Measurable.ite (measurableSet_le measurable_id.abs measurable_const)
+  exact Measurable.ite (measurableSet_le (show Measurable (fun t : ℝ => |t|) from continuous_abs.measurable) measurable_const)
     measurable_const measurable_const
 
 theorem mask_limit (ε C : ℝ) :
