@@ -10,9 +10,17 @@ variable {H : Subgroup (Perm Label)}
 theorem many_sevens (hc : Nat.card H = 56) : 48 ≤ Nat.card {g : H // orderOf g = 7} := by
   letI : Fact (Nat.Prime 7) := ⟨by decide⟩
   have hp (P : Sylow 7 H) : Nat.card (P : Subgroup H) = 7 := by
-    change Nat.card P = 7
-    rw [P.card_eq_multiplicity,hc]
-    decide +kernel
+    have h7 : 7 ∣ Nat.card (P : Subgroup H) := P.dvd_card_of_dvd_card (by rw [hc];decide)
+    have hd := (P : Subgroup H).card_subgroup_dvd_card
+    obtain ⟨n,hn⟩ := P.isPGroup'.exists_card_eq
+    rw [hn] at h7 ⊢
+    rw [hn,hc] at hd
+    by_cases h : 2 ≤ n
+    · exact False.elim ((by decide : ¬7^2 ∣ 56) ((pow_dvd_pow 7 h).trans hd))
+    have hh : n = 0 ∨ n = 1 := by omega
+    rcases hh with rfl|rfl
+    · exact False.elim ((by decide : ¬7 ∣ 7^0) h7)
+    · exact pow_one _
   let P : Sylow 7 H := Classical.arbitrary _
   have hn := (normalizer_mod_seven (hp P)).1
   have hi := (P : Subgroup H).normalizer.index_mul_card
@@ -49,7 +57,7 @@ theorem no_order_56 (H : Subgroup (Perm Label)) : Nat.card H ≠ 56 := by
       intro hx
       rw [hx] at hd
       exact (by decide : ¬7 ∣ 8) hd⟩
-    have hi : Function.Injective f := fun _ _ h => Subtype.ext (congrArg Subtype.val h)
+    have hi : Function.Injective f := fun _ _ h => Subtype.ext (congrArg (fun u : T => u.val) h)
     have hcard := Nat.card_le_card_of_injective f hi
     have hf : Function.Surjective f := ((Fintype.bijective_iff_injective_and_card f).mpr
       ⟨hi,by rw [← Nat.card_eq_fintype_card,← Nat.card_eq_fintype_card];omega⟩).2
