@@ -2638,3 +2638,6 @@ import Septic.MotionsMatrixBase
 import Septic.MotionsFiniteOverRoots
 import Septic.MotionsRestrictToPoint
 import Septic.MotionsPointAction
+import Septic.MotionsRecoverMotion
+import Septic.MotionsReturnAction
+import Septic.MotionsReturnRank
