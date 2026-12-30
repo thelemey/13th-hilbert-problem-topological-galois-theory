@@ -48,4 +48,11 @@ jobs:
       - name: Build new modules
         run: |
           set -o pipefail
-          lake build Septic.PriceGenusTables Septic.PriceNormalizer Septic.PriceSmallNumbers 2>&1 | grep -v 'LEAN_PATH'
+          lake build Septic.PriceCastel Septic.PriceSignatures Septic.PriceGenusRange Septic.PriceRow Septic.PriceTable Septic.PriceGenusTables Septic.PriceShapes Septic.PriceHooks Septic.PriceCycleOrders Septic.PriceAffineSeven Septic.PriceNormalizer Septic.PriceSmallNumbers Septic.PriceShortOrbit 2>&1 | grep -v 'LEAN_PATH'
+      - name: Audit the new declarations
+        run: |
+          {
+            printf 'import Septic.%s\n' PriceCastel PriceSignatures PriceGenusRange PriceRow PriceTable PriceGenusTables PriceShapes PriceHooks PriceCycleOrders PriceAffineSeven PriceNormalizer PriceSmallNumbers
+            tail -n +2 Audit.lean
+          } > "$RUNNER_TEMP/NewAudit.lean"
+          lake env lean "$RUNNER_TEMP/NewAudit.lean"

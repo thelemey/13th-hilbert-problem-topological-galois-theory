@@ -21,7 +21,7 @@ theorem powers_zero (hc : ConjugateSeven q l) (h1 : q 0 = 1) (j : ℕ) :
   induction j with
   | zero => simp [h1]
   | succ j ih =>
-    rw [pow_succ' l,← mul_zero (3:Fin 7),← power_image hc,mul_zero,ih,pow_succ']
+    rw [pow_succ' l,← mul_zero (3:Fin 7),← power_image hc,ih,pow_succ']
 
 theorem mod_seven (hq : q^7 = 1) (n : ℕ) : q^n = q^(n%7) := by
   calc
