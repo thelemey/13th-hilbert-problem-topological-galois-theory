@@ -49,6 +49,7 @@ theorem plane_zero (hw : Nat.card (inertia F w) = 3)
   have hh := zeros_sum π hπ (twice_preserved hf) w ht he
   suffices 1008 ≤ ∑ g, zeros (timesDiv 2 f) (τ g z) w by
     rw [hw] at hh
+    unfold z at this
     omega
   apply plane_lower x ha
   intro g hg
