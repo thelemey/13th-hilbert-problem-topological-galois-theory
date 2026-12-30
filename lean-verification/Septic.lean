@@ -2952,3 +2952,4 @@ import Septic.QuarticMotionInputCoefficients
 import Septic.QuarticMotionNonconstant
 import Septic.QuarticMotionJLimit
 import Septic.QuarticMotionSpecialization
+import Septic.QuarticMotionBasePoints
