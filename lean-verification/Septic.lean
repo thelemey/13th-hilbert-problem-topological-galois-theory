@@ -3275,3 +3275,4 @@ import Septic.QuarticMotionChartRank
 import Septic.QuarticMotionOffDisc
 import Septic.QuarticMotionDiscGenerators
 import Septic.QuarticMotionSmallParametrization
+import Septic.QuarticMotionNormalCrossings
