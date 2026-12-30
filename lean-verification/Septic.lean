@@ -244,6 +244,10 @@ import Septic.ShiftEvaluation
 import Septic.TangentCritical
 import Septic.TangentGeneric
 import Septic.TangentRoots
+import Septic.VariationDivision
+import Septic.VariationLabels
+import Septic.VariationFamily
+import Septic.VariationRank
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles

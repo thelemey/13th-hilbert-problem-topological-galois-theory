@@ -3474,6 +3474,14 @@ $|S|=d$ и $P=A/A(x_j)$ с $j\notin S$. Получены $d$ нулей и ед�
 многочленом Гамильтона. [MotionsTable](Septic/MotionsTable.lean) проверяет все шесть
 минимумов $3,3,3,2,1,0$ и утверждение о сохранении трёх параметров при степени 1, 2 или 3.
 
+### Записка 61. Ранг дифференциала при тождественной подстановке
+
+В [§6, абзац о доминантности](../notes/septic/61-linearization.tex#L175) рассматриваем $1\le m<n$, $d\ge1$, $n\le m+d+1$. Для $R(0)\ne0$, $\deg R=m$ пишем $\delta f=XU$. В [VariationDivision](Septic/VariationDivision.lean) проверено нулевое ядро $RQ-X^2U$ при $\deg U<m$ (`kernel`). Для любого многочлена $Y$ степени не выше $m+d$ уравнение $RQ-X^2U=Y$ решено с $\deg Q\le d$, $\deg U<m$ посредством тождества Безу и деления с остатком (`solve`).
+
+Для каждой инъективной нумерации корней $x$ и каждой желаемой скорости $y$ интерполируем значения $R(x_i)y_i$ (`Lagrange.interpolate` в [VariationLabels](Septic/VariationLabels.lean), `prescribe`). Две младшие степени $Q$ переносятся в сдвиг и масштаб (`remove_affine`, `full_differential`). Для `Motions.Family k n m f` над полем характеристики нуль [VariationFamily](Septic/VariationFamily.lean) выводит существование настоящего $k$-дифференцирования $D$ с $Df=\delta f$ из независимости параметров (`realize_variation`), проверяет ненулевые знаменатели (`regular_input`) и доказывает $Dx_i+\delta P(x_i)=y_i+\alpha x_i+\beta$ (`tangent_surjective`).
+
+В [VariationRank](Septic/VariationRank.lean) пространство вариаций подстановки ограничено нулевыми коэффициентами при $1,X$. Скорости значений берутся по модулю $\langle 1,x\rangle$. Проверены сюръективность линейного отображения (`onto`) и точная размерность образа $n-2$ (`rank`). Этот блок касается дифференциала. Отдельной проверки требуют переход к доминантности и дальнейшие геометрические сечения.
+
 ### Записка 61. Критические значения и равенство в оценке
 
 [MotionsCritical](Septic/MotionsCritical.lean) проверяет $f(w)\ne0$ и
