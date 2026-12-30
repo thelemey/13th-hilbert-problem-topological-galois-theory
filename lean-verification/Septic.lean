@@ -808,6 +808,7 @@ import Septic.QuarticGenus
 import Septic.DiagramGenus
 import Septic.DiagramField
 import Septic.SepticDiagrams
+import Septic.DiagramNode
 import Septic.RestrictionRank
 import Septic.LogMotion
 import Septic.LogRank
