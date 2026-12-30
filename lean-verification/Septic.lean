@@ -2950,3 +2950,8 @@ import Septic.QuarticMotionEveryPair
 import Septic.QuarticMotionRepeated
 import Septic.QuarticMotionInputCoefficients
 import Septic.QuarticMotionNonconstant
+import Septic.QuarticMotionJLimit
+import Septic.QuarticMotionSpecialization
+import Septic.QuarticMotionBasePoints
+import Septic.QuarticMotionMinors
+import Septic.QuarticMotionLine
