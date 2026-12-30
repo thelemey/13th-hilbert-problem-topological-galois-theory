@@ -3007,3 +3007,4 @@ import Septic.QuarticMotionOrder
 import Septic.QuarticMotionLimitsOverBase
 import Septic.QuarticMotionProjected
 import Septic.QuarticMotionLeading
+import Septic.QuarticMotionOutputJet
