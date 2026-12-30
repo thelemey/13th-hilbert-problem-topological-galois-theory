@@ -3242,3 +3242,11 @@ import Septic.QuarticMotionTaylorCenter
 import Septic.QuarticMotionTaylorSlope
 import Septic.QuarticMotionTaylorPartial
 import Septic.QuarticMotionTaylorDifferential
+import Septic.QuarticMotionLinearPiece
+import Septic.QuarticMotionLinearDerivation
+import Septic.QuarticMotionSquareCriterion
+import Septic.QuarticMotionChartByTangents
+import Septic.QuarticMotionJacobianParameters
+import Septic.QuarticMotionChartImage
+import Septic.QuarticMotionMarkedJacobian
+import Septic.QuarticMotionImmersion
