@@ -2653,3 +2653,5 @@ import Septic.MotionsComplexQuotientSection
 import Septic.PriceCosetFixed
 import Septic.PricePrimeSwap
 import Septic.PriceSevenIndex
+import Septic.PriceSevenCycle
+import Septic.PriceSevenNormalizer
