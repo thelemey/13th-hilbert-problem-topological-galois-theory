@@ -3484,3 +3484,4 @@ import Septic.CurveIndexOrbitFinite
 import Septic.CurveIndexPencilIntegral
 import Septic.CurveIndexPencilCurves
 import Septic.CurveIndexRemoveOrbit
+import Septic.CurveIndexSmallProduct
