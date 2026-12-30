@@ -3338,6 +3338,14 @@ $$u_i=\frac{(\sum_j w_j^2)^{10}}{\det\operatorname{Vand}(w)}\,w_i.$$
 
 [PlacesGlobal](Septic/PlacesGlobal.lean) доказывает $F\cap L=K$ по одному элементу пересечения за раз. Каждый такой элемент лежит в конечном композите, над которым поднимается любой автоморфизм $L/K$. Для каждого $K\subseteq E\subseteq F$ получен изоморфизм $A_7\simeq\operatorname{Gal}(LE/E)$ с точной формулой ограничения на $L$. Использована гипотеза §2 об отсутствии сжатия над $k$ для исходного поля. Геометрическая проверка этой гипотезы для конкретной септики относится к записке 02.
 
+### Записка 58. Спуск полного торсора и границы минимума
+
+[PriceTorsorUpper](Septic/PriceTorsorUpper.lean) даёт верхнюю оценку $(n-d-1)!$ для полного торсора любой конечной группы с точным действием на $n$ буквах при $1\le d\le n-2$. Поля имеют характеристику нуль, вычисления ведутся в алгебраически замкнутом надполе. [PriceProfile](Septic/PriceProfile.lean) определяет минимум с сохранением действия. Для $S_n$ и точного линейного источника над алгебраически замкнутым полем при $n\ge3$ минимум при $d=1$ делится на $n!/\operatorname{lcm}(1,\ldots,n)$ и не превосходит $(n-2)!$.
+
+* [PriceAmbientRestriction](Septic/PriceAmbientRestriction.lean) реализует действие на различных метках и ограничение абсолютной группы Галуа. [PriceEquivariantValues](Septic/PriceEquivariantValues.lean) строит алгебру функций $u:G\to L$ над $D=E\cap L$ с условием $\sigma u(g)=u(\pi(\sigma)g)$ и действием правыми сдвигами.
+* [PricePrimitiveValues](Septic/PricePrimitiveValues.lean) находит одну разделяющую функцию $w$. [PriceValueInterpolation](Septic/PriceValueInterpolation.lean) и [PriceValueRank](Septic/PriceValueRank.lean) доказывают, что для $u=P(w)$ интерполяционный многочлен имеет коэффициенты в $D$ и что размерность алгебры не больше $|G|$.
+* [PriceValueCompare](Septic/PriceValueCompare.lean) и [PriceRegularModel](Septic/PriceRegularModel.lean) строят изоморфизм после расширения до $E$ с заданной нумерацией всех точек над алгебраическим замыканием. [PriceModelLabels](Septic/PriceModelLabels.lean) и [PriceEquivariant](Septic/PriceEquivariant.lean) переносят на весь торсор оценку степени трансцендентности поля коэффициентов новых меток.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

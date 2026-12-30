@@ -2186,3 +2186,14 @@ import Septic.PlacesFamily
 import Septic.PlacesRelative
 import Septic.PlacesExclusion
 import Septic.PlacesGlobal
+import Septic.PriceEquivariantValues
+import Septic.PriceValueInterpolation
+import Septic.PriceValueRank
+import Septic.PricePrimitiveValues
+import Septic.PriceValueCompare
+import Septic.PriceRegularModel
+import Septic.PriceModelLabels
+import Septic.PriceAmbientRestriction
+import Septic.PriceEquivariant
+import Septic.PriceTorsorUpper
+import Septic.PriceProfile
