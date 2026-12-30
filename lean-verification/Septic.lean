@@ -3424,3 +3424,4 @@ import Septic.CurveIndexPencilZeros
 import Septic.CurveIndexPencilMinimal
 import Septic.CurveIndexPencilLabels
 import Septic.CurveIndexPencilCritical
+import Septic.CurveIndexPencilDouble
