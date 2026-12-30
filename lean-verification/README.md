@@ -4264,6 +4264,10 @@ $$H_v(x)=\prod_{g\in G}\sum_l v_l(x_{g(l)}-x_{g(i)}).$$
 
 В [MotionsEliminationRank](Septic/MotionsEliminationRank.lean) над полем отношений координат из каждой строки матрицы восстанавливается по одному коэффициенту. В [MotionsMatrixRankDrop](Septic/MotionsMatrixRankDrop.lean) подсчёт степеней трансцендентности даёт падение ранга по меньшей мере на число независимых строк. В [MotionsQuotientRankDrop](Septic/MotionsQuotientRankDrop.lean) эта оценка перенесена на аффинный класс в полном прообразе сечения.
 
+### Записка 61. Возврат к исходным константам и групповое действие
+
+В [MotionsMatrixBase](Septic/MotionsMatrixBase.lean) построено вложение поля матрицы в исходное поле констант и доказана алгебраичность оставшихся констант при выборе матрицы из базиса. В [MotionsFiniteOverRoots](Septic/MotionsFiniteOverRoots.lean) проверена конечность поля точки после возврата к исходному полю корней. В [MotionsRestrictToPoint](Septic/MotionsRestrictToPoint.lean) каждое продолжение ограничено на поле коэффициентов. По единственности на образующих эти ограничения дают групповое действие в [MotionsPointAction](Septic/MotionsPointAction.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

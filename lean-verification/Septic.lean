@@ -2634,3 +2634,7 @@ import Septic.MotionsFullModel
 import Septic.MotionsEliminationRank
 import Septic.MotionsMatrixRankDrop
 import Septic.MotionsQuotientRankDrop
+import Septic.MotionsMatrixBase
+import Septic.MotionsFiniteOverRoots
+import Septic.MotionsRestrictToPoint
+import Septic.MotionsPointAction
