@@ -16,11 +16,11 @@ theorem Weight.triple [CharZero k] (hw : Weight s n c)
   have hf : ¬ Weight s n (exchange c i) := by
     intro ht
     apply ht.neighbours h hr hi
-    simp [exchange,he]
+    simp [exchange,he] <;> omega
   have hg : ¬ Weight s n (exchange c (i+1)) := by
     intro ht
     apply ht.neighbours h hr (show i+1 < n by omega)
-    simp [exchange,he]
+    simp [exchange,he] <;> omega
   obtain ⟨v,hn,hv⟩ := hw
   have hu := hv.fixed h (show i+1 < n by omega) hf
   have ht := hv.fixed h hi hg

@@ -2764,3 +2764,5 @@ import Septic.PriceJMTriple
 import Septic.PriceJMAnchor
 import Septic.PriceJMDescent
 import Septic.PriceJMSeeds
+import Septic.PriceJMPaths
+import Septic.PriceJMWidth

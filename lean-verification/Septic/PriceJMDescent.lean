@@ -37,7 +37,8 @@ theorem IntWeight.permute [CharZero k] (hw : IntWeight s n z) (h : Chain s n)
   unfold IntWeight at hw ⊢
   have he : (fun j => (exchange z i j : k)) = exchange (fun j => (z j : k)) i := by
     funext j
-    simp only [exchange,apply_ite Int.cast]
+    unfold exchange
+    split_ifs <;> rfl
   rw [he]
   by_contra ht
   rcases hw.step h hi ht with hu|hu
