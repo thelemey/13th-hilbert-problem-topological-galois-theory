@@ -11,7 +11,7 @@ private theorem defect_upper (hb : 24 < b) (he : ∀ i ∈ es, 2 ≤ i ∧ i ≤
   | cons i l ih =>
     rw [List.forall_mem_cons] at he
     have hu := ih he.2
-    have hi : b/12 ≤ b/i := Nat.div_le_div_left he.1.2.1 (by have := he.1.1;omega)
+    have hi : b/12 ≤ b/i := Nat.div_le_div_left he.1.2 (by have := he.1.1;omega)
     have hd : defects b (i::l) = b - b/i + defects b l := by simp [defects]
     rw [hd,List.length_cons,Nat.succ_mul]
     omega
