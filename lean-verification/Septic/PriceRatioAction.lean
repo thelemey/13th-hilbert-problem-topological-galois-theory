@@ -19,16 +19,18 @@ theorem divides_by_section (hn : b ≠ 0) (hz : ∃ c d : k, z = c • a + d •
     z/b ∈ k⟮a/b⟯ := by
   obtain ⟨c,d,rfl⟩ := hz
   rw [Algebra.smul_def,Algebra.smul_def,add_div,mul_div_assoc,mul_div_assoc,div_self hn,mul_one]
-  exact add_mem (mul_mem (algebraMap_mem _ _) (mem_adjoin_simple_self k _)) (algebraMap_mem _ _)
+  exact add_mem (mul_mem (IntermediateField.algebraMap_mem _ _) (mem_adjoin_simple_self k _)) (IntermediateField.algebraMap_mem _ _)
 
+set_option maxHeartbeats 600000 in
 theorem Preserved.ratio (hf : Preserved τ f)
     (ha : a ∈ divisorSpace k f) (hb : b ∈ divisorSpace k f) (hn : b ≠ 0)
     (hs : ∀ z ∈ divisorSpace k f, ∃ c d : k, z = c • a + d • b)
     (g : G) : ∀ z ∈ k⟮a/b⟯, τ g z ∈ k⟮a/b⟯ := by
   have hh : τ g (a/b) ∈ k⟮a/b⟯ := by
-    rw [map_div₀,← div_div_div_cancel_right₀ hn]
-    exact div_mem (divides_by_section hn (hs _ (hf.stable g ha)))
-      (divides_by_section hn (hs _ (hf.stable g hb)))
+    rw [map_div₀,← div_div_div_cancel_right₀ hn (τ g a) (τ g b)]
+    have h₀ := divides_by_section hn (hs _ (hf.stable g ha))
+    have h₁ := divides_by_section hn (hs _ (hf.stable g hb))
+    exact div_mem h₀ h₁
   have hx : k⟮a/b⟯ ≤ (k⟮a/b⟯).comap (τ g).toAlgHom := adjoin_simple_le_iff.mpr hh
   exact fun _ hz => hx hz
 

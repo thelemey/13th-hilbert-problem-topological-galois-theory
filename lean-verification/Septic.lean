@@ -2690,3 +2690,5 @@ import Septic.PriceSmallSpan
 import Septic.PriceMoveZero
 import Septic.PriceSeriesBasis
 import Septic.PriceRatioAction
+import Septic.PriceTwoSheets
+import Septic.PriceFiveCases
