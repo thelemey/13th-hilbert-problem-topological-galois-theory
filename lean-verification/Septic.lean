@@ -2672,3 +2672,5 @@ import Septic.PriceRemaining
 import Septic.PriceSevenRestriction
 import Septic.PriceFailure
 import Septic.PriceInvolution
+import Septic.PriceTwoTimesFive
+import Septic.PriceCentralProduct
