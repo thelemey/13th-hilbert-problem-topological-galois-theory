@@ -2687,3 +2687,5 @@ import Septic.PriceLinearKernel
 import Septic.PricePencilOrder
 import Septic.PriceCommonZero
 import Septic.PriceSmallSpan
+import Septic.PriceMoveZero
+import Septic.PriceSeriesBasis
