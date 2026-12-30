@@ -3379,3 +3379,4 @@ import Septic.CurveIndexOtherPlane
 import Septic.CurveIndexFourSquares
 import Septic.CurveIndexLocalZero
 import Septic.CurveIndexLocalObstruction
+import Septic.CurveIndexScaleValues
