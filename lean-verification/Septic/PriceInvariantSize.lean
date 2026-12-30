@@ -18,8 +18,8 @@ theorem act_term (g : G) (a : U) (t : Fin n →₀ ℕ) :
     ∃ r : MvPolynomial (Fin n) k,
       act τ L g (monomial t a) = C (τ g a) * MvPolynomial.map (algebraMap k U) r := by
   refine ⟨aeval (L g) (monomial t 1),?_⟩
-  rw [← act_base,← act_const,← map_mul]
-  simp [monomial_eq,Finsupp.prod]
+  rw [← act_base (L:=L) (τ:=τ) g (monomial t 1),← act_const (L:=L) (τ:=τ) g a,← map_mul]
+  rw [map_monomial,map_one,monomial_eq,monomial_eq,map_one,one_mul]
 
 theorem act_bound (hv : ∀ a, v (algebraMap k U a) ≤ 1) (g : G)
     (h : ∀ t, v (τ g (coeff t p)) ≤ c) (s : Fin n →₀ ℕ) :
