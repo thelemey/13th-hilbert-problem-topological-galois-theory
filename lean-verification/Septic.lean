@@ -2766,3 +2766,6 @@ import Septic.PriceJMDescent
 import Septic.PriceJMSeeds
 import Septic.PriceJMPaths
 import Septic.PriceJMWidth
+import Septic.PriceJMCertificate
+import Septic.PriceJMSmall
+import Septic.PriceJMEigenline
