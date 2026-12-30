@@ -3512,3 +3512,4 @@ import Septic.CurveIndexFreeAvoid
 import Septic.CurveIndexWeighted
 import Septic.CurveIndexWeightedFree
 import Septic.CurveIndexPencilConstants
+import Septic.CurveIndexWeightedDescent
