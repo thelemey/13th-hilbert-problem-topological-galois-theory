@@ -241,6 +241,9 @@ import Septic.PairCriterion
 import Septic.ShiftJordan
 import Septic.ShiftExponential
 import Septic.ShiftEvaluation
+import Septic.TangentCritical
+import Septic.TangentGeneric
+import Septic.TangentRoots
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
@@ -2290,3 +2293,8 @@ import Septic.MotionsPrime
 import Septic.MotionsSmallRatio
 import Septic.MotionsRationalJoint
 import Septic.MotionsRationalKernel
+import Septic.MotionsRationalFlow
+import Septic.MotionsRationalLower
+import Septic.MotionsMobius
+import Septic.MotionsProjective
+import Septic.MotionsTheoremTwo
