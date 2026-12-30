@@ -37,7 +37,7 @@ theorem cone_dominant [CharZero M] {t : Fin r ↪ Fin (m+r)}
     (hz : Moments m z) (ht : AlgebraicIndependent k (z ∘ t)) :
     Algebra.trdeg k (adjoin k (Set.range z)) = (r : Cardinal) := by
   refine le_antisymm (cone_bound k hz) ?_
-  have hl := adjoin.mono k (Set.range (z ∘ t)) (Set.range z) (Set.range_comp_subset_range z t)
+  have hl := adjoin.mono k (Set.range (z ∘ t)) (Set.range z) (Set.range_comp_subset_range t z)
   have he := trdeg_le_of_injective (inclusion hl) (inclusion hl).injective
   rwa [independent_trdeg ht,mk_fin] at he
 

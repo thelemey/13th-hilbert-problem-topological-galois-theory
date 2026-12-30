@@ -9233,6 +9233,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceReturn](Septic/CurveIndexSurfaceReturn.lean), [CurveIndexSurfaceRootDegree](Septic/CurveIndexSurfaceRootDegree.lean), [CurveIndexSurfaceRootDominance](Septic/CurveIndexSurfaceRootDominance.lean).
 
+### Записка 04. Действие на поле точки поверхности
+
+Автоморфизм поля корней продолжается на объемлющее поле. Сопряжённость решений позволяет поправить его до заданной перестановки семи координат. На порождённом ими поле продолжения образуют действие в силу единственности на образующих. Выход SurfaceSection содержит поле степени 24 с заданным действием и точным идеалом конуса.
+
+[CurveIndexSurfaceRootMotion](Septic/CurveIndexSurfaceRootMotion.lean), [CurveIndexSurfaceRestrict](Septic/CurveIndexSurfaceRestrict.lean), [CurveIndexSurfacePermutedAction](Septic/CurveIndexSurfacePermutedAction.lean), [CurveIndexSurfaceSection](Septic/CurveIndexSurfaceSection.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

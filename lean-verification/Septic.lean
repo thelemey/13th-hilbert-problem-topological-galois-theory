@@ -3612,3 +3612,7 @@ import Septic.CurveIndexSurfaceFrameOrbit
 import Septic.CurveIndexSurfaceReturn
 import Septic.CurveIndexSurfaceRootDegree
 import Septic.CurveIndexSurfaceRootDominance
+import Septic.CurveIndexSurfaceRootMotion
+import Septic.CurveIndexSurfaceRestrict
+import Septic.CurveIndexSurfacePermutedAction
+import Septic.CurveIndexSurfaceSection
