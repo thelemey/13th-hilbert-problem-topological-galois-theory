@@ -2648,3 +2648,5 @@ import Septic.MotionsModelPermutations
 import Septic.MotionsRealizePoint
 import Septic.MotionsModelSection
 import Septic.MotionsQuotientSection
+import Septic.MotionsGaloisQuotientSection
+import Septic.MotionsComplexQuotientSection

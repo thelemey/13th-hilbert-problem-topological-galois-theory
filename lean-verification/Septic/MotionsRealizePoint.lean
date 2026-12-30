@@ -7,7 +7,7 @@ open scoped Classical IntermediateField
 variable {F K k L E H : Type} [Field F] [Field K] [Field k] [Field L] [Field E] [Group H]
     [Algebra F K] [Algebra F k] [Algebra F L] [Algebra F E]
     [Algebra K k] [Algebra K L] [Algebra K E] [Algebra L E] [Algebra k E]
-    [IsScalarTower F K k] [IsScalarTower F K L] [IsScalarTower F K E]
+    [IsScalarTower F K L] [IsScalarTower F K E]
     [IsScalarTower F L E] [IsScalarTower F k E] [IsScalarTower K L E] [IsScalarTower K k E]
     {d n e m : ℕ} {i : Fin n} {G : Subgroup (Equiv.Perm (Fin n))}
     {T : Finset (MvPolynomial (Fin n) F)} {B : Finset (MvPolynomial T F)}
