@@ -3044,3 +3044,6 @@ import Septic.QuarticMotionRegularMix
 import Septic.QuarticMotionMixBase
 import Septic.QuarticMotionMixRank
 import Septic.QuarticMotionCorollarySix
+import Septic.QuarticMotionFiniteSolve
+import Septic.QuarticMotionLinearMix
+import Septic.QuarticMotionNoLinearMix
