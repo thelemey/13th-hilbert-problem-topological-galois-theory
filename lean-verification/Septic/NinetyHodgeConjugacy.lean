@@ -24,7 +24,7 @@ theorem conjugate_trace (hs : s^2 = -7) (hp : sign p = 1) (σ : Perm Label) :
   have hh := stable_all σ s hs
   have hg := sends_even (next_sq hs σ) hp
   have hi := stable_all σ⁻¹ _ (next_sq hs σ)
-  rw [← next_mul, mul_inv_cancel] at hi
+  rw [← nextRoot_mul, mul_inv_cancel] at hi
   simp only [nextRoot,map_one,if_true] at hi
   have hu : Sends (nextRoot σ s) σ⁻¹ s := hi
   rw [(hh.mul hg).matrix,hh.matrix,Matrix.trace_mul_cycle,← hu.matrix,
