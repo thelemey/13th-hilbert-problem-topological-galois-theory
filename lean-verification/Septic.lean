@@ -3457,3 +3457,4 @@ import Septic.CurveIndexPencilBundle
 import Septic.CurveIndexPencilDiscriminant
 import Septic.CurveIndexPencilSign
 import Septic.CurveIndexPencilSignOrder
+import Septic.CurveIndexPencilAdjunction
