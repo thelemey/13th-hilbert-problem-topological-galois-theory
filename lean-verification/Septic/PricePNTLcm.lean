@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.VonMangoldt
 import Mathlib.Algebra.GCDMonoid.Finset
+import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.Data.Nat.Factorization.Basic
 
 /-! Записка 58. §3. Логарифм НОК как сумма функции Мангольдта. -/
@@ -9,17 +10,17 @@ open scoped Nat ArithmeticFunction.vonMangoldt
 namespace Counting
 variable {n p k : ℕ}
 
-open ArithmeticFunction
+open ArithmeticFunction (vonMangoldt_sum vonMangoldt_eq_zero_iff vonMangoldt_nonneg)
 
 def L (n : ℕ) := (Icc 1 n).lcm id
 
 noncomputable def psi (n : ℕ) := ∑ d ∈ Icc 1 n, Λ d
 
 theorem lcm_pos (n : ℕ) : 0 < L n :=
-  Nat.pos_of_ne_zero (lcm_ne_zero_iff.mpr fun _ h => (show 0 < _ from (mem_Icc.mp h).1).ne')
+  Nat.pos_of_ne_zero ((lcm_ne_zero_iff (s:=Icc 1 n) (f:=id)).mpr fun x h => Nat.ne_of_gt (mem_Icc.mp h).1)
 
 theorem lcm_factorial (n : ℕ) : L n ∣ n ! :=
-  Finset.lcm_dvd fun _ h => Nat.dvd_factorial (mem_Icc.mp h).1 (mem_Icc.mp h).2
+  Finset.lcm_dvd (f:=id) fun _ h => Nat.dvd_factorial (mem_Icc.mp h).1 (mem_Icc.mp h).2
 
 theorem prime_power_le (hp : p.Prime) (hk : 0 < k) (hd : p^k ∣ L n) : p^k ≤ n := by
   suffices hh : ∀ s : Finset ℕ, s ⊆ Icc 1 n → p^k ∣ s.lcm id → p^k ≤ n from
@@ -48,7 +49,7 @@ theorem prime_power_le (hp : p.Prime) (hk : 0 < k) (hd : p^k ∣ L n) : p^k ≤ 
     exact ih ht ((hp.pow_dvd_iff_le_factorization hz).mpr h)
 
 theorem psi_log (n : ℕ) : psi n = Real.log (L n) := by
-  rw [← vonMangoldt_sum]
+  rw [psi,← vonMangoldt_sum]
   apply Finset.sum_subset
   · intro d hd
     exact Nat.mem_divisors.mpr ⟨dvd_lcm (f:=id) hd,(lcm_pos n).ne'⟩
@@ -63,6 +64,7 @@ theorem psi_nonneg (n : ℕ) : 0 ≤ psi n :=
 
 theorem psi_mono : Monotone psi := by
   intro a b hab
+  unfold psi
   exact sum_le_sum_of_subset_of_nonneg (Icc_subset_Icc le_rfl hab)
     (fun _ _ _ => vonMangoldt_nonneg)
 
