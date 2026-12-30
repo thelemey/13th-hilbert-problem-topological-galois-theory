@@ -32,7 +32,7 @@ theorem curve_tensor [IsAlgClosed k] (j : U →ₐ[k] Ω)
   letI : IsDomain (B ⊗[k] U) := integral_product k B U
   let r : U →ₐ[k] T := Algebra.TensorProduct.includeRight
   let S := Algebra.adjoin B {r a}
-  have ha (z : T) : IsAlgebraic S z := by
+  have ha (z : B ⊗[k] U) : IsAlgebraic S z := by
     induction z with
     | zero => exact isAlgebraic_zero
     | add z w hz hw => exact hz.add hw
