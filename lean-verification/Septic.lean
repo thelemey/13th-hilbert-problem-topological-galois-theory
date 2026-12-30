@@ -3062,3 +3062,4 @@ import Septic.QuarticMotionFromTangent
 import Septic.QuarticMotionFinitePoint
 import Septic.QuarticMotionFiniteUniform
 import Septic.QuarticMotionPointEquations
+import Septic.QuarticMotionPointQuartic
