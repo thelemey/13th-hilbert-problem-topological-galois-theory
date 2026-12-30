@@ -3093,3 +3093,4 @@ import Septic.QuarticMotionRelativeResidues
 import Septic.QuarticMotionCoefficientDegree
 import Septic.QuarticMotionProjectionDegree
 import Septic.QuarticMotionProjectedJet
+import Septic.QuarticMotionPlaneSection
