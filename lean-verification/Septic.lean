@@ -2961,6 +2961,7 @@ import Septic.QuarticMotionFlat
 import Septic.QuarticMotionUnique
 import Septic.QuarticMotionModular
 import Septic.QuarticCheck53
+import Septic.QuarticResidual
 import Septic.QuarticMotionDirection
 import Septic.QuarticMotionConjugate
 import Septic.QuarticMotionStabilizer
