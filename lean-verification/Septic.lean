@@ -3430,3 +3430,4 @@ import Septic.CurveIndexPencilLocalOrder
 import Septic.CurveIndexPencilFiniteCycle
 import Septic.CurveIndexPencilFiniteIndex
 import Septic.CurveIndexPencilSwap
+import Septic.CurveIndexPencilPole
