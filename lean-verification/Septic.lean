@@ -2020,3 +2020,6 @@ import Septic.TorusCycles
 import Septic.TorusCyclicChar
 import Septic.TorusOddSylow
 import Septic.TorusTwoSylow
+import Septic.TorusFourier
+import Septic.TorusSignals
+import Septic.TorusPrimeUpper
