@@ -3463,3 +3463,11 @@ import Septic.CurveIndexOrbitAdjoin
 import Septic.CurveIndexOrbitPolynomial
 import Septic.CurveIndexOrbitTower
 import Septic.CurveIndexOrbitBase
+import Septic.CurveIndexOrbitWeights
+import Septic.CurveIndexOrbitAffine
+import Septic.CurveIndexOrbitEquation
+import Septic.CurveIndexOrbitIdeal
+import Septic.CurveIndexOrbitQuotient
+import Septic.CurveIndexOrbitKernel
+import Septic.CurveIndexOrbitRealization
+import Septic.CurveIndexPencilPrime
