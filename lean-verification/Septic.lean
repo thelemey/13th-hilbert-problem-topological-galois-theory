@@ -2728,3 +2728,5 @@ import Septic.PriceNoMiddle
 import Septic.PriceCurveTensor
 import Septic.PriceCoupled
 import Septic.PriceTensorPair
+import Septic.PriceSecantEquation
+import Septic.PriceSecantParameter
