@@ -3075,3 +3075,4 @@ import Septic.QuarticMotionDifferenceLimit
 import Septic.QuarticMotionUniformLimit
 import Septic.QuarticMotionMarkedField
 import Septic.QuarticMotionOutputField
+import Septic.QuarticMotionOutputResidues
