@@ -3402,3 +3402,4 @@ import Septic.CurveIndexStarNewton
 import Septic.CurveIndexStarRealize
 import Septic.CurveIndexStarSubgroup
 import Septic.CurveIndexStarGroup
+import Septic.CurveIndexStarPolygons
