@@ -2507,3 +2507,7 @@ import Septic.CostSectionIdeal
 import Septic.CostDivided
 import Septic.CostSectionMatrix
 import Septic.CostSectionDet
+import Septic.CostSupport
+import Septic.CostSectionKernel
+import Septic.CostSectionProduct
+import Septic.CostSectionLength
