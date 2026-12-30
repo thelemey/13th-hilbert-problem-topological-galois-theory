@@ -2565,3 +2565,5 @@ import Septic.MotionsChartFixed
 import Septic.MotionsChartDescent
 import Septic.MotionsOrbitFieldCriterion
 import Septic.MotionsQuotientField
+import Septic.MotionsIncidence
+import Septic.MotionsIncidenceField
