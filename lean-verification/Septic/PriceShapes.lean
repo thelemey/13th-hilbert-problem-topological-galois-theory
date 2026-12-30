@@ -60,7 +60,7 @@ theorem partition_shape (μ : n.Partition) : μ.parts.sort (· ≥ ·) ∈ shape
     rw [← Multiset.sort_eq (· ≥ ·) μ.parts] at hs
     exact hs
   intro a ha
-  have hm := Multiset.mem_sort.mp ha
+  have hm := (Multiset.mem_sort (· ≥ ·)).mp ha
   exact ⟨μ.parts_pos hm,(Multiset.le_sum_of_mem hm).trans_eq μ.parts_sum⟩
 
 end Septic.Price

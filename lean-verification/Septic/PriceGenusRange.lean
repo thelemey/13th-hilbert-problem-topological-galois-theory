@@ -17,10 +17,11 @@ theorem defects_bounds (b : ℕ) (he : ∀ e ∈ es, 2 ≤ e) :
     obtain ⟨hl,hr⟩ := ih he.2
     have hu : b/a ≤ b/2 := Nat.div_le_div_left he.1 (by decide)
     have hd : defects b (a::l) = b - b/a + defects b l := by simp [defects]
-    rw [hd,List.length_cons,Nat.succ_mul]
-    omega
+    have hx : b ≤ 2*(b-b/a) := by omega
+    rw [hd,List.length_cons,Nat.succ_mul,mul_add,add_comm (l.length*b)]
+    exact ⟨Nat.add_le_add hx hl,Nat.add_le_add (Nat.sub_le _ _) hr⟩
 
-theorem genus_range (hb : 0 < b) (hg : 2 ≤ g) (he : ∀ e ∈ es, 2 ≤ e)
+theorem genus_range (_hb : 0 < b) (hg : 2 ≤ g) (he : ∀ e ∈ es, 2 ≤ e)
     (hr : RH b g g₀ es) (hu : 4*g < 4+b) :
     g₀ = 0 ∧ (es.length = 3 ∨ es.length = 4) := by
   obtain ⟨hl,hm⟩ := defects_bounds b he
