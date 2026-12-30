@@ -12,6 +12,7 @@ import Septic.MinimumPairs
 import Septic.BlowupOrbits
 import Septic.TwelveTangencies
 import Septic.LocalRadicals
+import Septic.LocalSymbols
 import Septic.DegreeSeparator
 import Septic.LocalDefect
 import Septic.EllipticSlices
@@ -3554,3 +3555,7 @@ import Septic.CurveIndexSurfaceMoments
 import Septic.CurveIndexSurfaceDimension
 import Septic.CurveIndexSurfaceFaithful
 import Septic.CurveIndexSurfaceDegree
+import Septic.CurveIndexSurfaceTransport
+import Septic.CurveIndexSurfaceContraction
+import Septic.CurveIndexSurfaceFullRank
+import Septic.CurveIndexSurfaceGeneric
