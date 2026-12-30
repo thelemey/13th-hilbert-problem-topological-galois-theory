@@ -2363,3 +2363,6 @@ import Septic.MotionsGenericFiber
 import Septic.MotionsRatioMotion
 import Septic.MotionsRatioGeneric
 import Septic.MotionsRatioCritical
+import Septic.MotionsFiniteRatioKernel
+import Septic.MotionsFiniteRatioBound
+import Septic.MotionsRatioProof
