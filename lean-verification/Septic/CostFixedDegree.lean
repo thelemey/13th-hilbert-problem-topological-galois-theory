@@ -5,7 +5,7 @@ import Septic.CostMaximum
 namespace Septic.Cost
 open Finset Torus Descent Module IntermediateField
 open scoped Classical TensorProduct IntermediateField
-variable {A : Type} [CommGroup A] [Finite A] {k P : Type} [Field k] [Field P] [Algebra k P]
+variable {A : Type} [Group A] [Finite A] {k P : Type} [Field k] [Field P] [Algebra k P]
     {τ : A →* (P ≃ₐ[k] P)} {n d : ℕ} {m : Fin n → ℕ} [∀ i, NeZero (m i)]
     {E : IntermediateField k P}
 

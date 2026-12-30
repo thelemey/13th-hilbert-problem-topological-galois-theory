@@ -2111,3 +2111,8 @@ import Septic.CostCompare
 import Septic.CostRegular
 import Septic.CostAttained
 import Septic.CostExact
+import Septic.PriceOrbit
+import Septic.PriceComponent
+import Septic.PriceRestriction
+import Septic.PriceIndex
+import Septic.PriceReduction
