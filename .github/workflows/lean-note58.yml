@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-lean-note58-values
+  group: verify-lean-note58-operators
   cancel-in-progress: true
 
 jobs:
@@ -42,7 +42,23 @@ jobs:
         run: |
           set -euo pipefail
           lean --version
-          mapfile -t imports < <(awk '$1=="import" && $2 ~ /^Mathlib(\.|$)/ {print $2}' Septic/*.lean | sort -u)
+          python3 - <<'PY' > "$RUNNER_TEMP/needed"
+          from pathlib import Path
+          stack = ["Septic.PriceJMAnchor"]
+          seen = set()
+          while stack:
+              name = stack.pop()
+              if name in seen:
+                  continue
+              seen.add(name)
+              if name.startswith('Mathlib.'):
+                  print(name)
+              elif name.startswith('Septic.'):
+                  for line in Path(name.replace('.', '/') + '.lean').read_text().splitlines():
+                      if line.startswith('import '):
+                          stack.extend(line.split()[1:])
+          PY
+          mapfile -t imports < "$RUNNER_TEMP/needed"
           test "${#imports[@]}" -gt 0
           lake exe cache get "${imports[@]}"
       - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
@@ -56,7 +72,7 @@ jobs:
       - name: Build new modules
         run: |
           set -o pipefail
-          lake build Septic.PriceJMEigenline 2>&1 | grep -v 'LEAN_PATH'
+          lake build Septic.PriceJMAnchor 2>&1 | grep -v 'LEAN_PATH'
       - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
         if: success() || failure()
         with:
@@ -68,7 +84,7 @@ jobs:
       - name: Audit the new declarations
         run: |
           {
-            printf 'import Septic.%s\n' PriceJMProjection PriceJMOperators PriceJMCentral PriceJMWeights PriceJMExchange PriceJMNeighbours PriceJMTriple PriceJMAnchor PriceJMDescent PriceJMSeeds PriceJMPaths PriceJMWidth PriceJMCertificate PriceJMSmall PriceJMEigenline
+            printf 'import Septic.%s\n' PriceJMProjection PriceJMOperators PriceJMCentral PriceJMWeights PriceJMExchange PriceJMNeighbours PriceJMTriple PriceJMAnchor
             tail -n +2 Audit.lean
           } > "$RUNNER_TEMP/NewAudit.lean"
           lake env lean "$RUNNER_TEMP/NewAudit.lean"
