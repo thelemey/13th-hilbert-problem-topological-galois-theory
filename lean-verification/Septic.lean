@@ -32,6 +32,7 @@ import Septic.ThresholdCone
 import Septic.SurfaceCubics
 import Septic.SurfaceRoots
 import Septic.PencilRanks
+import Septic.LinearDirections
 import Septic.QuinticFactor
 import Septic.CuspTransport
 import Septic.ExceptionalGluing
