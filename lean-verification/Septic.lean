@@ -238,6 +238,9 @@ import Septic.SepticFixed
 import Septic.CurveCriterion
 import Septic.CurvePolynomial
 import Septic.PairCriterion
+import Septic.ShiftJordan
+import Septic.ShiftExponential
+import Septic.ShiftEvaluation
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles

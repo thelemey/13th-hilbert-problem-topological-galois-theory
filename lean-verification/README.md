@@ -3393,6 +3393,14 @@ $$u_i=\frac{(\sum_j w_j^2)^{10}}{\det\operatorname{Vand}(w)}\,w_i.$$
 
 [PlacesEscape](Septic/PlacesEscape.lean) совмещает предложение с теоремой 2 при гипотезе §2. Для каждого заранее заданного компакта с $r\le2$ получается одно допустимое поле. Над всеми местами компакта группы разложения собственные. На этом же этапе есть дивизор вне компакта с полной группой разложения и тривиальной инерцией.
 
+### Записка 61. Сдвиг аргумента и вычисление на корнях
+
+В [§1, первый абзац](../notes/septic/61-linearization.tex#L47) работаем над произвольным полем $M$ характеристики нуль. Индекс $i$ в `Fin 6` соответствует степени $i+1$. В [ShiftJordan](Septic/ShiftJordan.lean) доказаны описание ядра проекции (`mem_ker_project`), отождествление фактора с $M^6$ (`quotientCoords`), формула для базиса $[z^j/j!]$ (`normalized_monomial`) и действие $N$ (`lower_basis`, `power_apply`). Выполнены $N^6=0$ и $N^5\ne0$ (`nilpotent`, `power_five_ne`). Для каждого $P$ степени не выше шести и каждого натурального $d$ доказана эквивалентность $N^d[P]=0\iff\deg P\le d$ (`filtration`). Константы на выходе исчезают (`output_shift`).
+
+В [ShiftExponential](Septic/ShiftExponential.lean) для каждого $t\in M$ проверены `coords_derivative`, `translate_coords`, `representative` и закон сложения `translate_add`. В `translate_sum` формула Тейлора выводится через производные Хассе. Слагаемое порядка шесть уходит на факторе (`translate_expansion`). Равенство линейных операторов `translate_exp` использует `IsNilpotent.exp_eq_sum` из Mathlib.
+
+В [абзаце о вычислении и примере](../notes/septic/61-linearization.tex#L55) для любой инъективной семёрки $x$ построен [линейный изоморфизм](Septic/ShiftEvaluation.lean) между двумя факторами (`differences_zero`, `evaluationIso`, `evaluationIso_mk`). Инъективность следует из оценки числа корней `Polynomial.card_le_degree_of_subset_roots`, сюръективность из равенства размерностей. Одновременный сдвиг сохраняет сами значения (`simultaneous`). Для квадрата вычислена разность классов (`square_difference`), а при $t\ne0$ исключены любые $a,b\in M$ с $(x_i+t)^2=a x_i^2+b$ для всех $i$ (`square_not_affine`).
+
 ### Записка 61. Два полевых аргумента для ключевой леммы
 
 В §§3–5 положим $H=R D-X(Df)\partial_X$, где $D$ дифференцирует коэффициенты. Ниже проверен общий аргумент для любого аддитивного оператора с правилом Лейбница, у которого $H(c)\in R M$ для $c\in M$.
