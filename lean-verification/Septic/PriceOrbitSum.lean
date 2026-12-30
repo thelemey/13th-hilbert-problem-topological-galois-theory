@@ -9,7 +9,7 @@ variable {X H : Type} [Group H] [Finite H] [MulAction H X]
     {f : X → ℤ} {S : Finset X} {d : ℕ}
 
 theorem orbit_sum_dvd (f : X → ℤ) (hf : ∀ g : H, ∀ x, f (g • x) = f x)
-    (hd : ∀ x, d ∣ Nat.card (orbit H x))
+    (hd : ∀ x : X, d ∣ Nat.card (orbit H x))
     (hs : ∀ x ∈ S, f x ≠ 0 → ∀ g : H, g • x ∈ S) :
     (d : ℤ) ∣ ∑ x ∈ S, f x := by
   induction S using Finset.strongInductionOn with

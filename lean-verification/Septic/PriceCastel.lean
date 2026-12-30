@@ -23,7 +23,7 @@ theorem series_total (d u v : ℕ) :
     rw [sum_range_succ,Nat.add_sub_cancel_left,mul_add]
     have he : (u+1)*d + v = u*d + (d+v) := by ring
     rw [he,ih (d+v)]
-    cases u <;> simp only [Nat.succ_eq_add_one,Nat.add_sub_cancel,Nat.zero_sub] <;> ring
+    cases u <;> simp only [Nat.add_sub_cancel,Nat.zero_sub] <;> ring
 
 def castelFormula (h r : ℕ) :=
   let u := (h-1)/(r-1)
@@ -43,7 +43,8 @@ theorem castel_formula (h : ℕ) (hr : 2 ≤ r) : castel h r = castelFormula h r
     intro i _ hi
     have hl := Nat.mul_le_mul_right d (Nat.succ_le_succ (le_of_not_gt (mt mem_range.mpr hi)))
     rw [Nat.succ_mul] at hl
-    omega
+    change u*d+d ≤ (i+1)*d at hl
+    exact Nat.sub_eq_zero_of_le (le_trans (by omega) hl)
   change 2 * ∑ i ∈ range h, (h-1-(i+1)*d) = u*(u-1)*d+2*u*v
   rw [← hs,← he,series_total]
 

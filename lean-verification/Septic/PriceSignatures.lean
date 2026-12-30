@@ -69,8 +69,8 @@ theorem signatures_valid {u : ℕ} (hm : es ∈ signatures os t u) :
   | succ t ih =>
     rw [signatures] at hm
     obtain ⟨a,ha,hl⟩ := List.mem_flatMap.mp hm
-    obtain ⟨l,hl,rfl⟩ := List.mem_map.mp hl
-    obtain ⟨ht,hh⟩ := ih hl
+    obtain ⟨l,hmem,rfl⟩ := List.mem_map.mp hl
+    obtain ⟨ht,hh⟩ := ih hmem
     rw [List.length_cons,ht,List.forall_mem_cons]
     exact ⟨rfl,(List.mem_filter.mp ha).1,hh⟩
 

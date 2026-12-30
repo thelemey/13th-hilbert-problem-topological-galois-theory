@@ -48,4 +48,4 @@ jobs:
       - name: Build new modules
         run: |
           set -o pipefail
-          lake build Septic.PriceGenusTables Septic.PriceSymmetric Septic.PriceOrbitSum 2>&1 | grep -v 'LEAN_PATH'
+          lake build Septic.PriceGenusTables Septic.PriceHooks Septic.PriceOrbitSum 2>&1 | grep -v 'LEAN_PATH'
