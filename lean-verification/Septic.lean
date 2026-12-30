@@ -3487,3 +3487,4 @@ import Septic.CurveIndexRemoveOrbit
 import Septic.CurveIndexSmallProduct
 import Septic.CurveIndexSimpleProduct
 import Septic.CurveIndexSimpleCoordinate
+import Septic.CurveIndexNonzeroSixth
