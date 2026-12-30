@@ -2398,3 +2398,6 @@ import Septic.MotionsKeepBasis
 import Septic.MotionsKeepPencil
 import Septic.MotionsStrictReduction
 import Septic.MotionsKeepRoots
+import Septic.MotionsPencilResidue
+import Septic.MotionsStableModel
+import Septic.MotionsStablePlace
