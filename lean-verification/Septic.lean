@@ -2674,3 +2674,4 @@ import Septic.PriceFailure
 import Septic.PriceInvolution
 import Septic.PriceTwoTimesFive
 import Septic.PriceCentralProduct
+import Septic.PriceTwoDimensional

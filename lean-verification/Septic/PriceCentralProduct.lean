@@ -7,6 +7,17 @@ open Equiv Equiv.Perm MulAction
 open scoped Classical
 variable {H : Subgroup (Perm Label)}
 
+private theorem complement_fixed (s : Set Label) (p : splitPerms s)
+    (hp : ∀ i ∉ s, p.val i = i) : ((splitEquiv s).symm p).2 = 1 := by
+  obtain ⟨⟨u,v⟩,rfl⟩ := (splitEquiv s).surjective p
+  rw [MulEquiv.symm_apply_apply]
+  apply Perm.ext
+  intro x
+  apply Subtype.ext
+  have he : u.subtypeCongr v x.val = x.val := hp x.val x.property
+  rw [Perm.subtypeCongr.right_apply u v x.property] at he
+  exact he
+
 theorem central_product {t : H} (hc : Nat.card H = 120) (ht : orderOf t = 2)
     (hz : ∀ g : H, g*t = t*g) :
     Nonempty (H ≃* (Perm (Fin 2) × alternatingGroup (Fin 5))) := by
@@ -28,15 +39,7 @@ theorem central_product {t : H} (hc : Nat.card H = 120) (ht : orderOf t = 2)
   have ht' : t ≠ 1 := fun h => (by decide : 2 ≠ 1) (ht.symm.trans (orderOf_eq_one_iff.mpr h))
   apply two_times_five (f:=f) hc (by rw [Nat.card_perm,Nat.card_fin];decide) hi ht'
   let q := (splitEquiv s).symm (u t)
-  have hv : q.2 = 1 := by
-    have hw : q.1.subtypeCongr q.2 = t.val :=
-      congrArg (fun z : splitPerms s => z.val) ((splitEquiv s).apply_symm_apply (u t))
-    apply Perm.ext
-    intro x
-    apply Subtype.ext
-    change (q.2 x).val = x.val
-    rw [← Perm.subtypeCongr.right_apply_subtype q.1 q.2 x,hw]
-    exact notMem_support.mp x.property
+  have hv : q.2 = 1 := complement_fixed s (u t) (fun _ hx => notMem_support.mp hx)
   change d.permCongrHom q.2 = 1
   rw [hv,map_one]
 
