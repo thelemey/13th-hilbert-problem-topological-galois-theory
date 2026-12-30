@@ -3959,6 +3959,20 @@ $$D\cap L=K,\qquad M=DL,\qquad [D:K]=[M:L],\qquad
 даёт формулировку над $\mathbb C$. Метод сечений полей функций даёт требуемую
 конечность и точный ранг. Допустимость $D$ в двухпараметрической башне отсюда не следует.
 
+### Записка 61. Дифференциал при тождественной подстановке в §6
+
+[MotionsTangent](Septic/MotionsTangent.lean) задаёт дифференциал на парах
+$(D,Q)$ формулой $v_i=Dx_i+Q(x_i)$, где $\deg Q\le d$.
+Если все $v_i=0$, то $f\mid RQ-XDf$.
+[MotionsTangentKernel](Septic/MotionsTangentKernel.lean) проверяет следующий шаг
+исходного доказательства. Из $RQ=XDf$ следует $X\mid Q$, поскольку $R(0)\ne0$.
+Тогда $R\mid Df$, и по степени и свободному члену $Df=0$. Значит, $D=0$ и $Q=0$.
+В [MotionsTangentBound](Septic/MotionsTangentBound.lean) и
+[MotionsTangentRank](Septic/MotionsTangentRank.lean) вычислены ранг
+$\min(n,m+d+1)$ и размерность ядра $\max(0,m+d+1-n)$ при $d\ge1$.
+[MotionsChartDifferential](Septic/MotionsChartDifferential.lean) вычисляет
+дифференциал нормировки и характеризует его ядро равенствами $v_i=\alpha x_i+\beta$.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
