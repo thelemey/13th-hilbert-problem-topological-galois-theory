@@ -3230,3 +3230,4 @@ import Septic.QuarticMotionFractionSplits
 import Septic.QuarticMotionAnalyticSplitting
 import Septic.QuarticMotionSeriesPoint
 import Septic.QuarticMotionOrderLayers
+import Septic.QuarticMotionOrderExact
