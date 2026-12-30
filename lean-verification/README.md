@@ -9257,6 +9257,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexLinearWeights](Septic/CurveIndexLinearWeights.lean), [CurveIndexLinearInterpolation](Septic/CurveIndexLinearInterpolation.lean), [CurveIndexLinearCovariance](Septic/CurveIndexLinearCovariance.lean), [CurveIndexLinearBasis](Septic/CurveIndexLinearBasis.lean), [CurveIndexLinearGalois](Septic/CurveIndexLinearGalois.lean).
 
+### Записка 04. Сопряжённость для произвольного простого идеала
+
+Вместо специальных тождеств Ньютона использованы конечные полиномиальные соотношения на каждой группе из r + 1 координат. Их существование равносильно верхней оценке размерности r. Целостность после расширения констант проверена тензорным произведением и специализацией. Над промежуточным полем, содержащим коэффициенты соотношений, любые две точки общего сечения принадлежат одной орбите вложений. Условия леммы о степени и действии группы в этом шаге ещё не используются.
+
+[CurveIndexLinearDomain](Septic/CurveIndexLinearDomain.lean), [CurveIndexLinearVanishing](Septic/CurveIndexLinearVanishing.lean), [CurveIndexLinearSelect](Septic/CurveIndexLinearSelect.lean), [CurveIndexLinearRelations](Septic/CurveIndexLinearRelations.lean), [CurveIndexLinearBound](Septic/CurveIndexLinearBound.lean), [CurveIndexLinearGeneric](Septic/CurveIndexLinearGeneric.lean), [CurveIndexLinearOrbit](Septic/CurveIndexLinearOrbit.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

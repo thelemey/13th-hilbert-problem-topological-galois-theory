@@ -3628,3 +3628,10 @@ import Septic.CurveIndexLinearInterpolation
 import Septic.CurveIndexLinearCovariance
 import Septic.CurveIndexLinearBasis
 import Septic.CurveIndexLinearGalois
+import Septic.CurveIndexLinearDomain
+import Septic.CurveIndexLinearVanishing
+import Septic.CurveIndexLinearSelect
+import Septic.CurveIndexLinearRelations
+import Septic.CurveIndexLinearBound
+import Septic.CurveIndexLinearGeneric
+import Septic.CurveIndexLinearOrbit
