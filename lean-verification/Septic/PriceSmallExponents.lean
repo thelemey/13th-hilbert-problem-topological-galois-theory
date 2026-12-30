@@ -31,7 +31,9 @@ private theorem four_6 : 4 ∣ exponent (alternatingGroup (Fin 6)) := by
       unfold g
       decide +kernel
   have he := order_dvd_exponent (⟨g,hg⟩ : alternatingGroup (Fin 6))
-  rwa [Subgroup.orderOf_coe,ho] at he
+  rw [← Subgroup.orderOf_coe] at he
+  rw [← ho]
+  exact he
 
 theorem exp_s6 : exponent (Perm (Fin 6)) = 60 := by
   rw [symmetric_exponent]
@@ -67,7 +69,9 @@ private theorem four_7 : 4 ∣ exponent (alternatingGroup (Fin 7)) := by
       unfold g
       decide +kernel
   have he := order_dvd_exponent (⟨g,hg⟩ : alternatingGroup (Fin 7))
-  rwa [Subgroup.orderOf_coe,ho] at he
+  rw [← Subgroup.orderOf_coe] at he
+  rw [← ho]
+  exact he
 
 theorem exp_s7 : exponent (Perm (Fin 7)) = 420 := by
   rw [symmetric_exponent]
