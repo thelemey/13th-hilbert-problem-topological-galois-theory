@@ -2492,3 +2492,7 @@ import Septic.CostPlaneExists
 import Septic.CostPlaneTangent
 import Septic.CostPlaneUpper
 import Septic.CostPlaneFree
+import Septic.CostDirections
+import Septic.CostRadialValue
+import Septic.CostDirectionPlace
+import Septic.CostDirectionAction
