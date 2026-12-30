@@ -3244,3 +3244,4 @@ import Septic.QuarticMotionTaylorSlope
 import Septic.QuarticMotionTaylorPartial
 import Septic.QuarticMotionTaylorDifferential
 import Septic.QuarticMotionLinearPiece
+import Septic.QuarticMotionLinearDerivation
