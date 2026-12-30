@@ -3,7 +3,7 @@ import Mathlib.Tactic.Linarith
 
 /-! Записка 58. §3. Как монотонность превращает отклонение в целый интервал. -/
 namespace Septic.Price
-open MeasureTheory Filter
+open Filter
 open scoped Topology
 namespace Counting
 noncomputable section
@@ -17,10 +17,11 @@ theorem choose_width (he : 0 < ε) : ∃ δ : ℝ, 0 < δ ∧
   have hc : Continuous (fun t : ℝ => (1+ε/2)*exp (2*t)) := by fun_prop
   have hd : Continuous (fun t : ℝ => (1-ε)*exp (2*t)) := by fun_prop
   have h₁ : ∀ᶠ t : ℝ in 𝓝[>] 0, (1+ε/2)*exp (2*t) < 1+ε :=
-    hc.continuousWithinAt.eventually (Iio_mem_nhds (by rw [mul_zero,exp_zero,mul_one];linarith))
+    hc.continuousWithinAt.eventually (Iio_mem_nhds (by simp only [mul_zero,exp_zero,mul_one];linarith))
   have h₂ : ∀ᶠ t : ℝ in 𝓝[>] 0, (1-ε)*exp (2*t) < 1-ε/2 :=
-    hd.continuousWithinAt.eventually (Iio_mem_nhds (by rw [mul_zero,exp_zero,mul_one];linarith))
-  obtain ⟨t,ht,hu,hv⟩ := (self_mem_nhdsWithin.and (h₁.and h₂)).exists
+    hd.continuousWithinAt.eventually (Iio_mem_nhds (by simp only [mul_zero,exp_zero,mul_one];linarith))
+  have h₀ : ∀ᶠ t : ℝ in 𝓝[>] 0, 0 < t := self_mem_nhdsWithin
+  obtain ⟨t,ht,hu,hv⟩ := (h₀.and (h₁.and h₂)).exists
   exact ⟨t,ht,hu.le,hv.le⟩
 
 def Slow (f : ℝ → ℝ) : Prop :=

@@ -16,7 +16,7 @@ theorem mask_compare (hb : ∀ t, |f t| ≤ C) (hB : 0 < B) (hx : δ < x)
       (fun z => f z * K (B*(x-z))) t := by
   have hc : 0 ≤ C := (abs_nonneg _).trans (hb t)
   unfold mask
-  rw [abs_mul,abs_of_pos hB,mul_le_mul_iff_right₀ hB]
+  simp only [abs_mul,abs_of_pos hB,mul_le_mul_iff_right₀ hB]
   by_cases ht : 0 < t
   · rw [indicator_of_mem (mem_Ioi.mpr ht),← mul_assoc]
     apply mul_le_mul_of_nonneg_right _ (K_nonneg _)
