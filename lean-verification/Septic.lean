@@ -3361,3 +3361,4 @@ import Septic.CurveIndexTurnCost
 import Septic.CurveIndexLastResidues
 import Septic.CurveIndexSquareSums
 import Septic.CurveIndexFixedStars
+import Septic.CurveIndexSquareSections
