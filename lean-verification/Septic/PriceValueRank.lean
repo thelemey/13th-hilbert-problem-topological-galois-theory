@@ -53,8 +53,11 @@ theorem interp_rank {D : Type} [Field D] [Algebra D M] (R : Subalgebra D (G → 
         apply F.injective
         change F (c (t • a) i) = F (t * c a i)
         rw [show F = algebraMap D M from rfl,map_mul,hc,hc]
-        change (interpolate univ w (F t • a.val)).coeff i.val = _
-        rw [map_smul,coeff_smul,smul_eq_mul] }
+        have hs : (t • a : R).val = F t • a.val := by
+          funext g
+          exact (Algebra.smul_def t (a.val g)).trans (smul_eq_mul (F t) (a.val g)).symm
+        rw [hs,map_smul,coeff_smul,smul_eq_mul]
+        rfl }
   have hf : Function.Injective f := by
     intro a b h
     apply Subtype.ext

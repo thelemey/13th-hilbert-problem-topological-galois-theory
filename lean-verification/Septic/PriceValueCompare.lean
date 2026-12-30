@@ -23,7 +23,7 @@ theorem eval_mem (R : Subalgebra E (G → M)) (hw : w ∈ R) (P : Polynomial E) 
     exact R.add_mem hp hq
   | monomial n a =>
     simp only [← C_mul_X_pow_eq_monomial,map_mul,map_pow,aeval_C,aeval_X]
-    exact R.mul_mem (R.algebraMap_mem _) (pow_mem hw n)
+    exact R.mul_mem (R.algebraMap_mem a) (pow_mem hw n)
 
 theorem aligned_mem [CharZero M] [IsAlgClosed M]
     (R : Subalgebra E (G → M)) (hw : w ∈ R) (hi : Function.Injective w)
