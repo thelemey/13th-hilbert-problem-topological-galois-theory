@@ -9295,6 +9295,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexSurfaceProjective](Septic/CurveIndexSurfaceProjective.lean), [CurveIndexSurfaceStep](Septic/CurveIndexSurfaceStep.lean), [CurveIndexSurfaceSeptic](Septic/CurveIndexSurfaceSeptic.lean).
 
+### Записка 04. Интерполяция для произвольного линейного действия
+
+В лемме 4 произвольную матрицу действия R можно учесть выбором обратимой матрицы V над полем Галуа с законом σ(g)(V) = V R(g). Для примитивного элемента u суммируются R(g⁻¹) с весами, равными произведениям t − σ(gh)(u) по h ≠ 1. В точке t = u выживает лишь ненулевая скалярная матрица. Поэтому определитель не тождественно нулевой и t можно выбрать в бесконечном поле констант. Доказательство не требует заранее заданного базиса инвариантных форм.
+
+[CurveIndexLinearWeights](Septic/CurveIndexLinearWeights.lean), [CurveIndexLinearInterpolation](Septic/CurveIndexLinearInterpolation.lean), [CurveIndexLinearCovariance](Septic/CurveIndexLinearCovariance.lean), [CurveIndexLinearBasis](Septic/CurveIndexLinearBasis.lean), [CurveIndexLinearGalois](Septic/CurveIndexLinearGalois.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
