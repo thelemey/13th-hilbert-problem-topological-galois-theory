@@ -3397,3 +3397,4 @@ import Septic.CurveIndexManyValues
 import Septic.CurveIndexEvenKernel
 import Septic.CurveIndexStarPoint
 import Septic.CurveIndexStarDelta
+import Septic.CurveIndexStarRotations
