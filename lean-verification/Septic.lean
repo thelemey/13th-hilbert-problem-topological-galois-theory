@@ -2668,3 +2668,5 @@ import Septic.PriceSixIndex
 import Septic.PriceFixedLetter
 import Septic.PriceSevenCases
 import Septic.PriceSmallExponents
+import Septic.PriceRemaining
+import Septic.PriceSevenRestriction
