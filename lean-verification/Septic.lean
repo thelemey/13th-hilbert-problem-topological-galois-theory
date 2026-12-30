@@ -2948,3 +2948,4 @@ import Septic.QuarticMotionMoving
 import Septic.QuarticMotionPlace
 import Septic.QuarticMotionEveryPair
 import Septic.QuarticMotionRepeated
+import Septic.QuarticMotionInputCoefficients
