@@ -2248,3 +2248,7 @@ import Septic.MotionsNoPole
 import Septic.MotionsPolynomialPole
 import Septic.MotionsRatio
 import Septic.MotionsJoint
+import Septic.MotionsCoefficient
+import Septic.MotionsOperator
+import Septic.MotionsFamily
+import Septic.MotionsReverse

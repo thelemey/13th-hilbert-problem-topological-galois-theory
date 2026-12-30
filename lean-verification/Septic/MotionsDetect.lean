@@ -66,8 +66,7 @@ theorem detect_joint [IsAlgClosed M] {Ω : Type} [Field Ω] [Algebra M Ω] {z : 
   have he := critical_fixed (flow_leibniz D n f) (flow_constants D n f)
     ht hs hg (h.simple_critical hw)
   rw [flow_X,eval_neg,neg_eq_zero,eval_mul,eval_X] at he
-  exact (mul_eq_zero.mp he).resolve_left (fun e => h.critical_zero (e ▸
-    (show eval w (critical n f) = 0 from hw)))
+  exact (mul_eq_zero.mp he).resolve_left (fun e => h.critical_zero (by subst w;exact hw))
 
 end Family
 

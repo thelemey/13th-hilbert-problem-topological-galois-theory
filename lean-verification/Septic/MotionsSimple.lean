@@ -54,7 +54,7 @@ theorem simple_input (hw : f.IsRoot w) : f.rootMultiplicity w = 1 := by
   rw [hd,eval_X]
   intro hz
   have he : eval 0 f = 1 := (coeff_zero_eq_eval_zero _).symm.trans h.base
-  exact one_ne_zero (he.symm.trans (hz ▸ (show eval w f = 0 from hw)))
+  exact one_ne_zero (he.symm.trans (by subst w;exact hw))
 
 theorem simple_critical (hw : (critical n f).IsRoot w) :
     (critical n f).rootMultiplicity w = 1 := by
@@ -64,7 +64,7 @@ theorem simple_critical (hw : (critical n f).IsRoot w) :
     have hh := h.lt
     have hp := h.pos
     exact_mod_cast (show (1:ℕ) ≠ n by omega)
-  have hz : w ≠ 0 := fun he => h.critical_zero (he ▸ (show eval w (critical n f) = 0 from hw))
+  have hz : w ≠ 0 := fun he => h.critical_zero (by subst w;exact hw)
   rw [critical_diff,hd,critical,derivative_X,mul_one,eval_sub,eval_X,eval_mul,
     eval_C,eval_X,show w - (n:M)*w = (1-(n:M))*w by ring]
   exact mul_ne_zero (sub_ne_zero.mpr hn) hz
