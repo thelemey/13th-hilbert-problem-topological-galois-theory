@@ -17,6 +17,7 @@ import Septic.CongruenceUnipotent
 import Septic.CongruencePeriodic
 import Septic.CongruenceOrbit
 import Septic.CongruenceLattice
+import Septic.ProjectorLattice
 import Septic.Compression
 import Septic.Invariants
 import Septic.FixedWitness
@@ -2396,3 +2397,6 @@ import Septic.MotionsKeepBasis
 import Septic.MotionsKeepPencil
 import Septic.MotionsStrictReduction
 import Septic.MotionsKeepRoots
+import Septic.MotionsPencilResidue
+import Septic.MotionsStableModel
+import Septic.MotionsStablePlace
