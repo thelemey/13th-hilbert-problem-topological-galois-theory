@@ -1,5 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.ZMod
 import Mathlib.GroupTheory.Index
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
@@ -14,6 +14,7 @@ abbrev F := ZMod 7
 abbrev S := Matrix.SpecialLinearGroup (Fin 2) F
 abbrev Q := Matrix.ProjectiveSpecialLinearGroup (Fin 2) F
 
+local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 local instance : Fact (Even (Fintype.card (Fin 2))) := ⟨by simp⟩
 
 def code (A : S) : F × F × F := (A 0 0,A 0 1,if A 0 0 = 0 then A 1 1 else A 1 0)
@@ -33,7 +34,8 @@ theorem code_inj : Function.Injective code := by
   split_ifs at hc with h
   · have hn : B 0 1 ≠ 0 := by
       intro hz
-      simp [h,hz] at hy
+      rw [h,hz,zero_mul,zero_mul,sub_zero] at hy
+      exact zero_ne_one hy
     refine ⟨mul_left_cancel₀ hn ?_,hc⟩
     rw [hc] at hx
     linear_combination hy - hx
@@ -43,7 +45,7 @@ theorem code_inj : Function.Injective code := by
 
 theorem sl_bound : Nat.card S ≤ 343 := by
   have h := Nat.card_le_card_of_injective code code_inj
-  have hf : Nat.card F = 7 := by rw [Nat.card_eq_fintype_card,F,ZMod.card]
+  have hf : Nat.card F = 7 := by rw [Nat.card_eq_fintype_card];exact ZMod.card 7
   rw [Nat.card_prod,Nat.card_prod,hf] at h
   exact h
 
@@ -61,6 +63,7 @@ theorem center_bound : 2 ≤ Nat.card (Subgroup.center S) := by
     exact (by decide : (-1:F) ≠ 1) hh
   haveI : Nontrivial (Subgroup.center S) :=
     ⟨⟨⟨-1,neg_center⟩,1,fun h => hn (congrArg Subtype.val h)⟩⟩
+  letI := Fintype.ofFinite (Subgroup.center S)
   rw [Nat.card_eq_fintype_card]
   exact Fintype.one_lt_card_iff_nontrivial.mpr inferInstance
 
