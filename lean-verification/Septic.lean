@@ -13,6 +13,7 @@ import Septic.BlowupOrbits
 import Septic.TwelveTangencies
 import Septic.LocalRadicals
 import Septic.LocalSymbols
+import Septic.KoszulDescent
 import Septic.DegreeSeparator
 import Septic.LocalDefect
 import Septic.EllipticSlices
