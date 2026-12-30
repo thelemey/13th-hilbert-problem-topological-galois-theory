@@ -3064,3 +3064,11 @@ import Septic.QuarticMotionOutputUniform
 import Septic.QuarticMotionLiftEquation
 import Septic.QuarticMotionDifferenceLimit
 import Septic.QuarticMotionUniformLimit
+import Septic.QuarticMotionMarkedField
+import Septic.QuarticMotionOutputField
+import Septic.QuarticMotionOutputResidues
+import Septic.QuarticMotionDirectionChart
+import Septic.QuarticMotionRationalResidue
+import Septic.QuarticMotionRationalMap
+import Septic.QuarticMotionInputChart
+import Septic.QuarticMotionInputUniform
