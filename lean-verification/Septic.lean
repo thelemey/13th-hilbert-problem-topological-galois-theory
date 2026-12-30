@@ -3264,3 +3264,4 @@ import Septic.QuarticMotionEvenGraphs
 import Septic.QuarticMotionLocalSection
 import Septic.QuarticMotionLiftedPoint
 import Septic.QuarticMotionUnbranched
+import Septic.QuarticMotionUnbranchedValues
