@@ -5582,6 +5582,14 @@ $$z-\partial_c s\equiv-6zQ,\qquad z^2-\partial_b s\equiv-5z^2Q\pmod R.$$
 
 Для любых $P,T,U$ с $zP'T\equiv-tf$, $t\ne0$, и $zP'U\equiv1$ доказано $T\not\equiv sU\pmod R$ для каждого $s\in M$ (`rhs_nonscalar`, `bare_inverse_impossible`). Это исключает и исправление одним масштабированием. В `QuarticMotion.solve_modular` правая часть уже содержит $f$, так что расхождения с этой формальной теоремой нет.
 
+### Записка 62. Явное восстановление направления
+
+Точная версия шага после [формулы (3)](../notes/septic/62-quartic.tex#L84) доказана в [QuarticRepresentative](Septic/QuarticRepresentative.lean) и [QuarticInverse](Septic/QuarticInverse.lean). Для любого кубического $R$ над полем с $R(0)\ne0$ и любого $V$ положим
+$$r=V\bmod R,\qquad \operatorname{liftZero}(R,V)=r-\frac{r(0)}{R(0)}R.$$
+Это единственный представитель класса $V$ степени не выше трёх с нулевым свободным членом (`liftZero_spec`, `liftZero_eq`). При $zP'U\equiv1\pmod R$ сравнение $zP'T\equiv-tf\pmod R$ для нормированного таким образом $T$ равносильно $T=\operatorname{liftZero}(R,-tfU)$ (`reconstruct`).
+
+В характеристике нуль для любой общей септики `Motions.Family k 7 3 f`, дифференцирования $D$ и многочленов $B,P$, удовлетворяющих (2) с $\lambda\ne0$ и $P'=\beta B'$, $\beta\ne0$, доказано существование такого $U$ степени не выше трёх с $U(0)=0$ (`inverse_of_congruence`, `reconstruction_from_flow`). Здесь $\beta$ обозначает множитель нормировки выхода. Получены равенство $Df=\operatorname{liftZero}(R,-\beta\lambda fU)$ и неравенство $Df\ne sU$ при любом скаляре $s$. Вынос скаляра за операцию выбора представителя доказан в `liftZero_C_mul` и `projected_flow`. Поэтому для вычисления только направления достаточно взять $V=fU$ и прочитать коэффициенты при $z^3,z^2,z$ в указанном порядке.
+
 ### Проверка восстановления на примере записки 63
 
 В [QuarticCheck53](Septic/QuarticCheck53.lean) проверены численные тождества для специализации [§3 записки 63](../notes/septic/63-monodromy.tex#L86) при $p=53$, $(a,b,c)=(1,2,5)$. Берём $P=z^4-3z^3-5z^2+21z-7$. Свободный член $-7$ равен $4a/7$ в поле вычетов. Для семи корней $f$ все четыре суммы степеней выходов равны нулю по рекурсии Ньютона и подстановке (`newton`, `centered`).
