@@ -3461,3 +3461,4 @@ import Septic.CurveIndexPencilAdjunction
 import Septic.CurveIndexPencilEvenBranch
 import Septic.CurveIndexPencilIndex
 import Septic.CurveIndexOrbitAdjoin
+import Septic.CurveIndexOrbitPolynomial
