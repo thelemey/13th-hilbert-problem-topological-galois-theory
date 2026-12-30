@@ -11,6 +11,9 @@ import Septic.Bounds
 import Septic.Minors
 import Septic.Tower
 import Septic.FinitePart
+import Septic.CongruenceSpan
+import Septic.CongruencePower
+import Septic.CongruenceUnipotent
 import Septic.Compression
 import Septic.Invariants
 import Septic.FixedWitness
@@ -2369,3 +2372,9 @@ import Septic.MotionsRatioProof
 import Septic.MotionsCommonExponent
 import Septic.MotionsCommonFiber
 import Septic.MotionsPowerGenerator
+import Septic.MotionsRationalValue
+import Septic.MotionsRationalPencil
+import Septic.MotionsRationalDegree
+import Septic.MotionsReducedChart
+import Septic.MotionsLinearGenerator
+import Septic.MotionsGeneratorFibers
