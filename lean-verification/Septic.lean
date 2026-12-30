@@ -2917,3 +2917,4 @@ import Septic.NinetyHodgePullback
 import Septic.NinetyHodgeWeights
 import Septic.NinetyHodgeProfile
 import Septic.NinetyHodgeCovariant
+import Septic.NinetyHodgeHom
