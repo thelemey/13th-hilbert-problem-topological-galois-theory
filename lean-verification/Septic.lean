@@ -2776,3 +2776,5 @@ import Septic.PriceJMAlternating
 import Septic.PriceNoStableLine
 import Septic.PriceNoSeven
 import Septic.PriceSevenExact
+import Septic.PriceCosetValues
+import Septic.PriceCosetDescent
