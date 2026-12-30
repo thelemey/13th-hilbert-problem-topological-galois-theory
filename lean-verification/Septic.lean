@@ -43,6 +43,7 @@ import Septic.TubeTwists
 import Septic.TubeSheets
 import Septic.SheetsSeven
 import Septic.SheetsPairs
+import Septic.SheetsGroups
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
@@ -791,6 +792,7 @@ import Septic.SignAverages
 import Septic.SignExamples
 import Septic.SignBinary
 import Septic.SignAgreement
+import Septic.SignMinor
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
@@ -3315,3 +3317,9 @@ import Septic.CurveIndexZeroOrbit
 import Septic.CurveIndexFiveInertia
 import Septic.CurveIndexSixLine
 import Septic.CurveIndexTenSections
+import Septic.CurveIndexFiveRows
+import Septic.CurveIndexSignature
+import Septic.CurveIndexSmallGenus
+import Septic.CurveIndexCastelDegree
+import Septic.CurveIndexSmallImage
+import Septic.CurveIndexActualSignature
