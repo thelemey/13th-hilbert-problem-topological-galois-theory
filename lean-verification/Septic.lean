@@ -3250,3 +3250,4 @@ import Septic.QuarticMotionChartByTangents
 import Septic.QuarticMotionJacobianParameters
 import Septic.QuarticMotionChartImage
 import Septic.QuarticMotionMarkedJacobian
+import Septic.QuarticMotionImmersion
