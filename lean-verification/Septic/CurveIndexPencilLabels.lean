@@ -2,6 +2,8 @@ import Septic.CurveIndexPencilMinimal
 
 /-! Записка 04. §4. Перестановки упорядоченных меток и транзитивность монодромии. -/
 namespace Septic.CurveIndex
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 180000
 open Finset Polynomial
 open scoped Classical
 variable {M : Type} [Field M] {j : ℕ} {s x y : M}

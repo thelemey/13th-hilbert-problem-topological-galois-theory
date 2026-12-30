@@ -3,6 +3,8 @@ import Septic.NinetyTransit
 
 /-! Записка 04. §4. Минимальный многочлен одной метки и степень семь. -/
 namespace Septic.CurveIndex
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 180000
 open Finset Polynomial
 open scoped Classical
 variable {M : Type} [Field M] {j : ℕ} {s x y : M}
