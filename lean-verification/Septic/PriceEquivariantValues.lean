@@ -30,7 +30,7 @@ theorem mem_modelOver : u ∈ modelOver L π ↔ (∀ g, u g ∈ L) ∧ Aligned 
 theorem shift_values (a : G) (hu : u ∈ modelOver L π) :
     (fun g => u (g*a)) ∈ modelOver L π := by
   obtain ⟨hl,hh⟩ := mem_modelOver.mp hu
-  exact ⟨fun g => hl _,fun σ g => by rw [hh σ,mul_assoc]⟩
+  exact ⟨fun g => hl (g*a),fun σ g => (hh σ (g*a)).trans (congrArg u (mul_assoc _ _ _).symm)⟩
 
 noncomputable def rightAction (L : IntermediateField k M) (π : (M ≃ₐ[E] M) → G) :
     G →* (modelOver L π ≃ₐ[L.comap E.val] modelOver L π) where
