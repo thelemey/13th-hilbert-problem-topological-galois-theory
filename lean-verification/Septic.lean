@@ -3271,3 +3271,4 @@ import Septic.QuarticMotionCrossingPlane
 import Septic.QuarticMotionShrinkDisc
 import Septic.QuarticMotionDiscMap
 import Septic.QuarticMotionAnalyticEnumeration
+import Septic.QuarticMotionChartRank
