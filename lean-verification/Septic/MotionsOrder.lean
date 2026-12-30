@@ -13,7 +13,8 @@ theorem Leibniz.power (h : Leibniz H) (p : M[X]) (n : ℕ) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ p (n+1),h _ _,ih,pow_succ,Nat.cast_succ,map_add,map_add,map_one]
+    rw [pow_succ p (n+1),h _ _,ih,pow_succ,Nat.cast_succ]
+    simp only [map_add,map_one]
     ring
 
 theorem leading [CharZero M] (h : Leibniz H) (hp : eval w (H (X-C w)) ≠ 0)
