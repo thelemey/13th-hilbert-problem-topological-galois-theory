@@ -12,6 +12,7 @@ theorem series_mul {a b : U} {i : ℕ}
     (ha : a ∈ divisorSpace k (timesDiv i f)) (hb : b ∈ divisorSpace k f) :
     a*b ∈ divisorSpace k (timesDiv (i+1) f) := by
   intro w
+  dsimp only
   rw [map_mul,show timesDiv (i+1) f w.val = timesDiv i f w.val + f w.val by
     simp [timesDiv,add_mul],WithZero.exp_add]
   exact mul_le_mul (ha w) (hb w) zero_le' zero_le'
@@ -36,12 +37,12 @@ theorem powers_over (P : IntermediateField k M) (V : Submodule k U) (i : ℕ) :
   apply Submodule.span_mono
   induction i with
   | zero =>
-    rw [pow_zero,pow_zero]
+    rw [pow_zero,Submodule.pow_zero]
     intro x hx
     rw [Set.mem_one] at hx
     exact ⟨1,Submodule.mem_one.mpr ⟨1,map_one _⟩,(map_one _).trans hx.symm⟩
   | succ i ih =>
-    rw [pow_succ,pow_succ]
+    rw [pow_succ,Submodule.pow_succ]
     rintro _ ⟨x,hx,y,⟨b,hb,rfl⟩,rfl⟩
     obtain ⟨a,ha,rfl⟩ := ih hx
     exact ⟨a*b,Submodule.mul_mem_mul ha hb,map_mul U.val _ _⟩

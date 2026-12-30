@@ -2722,3 +2722,5 @@ import Septic.PriceProductPowers
 import Septic.PriceCastelSum
 import Septic.PriceSectionProducts
 import Septic.PriceSectionIncrement
+import Septic.PriceSectionRank
+import Septic.PriceCastelRank
