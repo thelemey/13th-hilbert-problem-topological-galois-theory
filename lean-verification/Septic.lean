@@ -3289,3 +3289,4 @@ import Septic.QuarticMotionThirdAxes
 import Septic.QuarticMotionThirdCharacter
 import Septic.QuarticMotionThirdProduct
 import Septic.QuarticMotionThirdNorm
+import Septic.QuarticMotionAverageProjector
