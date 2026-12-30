@@ -1,3 +1,4 @@
+import Septic.PriceSevenCycle
 import Septic.CurveIndexHurwitzOrders
 import Septic.CurveIndexHurwitzSize
 import Septic.PolynomialCriterion
@@ -56,7 +57,7 @@ theorem no_237 (hr : orderOf r = 2) (hs : orderOf s = 3) (ht : orderOf t = 7)
     (he : r*s*t = 1) : Subgroup.closure ({r,s,t} : Set A7) ≠ ⊤ := by
   intro hg
   let f : A7 → generatedPair r.val s.val := fun a => ⟨_,pair_generates he hg a.property⟩
-  have hf : Function.Injective f := fun _ _ h => Subtype.ext (congrArg Subtype.val h)
+  have hf : Function.Injective f := fun _ _ h => Subtype.ext (congrArg (fun x : generatedPair r.val s.val => x.val) h)
   have hh := (Nat.card_le_card_of_injective f hf).trans (order_237 hr hs ht he)
   rw [order_A7] at hh
   omega

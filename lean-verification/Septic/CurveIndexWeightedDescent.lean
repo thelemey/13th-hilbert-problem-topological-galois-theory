@@ -8,7 +8,7 @@ set_option synthInstance.maxHeartbeats 180000
 open Finset Module IntermediateField Ninety
 open scoped Classical IntermediateField WithZero TensorProduct
 variable {k M P K T : Type} [Field k] [Field M] [Field P] [Field K] [Field T]
-    [Algebra k M] [Algebra k P] [Algebra P K] [Algebra k K]
+    [Algebra k M] [Algebra k P] [Algebra P K] [Algebra k K] [IsScalarTower k P K]
     [Algebra k T] [Algebra P T] [IsScalarTower k P T]
 variable {N : Type} [Field N] [Algebra k N] [Algebra K N] [Algebra P N]
     [IsScalarTower k K N] [IsScalarTower k P N] [IsScalarTower P K N]
