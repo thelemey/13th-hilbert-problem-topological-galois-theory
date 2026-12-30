@@ -3047,3 +3047,4 @@ import Septic.QuarticMotionCorollarySix
 import Septic.QuarticMotionFiniteSolve
 import Septic.QuarticMotionLinearMix
 import Septic.QuarticMotionNoLinearMix
+import Septic.QuarticMotionDeepIdeal
