@@ -23,12 +23,13 @@ theorem triIndex_eq_zero (d : TriIndex) :
 
 theorem polyCoeff_fixed (h : ∀ i, axisTrace i F = F) (d : TriIndex) :
     polyCoeff d F = if d = 0 then F else 0 := by
-  rw [polyCoeff_apply,axisCoeff_fixed (h 0),triIndex_eq_zero]
+  rw [polyCoeff_apply,axisCoeff_fixed (h 0)]
+  simp only [triIndex_eq_zero]
   by_cases h0 : d 0 = 0
   · rw [if_pos h0,axisCoeff_fixed (h 1)]
     by_cases h1 : d 1 = 0
     · simp [h0,h1,axisCoeff_fixed (h 2)]
-    simp [h0,h1,axisCoeff_zero]
+    simp [h1,axisCoeff_zero]
   simp [h0,axisCoeff_zero]
 
 noncomputable def taylorMap (z : punctured) :
