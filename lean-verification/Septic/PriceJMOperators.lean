@@ -53,7 +53,7 @@ theorem after (hj : j < n) (hi : i+1 < j) : Commute (s i) (X s j) := by
   | succ j ih =>
     by_cases he : j = i+1
     · subst j
-      rw [X,X s (i+1)]
+      rw [X,X]
       exact next_two (h.sq i (by omega)) (h.sq (i+1) hj) (h.braid i hj)
         (h.before hj (by omega)).symm
     have hc := h.far i j (by omega) hj

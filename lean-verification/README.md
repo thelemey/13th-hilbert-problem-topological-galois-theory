@@ -4580,6 +4580,12 @@ $$H_v(x)=\prod_{g\in G}\sum_l v_l(x_{g(l)}-x_{g(i)}).$$
 
 [PriceJMOperators](Septic/PriceJMOperators.lean), [PriceJMCentral](Septic/PriceJMCentral.lean).
 
+### Записка 58. Действие транспозиции на совместные собственные векторы
+
+Установлено существование совместного веса. Два соседних числа различны. Если их нельзя поменять местами, они отличаются на единицу, а транспозиция на этом векторе действует скаляром.
+
+[PriceJMWeights](Septic/PriceJMWeights.lean), [PriceJMExchange](Septic/PriceJMExchange.lean), [PriceJMNeighbours](Septic/PriceJMNeighbours.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

@@ -32,7 +32,7 @@ theorem averaged [Finite G] [CharZero k] (ρ : G →* Module.End k V) (T : Modul
   let H := commuting ρ T
   letI := Fintype.ofFinite H
   let W := T.eigenspace a
-  obtain ⟨U,hU⟩ := exists_isCompl W
+  obtain ⟨U,hU⟩ := Submodule.exists_isCompl W
   let B : H → Module.End k V := fun g => ρ g.val * hU.projection * ρ g.val⁻¹
   have he (g : H) (x : V) (hx : x ∈ W) : ρ g.val x ∈ W := by
     have hg : Commute (ρ g.val) T := g.property
