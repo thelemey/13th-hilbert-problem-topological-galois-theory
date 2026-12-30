@@ -2527,3 +2527,5 @@ import Septic.CostTwistIdeal
 import Septic.CostTwistPoint
 import Septic.CostTwistDescent
 import Septic.CostTwistFinish
+import Septic.CostSectionBase
+import Septic.CostTwistLength
