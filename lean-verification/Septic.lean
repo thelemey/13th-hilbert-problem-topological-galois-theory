@@ -2885,3 +2885,4 @@ import Septic.NinetyRecoverRegular
 import Septic.NinetyRecoverDegree
 import Septic.NinetyRecoverBase
 import Septic.NinetyRecoverMultiple
+import Septic.NinetyRecoverPrimitive
