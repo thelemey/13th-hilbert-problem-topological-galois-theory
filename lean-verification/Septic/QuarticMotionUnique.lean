@@ -41,9 +41,7 @@ theorem second_quartic {u' v' w' : M} :
     let y := values x (quartic u v w)
     let c := r * (y 1 - y 0)⁻¹
     apply affine_quartic (r:=c) (t:=t - c * y 0)
-    rw [he,Motions.normalize,map_sub,map_mul]
-    unfold c y
-    rw [map_mul]
+    simp only [he,Motions.normalize,c,y,map_sub,map_mul]
     ring
   rintro ⟨rfl,rfl,rfl⟩
   exact (flat_of_ratios (hy.ne (by decide : (1:Label) ≠ 0)) hs).second (quartic_degree ..).le
