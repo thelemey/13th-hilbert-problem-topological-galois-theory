@@ -3475,3 +3475,4 @@ import Septic.CurveIndexOrbitKernel
 import Septic.CurveIndexOrbitRealization
 import Septic.CurveIndexPencilPrime
 import Septic.CurveIndexOrbitVieta
+import Septic.CurveIndexOrbitNewton
