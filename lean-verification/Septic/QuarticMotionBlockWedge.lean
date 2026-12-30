@@ -4,6 +4,8 @@ import Septic.QuarticMotionBlockCovectors
 namespace Septic.QuarticMotion
 open Finset Equiv Module exteriorPower
 open scoped Classical
+set_option synthInstance.maxHeartbeats 250000
+set_option maxHeartbeats 1200000
 variable {k : Type} [Field k] [CharZero k] {q : Label → k} {a b : Label}
 
 noncomputable def blockWedge (e : Fin 4 ≃ Blocks q) :=
