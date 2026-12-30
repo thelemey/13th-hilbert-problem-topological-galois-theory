@@ -18,6 +18,7 @@ import Septic.CharacterJets
 import Septic.ThresholdCone
 import Septic.SurfaceCubics
 import Septic.SurfaceRoots
+import Septic.PencilRanks
 import Septic.SheetsInduction
 import Septic.SevenExteriorCube
 import Septic.SheetsCount
