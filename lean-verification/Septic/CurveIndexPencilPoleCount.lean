@@ -15,7 +15,8 @@ variable {z : Label → M}
 
 theorem pencil_product (hz : sevenPolynomial z = pencil j s) : ∏ i, z i = s := by
   have hh := congrArg (eval 0) hz
-  simpa [sevenPolynomial,pointsPolynomial,eval_prod,pencil_eval,prod_neg,Label] using hh
+  norm_num [sevenPolynomial,pointsPolynomial,eval_prod,pencil_eval,prod_neg,Label] at hh
+  exact hh
 
 theorem pencil_pole_count (hj : j = 1 ∨ j = 2)
     (hz : sevenPolynomial z = pencil j s) (hs : 1 < v s) :

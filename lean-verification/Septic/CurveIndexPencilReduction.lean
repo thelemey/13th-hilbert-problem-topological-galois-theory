@@ -20,8 +20,8 @@ theorem OnPencil.regular (h : OnPencil j s x) (hj : j < 7)
   have ha := Reduces.val_le (show Reduces _ _ _ from hs)
   have he := congrArg w.val (show x^7 = s * (x+1)^j from h)
   rw [map_pow,map_mul,map_pow,w.val.map_add_eq_of_lt_left ((map_one w.val).trans_lt hh)] at he
-  have hl := mul_le_of_le_one_left₀ (show 0 ≤ w.val x ^ j from zero_le') ha
-  rw [← he] at hl
+  have hl := mul_le_mul_of_nonneg_right ha (show 0 ≤ w.val x ^ j from zero_le')
+  rw [one_mul,← he] at hl
   exact (pow_lt_pow_right₀ hh hj).not_ge hl
 
 theorem pencil_reduction [IsAlgClosed k] [CharZero k] (h : CurveField k M) (hj : j < 7)
