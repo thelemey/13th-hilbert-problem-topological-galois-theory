@@ -796,6 +796,7 @@ import Septic.SignMinor
 import Septic.SignExtraction
 import Septic.SignIncident
 import Septic.SignWedges
+import Septic.SignIdentity
 import Septic.ElementTest
 import Septic.RootSlots
 import Septic.SignCondition
