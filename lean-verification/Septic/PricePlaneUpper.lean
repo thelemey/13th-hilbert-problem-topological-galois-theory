@@ -35,7 +35,7 @@ theorem curve_model [CharZero M] [IsAlgClosed M] [Finite G] [IsSimpleGroup G]
   have hm : f ∈ modelOver L (⇑p) := by
     refine ⟨fun _ => hL _ _,fun σ g => ?_⟩
     unfold f
-    rw [map_div,ha σ,ha σ,map_mul,Module.End.mul_apply,Module.End.mul_apply]
+    rw [map_div₀,ha σ,ha σ,map_mul,Module.End.mul_apply,Module.End.mul_apply]
   obtain ⟨g,hg⟩ := ratio_moves hf hx hy
   exact ⟨E,L,p,he,hp,hd,hl,he',simple_distinguishes hp' hm hg⟩
 

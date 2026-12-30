@@ -24,7 +24,7 @@ structure Frame (R : G →* Module.End k (Space k)) : Prop where
 theorem coordinates (v : Space k) :
     v = v 0 • e k 0 + v 1 • e k 1 + v 2 • e k 2 := by
   funext i
-  fin_cases i <;> simp [e,Pi.single_apply]
+  fin_cases i <;> simp [e]
 
 theorem nonzero (hf : Frame R) (hn : u ≠ 0)
     (ht : ∀ g, ∃ σ : M ≃ₐ[E] M, ∀ v, σ (u v) = u (R g v)) :
