@@ -3526,3 +3526,4 @@ import Septic.CurveIndexHurwitzEdges
 import Septic.CurveIndexHurwitzCut
 import Septic.CurveIndexHurwitzFixed
 import Septic.CurveIndexHurwitzFive
+import Septic.CurveIndexHurwitzDouble
