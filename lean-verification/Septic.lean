@@ -3446,3 +3446,4 @@ import Septic.CurveIndexPencilTerms
 import Septic.CurveIndexPencilGenus
 import Septic.CurveIndexPencilConstruct
 import Septic.CurveIndexTrinomialLift
+import Septic.CurveIndexTrinomialFactor
