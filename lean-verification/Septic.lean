@@ -2536,3 +2536,6 @@ import Septic.MotionsOrbitSeparate
 import Septic.MotionsOrbitSystem
 import Septic.MotionsOrbitFinite
 import Septic.MotionsOrbitCoordinates
+import Septic.MotionsOrbitRatios
+import Septic.MotionsOrbitConjugates
+import Septic.MotionsOrbitDegree
