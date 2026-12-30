@@ -1,6 +1,9 @@
 import Septic.Triples
 import Septic.ArnoldRadicals
 import Septic.ArnoldPerfect
+import Septic.ArnoldTrace
+import Septic.ArnoldFrame
+import Septic.ArnoldAbelian
 import Septic.Jacobian
 import Septic.Elliptic
 import Septic.Simple
@@ -2360,3 +2363,6 @@ import Septic.MotionsGenericFiber
 import Septic.MotionsRatioMotion
 import Septic.MotionsRatioGeneric
 import Septic.MotionsRatioCritical
+import Septic.MotionsFiniteRatioKernel
+import Septic.MotionsFiniteRatioBound
+import Septic.MotionsRatioProof
