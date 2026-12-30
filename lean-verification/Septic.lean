@@ -2343,3 +2343,6 @@ import Septic.MotionsConstantParameter
 import Septic.MotionsAmbient
 import Septic.MotionsLiftMotion
 import Septic.MotionsFixedPsi
+import Septic.MotionsDeltaProduct
+import Septic.MotionsFixedDelta
+import Septic.MotionsDiscriminantProof
