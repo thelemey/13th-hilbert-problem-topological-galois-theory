@@ -49,8 +49,8 @@ theorem IntWeight.next_value [CharZero k] (hw : IntWeight s n z) (h : Chain s n)
     refine List.mem_flatMap.mpr ⟨z j,List.mem_map.mpr ⟨j,List.mem_range.mpr (by omega),rfl⟩,?_⟩
     simp only [List.mem_cons,List.not_mem_nil,or_false]
     rcases hc with ha | ha
-    · exact Or.inl (Int.cast_injective (R:=k) (by rw [Int.cast_add,Int.cast_one];exact ha))
-    exact Or.inr (Int.cast_injective (R:=k) (by rw [Int.cast_sub,Int.cast_one];exact ha))
+    · exact Or.inl (Int.cast_injective (α:=k) (by rw [Int.cast_add,Int.cast_one];exact ha))
+    exact Or.inr (Int.cast_injective (α:=k) (by rw [Int.cast_sub,Int.cast_one];exact ha))
 
 theorem IntWeight.seed [CharZero k] (hw : IntWeight s n z) (h : Chain s n)
     (hr : Realized s) (hd : ∀ i, i+1 < n → z (i+1) ≤ z i + 1)

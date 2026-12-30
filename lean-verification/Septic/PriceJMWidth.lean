@@ -33,7 +33,7 @@ theorem width [CharZero k] [FiniteDimensional k V]
     apply Subtype.ext
     apply eq_atZ (hp p).1 (hp q).1
     intro i hi
-    apply Int.cast_injective (R:=k)
+    apply Int.cast_injective (α:=k)
     exact h (X s i) (fun r => (atZ r.val i : k)) (fun r => hv r i hi)
   have hcard := hi.fintype_card_le_finrank
   simp only [I,Fintype.card_coe,List.toFinset_card_of_nodup hu] at hcard

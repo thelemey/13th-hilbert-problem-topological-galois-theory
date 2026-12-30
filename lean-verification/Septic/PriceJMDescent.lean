@@ -28,14 +28,14 @@ theorem IntWeight.bound [CharZero k] (hw : IntWeight s n z) (h : Chain s n) (hr 
     (hi : i < n) : -(i:ℤ) ≤ z i ∧ z i ≤ i := by
   unfold IntWeight at hw
   obtain ⟨t,h₁,h₂,he⟩ := hw.integral h hr hi
-  have ht : z i = t := Int.cast_injective (R:=k) he
+  have ht : z i = t := Int.cast_injective (α:=k) he
   exact ht.symm ▸ And.intro h₁ h₂
 
 theorem IntWeight.permute [CharZero k] (hw : IntWeight s n z) (h : Chain s n)
     (hi : i+1 < n) (h₁ : z (i+1) ≠ z i + 1) (h₂ : z (i+1) ≠ z i - 1) :
     IntWeight s n (exchange z i) := by
   unfold IntWeight at hw ⊢
-  have he : (fun j => (exchange z i j : k)) = exchange (fun j => (z j : k)) i := by
+  have he : (fun j => ((exchange z i j : ℤ) : k)) = exchange (fun j => (z j : k)) i := by
     funext j
     unfold exchange
     split_ifs <;> rfl
@@ -43,9 +43,9 @@ theorem IntWeight.permute [CharZero k] (hw : IntWeight s n z) (h : Chain s n)
   by_contra ht
   rcases hw.step h hi ht with hu|hu
   · apply h₁
-    exact Int.cast_injective (R:=k) (by rw [Int.cast_add,Int.cast_one];exact hu)
+    exact Int.cast_injective (α:=k) (by rw [Int.cast_add,Int.cast_one];exact hu)
   apply h₂
-  exact Int.cast_injective (R:=k) (by rw [Int.cast_sub,Int.cast_one];exact hu)
+  exact Int.cast_injective (α:=k) (by rw [Int.cast_sub,Int.cast_one];exact hu)
 
 def potential (b n : ℕ) (z : ℕ → ℤ) :=
   ∑ j ∈ range n, j * (z j + (b:ℤ)).toNat
@@ -69,7 +69,7 @@ theorem potential_lt (b : ℕ) (hi : i+1 < n) (hl : -(b:ℤ) ≤ z i)
       rw [ht,exchange,if_pos rfl,exchange,if_neg (by omega),if_pos rfl,
         Nat.succ_mul,Nat.succ_mul]
       omega
-    rw [exchange z i n,if_neg (by omega),if_neg he]
+    rw [show exchange z i n = z n by rw [exchange,if_neg (by omega),if_neg he]]
     exact Nat.add_lt_add_right (ih (by omega)) _
 
 theorem Chain.descending [CharZero k] [FiniteDimensional k V] [IsAlgClosed k] [Nontrivial V]
