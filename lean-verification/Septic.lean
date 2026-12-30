@@ -3267,3 +3267,4 @@ import Septic.QuarticMotionUnbranched
 import Septic.QuarticMotionUnbranchedValues
 import Septic.QuarticMotionUnbranchedDegree
 import Septic.QuarticMotionAssembleChart
+import Septic.QuarticMotionCrossingPlane
