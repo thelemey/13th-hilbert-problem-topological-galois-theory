@@ -20,12 +20,13 @@ theorem pencil_at_value (hz : sevenPolynomial z = pencil j s) (x : M) :
     ∏ i, (z i - x) = -(pencil j s).eval x := by
   have he (i) : z i - x = -(x - z i) := (neg_sub _ _).symm
   rw [← hz,prod_congr rfl (fun i _ => he i),prod_neg]
-  simp [sevenPolynomial,pointsPolynomial,eval_prod,Label]
+  norm_num [sevenPolynomial,pointsPolynomial,eval_prod,Label]
 
 theorem pencil_shifted_product (hj : j = 1 ∨ j = 2)
     (hz : sevenPolynomial z = pencil j s) : ∏ i, (z i + 1) = 1 := by
   have he := pencil_at_value hz (-1)
-  simpa [pencil_eval,zero_pow (show j ≠ 0 by omega)] using he
+  norm_num [pencil_eval,zero_pow (show j ≠ 0 by omega)] at he
+  exact he
 
 variable [CharZero M]
 
@@ -49,7 +50,7 @@ theorem pencil_discriminant (hj : j = 1 ∨ j = 2)
     (hz : sevenPolynomial z = pencil j s) :
     delta z ^ 2 = s^6 * (discFactor j M * (criticalParameter j M - s)) := by
   have he := prod_congr (s₁:=univ) rfl fun i _ => (pencil_at hz i).derivative hj
-  rw [prod_mul_distrib,pencil_shifted_product hj hz,one_mul,prod_mul_distrib,← prod_pow,
+  rw [prod_mul_distrib,pencil_shifted_product hj hz,one_mul,prod_mul_distrib,prod_pow,
     pencil_product hz,pencil_critical_product hj hz,← hz,derivative_product,mul_neg] at he
   exact neg_injective he
 
