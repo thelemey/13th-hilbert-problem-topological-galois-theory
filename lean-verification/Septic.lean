@@ -3015,3 +3015,9 @@ import Septic.QuarticMotionFourMoves
 import Septic.QuarticMotionFourChart
 import Septic.QuarticMotionVolumeSpan
 import Septic.QuarticMotionMarkedOrbit
+import Septic.QuarticMotionFree
+import Septic.QuarticMotionMinor
+import Septic.QuarticMotionBig
+import Septic.QuarticMotionRatioVolume
+import Septic.QuarticMotionBigMap
+import Septic.QuarticMotionMarkedRange
