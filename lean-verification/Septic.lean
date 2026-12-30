@@ -259,6 +259,7 @@ import Septic.SectionGalois
 import Septic.DiscriminantConstant
 import Septic.DiscriminantRational
 import Septic.DiscriminantProduct
+import Septic.DiscriminantCollision
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
@@ -2346,3 +2347,7 @@ import Septic.MotionsFixedPsi
 import Septic.MotionsDeltaProduct
 import Septic.MotionsFixedDelta
 import Septic.MotionsDiscriminantProof
+import Septic.MotionsFirstDerivative
+import Septic.MotionsBinomial
+import Septic.MotionsPartials
+import Septic.MotionsVandermonde
