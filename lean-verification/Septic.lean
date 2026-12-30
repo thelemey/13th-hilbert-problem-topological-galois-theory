@@ -3028,3 +3028,4 @@ import Septic.QuarticMotionBlockPlane
 import Septic.QuarticMotionBlockSymmetry
 import Septic.QuarticMotionProjectionTest
 import Septic.QuarticMotionBlockOperators
+import Septic.QuarticMotionLemmaFive
