@@ -2529,3 +2529,7 @@ import Septic.CostTwistDescent
 import Septic.CostTwistFinish
 import Septic.CostSectionBase
 import Septic.CostTwistLength
+import Septic.MotionsOrbitForms
+import Septic.MotionsOrbitBase
+import Septic.MotionsOrbitHyperplane
+import Septic.MotionsOrbitSeparate
