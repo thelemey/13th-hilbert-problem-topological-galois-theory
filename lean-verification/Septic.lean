@@ -3315,3 +3315,4 @@ import Septic.CurveIndexSmallWeight
 import Septic.CurveIndexZeroDifference
 import Septic.CurveIndexZeroOrbit
 import Septic.CurveIndexFiveInertia
+import Septic.CurveIndexSixLine
