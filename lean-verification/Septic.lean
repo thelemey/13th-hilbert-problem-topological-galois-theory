@@ -2825,3 +2825,4 @@ import Septic.PricePNTUndamp
 import Septic.PricePNTDecay
 import Septic.PricePNTMask
 import Septic.PricePNTDetect
+import Septic.PricePNTPersistence
