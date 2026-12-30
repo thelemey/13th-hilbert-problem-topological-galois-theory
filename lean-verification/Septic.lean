@@ -3067,3 +3067,4 @@ import Septic.QuarticMotionInputPoint
 import Septic.QuarticMotionOutputParameter
 import Septic.QuarticMotionOutputUniform
 import Septic.QuarticMotionLiftEquation
+import Septic.QuarticMotionDifferenceLimit
