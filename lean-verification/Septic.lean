@@ -2919,3 +2919,4 @@ import Septic.NinetyHodgeProfile
 import Septic.NinetyHodgeCovariant
 import Septic.NinetyHodgeHom
 import Septic.NinetyHodgeStandard
+import Septic.NinetyHodgeMinors
