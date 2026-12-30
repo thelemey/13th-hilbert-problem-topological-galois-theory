@@ -11,7 +11,7 @@ variable {B : Layers l s} {v : Row → M}
 
 noncomputable def pair (hv : ∀ i, v i ∈ B.sections) : (Row → k) →ₗ[k] B.sections where
   toFun x := ∑ i, x i • (⟨v i,hv i⟩ : B.sections)
-  map_add' _ _ := by simp [add_smul,sum_add_distrib]
+  map_add' _ _ := by simp only [Pi.add_apply,add_smul,sum_add_distrib]
   map_smul' _ _ := by simp [Finset.smul_sum,MulAction.mul_smul]
 
 theorem pair_apply (hv : ∀ i, v i ∈ B.sections) (x : Row → k) :
