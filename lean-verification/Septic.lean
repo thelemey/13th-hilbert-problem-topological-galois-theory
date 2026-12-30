@@ -2298,3 +2298,8 @@ import Septic.MotionsRationalLower
 import Septic.MotionsMobius
 import Septic.MotionsProjective
 import Septic.MotionsTheoremTwo
+import Septic.MotionsFiniteTargets
+import Septic.MotionsFiniteChart
+import Septic.MotionsInvariant
+import Septic.MotionsFrameField
+import Septic.MotionsCompleteChart
