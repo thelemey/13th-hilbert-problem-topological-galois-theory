@@ -21,7 +21,8 @@ theorem at_column (A : Raw) (t : k) (u : Space k →ₗ[k] M) (j : Fin 3) :
       (read (algebraMap k M t) (A 1 j)/2) * u (e k 1) +
       (read (algebraMap k M t) (A 2 j)/2) * u (e k 2) := by
   conv_lhs => rw [coordinates (lin t A (e k j))]
-  simp only [map_add,map_smul,column,Algebra.smul_def,map_div₀,map_ofNat,read,map_intCast,map_mul]
+  simp only [map_add,map_smul,column]
+  simp only [map_add,Algebra.smul_def,map_div₀,map_ofNat,read,map_intCast,map_mul]
 
 def rotation : Raw :=
   ![![(0,0),(0,0),(2,0)],![(2,0),(0,0),(0,0)],![(0,0),(2,0),(0,0)]]
@@ -34,7 +35,7 @@ theorem frame_of_columns [CharZero k] {g h : G} (hg : R g = lin t rotation)
   all_goals
     funext j
     rw [column]
-    fin_cases j <;> norm_num [rotation,halfTurn,e,read]
+    fin_cases j <;> norm_num [rotation,halfTurn,e,Pi.single_apply,read,Fin.ext_iff]
 
 def Preserves (M : Type) [Field M] [Algebra k M] (r : ℕ) (c : k)
     (A : Module.End k (Space k)) : Prop :=

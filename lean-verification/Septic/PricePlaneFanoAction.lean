@@ -43,10 +43,10 @@ theorem matrix_bij (j : Fin 3) : Function.Bijective (matrix j).toLin' := by
   exact nz _ hv
 
 noncomputable def gen (j : Fin 3) : J :=
-  act.symm (LinearEquiv.ofBijective _ (matrix_bij j))
+  Binary.act.symm (LinearEquiv.ofBijective _ (matrix_bij j))
 
 theorem enumerate : ∃ f : Fin 168 ≃ J, f 0 = 1 ∧ ∀ i j, f (table.step i j) = gen j * f i := by
-  refine correct.enumerate size (fun g v => act g v) vectors vector_inj ?_ ?_ ?_
+  refine correct.enumerate size (fun g v => Binary.act g v) vectors vector_inj ?_ ?_ ?_
   · intro y;rw [map_one];rfl
   · intro a b y;rw [map_mul];rfl
   intro j a
