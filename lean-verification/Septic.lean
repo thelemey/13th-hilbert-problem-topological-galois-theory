@@ -2182,3 +2182,7 @@ import Septic.PriceSpecializeCut
 import Septic.PriceGenericCut
 import Septic.PriceSpecialField
 import Septic.PriceAnyLabels
+import Septic.PlacesFamily
+import Septic.PlacesRelative
+import Septic.PlacesExclusion
+import Septic.PlacesGlobal
