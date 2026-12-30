@@ -3087,3 +3087,6 @@ import Septic.QuarticMotionChangeParameter
 import Septic.QuarticMotionParameter
 import Septic.QuarticMotionIndexOne
 import Septic.QuarticMotionProjectionNine
+import Septic.QuarticMotionResidueBound
+import Septic.QuarticMotionDegreeIdentity
+import Septic.QuarticMotionRelativeResidues
