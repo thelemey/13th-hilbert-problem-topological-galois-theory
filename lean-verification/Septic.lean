@@ -2749,3 +2749,5 @@ import Septic.PriceImageDegree
 import Septic.PriceImageScale
 import Septic.PriceImageBundle
 import Septic.PriceImageComparison
+import Septic.PriceNormalKernel
+import Septic.PriceThreeDimensions
