@@ -2871,3 +2871,4 @@ import Septic.PriceElementaryNormalize
 import Septic.PriceElementaryCount
 import Septic.PriceElementaryBounds
 import Septic.NinetyRecoverEquation
+import Septic.NinetyRecoverIntercept
