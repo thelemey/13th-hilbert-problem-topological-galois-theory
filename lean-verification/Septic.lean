@@ -2056,3 +2056,5 @@ import Septic.TorusCocycleRoots
 import Septic.TorusCocycleWitness
 import Septic.TorusAbsoluteWitness
 import Septic.TorusAbsoluteCriterion
+import Septic.CostPrimeDivisor
+import Septic.CostProduct

@@ -7,11 +7,11 @@ namespace Septic.Torus
 open Finset IntermediateField
 open scoped Classical IntermediateField
 variable {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω]
-    {p m t : ℕ} [NeZero p] (e : Label ≃ Tracks p m t)
-    (χ : RootCharacter k p) {x : Label → Ω}
+    {n p m t : ℕ} [NeZero p] (e : Fin n ≃ Tracks p m t)
+    (χ : RootCharacter k p) {x : Fin n → Ω}
 
-theorem spectrum_axes {W : Weight 7} (hs : ∀ (M : Type) [Field M] [CharZero M]
-    (x : Label → M) (b : Shifts p m), W.eval (x ∘ roll e b) = W.eval x) :
+theorem spectrum_axes {W : Weight n} (hs : ∀ (M : Type) [Field M] [CharZero M]
+    (x : Fin n → M) (b : Shifts p m), W.eval (x ∘ roll e b) = W.eval x) :
     PrimeAxes χ W m := by
   intro M _ _ _ x _ hi
   let s (j : Fin m) := e.symm (.inl (j,1))

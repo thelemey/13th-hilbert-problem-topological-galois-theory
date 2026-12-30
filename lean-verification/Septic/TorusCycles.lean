@@ -2,18 +2,18 @@ import Septic.Simple
 import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.Sylow
 
-/-! Записка 57. §4. Независимые p-циклы на непересекающихся блоках как подгруппа A₇. -/
+/-! Записка 57. §4. Независимые p-циклы на непересекающихся блоках в знакопеременной группе. -/
 namespace Septic.Torus
 open Equiv Finset
 open scoped Classical
-variable {p m t : ℕ} [NeZero p]
+variable {n p m t : ℕ} [NeZero p]
 
 abbrev Tracks (p m t : ℕ) := (Fin m × ZMod p) ⊕ Fin t
 abbrev Shifts (p m : ℕ) := Multiplicative (Fin m → ZMod p)
 
-variable (e : Label ≃ Tracks p m t)
+variable (e : Fin n ≃ Tracks p m t)
 
-def roll (b : Shifts p m) : Perm Label :=
+def roll (b : Shifts p m) : Perm (Fin n) :=
   (e.trans (sumCongr (prodCongrRight (fun j => Equiv.addRight (b.toAdd j)))
     (Equiv.refl (Fin t)))).trans e.symm
 
@@ -27,7 +27,7 @@ theorem roll_tail (b : Shifts p m) (i : Fin t) :
     roll e b (e.symm (.inr i)) = e.symm (.inr i) := by
   simp [roll]
 
-def rotations : Shifts p m →* Perm Label where
+def rotations : Shifts p m →* Perm (Fin n) where
   toFun := roll e
   map_one' := by
     apply Equiv.ext
@@ -58,7 +58,7 @@ theorem rotations_injective : Function.Injective (rotations e) := by
   rw [roll_cycle,roll_cycle,e.symm.injective.eq_iff] at he
   simpa using he
 
-theorem rotations_even (h : Odd p) (b : Shifts p m) : rotations e b ∈ A7 := by
+theorem rotations_even (h : Odd p) (b : Shifts p m) : rotations e b ∈ alternatingGroup (Fin n) := by
   have hb : b ^ Nat.card (Shifts p m) = 1 := pow_card_eq_one'
   have hs := congrArg (Perm.sign.comp (rotations e)) hb
   rw [map_pow,map_one,shifts_card,MonoidHom.comp_apply] at hs
@@ -69,8 +69,8 @@ theorem rotations_even (h : Odd p) (b : Shifts p m) : rotations e b ∈ A7 := by
   rw [h',ho.neg_one_pow] at hs
   exact False.elim ((by decide : (-1:ℤˣ) ≠ 1) hs)
 
-def evenCycles (h : Odd p) : Shifts p m →* A7 :=
-  (rotations e).codRestrict A7 (rotations_even e h)
+def evenCycles (h : Odd p) : Shifts p m →* alternatingGroup (Fin n) :=
+  (rotations e).codRestrict (alternatingGroup (Fin n)) (rotations_even e h)
 
 theorem evenCycles_injective (h : Odd p) : Function.Injective (evenCycles e h) :=
   fun _ _ he => rotations_injective e (congrArg Subtype.val he)

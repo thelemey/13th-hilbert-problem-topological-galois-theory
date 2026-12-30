@@ -5,8 +5,8 @@ namespace Septic.Torus
 open Finset IntermediateField
 open scoped Classical IntermediateField
 variable {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω]
-    {p m t : ℕ} [NeZero p] (e : Label ≃ Tracks p m t)
-    (χ : RootCharacter k p) {x : Label → Ω}
+    {n p m t : ℕ} [NeZero p] (e : Fin n ≃ Tracks p m t)
+    (χ : RootCharacter k p) {x : Fin n → Ω}
 
 theorem frequency_derivative (D : Derivation k Ω Ω) (j : Fin m)
     (hd : ∀ i, D (x i) = if i = e.symm (.inl (j,0)) then 1 else 0)
@@ -50,11 +50,11 @@ theorem signals_injective [CharZero Ω] (hi : AlgebraicIndependent k x) :
   rw [signal_tail,signal_tail] at h
   rw [show l = l' from Fin.ext (Nat.cast_injective h)]
 
-theorem signals_bound (x : Label → Ω) :
+theorem signals_bound (x : Fin n → Ω) :
     Algebra.trdeg k (unorderedField k (signals e χ x)) ≤ m := by
   let z := fun j => frequency e χ x j 1
   let U := generated k z
-  have hu (i : Label) : signals e χ x i ∈ U := by
+  have hu (i : Fin n) : signals e χ x i ∈ U := by
     obtain ⟨⟨j,a⟩|l,rfl⟩ := e.symm.surjective i
     · rw [signal_cycle]
       exact U.mul_mem (U.algebraMap_mem _) (inside k z j).property

@@ -5,8 +5,8 @@ namespace Septic.Torus
 open Finset IntermediateField
 open scoped Classical IntermediateField
 variable {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω]
-    {p m t : ℕ} [NeZero p] (e : Label ≃ Tracks p m t)
-    (χ : RootCharacter k p) {x : Label → Ω}
+    {n p m t : ℕ} [NeZero p] (e : Fin n ≃ Tracks p m t)
+    (χ : RootCharacter k p) {x : Fin n → Ω}
 
 theorem character_sum (a : ZMod p) :
     (∑ r : ZMod p, χ.val (r*a)) = if a = 0 then (p:k) else 0 := by
@@ -24,7 +24,7 @@ theorem character_sum (a : ZMod p) :
   exact (mul_eq_zero.mp (show S * (1 - χ.val a) = 0 by rw [mul_sub,mul_one,← he,sub_self])).resolve_right
     (sub_ne_zero.mpr (by rw [← χ.zero];exact χ.inj.ne (Ne.symm ha)))
 
-theorem invert_frequency (x : Label → Ω) (j : Fin m) (a : ZMod p) :
+theorem invert_frequency (x : Fin n → Ω) (j : Fin m) (a : ZMod p) :
     (∑ r : ZMod p, algebraMap k Ω (χ.val (r*a)) * frequency e χ x j r) =
       (p:Ω) * x (e.symm (.inl (j,a))) := by
   simp only [frequency,mul_sum]
@@ -40,15 +40,15 @@ theorem invert_frequency (x : Label → Ω) (j : Fin m) (a : ZMod p) :
     simp [sub_ne_zero.mpr h,Ne.symm h]
   simp [he]
 
-noncomputable def spectrum (x : Label → Ω) (i : Label) : Ω :=
+noncomputable def spectrum (x : Fin n → Ω) (i : Fin n) : Ω :=
   match e i with
   | .inl (j,r) => frequency e χ x j r
   | .inr _ => x i
 
-theorem spectrum_block (x : Label → Ω) (j : Fin m) (r : ZMod p) :
+theorem spectrum_block (x : Fin n → Ω) (j : Fin m) (r : ZMod p) :
     spectrum e χ x (e.symm (.inl (j,r))) = frequency e χ x j r := by simp [spectrum]
 
-theorem spectrum_field [CharZero Ω] (x : Label → Ω) :
+theorem spectrum_field [CharZero Ω] (x : Fin n → Ω) :
     generated k (spectrum e χ x) = generated k x := by
   apply le_antisymm <;> apply adjoin_le_iff.mpr <;> rintro _ ⟨i,rfl⟩
   · let D := generated k x
