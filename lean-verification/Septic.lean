@@ -2478,3 +2478,6 @@ import Septic.CostOriginal
 import Septic.CostDomination
 import Septic.CostConeAction
 import Septic.CostCoordinateCut
+import Septic.CostConeIdeal
+import Septic.CostConeBase
+import Septic.CostConeDimension
