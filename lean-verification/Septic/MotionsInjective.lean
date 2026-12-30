@@ -19,7 +19,7 @@ theorem variable_exists (M : Type) [Field M] [CharZero M] :
   let T := RatFunc M
   let Ω := AlgebraicClosure T
   letI : CharZero Ω := charZero_of_injective_algebraMap (algebraMap M Ω).injective
-  refine ⟨Ω,_,_,_,_,algebraMap T Ω RatFunc.X,?_⟩
+  refine ⟨Ω,inferInstance,inferInstance,inferInstance,inferInstance,algebraMap T Ω RatFunc.X,?_⟩
   exact (transcendental_algebraMap_iff (algebraMap T Ω).injective).mpr RatFunc.transcendental_X
 
 theorem Family.closed_kernel [IsAlgClosed M] (h : Family k n m f)
