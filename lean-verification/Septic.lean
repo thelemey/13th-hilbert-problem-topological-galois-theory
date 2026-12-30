@@ -3026,3 +3026,9 @@ import Septic.QuarticMotionEvenProjection
 import Septic.QuarticMotionProjectedOrbit
 import Septic.QuarticMotionBlockPlane
 import Septic.QuarticMotionBlockSymmetry
+import Septic.QuarticMotionProjectionTest
+import Septic.QuarticMotionBlockOperators
+import Septic.QuarticMotionLemmaFive
+import Septic.QuarticMotionBlockTransfer
+import Septic.QuarticMotionBigResponse
+import Septic.QuarticMotionBlockSpecialization
