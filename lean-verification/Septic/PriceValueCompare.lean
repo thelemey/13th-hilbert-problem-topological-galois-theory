@@ -41,6 +41,7 @@ theorem model_size [CharZero M] [IsAlgClosed M]
     finrank (L.comap E.val) (modelOver L π) ≤ Fintype.card G := by
   letI : CharZero (L.comap E.val) :=
     (RingHom.charZero_iff (algebraMap (L.comap E.val) M).injective).mpr inferInstance
+  letI : Infinite (L.comap E.val) := Infinite.of_injective _ (Nat.cast_injective (R:=(L.comap E.val)))
   obtain ⟨w,hw,hi⟩ := primitive_values _ hs
   exact value_rank hw hi
 

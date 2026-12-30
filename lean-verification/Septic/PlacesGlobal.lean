@@ -13,6 +13,8 @@ variable [CharZero K] [IsGalois K Ω]
 
 theorem intersection (hn : ¬ HasCompression k ρ) :
     generation k K Ω ⊓ L = ⊥ := by
+  letI := Finite.of_equiv A7 ρ.toEquiv
+  letI := IsGalois.finiteDimensional_of_finite K L
   apply eq_bot_iff.mpr
   rintro z ⟨hz,hl⟩
   obtain ⟨s,hs⟩ := exists_finset_of_mem_iSup (show z ∈ ⨆ D : Argument k K, piece Ω D from hz)

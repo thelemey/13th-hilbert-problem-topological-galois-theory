@@ -31,6 +31,7 @@ variable [CharZero M] [IsAlgClosed M] [Fintype G]
 theorem value_range (hf : Distinguishes f) (ha : ∀ a, Aligned π (f a)) :
     (evaluate E (modelOver L π).val).range ≤ (evaluate E f).range := by
   letI : CharZero C := (RingHom.charZero_iff (algebraMap C M).injective).mpr inferInstance
+  letI : Infinite C := Infinite.of_injective _ (Nat.cast_injective (R:=C))
   obtain ⟨w,⟨b,hb⟩,hi⟩ := primitive_map f hf
   have hw : w ∈ (evaluate E f).range := hb ▸ evaluate_mem f b
   have he : Aligned π w := hb ▸ ha b
