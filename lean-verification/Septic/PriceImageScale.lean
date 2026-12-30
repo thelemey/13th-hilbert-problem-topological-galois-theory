@@ -10,7 +10,7 @@ variable {k D G : Type} [Field k] [Field D] [Algebra k D] [Group G]
 
 namespace ImageSeries
 
-theorem weighted_average [Fintype G] {σ : G →* (U ≃ₐ[k] U)}
+theorem weighted_average {U : Type} [Field U] [Algebra k U] [Fintype G] {σ : G →* (U ≃ₐ[k] U)}
     (hi : Function.Injective σ) {c : G → U} (hc : c 1 ≠ 0) :
     ∃ x : U, (∑ g, c g * σ g x) ≠ 0 := by
   by_contra! hn
