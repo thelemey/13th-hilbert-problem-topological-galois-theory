@@ -2713,3 +2713,6 @@ import Septic.PriceCubicWeights
 import Septic.PriceFourWeights
 import Septic.PriceTwoTriples
 import Septic.PriceSixElements
+import Septic.PriceNoAltSix
+import Septic.PriceThreeCases
+import Septic.PriceAltSixLower
