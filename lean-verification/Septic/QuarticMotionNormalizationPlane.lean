@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import Septic.QuarticMotionNormalizationSplit
 import Septic.QuarticMotionKummerPlane
 
