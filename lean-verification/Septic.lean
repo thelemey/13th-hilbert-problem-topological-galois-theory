@@ -2856,3 +2856,6 @@ import Septic.PriceCutGenRay
 import Septic.PriceCutGenMatrices
 import Septic.PriceCutGenChart
 import Septic.PriceCutGenCurve
+import Septic.PriceCutGenDense
+import Septic.PriceCutGenForms
+import Septic.PriceCutGenSpan
