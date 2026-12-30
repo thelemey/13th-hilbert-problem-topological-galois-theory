@@ -2578,3 +2578,6 @@ import Septic.MotionsSubstitutionPlane
 import Septic.MotionsSubstitutionField
 import Septic.MotionsSubstitutionCuts
 import Septic.MotionsSubstitutionCount
+import Septic.MotionsSecantSlopes
+import Septic.MotionsLiftSlopes
+import Septic.MotionsMultipleSecants
