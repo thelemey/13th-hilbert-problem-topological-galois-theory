@@ -35,7 +35,7 @@ theorem band_real (B x : ℝ) :
   rw [real_integral (band_integrable B x),← cosine_identity]
   apply setIntegral_congr_fun measurableSet_Ioc
   intro u _
-  rw [band,Complex.re_ofReal_mul,wave,Complex.exp_ofReal_mul_I_re,
+  simp only [band,Complex.re_ofReal_mul,wave,Complex.exp_ofReal_mul_I_re,
     show 2*B*u*x = 2*(B*x)*u by ring]
 
 theorem translate_exp (B x a u t w : ℝ) :
