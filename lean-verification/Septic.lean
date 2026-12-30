@@ -3438,3 +3438,4 @@ import Septic.CurveIndexPencilPole
 import Septic.CurveIndexPencilPoleCount
 import Septic.CurveIndexPencilPoleCycle
 import Septic.CurveIndexPencilInfinity
+import Septic.CurveIndexPencilModel
