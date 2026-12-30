@@ -4706,6 +4706,18 @@ $$H_v(x)=\prod_{g\in G}\sum_l v_l(x_{g(l)}-x_{g(i)}).$$
 
 [PricePlaneCommon](Septic/PricePlaneCommon.lean), [PricePlaneIdentities](Septic/PricePlaneIdentities.lean).
 
+### Записка 58. Вложения в A₆ и A₇
+
+Простота A₅ и индекс два знакопеременной группы дают чётность продолжения перестановок на шестую букву. Для GL₃(𝔽₂) применяется уже проверенное действие на семи векторах. Вычислены оба индекса.
+
+[PricePlaneSubgroups](Septic/PricePlaneSubgroups.lean).
+
+### Записка 58. Два линейных действия
+
+Построены трёхмерные линейные действия A₅ и GL₃(𝔽₂) с нужными уравнениями. Доказательства используют явные таблицы над квадратичными полями и проверку на трёх образующих. Существование представлений и сохранение форм не входят в гипотезы.
+
+[PricePlaneIcosaInvariant](Septic/PricePlaneIcosaInvariant.lean), [PricePlaneFanoInvariant](Septic/PricePlaneFanoInvariant.lean), [PricePlaneRealization](Septic/PricePlaneRealization.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

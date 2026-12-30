@@ -22,19 +22,49 @@ variable [CharZero M]
 theorem rotate_preserves (t : k) (r : ℕ) (c : k) : Preserves M r c (lin t rotation) := by
   intro u
   simp only [value,LinearMap.comp_apply,at_column]
-  norm_num [rotation,read,form]
+  simp only [
+    show rotation 0 0 = (0,0) from rfl,
+    show rotation 0 1 = (0,0) from rfl,
+    show rotation 0 2 = (2,0) from rfl,
+    show rotation 1 0 = (2,0) from rfl,
+    show rotation 1 1 = (0,0) from rfl,
+    show rotation 1 2 = (0,0) from rfl,
+    show rotation 2 0 = (0,0) from rfl,
+    show rotation 2 1 = (2,0) from rfl,
+    show rotation 2 2 = (0,0) from rfl]
+  norm_num [read,form]
   ring
 
 theorem flip_conic (t : k) : Preserves M 1 (0:k) (lin t halfTurn) := by
   intro u
   simp only [value,LinearMap.comp_apply,at_column]
-  norm_num [halfTurn,read,form]
+  simp only [
+    show halfTurn 0 0 = (2,0) from rfl,
+    show halfTurn 0 1 = (0,0) from rfl,
+    show halfTurn 0 2 = (0,0) from rfl,
+    show halfTurn 1 0 = (0,0) from rfl,
+    show halfTurn 1 1 = (-2,0) from rfl,
+    show halfTurn 1 2 = (0,0) from rfl,
+    show halfTurn 2 0 = (0,0) from rfl,
+    show halfTurn 2 1 = (0,0) from rfl,
+    show halfTurn 2 2 = (-2,0) from rfl]
+  norm_num [read,form]
   <;> ring
 
 theorem flip_quartic (t c : k) : Preserves M 2 c (lin t halfTurn) := by
   intro u
   simp only [value,LinearMap.comp_apply,at_column]
-  norm_num [halfTurn,read,form]
+  simp only [
+    show halfTurn 0 0 = (2,0) from rfl,
+    show halfTurn 0 1 = (0,0) from rfl,
+    show halfTurn 0 2 = (0,0) from rfl,
+    show halfTurn 1 0 = (0,0) from rfl,
+    show halfTurn 1 1 = (-2,0) from rfl,
+    show halfTurn 1 2 = (0,0) from rfl,
+    show halfTurn 2 0 = (0,0) from rfl,
+    show halfTurn 2 1 = (0,0) from rfl,
+    show halfTurn 2 2 = (-2,0) from rfl]
+  norm_num [read,form]
   <;> ring
 
 end Plane

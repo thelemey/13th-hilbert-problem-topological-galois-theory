@@ -2801,3 +2801,7 @@ import Septic.PricePlaneFanoAction
 import Septic.PricePlaneColumns
 import Septic.PricePlaneCommon
 import Septic.PricePlaneIdentities
+import Septic.PricePlaneSubgroups
+import Septic.PricePlaneIcosaInvariant
+import Septic.PricePlaneFanoInvariant
+import Septic.PricePlaneRealization

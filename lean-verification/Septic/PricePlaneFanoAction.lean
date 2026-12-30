@@ -47,9 +47,10 @@ noncomputable def gen (j : Fin 3) : J :=
 
 theorem enumerate : ∃ f : Fin 168 ≃ J, f 0 = 1 ∧ ∀ i j, f (table.step i j) = gen j * f i := by
   refine correct.enumerate size (fun g v => Binary.act g v) vectors vector_inj ?_ ?_ ?_
-  · intro y;rw [map_one];rfl
-  · intro a b y;rw [map_mul];rfl
+  · intro y;change Binary.act 1 y = y;rw [map_one];rfl
+  · intro a b y;change Binary.act (a*b) y = Binary.act a (Binary.act b y);rw [map_mul];rfl
   intro j a
+  change Binary.act (gen j) (vectors a) = _
   rw [gen,MulEquiv.apply_symm_apply]
   exact matrix_labels _ _
 
