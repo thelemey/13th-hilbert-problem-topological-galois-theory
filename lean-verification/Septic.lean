@@ -2596,3 +2596,6 @@ import Septic.MotionsJoinedScalars
 import Septic.MotionsJoinedRows
 import Septic.MotionsMatrixBertini
 import Septic.MotionsJoinedBertini
+import Septic.MotionsMatrixBlocks
+import Septic.MotionsMatrixOffColumn
+import Septic.MotionsHyperplaneDomain
