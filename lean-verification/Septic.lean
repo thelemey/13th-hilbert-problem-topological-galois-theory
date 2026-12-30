@@ -2029,3 +2029,10 @@ import Septic.TorusCyclicUnit
 import Septic.TorusCyclicValues
 import Septic.TorusCyclicRank
 import Septic.TorusPrimeCost
+import Septic.TorusScalePairs
+import Septic.TorusPrimeDiagonal
+import Septic.TorusPrimeDiagonalCost
+import Septic.TorusPrimeAxes
+import Septic.TorusFourierInverse
+import Septic.TorusCyclicAxes
+import Septic.TorusPrimeTable
