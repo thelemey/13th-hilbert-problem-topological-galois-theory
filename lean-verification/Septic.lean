@@ -2467,3 +2467,8 @@ import Septic.CostTensorField
 import Septic.CostTensorComponent
 import Septic.CostAlgebraicComponent
 import Septic.CostHasComponent
+import Septic.CostUniformRestriction
+import Septic.CostEquivariantImage
+import Septic.CostCompositeGalois
+import Septic.CostGroupInclusion
+import Septic.CostOriginal
