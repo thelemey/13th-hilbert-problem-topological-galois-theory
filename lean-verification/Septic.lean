@@ -3197,3 +3197,4 @@ import Septic.QuarticMotionFillAxis
 import Septic.QuarticMotionFilledPolydisc
 import Septic.QuarticMotionDivideAxis
 import Septic.QuarticMotionBoundedAlgebra
+import Septic.QuarticMotionTraceLimit
