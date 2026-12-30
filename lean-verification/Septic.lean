@@ -2499,3 +2499,7 @@ import Septic.CostDirectionAction
 import Septic.CostMatrixBase
 import Septic.CostMatrixClosure
 import Septic.CostSymmetricPlace
+import Septic.CostPlaneSymmetry
+import Septic.CostPlaneResidues
+import Septic.CostPlaneLower
+import Septic.CostPlaneCount
