@@ -2817,3 +2817,5 @@ import Septic.PricePNTAux
 import Septic.PricePNTLogShift
 import Septic.PricePNTLaplace
 import Septic.PricePNTBoundary
+import Septic.PricePNTKernel
+import Septic.PricePNTTriangle
