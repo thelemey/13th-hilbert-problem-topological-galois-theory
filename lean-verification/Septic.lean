@@ -256,6 +256,9 @@ import Septic.DominantConstants
 import Septic.SectionPlane
 import Septic.SectionPolynomial
 import Septic.SectionGalois
+import Septic.DiscriminantConstant
+import Septic.DiscriminantRational
+import Septic.DiscriminantProduct
 import Septic.CrossRank
 import Septic.RankOne
 import Septic.SimplePoles
@@ -2336,3 +2339,7 @@ import Septic.MotionsPsi
 import Septic.MotionsDiscriminant
 import Septic.MotionsCriticalDelta
 import Septic.MotionsFixedRoots
+import Septic.MotionsConstantParameter
+import Septic.MotionsAmbient
+import Septic.MotionsLiftMotion
+import Septic.MotionsFixedPsi
