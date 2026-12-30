@@ -18,6 +18,7 @@ theorem difference_values (X : Label → M) (U W Z : M) (i : Label) :
       values X (quartic U W Z) i - values X (quartic U W Z) 0 := by
   simp [outputDifference,expression,values,quartic_eval]
 
+omit [Algebra k M] in
 theorem reduce_expression {x : M} {a : k} (hx : Reduces V x (r a))
     (hc : ∀ i, Reduces V (![U,W,Z] i) (r (p i))) :
     Reduces V (expression ![U,W,Z] x) (r (eval a (quartic (p 0) (p 1) (p 2)))) := by

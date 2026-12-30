@@ -18,6 +18,7 @@ variable {F : IntermediateField k M} {σ : F →+* Resid V}
 
 variable [CharZero M]
 
+set_option maxHeartbeats 800000 in
 theorem Limits.uniform (h : Limits (σ.comp (algebraMap k F)) X U W Z t p)
     (hx : RootLabels A B Z' X) (hσ : ∀ a : F, Reduces V (a : M) (σ a))
     (hy : values X (quartic U W Z) 1 ≠ values X (quartic U W Z) 0)
@@ -31,7 +32,7 @@ theorem Limits.uniform (h : Limits (σ.comp (algebraMap k F)) X U W Z t p)
   obtain ⟨z,he⟩ := h.lift_equation ι σ (fun _ => rfl)
   have hn := sub_ne_zero.mpr hy
   have hh : outputDifference X ![U,W,Z] 1 ≠ 0 := by rw [difference_values];exact hn
-  refine output_uniform (t:=ι ∘ t) (b':=ι ∘ p) hσ h.inputs h.coeffs (input_product hx)
+  refine output_uniform (ρ:=σ) (X:=X) (p:=![U,W,Z]) (t:=ι ∘ t) (b':=ι ∘ p) hσ h.inputs h.coeffs (input_product hx)
     (hamilton_powers (septic_hamilton hx)) hc he ?_ hh (h.output_zero 1)
   intro i
   refine ⟨⟨_,hf i⟩,?_⟩
