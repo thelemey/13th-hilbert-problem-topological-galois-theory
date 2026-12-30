@@ -3442,3 +3442,4 @@ import Septic.CurveIndexPencilModel
 import Septic.CurveIndexPencilDegree
 import Septic.CurveIndexPencilOrders
 import Septic.CurveIndexPencilLayers
+import Septic.CurveIndexPencilTerms
