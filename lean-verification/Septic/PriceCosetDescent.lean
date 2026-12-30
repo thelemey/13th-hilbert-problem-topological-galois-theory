@@ -74,7 +74,7 @@ theorem induce_price [CharZero M] [IsAlgClosed M] [Finite G] {b : ℕ}
   have ht' : extensionDegree (base ρ j) E = ι.range.index *
       extensionDegree (base (ρ.comp ι) j) E := by rw [← hh];exact hg.symm
   have hc : extensionDegree (base ρ j) E ∈ costs ρ j d :=
-    ⟨by rw [ht'];exact Nat.mul_pos ι.range.index_pos hp,
+    ⟨by rw [ht'];exact Nat.mul_pos (by rw [Subgroup.index_eq_card];exact Nat.card_pos) hp,
       E,hf.trans he,rfl,induce_model hu hi _ hπ hm ht⟩
   exact (Nat.sInf_le hc).trans (ht'.trans_le (Nat.mul_le_mul_left _ hb))
 

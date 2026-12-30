@@ -2778,3 +2778,4 @@ import Septic.PriceNoSeven
 import Septic.PriceSevenExact
 import Septic.PriceCosetValues
 import Septic.PriceCosetDescent
+import Septic.PriceSimplePlane
