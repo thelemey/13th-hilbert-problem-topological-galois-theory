@@ -2320,3 +2320,7 @@ import Septic.MotionsRadical
 import Septic.MotionsInvariantMoments
 import Septic.MotionsRescalePolynomial
 import Septic.MotionsRadicalNormalization
+import Septic.MotionsLinearSection
+import Septic.MotionsMeet
+import Septic.MotionsMeetSharp
+import Septic.MotionsUnique
