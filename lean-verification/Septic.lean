@@ -3169,3 +3169,4 @@ import Septic.QuarticMotionSeriesReduction
 import Septic.QuarticMotionDiskCoordinates
 import Septic.QuarticMotionDiskResidue
 import Septic.QuarticMotionPowerCoefficients
+import Septic.QuarticMotionPowerOrder
