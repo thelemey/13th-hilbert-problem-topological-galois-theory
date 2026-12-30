@@ -2,7 +2,7 @@
 
 См. [план и статус доказательств](PLAN.md). Указатель создаёт `python3 tools/index.py --write`.
 
-Записок — 61, нумерованных разделов — 454, без номера — 59, выделенных абзацев `\lead` — 749, из них с метками результатов или примеров — 257. Библиографических записей `\source` — 169. Вспомогательных программ — 20.
+Записок — 63, нумерованных разделов — 471, без номера — 59, выделенных абзацев `\lead` — 779, из них с метками результатов или примеров — 270. Библиографических записей `\source` — 171. Вспомогательных программ — 21.
 
 Ссылки ведут к строкам TeX. Отдельно показаны метки, начинающиеся со слов «Теорема», «Лемма», «Предложение», «Следствие», «Утверждение», «Критерий», «Обобщение», «Пример», «Контрпример». Некоторые результаты изложены внутри разделов без такой метки, особенно в 39. Число меток не измеряет полноту формализации.
 
@@ -481,7 +481,7 @@
 - §6 [Исчезновение вклада при постоянной конфигурации](../notes/septic/36-tangential.tex#L139)
 - §7 [Условие на перестановки центров](../notes/septic/36-tangential.tex#L153) — [Лемма 4](../notes/septic/36-tangential.tex#L167)
 - §8 [Сопоставление с листами расширения](../notes/septic/36-tangential.tex#L172) — [Теорема 5](../notes/septic/36-tangential.tex#L181)
-- [Источники и продолжение](../notes/septic/36-tangential.tex#L191)
+- [Источники и продолжение](../notes/septic/36-tangential.tex#L196)
 
 ## 37 · Сохранение первых когомологий при роде фактора три
 
@@ -824,6 +824,33 @@
 - §8 [Дробно-рациональные подстановки](../notes/septic/61-linearization.tex#L201) — [Теорема 2](../notes/septic/61-linearization.tex#L204)
 - [Литература и границы результата](../notes/septic/61-linearization.tex#L218)
 
+## 62 · Потерянное направление и три коэффициента подстановки четвёртой степени
+
+[62-quartic.tex](../notes/septic/62-quartic.tex) · `\lead` × 20 · `\source` × 1
+
+- §1 [Две задачи о подстановке](../notes/septic/62-quartic.tex#L45) — [Теорема 1](../notes/septic/62-quartic.tex#L58), [Теорема 2](../notes/septic/62-quartic.tex#L64)
+- §2 [Как дифференцировать пространство подстановок](../notes/septic/62-quartic.tex#L68)
+- §3 [Что происходит при столкновении корней](../notes/septic/62-quartic.tex#L97) — [Лемма 3](../notes/septic/62-quartic.tex#L100)
+- §4 [Проективная прямая и восстановление решения](../notes/septic/62-quartic.tex#L116) — [Лемма 4](../notes/septic/62-quartic.tex#L127)
+- §5 [Первый ненулевой член](../notes/septic/62-quartic.tex#L137) — [Критерий](../notes/septic/62-quartic.tex#L154)
+- §6 [Почему три вариации свободны](../notes/septic/62-quartic.tex#L161) — [Лемма 5](../notes/septic/62-quartic.tex#L162)
+- §7 [Какое смешивание с базой исключено](../notes/septic/62-quartic.tex#L174) — [Следствие 6](../notes/septic/62-quartic.tex#L177)
+- §8 [Поверхность выхода как поле вычетов](../notes/septic/62-quartic.tex#L199) — [Теорема 7](../notes/septic/62-quartic.tex#L202)
+- §9 [Запрет при нормальных пересечениях](../notes/septic/62-quartic.tex#L214) — [Теорема 8](../notes/septic/62-quartic.tex#L217)
+
+## 63 · Монодромия подстановок четвёртой степени с четырьмя нулевыми суммами
+
+[63-monodromy.tex](../notes/septic/63-monodromy.tex) · `\lead` × 10 · `\source` × 1
+
+- §1 [Фиксированная поверхность](../notes/septic/63-monodromy.tex#L46) — [Теорема 1](../notes/septic/63-monodromy.tex#L58)
+- §2 [Вычисление уравнения на 24 листа](../notes/septic/63-monodromy.tex#L66)
+- §3 [Два элемента арифметической группы](../notes/septic/63-monodromy.tex#L86)
+- §4 [Три двойных корня](../notes/septic/63-monodromy.tex#L100)
+- §5 [Подъём в характеристику нуль](../notes/septic/63-monodromy.tex#L110)
+- §6 [Локальная и глобальная монодромия](../notes/septic/63-monodromy.tex#L133) — [Следствие 2](../notes/septic/63-monodromy.tex#L144)
+- §7 [Все пары из исходного поля](../notes/septic/63-monodromy.tex#L148) — [Теорема 3](../notes/septic/63-monodromy.tex#L155)
+- §8 [Что требуется от последовательной башни](../notes/septic/63-monodromy.tex#L169) — [Теорема 4](../notes/septic/63-monodromy.tex#L170)
+
 ## Контрольные суммы исходников
 
 SHA-256 для файлов с переводом строк LF. PDF считаются представлениями тех же записок. При изменении исходника пересмотрите относящиеся к нему формулировки в плане и в Lean перед обновлением указателя.
@@ -865,7 +892,7 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [33-orbit-genus.tex](../notes/septic/33-orbit-genus.tex) | `3636d99164c13290361fa40551ce0c97bcf79347e574068bc9c68deb1d88249c` |
 | [34-cyclic-targets.tex](../notes/septic/34-cyclic-targets.tex) | `5268dcc6df1c205c34c8455c4423c33d38d7de0b318849a473cc99fb8e8faa2e` |
 | [35-local-global.tex](../notes/septic/35-local-global.tex) | `8d7611dc1fd528df47f594e0cbfdc7a5cfd347af8eb22a7afb60d0b09873ff12` |
-| [36-tangential.tex](../notes/septic/36-tangential.tex) | `6e7fb0e827a6679c9db4e5d050f31c41d9e664cd0887e5fca977135dc638a0ab` |
+| [36-tangential.tex](../notes/septic/36-tangential.tex) | `8c604e63536f70c82a1e9824fba67f3c2239f6d816f756ec7af8c97c6bf37622` |
 | [37-genus-three.tex](../notes/septic/37-genus-three.tex) | `e6287f62d0486a2b36fc0df9be15e017afbc1762735903bb645a1991218c6e0c` |
 | [38-sheets.tex](../notes/septic/38-sheets.tex) | `e68eebe4b68ce3cfad5bda8a1d1dd8952536721765ac1f32c3fc31eeadb5dfb2` |
 | [39-seven-sheets.tex](../notes/septic/39-seven-sheets.tex) | `93aae9fd8cbceead84691dba7e80ddafdb192c108b2d7a419b4b55bbf3cd3c0c` |
@@ -891,6 +918,8 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [59-places.tex](../notes/septic/59-places.tex) | `8593d18abcef0014773ec3798f725367a4183e05df2157e6b2cb779614f83845` |
 | [60-parameters.tex](../notes/septic/60-parameters.tex) | `e53ed9f23ee79fc0f90e4d73a7e866653469a3e8511ccd9070036d303d2cfd61` |
 | [61-linearization.tex](../notes/septic/61-linearization.tex) | `0d45f043c625b31b0af83a915c3552da0c1188eff84919446d5817d8d7e10215` |
+| [62-quartic.tex](../notes/septic/62-quartic.tex) | `450aa233f6cf07c4afcd7262c8f622a24fa6a483bb3e71608b9037ecd8975959` |
+| [63-monodromy.tex](../notes/septic/63-monodromy.tex) | `13f735d96e8edf9ec80b5652ae4d1f52b34d4f9720ed5374eb6356313cb786f6` |
 | [threshold_product.cpp](../notes/septic/threshold_product.cpp) | `3802c6ad3aede76d4b4bb98b67e68a77a2cf4279332743725a08a9fe502e85a8` |
 | [verify.py](../notes/septic/verify.py) | `cea7cc67383ece6ee17fedeacde025f850279b490e0af70aa351dd07ddfa3164` |
 | [verify_cusps.py](../notes/septic/verify_cusps.py) | `6ff8fac8a6f2e4dfcf15cfc5b5b8139e923f7fbc8f3beb566d41743e656b7095` |
@@ -903,6 +932,7 @@ SHA-256 для файлов с переводом строк LF. PDF счита�
 | [verify_global.py](../notes/septic/verify_global.py) | `8111431e01e555716a01beb63a397fb79b71bed53790e847d91025986c7fef87` |
 | [verify_invariants.py](../notes/septic/verify_invariants.py) | `c9f1ad0dfa09e026e163c36739de5757015ae0efbddf2beeeefaed592d5df00f` |
 | [verify_pencils.py](../notes/septic/verify_pencils.py) | `2ed379582ac1d7c6ec3d09c5c16d17bb98e5bcc8f8f09b99d8571b709094c65e` |
+| [verify_quartic.py](../notes/septic/verify_quartic.py) | `d831ec75ac44fe5283008f1f92dd78159439d59de05785a1eb1c80c9a7bc63d5` |
 | [verify_rank.py](../notes/septic/verify_rank.py) | `99c71b0ac7b7b92864a418b993fa909dd81938a9a69eda5fb146e740a868eda5` |
 | [verify_rigidity.py](../notes/septic/verify_rigidity.py) | `a84172bca821c6663faa1167ba0d02d8ceea9f19c8b90b0d4635b267bdee04e2` |
 | [verify_square.py](../notes/septic/verify_square.py) | `2ea1d6b24e9f848e236d7ba6a968342f64222269939bff1733a85f771cf07bf2` |
