@@ -2241,3 +2241,10 @@ import Septic.PlacesFiniteGeneration
 import Septic.PlacesNewDivisor
 import Septic.PlacesProposition
 import Septic.PlacesEscape
+import Septic.MotionsStable
+import Septic.MotionsFraction
+import Septic.MotionsOrder
+import Septic.MotionsNoPole
+import Septic.MotionsPolynomialPole
+import Septic.MotionsRatio
+import Septic.MotionsJoint
