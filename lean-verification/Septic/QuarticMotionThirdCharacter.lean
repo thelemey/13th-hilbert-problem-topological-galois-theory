@@ -7,6 +7,12 @@ open Finset Equiv Module Ninety.Hodge
 open scoped Classical TensorProduct
 variable {k : Type} [Field k]
 
+theorem map_twenty {V W : Type} [AddCommGroup V] [AddCommGroup W]
+    [Module k V] [Module k W] (F : V →ₗ[k] W) (f : Fin 20 → k) (v : Fin 20 → V) :
+    F (∑ i, f i • v i) = ∑ i, f i • F (v i) := by
+  rw [map_sum]
+  exact sum_congr rfl fun _ _ => map_smul F _ _
+
 variable [CharZero k]
 
 set_option synthInstance.maxHeartbeats 200000 in
@@ -18,7 +24,7 @@ noncomputable def thirdCoordinates (k : Type) [Field k] [CharZero k] :
     · exact (restrict_injective (k:=k)).comp (exteriorEquiv k).injective
     intro f
     refine ⟨∑ i, f i • thirdAxis k i,?_⟩
-    rw [Ninety.Hodge.apply_terms (readThird k) f (thirdAxis k)]
+    rw [map_twenty (readThird k) f (thirdAxis k)]
     simp only [read_axis]
     funext j
     simp [Finset.sum_apply,Pi.single_apply,mul_ite])
