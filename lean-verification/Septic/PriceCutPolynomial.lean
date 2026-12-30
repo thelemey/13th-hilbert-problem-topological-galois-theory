@@ -2,8 +2,8 @@ import Septic.PriceSections
 
 /-! Записка 58. §8. Моническое линейное уравнение общей гиперплоскости и все его коэффициенты. -/
 namespace Septic.Price
-open Finset MvPolynomial IntermediateField Module
-open scoped Classical WithZero IntermediateField
+open Finset MvPolynomial Module
+open scoped Classical WithZero
 variable {k U M : Type} [Field k] [Field U] [Field M] [Algebra k U]
     [Algebra k M] [Algebra U M] [IsScalarTower k U M] {n : ℕ}
     {f : Fin n → U} {t : Fin n → M} {q : Fin n}
@@ -39,11 +39,9 @@ theorem cut_all (f : Fin n → U) (c : Fin (n+1) →₀ ℕ) :
 
 theorem cut_monic (f : Fin n → U) :
     MonomialOrder.lex.leadingCoeff (cutPolynomial f) = 1 := by
-  let m : MonomialOrder (Fin (n+1)) := MonomialOrder.lex
   unfold cutPolynomial
-  rw [m.leadingCoeff_sub_of_lt,m.leadingCoeff_X]
-  rw [m.degree_X]
-  unfold m
+  rw [MonomialOrder.lex.leadingCoeff_sub_of_lt,MonomialOrder.lex.leadingCoeff_X]
+  rw [MonomialOrder.lex.degree_X]
   apply (MonomialOrder.lex.degree_lt_iff (by rw [MonomialOrder.lex_lt_iff];use 0;simp)).mpr
   intro c hc
   obtain ⟨i,rfl⟩ := cut_tail hc
