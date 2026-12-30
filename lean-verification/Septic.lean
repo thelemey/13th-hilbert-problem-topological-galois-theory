@@ -2416,3 +2416,5 @@ import Septic.MotionsIteration
 import Septic.MotionsParameterAction
 import Septic.MotionsRationalVariables
 import Septic.MotionsFreePolynomial
+import Septic.MotionsDominance
+import Septic.MotionsEquivariant
