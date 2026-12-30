@@ -28,8 +28,9 @@ noncomputable def average (ρ : G →* (P ≃ₐ[k] P)) (R : G →* Module.End k
     simp only [map_add,Pi.add_apply,add_mul,sum_add_distrib]
   map_smul' := by
     intro c v
-    simp only [map_smul,Pi.smul_apply,smul_eq_mul,map_mul,Algebra.smul_def,
-      RingHom.id_apply,mul_sum,mul_assoc]
+    simp only [map_smul,Pi.smul_apply,smul_eq_mul,map_mul,RingHom.id_apply]
+    rw [Algebra.smul_def,mul_sum]
+    simp only [mul_assoc]
 
 theorem average_compatible (ρ : G →* (P ≃ₐ[k] P)) (R : G →* Module.End k (Space k))
     (i : Fin 3) (x : P) : Compatible ρ R (average ρ R i x) := by

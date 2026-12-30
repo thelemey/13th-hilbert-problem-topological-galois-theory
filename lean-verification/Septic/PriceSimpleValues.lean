@@ -8,6 +8,9 @@ variable {k M P G : Type} [Field k] [Field M] [Field P] [Algebra k M] [Algebra k
     [Group G] {E L : IntermediateField k M} {π : (M ≃ₐ[E] M) → G}
     {ρ : G →* (P ≃ₐ[k] P)} {j : P →ₐ[k] M} {d : ℕ}
 
+set_option synthInstance.maxHeartbeats 130000
+set_option maxHeartbeats 1200000
+
 theorem simple_distinguishes [IsSimpleGroup G] (hp : Function.Surjective π)
     {u : G → M} (hu : u ∈ modelOver L π) {g : G} (hg : u g ≠ u 1) :
     Distinguishes (modelOver L π).val := by
