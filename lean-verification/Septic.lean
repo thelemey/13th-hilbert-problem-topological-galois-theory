@@ -2993,3 +2993,4 @@ import Septic.QuarticMotionBlockJet
 import Septic.QuarticMotionPolynomialJet
 import Septic.QuarticMotionSymmetric
 import Septic.QuarticMotionAlternatingJet
+import Septic.QuarticMotionDelta
