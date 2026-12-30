@@ -3319,3 +3319,4 @@ import Septic.CurveIndexSixLine
 import Septic.CurveIndexTenSections
 import Septic.CurveIndexFiveRows
 import Septic.CurveIndexSignature
+import Septic.CurveIndexSmallGenus
