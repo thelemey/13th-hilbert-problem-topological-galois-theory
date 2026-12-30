@@ -2418,3 +2418,8 @@ import Septic.MotionsRationalVariables
 import Septic.MotionsFreePolynomial
 import Septic.MotionsDominance
 import Septic.MotionsEquivariant
+import Septic.MotionsBaseAction
+import Septic.MotionsLiftAction
+import Septic.MotionsFixedDescent
+import Septic.MotionsGaloisSection
+import Septic.MotionsComplexSection
