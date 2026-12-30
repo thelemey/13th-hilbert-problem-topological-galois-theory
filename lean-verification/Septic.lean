@@ -2324,3 +2324,6 @@ import Septic.MotionsLinearSection
 import Septic.MotionsMeet
 import Septic.MotionsMeetSharp
 import Septic.MotionsUnique
+import Septic.MotionsImageDegree
+import Septic.MotionsSymmetric
+import Septic.MotionsPencil
