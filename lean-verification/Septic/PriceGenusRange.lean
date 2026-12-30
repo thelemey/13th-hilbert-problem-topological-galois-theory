@@ -18,7 +18,7 @@ theorem defects_bounds (b : ℕ) (he : ∀ e ∈ es, 2 ≤ e) :
     have hu : b/a ≤ b/2 := Nat.div_le_div_left he.1 (by decide)
     have hd : defects b (a::l) = b - b/a + defects b l := by simp [defects]
     have hx : b ≤ 2*(b-b/a) := by omega
-    rw [hd,List.length_cons,Nat.succ_mul,mul_add,add_comm (l.length*b)]
+    rw [hd,List.length_cons,Nat.succ_mul,Nat.mul_add,Nat.add_comm (l.length*b)]
     exact ⟨Nat.add_le_add hx hl,Nat.add_le_add (Nat.sub_le _ _) hr⟩
 
 theorem genus_range (_hb : 0 < b) (hg : 2 ≤ g) (he : ∀ e ∈ es, 2 ≤ e)
