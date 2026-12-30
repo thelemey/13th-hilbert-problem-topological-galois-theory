@@ -29,7 +29,7 @@ theorem Irred.no_line (hr : Irred ρ) (hd : 1 < finrank k V) (hv : v ≠ 0)
   · have hm : v ∈ (k ∙ v) := Submodule.mem_span_singleton_self _
     rw [h,Submodule.mem_bot] at hm
     exact hv hm
-  have hx := finrank_span_singleton k hv
+  have hx : finrank k (k ∙ v) = 1 := finrank_span_singleton hv
   rw [h,finrank_top] at hx
   omega
 

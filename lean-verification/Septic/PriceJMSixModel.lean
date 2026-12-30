@@ -58,7 +58,8 @@ theorem six_nontrivial (k : Type) [Field k] : sixModel k ≠ 1 := by
   have hh := congrArg (fun w : sixSpace k => w.val 1) he
   change v (SixElements.a.val⁻¹ 1) = v 1 at hh
   rw [show SixElements.a.val⁻¹ 1 = 0 by decide] at hh
-  norm_num [v,Fin.ext_iff] at hh
+  change (1:k) - 0 = 0 - 0 at hh
+  simp at hh
 
 theorem six_minimum (k : Type) [Field k] [CharZero k] [IsAlgClosed k] :
     (sixModel k ≠ 1 ∧ finrank k (sixSpace k) = 5) ∧
