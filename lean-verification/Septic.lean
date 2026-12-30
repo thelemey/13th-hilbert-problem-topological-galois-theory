@@ -18,6 +18,7 @@ import Septic.CongruencePeriodic
 import Septic.CongruenceOrbit
 import Septic.CongruenceLattice
 import Septic.CongruencePullback
+import Septic.PeriodRank
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
