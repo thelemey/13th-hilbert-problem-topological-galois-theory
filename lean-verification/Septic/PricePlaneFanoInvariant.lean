@@ -21,7 +21,7 @@ theorem preserves [CharZero M] (ht : Root rel t) (j : Fin 3) :
     have hu := root_map M ht
     norm_num [Root,rel] at hu
     rw [hu]
-    <;> ring
+    ring
   intro u
   simp only [value,LinearMap.comp_apply,at_column]
   have H := quartic_transform hh (u (e k 0)) (u (e k 1)) (u (e k 2))

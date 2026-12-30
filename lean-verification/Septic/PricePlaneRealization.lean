@@ -17,7 +17,7 @@ theorem realize (ht : Root rel t) :
     ∃ R : A →* Module.End k (Space k), Frame R ∧ Invariant M R 1 0 := by
   obtain ⟨f,he,hs⟩ := enumerate
   obtain ⟨R,hg,hi⟩ := correct.represent f he hs (fun i => lin t (cell i))
-    (fun j => lin t (gens j)) (by rw [at_zero,lin_identity])
+    (fun j => lin t (gens j)) (by change lin t (cell 0) = 1;rw [at_zero,lin_identity])
     (fun i j => lin_mul ht (products i j))
   exact ⟨R,frame_of_columns (t:=t) (hg 0) (hg 1),
     from_generators hi (preserves ht)⟩
@@ -30,7 +30,7 @@ theorem realize (ht : Root rel t) :
     ∃ R : Binary.J →* Module.End k (Space k), Frame R ∧ Invariant M R 2 (3*(-1-t)) := by
   obtain ⟨f,he,hs⟩ := enumerate
   obtain ⟨R,hg,hi⟩ := correct.represent f he hs (fun i => lin t (cell i))
-    (fun j => lin t (gens j)) (by rw [at_zero,lin_identity])
+    (fun j => lin t (gens j)) (by change lin t (cell 0) = 1;rw [at_zero,lin_identity])
     (fun i j => lin_mul ht (products i j))
   exact ⟨R,frame_of_columns (t:=t) (hg 0) (hg 1),
     from_generators hi (preserves ht)⟩
