@@ -3313,3 +3313,4 @@ import Septic.CurveIndexOrbitWeight
 import Septic.CurveIndexCosetWeight
 import Septic.CurveIndexSmallWeight
 import Septic.CurveIndexZeroDifference
+import Septic.CurveIndexZeroOrbit
