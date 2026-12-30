@@ -2932,3 +2932,5 @@ import Septic.QuarticMotionCritical
 import Septic.QuarticMotionPlane
 import Septic.QuarticMotionPrimitive
 import Septic.QuarticMotionFirst
+import Septic.QuarticMotionSecond
+import Septic.QuarticMotionIndependent

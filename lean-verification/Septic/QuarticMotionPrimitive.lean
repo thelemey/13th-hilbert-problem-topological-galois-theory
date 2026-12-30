@@ -30,6 +30,8 @@ theorem derivative_J (a b c : M) : derivative (J a b c) = critical 7 (septic a b
   have hh : (3 : M[X]) * C (5/3 : M) = 5 := by
     simpa using congrArg (C : M →+* M[X]) (show (3:M) * (5/3) = 5 by norm_num)
   norm_num [J,critical,septic,derivative_mul,derivative_pow]
+  simp only [show C (2:M) = 2 by simp,show C (3:M) = 3 by simp,
+    show C (4:M) = 4 by simp,show C (7:M) = 7 by simp]
   linear_combination -(C b * X^2) * hh
 
 theorem third_diff (D : Derivation k M M) : D (5/3) = 0 := by
@@ -43,7 +45,9 @@ theorem third_diff (D : Derivation k M M) : D (5/3) = 0 := by
 omit [CharZero M] in
 theorem parameter_motion (D : Derivation k M M) (a b c : M) :
     diff D (septic a b c) = C (D a) * X^3 + C (D b) * X^2 + C (D c) * X := by
-  simp [septic,Derivation.leibniz,diff_X_pow,smul_eq_mul,mul_comm]
+  simp only [septic,map_add,Derivation.leibniz,diff_X_pow,diff_X,diff_C,
+    smul_eq_mul,Derivation.map_one_eq_zero]
+  ring
 
 theorem formula_six (D : Derivation k M M) (a b c : M) :
     diff D (J a b c) - X * diff D (septic a b c) = U (D a) (D b) (D c) := by
