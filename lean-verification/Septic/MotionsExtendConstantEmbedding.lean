@@ -27,7 +27,7 @@ theorem extend_constant_embedding [CharZero C] (hc : algebraicClosure C N = ⊥)
       exact (he a 1).trans (mul_one _)
     rw [← hh,hg,OneMemClass.coe_one,mul_one]
   let d : D := ⟨b,mem_algebraicClosure_iff.mpr hb⟩
-  exact ⟨e ((1 : N) ⊗ₜ[C] d),(he 1 d).trans (by rw [map_one,one_mul]),
+  exact ⟨e ((1 : N) ⊗ₜ[C] d),(he 1 d).trans (by rw [map_one,one_mul];rfl),
     (hg 1 d).trans (by rw [map_one,one_mul])⟩
 
 end Septic.Motions
