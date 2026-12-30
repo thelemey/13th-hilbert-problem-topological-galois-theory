@@ -3343,3 +3343,11 @@ import Septic.CurveIndexNegativeZero
 import Septic.CurveIndexInvolutionCost
 import Septic.CurveIndexOddCoefficient
 import Septic.CurveIndexOnly356
+import Septic.CurveIndexHookJoint
+import Septic.CurveIndexTailFixed
+import Septic.CurveIndexTripleArray
+import Septic.CurveIndexTripleSigns
+import Septic.CurveIndexTripleBoundary
+import Septic.CurveIndexHookAlternative
+import Septic.CurveIndexTripleModel
+import Septic.CurveIndexSectionArray
