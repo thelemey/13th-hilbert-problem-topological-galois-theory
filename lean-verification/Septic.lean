@@ -2731,3 +2731,5 @@ import Septic.PriceTensorPair
 import Septic.PriceSecantEquation
 import Septic.PriceSecantParameter
 import Septic.PriceSecantPair
+import Septic.PriceSecantEmbedding
+import Septic.PriceSecantPrimitive
