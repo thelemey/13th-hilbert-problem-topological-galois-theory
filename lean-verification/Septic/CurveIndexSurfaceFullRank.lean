@@ -4,6 +4,8 @@ import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 /-! Записка 04. §7. Точка полной трансцендентной степени на неприводимом конусе. -/
 namespace Septic.CurveIndex
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 180000
 open Finset MvPolynomial Cost
 open scoped Classical
 variable {k : Type} [Field k] {m n r : ℕ} {I : Ideal (RootRing k n)}
