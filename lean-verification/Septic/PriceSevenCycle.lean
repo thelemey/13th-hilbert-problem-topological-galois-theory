@@ -9,7 +9,7 @@ variable {H : Subgroup (Perm Label)}
 theorem power_seven {p : Perm Label} (hp : orderOf p = 7) (a b : Label) :
     ∃ n : ℕ, (p^n) a = b := by
   have hc : p.IsCycle := isCycle_of_prime_order'' (by decide) hp
-  have hf : p.support = Finset.univ := Finset.eq_univ_of_card
+  have hf : p.support = Finset.univ := Finset.eq_univ_of_card p.support
     (hc.orderOf.symm.trans hp)
   have hn (x : Label) : p x ≠ x := mem_support.mp (by rw [hf];exact Finset.mem_univ _)
   exact hc.exists_pow_eq (hn a) (hn b)
