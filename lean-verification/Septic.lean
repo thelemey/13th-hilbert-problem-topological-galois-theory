@@ -3166,3 +3166,5 @@ import Septic.QuarticMotionSeriesOperations
 import Septic.QuarticMotionSeriesRing
 import Septic.QuarticMotionDehomogenize
 import Septic.QuarticMotionSeriesReduction
+import Septic.QuarticMotionDiskCoordinates
+import Septic.QuarticMotionDiskResidue
