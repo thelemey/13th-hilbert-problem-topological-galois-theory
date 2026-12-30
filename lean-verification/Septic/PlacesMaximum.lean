@@ -34,9 +34,9 @@ theorem maximal_sum (h : BaseResidue H M V) (hu : ∀ i, Reduces V (u i) (z i))
   · obtain ⟨i,he,hm⟩ := maximal_coefficient h hu hz f hf
     rw [he]
     exact (le_sup (f:=fun i => V.valuation (algebraMap H Ω (f i))) (mem_univ i)).antisymm
-      (sup_le fun j _ => hm j)
+      (Finset.sup_le fun j _ => hm j)
   push_neg at hf
   simp only [hf,zero_smul,sum_const_zero,map_zero]
-  exact le_antisymm zero_le' (sup_le fun _ _ => le_rfl)
+  exact le_antisymm zero_le' (Finset.sup_le fun _ _ => le_rfl)
 
 end Septic.Places

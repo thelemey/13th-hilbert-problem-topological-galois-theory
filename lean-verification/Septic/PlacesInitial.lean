@@ -25,6 +25,7 @@ theorem initial_invariant (hc : ConstantUnits M V) (hx : ∀ i, x i ≠ 0)
     (prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (hx i))
   have hs' : aeval x P = ∑ i ∈ P.support, term x P i := eval₂_eq' ..
   rw [hu,hs',map_sum,← he a ha]
+  letI : DecidableEq (Fin n →₀ ℕ) := fun a b => Classical.propDecidable (a = b)
   apply V.valuation.map_sum_eq_of_lt ha (by rw [he _ ha];exact hz)
   intro i h
   obtain ⟨h₁,h₂⟩ := mem_sdiff.mp h
