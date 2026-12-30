@@ -38,13 +38,13 @@ theorem faithful_perm (hα : 3 ≤ Fintype.card α) {π : Perm α →* T}
   obtain ⟨b,hb⟩ : ∃ b : α, b ∉ ({a,g a} : Finset α) := by
     by_contra! h
     have hc := Finset.eq_univ_of_forall h
-    have hp := Finset.card_pair hn.symm
+    have hp := Finset.card_pair (Ne.symm hn)
     rw [hc,card_univ] at hp
     omega
   simp only [mem_insert,mem_singleton,not_or] at hb
   have hu := congrArg (fun s : Perm α => s a) (hm (swap (g a) b))
   change (g * swap (g a) b) a = (swap (g a) b * g) a at hu
-  rw [Perm.mul_apply,Perm.mul_apply,swap_apply_of_ne_of_ne hn.symm hb.1.symm,
+  rw [Perm.mul_apply,Perm.mul_apply,swap_apply_of_ne_of_ne (Ne.symm hn) (Ne.symm hb.1),
     swap_apply_left] at hu
   exact hb.2 hu.symm
 
