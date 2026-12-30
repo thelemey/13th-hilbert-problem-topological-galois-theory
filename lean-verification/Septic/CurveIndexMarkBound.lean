@@ -52,6 +52,6 @@ theorem trinomial_lower [CharZero k] [CharZero M] [IsAlgClosed k]
   have ha := middle_ne he hl ht
   have hs := modulus_trans hj he ha hb ht
   have hh := (modulus_lower h hj he ha hb hs).trans (modulus_upper h hj hd hu hv hb hs)
-  rcases hj with rfl|rfl <;> omega
+  rcases hj with rfl|rfl <;> norm_num at hh ⊢ <;> omega
 
 end Septic.CurveIndex

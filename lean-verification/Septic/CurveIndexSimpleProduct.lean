@@ -21,6 +21,7 @@ theorem simple_divisor (h : CurveField k D) (hd : Degree k f m)
   have hp (g : H) : 0 < zeros f a (g • w) / 2 := by rw [hi];omega
   have hl := (a7_length ho w).trans (full_orbit_le (fun u => zeros f a u / 2)
     (fun g => ht _ (by rw [hi];omega)) hp)
+  have hx : 360 ≤ ∑ u ∈ T, zeros f a u / 2 := hl
   have hc : 2 * ∑ u ∈ T, zeros f a u / 2 ≤ m := by
     rw [mul_sum,← he]
     exact sum_le_sum fun u _ => Nat.mul_div_le _ _
