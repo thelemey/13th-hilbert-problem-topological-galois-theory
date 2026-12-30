@@ -3463,3 +3463,4 @@ import Septic.CurveIndexPencilIndex
 import Septic.CurveIndexOrbitAdjoin
 import Septic.CurveIndexOrbitPolynomial
 import Septic.CurveIndexOrbitTower
+import Septic.CurveIndexOrbitBase
