@@ -17,6 +17,7 @@ import Septic.CongruenceUnipotent
 import Septic.CongruencePeriodic
 import Septic.CongruenceOrbit
 import Septic.CongruenceLattice
+import Septic.CongruencePullback
 import Septic.ProjectorLattice
 import Septic.MeridianImage
 import Septic.Compression
@@ -2404,3 +2405,6 @@ import Septic.MotionsStablePlace
 import Septic.MotionsResidueAction
 import Septic.MotionsCutBasis
 import Septic.MotionsRelativePlace
+import Septic.MotionsSpecializePoly
+import Septic.MotionsSpecializeChart
+import Septic.MotionsCutStep
