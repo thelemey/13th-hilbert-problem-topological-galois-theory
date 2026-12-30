@@ -26,7 +26,7 @@ theorem lower_bound (h : CurveField k D) (hi : Function.Injective τ)
   obtain ⟨v,hv⟩ := he 6 (by simp)
   obtain ⟨e,c,hc⟩ := has_array h hi hd hf hn
   have hfe : Preserved (τ.comp e.toMonoidHom) f := fun g x => hf (e g) x
-  exact no_356 h (hi.comp e.injective) (e.trans π) (fun _ _ => rfl) hfe hd hc hg hw hu hv
+  exact no_356 (τ:=τ.comp e.toMonoidHom) h (hi.comp e.injective) (e.trans π) (fun _ _ => rfl) hfe hd hc hg hw hu hv
 
 theorem ninety {G : Type} [Group G] {σ : G →* (D ≃ₐ[k] D)}
     (e : G ≃* A7) (h : CurveField k D) (hi : Function.Injective σ)
