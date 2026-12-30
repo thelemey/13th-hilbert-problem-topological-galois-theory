@@ -14,10 +14,14 @@ namespace Plane
 open Polynomial
 open scoped IntermediateField
 
+set_option synthInstance.maxHeartbeats 160000
+set_option maxHeartbeats 1400000
+
 theorem affine_chart {x y z a : M} {r : ℕ} (hx : x ≠ 0) (hh : form r a x y z = 0) :
     form r a 1 (y/x) (z/x) = 0 := by
   have he : form r a (x/x) (y/x) (z/x) = form r a x y z / (x^r*x^r) := by
-    simp only [form,div_pow,div_mul_div_comm,← add_div,← mul_div_assoc]
+    simp only [form,div_pow,div_mul_div_comm,← add_div]
+    rw [← mul_div_assoc,← add_div]
   rwa [div_self hx,hh,zero_div] at he
 
 theorem chart_field {y z : M} {r : ℕ} {c : k} (hr : 0 < r)
@@ -28,7 +32,7 @@ theorem chart_field {y z : M} {r : ℕ} {c : k} (hr : 0 < r)
   let a := algebraMap k F c
   let q : F[X] := form r (C a) (C 1) (C b) X
   have ht : Top q (r+r) (form r a 0 0 1) :=
-    form_top r a (by simp [Top]) (by simp [Top]) (by simp [Top])
+    form_top r a (by simp [Top,coeff_one]) (by simp [Top]) (by simp [Top])
   have hn : q ≠ 0 := by
     intro he
     have hc := ht.2

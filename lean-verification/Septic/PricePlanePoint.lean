@@ -31,7 +31,12 @@ theorem point [CharZero M] [IsAlgClosed M] [Finite G]
   obtain ⟨a,b,ha,hb,hd⟩ := basis_pair hu R
   let F := base ρ j
   by_cases hz : value r c (j.toLinearMap.comp b) = 0
-  · have he : extensionDegree F F = 1 := by rw [extensionDegree,adjoin_self,finrank_bot]
+  · have he : extensionDegree F F = 1 := by
+      have hh : adjoin F (F : Set M) = ⊥ := by
+        apply eq_bot_iff.mpr
+        exact adjoin_le_iff.mpr fun x hx => (⊥ : IntermediateField F M).algebraMap_mem
+          (⟨x,hx⟩ : F)
+      rw [extensionDegree,hh,IntermediateField.finrank_bot]
     refine ⟨F,j.toLinearMap.comp b,le_rfl,by rw [he];decide,by rw [he];omega,?_,hz,
       origin _ _ hb⟩
     intro ht
