@@ -3095,3 +3095,4 @@ import Septic.QuarticMotionProjectionDegree
 import Septic.QuarticMotionProjectedJet
 import Septic.QuarticMotionPlaneSection
 import Septic.QuarticMotionFormulaNine
+import Septic.QuarticMotionTheoremSeven
