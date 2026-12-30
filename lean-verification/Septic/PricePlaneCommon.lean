@@ -49,7 +49,6 @@ theorem flip_conic (t : k) : Preserves M 1 (0:k) (lin t halfTurn) := by
     show halfTurn 2 1 = (0,0) from rfl,
     show halfTurn 2 2 = (-2,0) from rfl]
   norm_num [read,form]
-  <;> ring
 
 theorem flip_quartic (t c : k) : Preserves M 2 c (lin t halfTurn) := by
   intro u
@@ -65,7 +64,6 @@ theorem flip_quartic (t c : k) : Preserves M 2 c (lin t halfTurn) := by
     show halfTurn 2 1 = (0,0) from rfl,
     show halfTurn 2 2 = (-2,0) from rfl]
   norm_num [read,form]
-  <;> ring
 
 end Plane
 

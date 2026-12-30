@@ -2805,3 +2805,5 @@ import Septic.PricePlaneSubgroups
 import Septic.PricePlaneIcosaInvariant
 import Septic.PricePlaneFanoInvariant
 import Septic.PricePlaneRealization
+import Septic.PricePlaneBounds
+import Septic.PricePlaneExact

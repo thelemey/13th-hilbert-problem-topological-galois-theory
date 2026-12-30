@@ -35,7 +35,7 @@ theorem preserves [CharZero M] (ht : Root rel t) (j : Fin 3) :
     show gens 2 2 0 = (-1,-1) from rfl,
     show gens 2 2 1 = (1,0) from rfl,
     show gens 2 2 2 = (-1,0) from rfl]
-  norm_num [read]
+  norm_num [read,map_ofNat]
   refine Eq.trans ?_ (Eq.trans H ?_) <;> congr 1 <;> ring
 
 end Fano

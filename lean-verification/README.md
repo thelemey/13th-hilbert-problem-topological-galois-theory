@@ -4718,6 +4718,20 @@ $$H_v(x)=\prod_{g\in G}\sum_l v_l(x_{g(l)}-x_{g(i)}).$$
 
 [PricePlaneIcosaInvariant](Septic/PricePlaneIcosaInvariant.lean), [PricePlaneFanoInvariant](Septic/PricePlaneFanoInvariant.lean), [PricePlaneRealization](Septic/PricePlaneRealization.lean).
 
+### Записка 58. Пять точных значений
+
+Для произвольного точного линейного источника над алгебраически замкнутым полем характеристики нуль проверены все значения таблицы в реализации группы порядка 168 на семи ненулевых векторах.
+
+| Группа | Минимальная степень | Доказательство |
+|---|---:|---|
+| GL₃(𝔽₂) | 4 | [Plane.binary_exact](Septic/PricePlaneExact.lean) |
+| A₆ | 12 | [Plane.alt_six_exact](Septic/PricePlaneExact.lean) |
+| S₆ | 24 | [six_exact](Septic/PriceSixExact.lean) |
+| A₇ | 60 | [Plane.alt_seven_exact](Septic/PricePlaneExact.lean) |
+| S₇ | 120 | [seven_exact](Septic/PriceSevenExact.lean) |
+
+[PricePlaneBounds](Septic/PricePlaneBounds.lean) даёт также геометрические конструкции §10. Для S₆ применяется подгруппа индекса 12 и коника, для S₇ подгруппа индекса 30 и квартика. Эти оценки относятся к степени расширения, которое допускает одномерный спуск всего торсора. Из них не следует существование башни двухпараметрических присоединений.
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
