@@ -24,8 +24,8 @@ theorem local_on (hn : ¬ HasCompression k ρ) (he : E ≤ generation k K Ω)
   obtain ⟨_,_,π,hπ⟩ := global_group hn he
   intro W
   obtain ⟨V,rfl⟩ := prolong Ω W
-  rw [restrict_twice]
   intro hv
+  rw [restrict_twice] at hv
   exact local_criterion hs (ha V hv) π hπ
 
 theorem theorem_one (hn : ¬ HasCompression k ρ) :
