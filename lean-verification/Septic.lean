@@ -3090,3 +3090,4 @@ import Septic.QuarticMotionProjectionNine
 import Septic.QuarticMotionResidueBound
 import Septic.QuarticMotionDegreeIdentity
 import Septic.QuarticMotionRelativeResidues
+import Septic.QuarticMotionCoefficientDegree
