@@ -2915,3 +2915,4 @@ import Septic.NinetyHodgeSplit
 import Septic.NinetyHodgeOperator
 import Septic.NinetyHodgePullback
 import Septic.NinetyHodgeWeights
+import Septic.NinetyHodgeProfile
