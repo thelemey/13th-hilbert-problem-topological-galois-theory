@@ -39,6 +39,6 @@ theorem ratio_fixed (hs : ∀ h ∈ H, τ h (z^2) = z^2) {s g : G}
     have hh := congrArg (τ g) (hs _ hg)
     rwa [← AlgEquiv.mul_apply,← map_mul,← mul_assoc,mul_inv_cancel_left,
       map_mul,AlgEquiv.mul_apply] at hh
-  rw [← map_pow,map_div,hs _ ht,he]
+  rw [← map_pow,map_div₀,hs _ ht,he]
 
 end Septic.CurveIndex
