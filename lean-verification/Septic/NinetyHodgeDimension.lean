@@ -44,11 +44,11 @@ theorem restrict_injective : Function.Injective (restrict k) := by
   have hw (a b c : Label) (hab : a < b) (hbc : b < c) : f.val a b c = 0 := by
     by_cases hc : c < 6
     · exact small _ _ _ hab hbc hc
-    have heq : c = 6 := by omega
+    have heq : c = 6 := (show ∀ x : Label, ¬x < 6 → x = 6 by decide) c hc
     subst c
     have hh : ∑ i : Fin 7, f.val a b i = 0 := f.property.2 a b
     rw [Fin.sum_univ_castSucc,Finset.sum_eq_zero
-      (fun i _ => hv a b i.castSucc hab hbc (by omega)),zero_add] at hh
+      (fun i _ => hv a b i.castSucc hab hbc i.isLt),zero_add] at hh
     exact hh
   apply Subtype.ext
   funext a b c

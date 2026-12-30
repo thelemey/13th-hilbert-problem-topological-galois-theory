@@ -10,13 +10,13 @@ variable {k : Type} [Field k] {s : k}
 def synth (s : k) : (Row → k) →ₗ[k] Tensor k where
   toFun x := ∑ i, x i • coeff s i
   map_add' _ _ := by simp [add_smul,sum_add_distrib]
-  map_smul' _ _ := by simp [Finset.smul_sum,mul_smul]
+  map_smul' _ _ := by simp [Finset.smul_sum,MulAction.mul_smul]
 
 abbrev side (s : k) := LinearMap.range (synth s)
 
 theorem synth_apply (s : k) (x : Row → k) (a b c : Label) :
     synth s x a b c = ∑ i, x i * coeff s i a b c := by
-  simp only [synth,LinearMap.coe_mk,AddHom.coe_mk,sum_apply,Pi.smul_apply,smul_eq_mul]
+  simp only [synth,LinearMap.coe_mk,AddHom.coe_mk,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
 
 variable [CharZero k]
 
@@ -39,7 +39,8 @@ theorem side_rank (s : k) : finrank k (side s) = 10 := by
 
 theorem side_le (s : k) : side s ≤ cube k := by
   rintro _ ⟨x,rfl⟩
-  exact Submodule.sum_mem _ (fun i _ => (cube k).smul_mem _ (coeff_mem s i))
+  change (∑ i, x i • coeff s i) ∈ cube k
+  exact Submodule.sum_mem _ (fun i _ => (cube k).smul_mem (x i) (coeff_mem s i))
 
 theorem star_side (hs : s^2 = -7) {f : Tensor k} (h : f ∈ side s) : IsStar f (s • f) := by
   obtain ⟨x,rfl⟩ := h
