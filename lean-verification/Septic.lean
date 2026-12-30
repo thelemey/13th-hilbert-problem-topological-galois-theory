@@ -2963,3 +2963,4 @@ import Septic.QuarticMotionModular
 import Septic.QuarticMotionDirection
 import Septic.QuarticMotionConjugate
 import Septic.QuarticMotionStabilizer
+import Septic.QuarticMotionClosed
