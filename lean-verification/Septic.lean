@@ -2781,3 +2781,5 @@ import Septic.PriceCosetDescent
 import Septic.PriceSimplePlane
 import Septic.PriceFullImage
 import Septic.PriceSimpleValues
+import Septic.PricePlaneRoot
+import Septic.PricePlaneBasis

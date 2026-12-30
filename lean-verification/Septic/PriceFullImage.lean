@@ -17,6 +17,7 @@ theorem ambient_hom [Finite G] (hu : Function.Injective ρ) (he : base ρ j ≤ 
     apply AlgEquiv.ext
     intro a
     apply j.injective
+    change j (ρ (p 1) a) = j (ρ 1 a)
     rw [← hp,map_one]
     rfl
   change ∀ σ τ, p (σ*τ) = p σ * p τ
@@ -25,6 +26,7 @@ theorem ambient_hom [Finite G] (hu : Function.Injective ρ) (he : base ρ j ≤ 
   apply AlgEquiv.ext
   intro a
   apply j.injective
+  change j (ρ (p (σ*τ)) a) = j (ρ (p σ * p τ) a)
   rw [← hp,AlgEquiv.mul_apply,hp,hp,map_mul,AlgEquiv.mul_apply]
 
 theorem ambient_index [Finite G] [IsAlgClosed M] [CharZero M]
@@ -37,6 +39,7 @@ theorem ambient_index [Finite G] [IsAlgClosed M] [CharZero M]
     rintro _ ⟨a,ha,rfl⟩
     apply fixed_over
     intro σ
+    change σ (j a) = j a
     rw [hp,(mem_fixedField_iff _ _).mp ha _ ⟨_,⟨σ,rfl⟩,rfl⟩]
   have ht := degree_mul hb hc
   rw [show extensionDegree (base ρ j) B = p.range.index from (fixed_cost hu j _).1] at ht
