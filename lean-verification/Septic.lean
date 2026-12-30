@@ -3002,3 +3002,4 @@ import Septic.QuarticMotionSplitting
 import Septic.QuarticMotionCubic
 import Septic.QuarticMotionDiagonal
 import Septic.QuarticMotionJacobianIso
+import Septic.QuarticMotionQuotient
