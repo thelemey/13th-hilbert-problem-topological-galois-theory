@@ -2641,3 +2641,7 @@ import Septic.MotionsPointAction
 import Septic.MotionsRecoverMotion
 import Septic.MotionsReturnAction
 import Septic.MotionsReturnRank
+import Septic.MotionsSharpPoint
+import Septic.MotionsExactPoint
+import Septic.MotionsRootPermutations
+import Septic.MotionsModelPermutations
