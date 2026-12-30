@@ -22,6 +22,7 @@ import Septic.PencilRanks
 import Septic.QuinticFactor
 import Septic.CuspTransport
 import Septic.ExceptionalGluing
+import Septic.ScottSum
 import Septic.SheetsInduction
 import Septic.SevenExteriorCube
 import Septic.SheetsCount
