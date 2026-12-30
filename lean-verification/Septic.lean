@@ -2716,3 +2716,5 @@ import Septic.PriceSixElements
 import Septic.PriceNoAltSix
 import Septic.PriceThreeCases
 import Septic.PriceAltSixLower
+import Septic.PriceProductShift
+import Septic.PriceProductGrowth
