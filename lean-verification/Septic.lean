@@ -2961,6 +2961,15 @@ import Septic.QuarticMotionFlat
 import Septic.QuarticMotionUnique
 import Septic.QuarticMotionModular
 import Septic.QuarticCheck53
+import Septic.QuarticTraces
+import Septic.QuarticSubstitution
+import Septic.QuarticSubstitutionFive
+import Septic.QuarticSubstitutionNine
+import Septic.QuarticCheck29
+import Septic.QuarticSeparable53
+import Septic.QuarticFrob5
+import Septic.QuarticFrob9
+import Septic.QuarticCycleSizes
 import Septic.QuarticResidual
 import Septic.QuarticRepresentative
 import Septic.QuarticInverse
@@ -3072,3 +3081,6 @@ import Septic.QuarticMotionRationalResidue
 import Septic.QuarticMotionRationalMap
 import Septic.QuarticMotionInputChart
 import Septic.QuarticMotionInputUniform
+import Septic.QuarticMotionInputRatios
+import Septic.QuarticMotionInputResidues
+import Septic.QuarticMotionChangeParameter
