@@ -2955,3 +2955,7 @@ import Septic.QuarticMotionSpecialization
 import Septic.QuarticMotionBasePoints
 import Septic.QuarticMotionMinors
 import Septic.QuarticMotionLine
+import Septic.QuarticMotionLineRank
+import Septic.QuarticMotionLemmaFour
+import Septic.QuarticMotionFlat
+import Septic.QuarticMotionUnique
