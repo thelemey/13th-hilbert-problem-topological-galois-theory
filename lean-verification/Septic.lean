@@ -3327,3 +3327,4 @@ import Septic.CurveIndexBranchOrbit
 import Septic.CurveIndexTwoFive
 import Septic.CurveIndexLastRows
 import Septic.CurveIndexFreeSum
+import Septic.CurveIndexSaturation
