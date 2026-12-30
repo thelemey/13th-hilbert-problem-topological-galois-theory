@@ -2314,3 +2314,9 @@ import Septic.MotionsFrameField
 import Septic.MotionsCompleteChart
 import Septic.MotionsPullback
 import Septic.MotionsPullbackPair
+import Septic.MotionsFirstMoment
+import Septic.MotionsCenterScale
+import Septic.MotionsRadical
+import Septic.MotionsInvariantMoments
+import Septic.MotionsRescalePolynomial
+import Septic.MotionsRadicalNormalization
