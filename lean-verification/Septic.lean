@@ -3520,3 +3520,4 @@ import Septic.CurveIndexSpecializePencil
 import Septic.CurveIndexPencilSection
 import Septic.CurveIndexPencilSectionAction
 import Septic.CurveIndexPencilSectionDescent
+import Septic.CurveIndexPencilStep
