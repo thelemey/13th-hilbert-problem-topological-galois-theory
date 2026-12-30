@@ -3338,3 +3338,4 @@ import Septic.CurveIndexHookDichotomy
 import Septic.CurveIndexEighteen
 import Septic.CurveIndexManySwaps
 import Septic.CurveIndexConjugators
+import Septic.CurveIndexInvolutions
