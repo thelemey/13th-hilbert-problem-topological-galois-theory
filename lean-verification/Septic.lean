@@ -3171,3 +3171,4 @@ import Septic.QuarticMotionDiskResidue
 import Septic.QuarticMotionPowerCoefficients
 import Septic.QuarticMotionPowerOrder
 import Septic.QuarticMotionPowerFraction
+import Septic.QuarticMotionFromKummer
