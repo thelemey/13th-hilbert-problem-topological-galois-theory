@@ -4,6 +4,8 @@ import Septic.PriceValueInterpolation
 namespace Septic.Price
 open Cost Torus Descent Finset Module IntermediateField
 open scoped Classical TensorProduct
+set_option synthInstance.maxHeartbeats 130000
+set_option maxHeartbeats 1200000
 variable {k M G : Type} [Field k] [Field M] [Algebra k M] [Group G]
     {E L : IntermediateField k M} {π : (M ≃ₐ[E] M) → G} {u w : G → M}
 open Polynomial Lagrange
@@ -26,7 +28,6 @@ theorem interp_injective (hi : Function.Injective w) {a b : G → M}
   rw [← eval_interpolate_at_node a hi.injOn (mem_univ i),he,
     eval_interpolate_at_node b hi.injOn (mem_univ i)]
 
-set_option maxHeartbeats 600000 in
 theorem value_rank [CharZero M] [IsAlgClosed M] (hw : w ∈ modelOver L π)
     (hi : Function.Injective w) :
     FiniteDimensional (L.comap E.val) (modelOver L π) ∧

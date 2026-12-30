@@ -4,6 +4,8 @@ import Septic.PriceEquivariantValues
 namespace Septic.Price
 open Cost Torus Descent Finset Module IntermediateField
 open scoped Classical TensorProduct
+set_option synthInstance.maxHeartbeats 130000
+set_option maxHeartbeats 1200000
 variable {k M G : Type} [Field k] [Field M] [Algebra k M] [Group G]
     {E L : IntermediateField k M} {π : (M ≃ₐ[E] M) → G} {u w : G → M}
 open Polynomial Lagrange
