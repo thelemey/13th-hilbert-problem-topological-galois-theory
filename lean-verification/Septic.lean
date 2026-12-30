@@ -3148,3 +3148,4 @@ import Septic.QuarticMotionPairLocalIff
 import Septic.QuarticMotionQuotientCenter
 import Septic.QuarticMotionSchemeSix
 import Septic.QuarticMotionBoundedBranches
+import Septic.QuarticMotionSelectBranch
