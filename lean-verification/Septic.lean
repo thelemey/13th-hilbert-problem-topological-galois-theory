@@ -3100,3 +3100,4 @@ import Septic.QuarticMotionPrincipalPiece
 import Septic.QuarticMotionAllPieces
 import Septic.QuarticMotionIdealRatio
 import Septic.QuarticMotionIdealOrder
+import Septic.QuarticMotionIdealFirst
