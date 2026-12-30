@@ -2085,3 +2085,8 @@ import Septic.CostPrimeGenerators
 import Septic.CostRank
 import Septic.CostIndices
 import Septic.CostStabilizer
+import Septic.CostInertia
+import Septic.CostPairs
+import Septic.CostDiagonal
+import Septic.CostFixed
+import Septic.CostHull
