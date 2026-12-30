@@ -10,6 +10,17 @@ variable {F k K M Ω : Type} [Field F] [Field k] [Field K] [Field M] [Field Ω]
     [IsScalarTower k K Ω] [Algebra M Ω] [Algebra F Ω]
     [IsScalarTower F M Ω] [IsScalarTower F k Ω] {V : ValuationSubring Ω}
 
+theorem dimension_towers {R A D : Type} [Field R] [Field A] [Field D]
+    [Algebra F R] [Algebra F A] [Algebra F D] [Algebra R A] [Algebra A D]
+    [IsScalarTower F R A] [IsScalarTower F A D] [Algebra.IsAlgebraic A D]
+    (e : k →ₐ[F] R) (he : Function.Surjective e) (f : M →ₐ[F] D) :
+    Algebra.trdeg F M ≤ Algebra.trdeg F k + Algebra.trdeg R A := by
+  have hl := trdeg_le_of_injective f f.injective
+  rw [← trdeg_add_eq F A (A:=D),trdeg_eq_zero (R:=A),
+    add_zero,← trdeg_add_eq F R (A:=A)] at hl
+  exact hl.trans (add_le_add (trdeg_le_of_surjective e he) le_rfl)
+
+set_option maxHeartbeats 600000 in
 theorem residue_dimension [Algebra.IsAlgebraic K Ω] (h : Over k (restrictPlace K V))
     (j : M →+* Resid V) (hj : ∀ a, Reduces V (algebraMap M Ω a) (j a)) :
     Algebra.trdeg F M ≤ Algebra.trdeg F k +
@@ -43,9 +54,6 @@ theorem residue_dimension [Algebra.IsAlgebraic K Ω] (h : Over k (restrictPlace 
     rw [← IsScalarTower.algebraMap_apply k K Ω,← IsScalarTower.algebraMap_apply F k Ω] at hd
     exact hc.unique hd
   let f : M →ₐ[F] Resid V := ⟨j,hh⟩
-  have hl := trdeg_le_of_injective f f.injective
-  rw [← trdeg_add_eq F (Resid W) (A:=Resid V),trdeg_eq_zero (R:=Resid W),
-    add_zero,← trdeg_add_eq F R (A:=Resid W)] at hl
-  exact hl.trans (add_le_add (trdeg_le_of_surjective e hs) le_rfl)
+  exact dimension_towers (A:=Resid W) e hs f
 
 end Septic.Places
