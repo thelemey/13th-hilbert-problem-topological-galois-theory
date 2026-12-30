@@ -3249,3 +3249,4 @@ import Septic.QuarticMotionSquareCriterion
 import Septic.QuarticMotionChartByTangents
 import Septic.QuarticMotionJacobianParameters
 import Septic.QuarticMotionChartImage
+import Septic.QuarticMotionMarkedJacobian
