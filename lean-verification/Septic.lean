@@ -2645,3 +2645,6 @@ import Septic.MotionsSharpPoint
 import Septic.MotionsExactPoint
 import Septic.MotionsRootPermutations
 import Septic.MotionsModelPermutations
+import Septic.MotionsRealizePoint
+import Septic.MotionsModelSection
+import Septic.MotionsQuotientSection
