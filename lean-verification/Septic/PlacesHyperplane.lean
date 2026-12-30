@@ -26,7 +26,7 @@ theorem positive_compact (k : Type) [Field k] [Algebra k K] (a : K) :
 
 theorem over_char [CharZero k] (h : Over k V) : ringChar (Resid V) = 0 := by
   let i : k →+* V := (algebraMap k K).codRestrict V.toSubring h
-  let j := (residue V).comp i
+  let j := (IsLocalRing.residue V).comp i
   letI : CharZero (Resid V) := (RingHom.charZero_iff j.injective).mp inferInstance
   exact (ringChar.eq_zero _).mpr inferInstance
 

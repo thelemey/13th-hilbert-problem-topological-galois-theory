@@ -11,7 +11,7 @@ variable {k K : Type} [Field k] [Field K] [Algebra k K] {V : ValuationSubring K}
 def Over (k : Type) [Field k] [Algebra k K] (V : ValuationSubring K) : Prop :=
   ∀ c : k, algebraMap k K c ∈ V
 
-theorem residue_kernel (hn : V ≠ ⊤) : ¬ Function.Injective (residue V) := by
+theorem residue_kernel (hn : V ≠ ⊤) : ¬ Function.Injective (IsLocalRing.residue V) := by
   obtain ⟨x,hx⟩ : ∃ x : K, x ∉ V := by
     by_contra! h
     exact hn (eq_top_iff.mpr fun x _ => h x)
@@ -27,9 +27,9 @@ theorem residue_drop (h : Over k V) (hn : V ≠ ⊤) (ht : Algebra.trdeg k K < �
     Algebra.trdeg (residueOf k V) (Resid V) < Algebra.trdeg k K := by
   let i : k →+* V := (algebraMap k K).codRestrict V.toSubring h
   letI : Algebra k V := i.toAlgebra
-  letI : Algebra k (Resid V) := ((residue V).comp i).toAlgebra
+  letI : Algebra k (Resid V) := ((IsLocalRing.residue V).comp i).toAlgebra
   let f : V →ₐ[k] K := ⟨V.subtype,fun _ => rfl⟩
-  let g : V →ₐ[k] Resid V := ⟨residue V,fun _ => rfl⟩
+  let g : V →ₐ[k] Resid V := ⟨IsLocalRing.residue V,fun _ => rfl⟩
   have hr := trdeg_le_of_injective f (show Function.Injective f from Subtype.val_injective)
   have hd := Price.strict_drop g residue_surjective (residue_kernel hn) (hr.trans_lt ht)
   let B := residueOf k V
