@@ -2705,3 +2705,5 @@ import Septic.PriceRelativeGaps
 import Septic.PriceClifford
 import Septic.PriceMovingEigen
 import Septic.PriceFiveWeights
+import Septic.PriceSeriesRestriction
+import Septic.PriceNoPair
