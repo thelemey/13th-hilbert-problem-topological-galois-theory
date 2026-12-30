@@ -2907,3 +2907,4 @@ import Septic.NinetyHodgePeriod
 import Septic.NinetyHodgeConjugacy
 import Septic.NinetyHodgeRealize
 import Septic.NinetyHodgeComplement
+import Septic.NinetyHodgeEuler
