@@ -2481,3 +2481,6 @@ import Septic.CostCoordinateCut
 import Septic.CostConeIdeal
 import Septic.CostConeBase
 import Septic.CostConeDimension
+import Septic.CostConeMoments
+import Septic.CostOpenTest
+import Septic.CostOpenDense
