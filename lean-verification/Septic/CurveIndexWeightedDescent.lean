@@ -14,7 +14,7 @@ variable {N : Type} [Field N] [Algebra k N] [Algebra K N] [Algebra P N]
     [IsScalarTower k K N] [IsScalarTower k P N] [IsScalarTower P K N]
     {j : ℕ} {s : M} {z : Label → M} {τ : A7 →* (P ≃ₐ[k] P)}
 
-variable [IsAlgClosed k] [CharZero k] [IsAlgClosed K] [CharZero K] [CharZero N]
+variable [IsAlgClosed k] [IsAlgClosed K] [CharZero K] [CharZero N]
     [Algebra.IsAlgebraic P K]
 
 theorem PencilModel.descended_pair (m : PencilModel k j s z) (hτ : Function.Injective τ)

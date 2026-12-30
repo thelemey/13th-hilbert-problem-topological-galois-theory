@@ -3029,6 +3029,7 @@ import Septic.QuarticSeparable53
 import Septic.QuarticFrob5
 import Septic.QuarticFrob9
 import Septic.QuarticCycleSizes
+import Septic.QuarticLift
 import Septic.QuarticResidual
 import Septic.QuarticRepresentative
 import Septic.QuarticInverse

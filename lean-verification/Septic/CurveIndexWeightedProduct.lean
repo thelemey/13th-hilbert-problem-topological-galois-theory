@@ -31,7 +31,7 @@ theorem PencilModel.product (m : PencilModel k j s z) (hτ : Function.Injective 
   have hi := smaller_injective i T.val he hj
   obtain ⟨r,hr,hd,hf⟩ := m.descended_pair hτ i j' T.val hT hN he hj
   obtain ⟨ρ,_,_,hp,_,_⟩ := m.alternating
-  refine ⟨T,_,_,_,_,r,i s,i ∘ z,labels_generate i m.gen hT,i.injective.comp m.inj,
+  refine ⟨T,inferInstance,inferInstance,inferInstance,inferInstance,r,i s,i ∘ z,labels_generate i m.gen hT,i.injective.comp m.inj,
     ordered_image i.toRingHom m.roots,hr,hd,fun g => ?_⟩
   obtain ⟨γ,ha,hb⟩ := product_action hi hT (τ g) (ρ g)
   have hc (l) : γ (i (z l)) = i (z (g • l)) := (hb _).trans (congrArg i (hp g l))

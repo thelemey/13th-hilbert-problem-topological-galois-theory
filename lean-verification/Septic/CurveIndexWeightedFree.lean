@@ -16,6 +16,7 @@ variable {K : Type} [Field K] [Algebra F K] [Algebra P K] [Algebra K T]
     [IsScalarTower F P K] [IsScalarTower F K T] [IsScalarTower P K T]
     {f : Valuation T ℤᵐ⁰ → ℤ} {m : ℕ}
 
+omit [Algebra F K] [IsScalarTower F P K] [IsScalarTower F K T] in
 theorem weighted_mem (hx : ∀ i, x i ∈ divisorSpace K f) (a : P) :
     weighted τ x a ∈ divisorSpace K f := by
   rw [weighted_eq]
