@@ -31,7 +31,9 @@ theorem generic_rows (hb : v b ≠ 0)
   have hu : Through A v := by
     apply (solved_iff hb).mpr
     intro i
-    simp [he,A]
+    rw [he]
+    unfold A
+    rw [dif_pos (show (i,b).2 = b from rfl)]
   refine ⟨N,_,_,_,inferInstance,A,hu,through_independent hu hb hr (by rwa [he]),?_,?_⟩
   · rwa [he]
   rw [he]
