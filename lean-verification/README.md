@@ -9441,6 +9441,48 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexJetValues](Septic/CurveIndexJetValues.lean), [CurveIndexJetOrbit](Septic/CurveIndexJetOrbit.lean), [CurveIndexJetSystem](Septic/CurveIndexJetSystem.lean), [CurveIndexJetFiber](Septic/CurveIndexJetFiber.lean), [CurveIndexJetFinite](Septic/CurveIndexJetFinite.lean), [CurveIndexJetDual](Septic/CurveIndexJetDual.lean), [CurveIndexJetRank](Septic/CurveIndexJetRank.lean).
 
+### Записка 04. Восстановление параметров из образа полной системы
+
+Полная система имеет конечный базис над исходными константами и не имеет базисных точек над любым расширением на свободной части карты. Для достаточно большой бистепени отношения значений восстанавливают элементарные симметрические функции степеней 4, 5, 6 и все три независимых параметра Гамильтона. Поэтому размерность образа не меньше трёх.
+
+[CurveIndexJetSpecialize](Septic/CurveIndexJetSpecialize.lean), [CurveIndexJetGeneric](Septic/CurveIndexJetGeneric.lean), [CurveIndexJetSpace](Septic/CurveIndexJetSpace.lean), [CurveIndexJetBasis](Septic/CurveIndexJetBasis.lean), [CurveIndexJetMultiply](Septic/CurveIndexJetMultiply.lean), [CurveIndexJetRatio](Septic/CurveIndexJetRatio.lean), [CurveIndexJetElementary](Septic/CurveIndexJetElementary.lean), [CurveIndexJetVieta](Septic/CurveIndexJetVieta.lean), [CurveIndexJetImage](Septic/CurveIndexJetImage.lean).
+
+### Записка 04. Геометрическая целостность общей инцидентности
+
+Введены общие коэффициенты всех столбцов, кроме одного, определённого из уравнений прохождения через пару. Для одной и двух строк сразу доказана целостность тензорного квадрата над полем полной матрицы. После любого алгебраического расширения поля матрицы тензорное произведение с полем инцидентности является полем. Использована теорема Бертини из записки 61.
+
+[CurveIndexJetBertini](Septic/CurveIndexJetBertini.lean).
+
+### Записка 04. Поле универсальной инцидентности в доказательстве леммы 4
+
+Поле построено явно. У матрицы общих уравнений исключён один столбец, остальные её элементы свободны над полем пары. Специализация на независимые отношения координат доказывает алгебраическую независимость всех элементов матрицы над константами. Для любого числа строк от одной до двух получены одновременно доминирование над пространством коэффициентов и геометрическая целостность общего сечения. Если параметры септики независимы над полем второй проекции, то и матрица независима над ним, что даёт доминантность на цели.
+
+[CurveIndexJetColumn](Septic/CurveIndexJetColumn.lean), [CurveIndexJetParameters](Septic/CurveIndexJetParameters.lean), [CurveIndexJetMatrix](Septic/CurveIndexJetMatrix.lean), [CurveIndexJetComplete](Septic/CurveIndexJetComplete.lean), [CurveIndexJetDominance](Septic/CurveIndexJetDominance.lean).
+
+### Записка 04. Бертини на общей семёрке корней
+
+Для семи различных корней и любой ненулевой точки линейной цели построены полная система над константами, её общая матрица и поле инцидентности с геометрически целым общим слоем. Над каждым подполем, над которым три параметра Гамильтона независимы, сохраняется независимость всех элементов матрицы.
+
+[CurveIndexJetLabel](Septic/CurveIndexJetLabel.lean), [CurveIndexJetSeptic](Septic/CurveIndexJetSeptic.lean).
+
+### Записка 04. Лемма 3. Множитель проективного действия A₇
+
+Для любой конечной группы циклическая подгруппа фиксирует собственную прямую. Произведение скаляров на её переводах, индексированных смежными классами, даёт явную коцепь, снимающую множитель в степени, равной индексу подгруппы. Для A₇ индексы 840, 630, 504 и 360 дают НОД 6. Так получена нужная оценка экспоненты без обращения к таблице множителей Шура. Проверены эквивалентность линеаризуемости и тривиальности множителя, переход к НОД и следствие при второй степени 49. Остаётся обосновать обнуление в степени 49 для карты с X₀.
+
+[CurveIndexMultiplierLine](Septic/CurveIndexMultiplierLine.lean), [CurveIndexMultiplierNorm](Septic/CurveIndexMultiplierNorm.lean), [CurveIndexMultiplierGcd](Septic/CurveIndexMultiplierGcd.lean), [CurveIndexMultiplierLift](Septic/CurveIndexMultiplierLift.lean), [CurveIndexMultiplierPrime](Septic/CurveIndexMultiplierPrime.lean), [CurveIndexMultiplierSix](Septic/CurveIndexMultiplierSix.lean).
+
+### Записка 04. Сравнение двух линеаризаций на общей прямой
+
+На тензорном произведении поля функций с пространством представления проверен закон действия на общей прямой эквивариантной карты. Если действие на её m-й степени отличается от честного действия скалярами из исходного поля констант, то m-я степень множителя есть кограница.
+
+[CurveIndexMultiplierMap](Septic/CurveIndexMultiplierMap.lean), [CurveIndexMultiplierCompare](Septic/CurveIndexMultiplierCompare.lean).
+
+### Записка 04. Вариант леммы 3 через норму вдоль семилистного накрытия
+
+Доказана линеаризуемость при наличии совместимого расширения Галуа степени, делящей 7, над полем дробей факториального кольца с постоянными единицами. Достаточно, чтобы поле исходной карты вкладывалось в верхнее поле. Норма переносит множитель в степени покрытия. После очистки знаменателей примитивный набор координат однозначен с точностью до единицы, и сравнение даёт кограницу. Для применения к X₀ остаётся реализовать данные над конусом B и обосновать факториальность его координатного кольца.
+
+[CurveIndexMultiplierPrimitive](Septic/CurveIndexMultiplierPrimitive.lean), [CurveIndexMultiplierRatio](Septic/CurveIndexMultiplierRatio.lean), [CurveIndexMultiplierTransport](Septic/CurveIndexMultiplierTransport.lean), [CurveIndexMultiplierUnits](Septic/CurveIndexMultiplierUnits.lean), [CurveIndexMultiplierFactorial](Septic/CurveIndexMultiplierFactorial.lean), [CurveIndexMultiplierConjugate](Septic/CurveIndexMultiplierConjugate.lean), [CurveIndexMultiplierDegree](Septic/CurveIndexMultiplierDegree.lean), [CurveIndexMultiplierSeven](Septic/CurveIndexMultiplierSeven.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
