@@ -9381,6 +9381,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexLinearRootOrbit](Septic/CurveIndexLinearRootOrbit.lean), [CurveIndexLinearRootCone](Septic/CurveIndexLinearRootCone.lean), [CurveIndexLinearRootLength](Septic/CurveIndexLinearRootLength.lean).
 
+### Записка 04. Действие на поле точки общей линейной цели
+
+Для каждого элемента группы автоморфизм поля корней продолжается так, что координаты Vx остаются неподвижными. Эти продолжения согласованы на поле точки, поскольку координаты Vx порождают его над полем корней. Получено действие на самой точке с обратной матрицей при переходе к функциям. Доказаны одновременно эквивариантность, точная степень и равенство идеала соотношений исходному простому идеалу.
+
+[CurveIndexLinearTwist](Septic/CurveIndexLinearTwist.lean), [CurveIndexLinearRecover](Septic/CurveIndexLinearRecover.lean), [CurveIndexLinearAction](Septic/CurveIndexLinearAction.lean), [CurveIndexLinearTransport](Septic/CurveIndexLinearTransport.lean), [CurveIndexLinearMotion](Septic/CurveIndexLinearMotion.lean), [CurveIndexLinearTarget](Septic/CurveIndexLinearTarget.lean), [CurveIndexLinearSection](Septic/CurveIndexLinearSection.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

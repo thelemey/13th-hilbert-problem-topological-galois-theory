@@ -3670,3 +3670,10 @@ import Septic.CurveIndexLinearLength
 import Septic.CurveIndexLinearRootOrbit
 import Septic.CurveIndexLinearRootCone
 import Septic.CurveIndexLinearRootLength
+import Septic.CurveIndexLinearTwist
+import Septic.CurveIndexLinearRecover
+import Septic.CurveIndexLinearAction
+import Septic.CurveIndexLinearTransport
+import Septic.CurveIndexLinearMotion
+import Septic.CurveIndexLinearTarget
+import Septic.CurveIndexLinearSection

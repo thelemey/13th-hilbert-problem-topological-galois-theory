@@ -5,7 +5,7 @@ import Septic.MotionsRecoverMotion
 
 /-! Записка 04. §7, лемма 4. Все точки общего сечения сопряжены над исходным полем. -/
 namespace Septic.CurveIndex
-set_option maxHeartbeats 1400000
+set_option maxHeartbeats 2500000
 set_option synthInstance.maxHeartbeats 180000
 open Finset Matrix MvPolynomial IntermediateField
 open scoped Classical Matrix
@@ -28,8 +28,9 @@ theorem resolved_orbit [CharZero M] [IsAlgClosed C₀] [IsAlgClosed F] [IsAlgClo
     (hi : AlgebraicIndependent k A) (hv : IsUnit W.det) (hq : AlgebraicIndependent F q)
     {y : I → M} (hx : x ∈ cutPoints P W q A) (hy : y ∈ cutPoints P W q A) :
     ∃ σ : M ≃ₐ[E] M, σ ∘ x = y := by
-  obtain ⟨τ,hτ⟩ := hx.2.affine_orbit (j:=.inl none) (by simp [cutForms])
-    hy.2 (by simp [cutForms]) hi hp hd hx.1 hy.1 (cut_image hx.2 hi hv hq 0)
+  have hr := cut_image (r:=d+1) (W:=W) (x:=x) (A:=A) (q:=q) hx.2 hi hv hq ⟨0,Nat.succ_pos d⟩
+  obtain ⟨τ,hτ⟩ := Meets.affine_orbit (F:=F) (H:=cutForms W q) (r:=d+1) hx.2 (j:=.inl none) (by simp [cutForms])
+    hy.2 (by simp [cutForms]) hi hp hd hx.1 hy.1 hr
   let L := cutBase k A
   let D := geometricBase F k A
   have hc (a : k) : τ (algebraMap k M a) = algebraMap k M a :=
