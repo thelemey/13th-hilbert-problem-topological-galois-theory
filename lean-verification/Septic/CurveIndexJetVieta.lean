@@ -20,7 +20,7 @@ theorem jet_coefficients {z : Label → E} {α β γ : E} (hz : RootLabels α β
     (h : ∀ d : ℕ, d ≤ 6 → (univ.val.map z).esymm d ∈ D) :
     ∀ j, ![α,β,γ] j ∈ D := by
   let S := univ.val.map z
-  have hc : S.card = 7 := by simp [S,Label]
+  have hc : S.card = 7 := by simp [S]
   have he (l : ℕ) (hl : 1 ≤ l) (hu : l ≤ 7) : (septic α β γ).coeff l ∈ D := by
     have hh := Multiset.prod_X_sub_C_coeff S (k:=l) (by omega)
     rw [hc] at hh
@@ -31,7 +31,8 @@ theorem jet_coefficients {z : Label → E} {α β γ : E} (hz : RootLabels α β
       rw [Multiset.map_map]
       rfl
     rw [hm,hh]
-    exact D.mul_mem (D.pow_mem (D.neg_mem (D.one_mem)) _) (h _ (by omega))
+    have h₁ : (-1 : E) ^ (7-l) ∈ D := D.pow_mem (D.neg_mem D.one_mem) (7-l)
+    exact D.mul_mem h₁ (h (7-l) (by omega))
   have ha := he 3 (by decide) (by decide)
   have hb := he 2 (by decide) (by decide)
   have hγ := he 1 (by decide) (by decide)

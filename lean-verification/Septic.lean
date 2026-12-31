@@ -3703,3 +3703,8 @@ import Septic.CurveIndexJetElementary
 import Septic.CurveIndexJetVieta
 import Septic.CurveIndexJetImage
 import Septic.CurveIndexJetBertini
+import Septic.CurveIndexJetColumn
+import Septic.CurveIndexJetParameters
+import Septic.CurveIndexJetMatrix
+import Septic.CurveIndexJetComplete
+import Septic.CurveIndexJetDominance
