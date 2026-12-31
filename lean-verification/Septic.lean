@@ -3757,3 +3757,7 @@ import Septic.CurveIndexResidueNonzero
 import Septic.CurveIndexResidueFixed
 import Septic.CurveIndexResidueCommute
 import Septic.CurveIndexResidueLine
+import Septic.CurveIndexResidueSeries
+import Septic.CurveIndexResidueTransport
+import Septic.CurveIndexResidueSubstitute
+import Septic.CurveIndexResidueTest

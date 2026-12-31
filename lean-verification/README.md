@@ -9501,6 +9501,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexResidueProduct](Septic/CurveIndexResidueProduct.lean), [CurveIndexResiduePlace](Septic/CurveIndexResiduePlace.lean), [CurveIndexResidueNonzero](Septic/CurveIndexResidueNonzero.lean), [CurveIndexResidueFixed](Septic/CurveIndexResidueFixed.lean), [CurveIndexResidueCommute](Septic/CurveIndexResidueCommute.lean), [CurveIndexResidueLine](Septic/CurveIndexResidueLine.lean).
 
+### Записка 04. Лемма 3. Место по формальной дуге
+
+Если корни в поле частных F⟦X⟧ представлены рядами, для применения критерия инерции достаточно проверить перестановки на самих рядах. Первое преобразование масштабирует X, второе может также действовать на коэффициентах. Доказаны все свойства частичной специализации, в том числе для дробей с нулевым знаменателем в центре, и перенос совместимости с образующих на всё поле.
+
+[CurveIndexResidueSeries](Septic/CurveIndexResidueSeries.lean), [CurveIndexResidueTransport](Septic/CurveIndexResidueTransport.lean), [CurveIndexResidueSubstitute](Septic/CurveIndexResidueSubstitute.lean), [CurveIndexResidueTest](Septic/CurveIndexResidueTest.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
