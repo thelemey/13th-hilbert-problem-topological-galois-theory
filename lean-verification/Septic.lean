@@ -3782,3 +3782,10 @@ import Septic.CurveIndexArcNoRat
 import Septic.CurveIndexArcThreeCycle
 import Septic.CurveIndexArcSimpleRoots
 import Septic.CurveIndexArcCycleData
+import Septic.CurveIndexArcRootFix
+import Septic.CurveIndexArcFixedData
+import Septic.CurveIndexArcCyclicNorm
+import Septic.CurveIndexArcSignAction
+import Septic.CurveIndexArcTwoVariables
+import Septic.CurveIndexArcCyclicAction
+import Septic.CurveIndexArcFamilies

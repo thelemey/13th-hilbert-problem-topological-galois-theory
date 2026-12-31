@@ -9531,6 +9531,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexArcRigid](Septic/CurveIndexArcRigid.lean), [CurveIndexArcNoPoly](Septic/CurveIndexArcNoPoly.lean), [CurveIndexArcNoRat](Septic/CurveIndexArcNoRat.lean), [CurveIndexArcThreeCycle](Septic/CurveIndexArcThreeCycle.lean), [CurveIndexArcSimpleRoots](Septic/CurveIndexArcSimpleRoots.lean), [CurveIndexArcCycleData](Septic/CurveIndexArcCycleData.lean).
 
+### Записка 04. Лемма 3. Существование обеих дуг
+
+Теоремы `tetra_family` и `triple_family` строят два семейства над произвольными алгебраически замкнутыми константами характеристики нуль. В каждом случае коэффициенты содержат два независимых параметра. Для четверного слияния используются одновременная смена их знаков и постоянные корни остаточной кубики. Для тройного слияния седьмая степень автоморфизма сохраняет требуемый тройной цикл и фиксирует выбранный седьмой корень. Обе конструкции дают нормированную семёрку и нужные преобразования без гипотез о вычетах. Доминантность семейств и переход к исходному полю требуют отдельной проверки.
+
+[CurveIndexArcRootFix](Septic/CurveIndexArcRootFix.lean), [CurveIndexArcFixedData](Septic/CurveIndexArcFixedData.lean), [CurveIndexArcCyclicNorm](Septic/CurveIndexArcCyclicNorm.lean), [CurveIndexArcSignAction](Septic/CurveIndexArcSignAction.lean), [CurveIndexArcTwoVariables](Septic/CurveIndexArcTwoVariables.lean), [CurveIndexArcCyclicAction](Septic/CurveIndexArcCyclicAction.lean), [CurveIndexArcFamilies](Septic/CurveIndexArcFamilies.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
