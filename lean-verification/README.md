@@ -9411,6 +9411,18 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexJetValues](Septic/CurveIndexJetValues.lean), [CurveIndexJetOrbit](Septic/CurveIndexJetOrbit.lean), [CurveIndexJetSystem](Septic/CurveIndexJetSystem.lean), [CurveIndexJetFiber](Septic/CurveIndexJetFiber.lean), [CurveIndexJetFinite](Septic/CurveIndexJetFinite.lean), [CurveIndexJetDual](Septic/CurveIndexJetDual.lean), [CurveIndexJetRank](Septic/CurveIndexJetRank.lean).
 
+### Записка 04. Восстановление параметров из образа полной системы
+
+Полная система имеет конечный базис над исходными константами и не имеет базисных точек над любым расширением на свободной части карты. Для достаточно большой бистепени отношения значений восстанавливают элементарные симметрические функции степеней 4, 5, 6 и все три независимых параметра Гамильтона. Поэтому размерность образа не меньше трёх.
+
+[CurveIndexJetSpecialize](Septic/CurveIndexJetSpecialize.lean), [CurveIndexJetGeneric](Septic/CurveIndexJetGeneric.lean), [CurveIndexJetSpace](Septic/CurveIndexJetSpace.lean), [CurveIndexJetBasis](Septic/CurveIndexJetBasis.lean), [CurveIndexJetMultiply](Septic/CurveIndexJetMultiply.lean), [CurveIndexJetRatio](Septic/CurveIndexJetRatio.lean), [CurveIndexJetElementary](Septic/CurveIndexJetElementary.lean), [CurveIndexJetVieta](Septic/CurveIndexJetVieta.lean), [CurveIndexJetImage](Septic/CurveIndexJetImage.lean).
+
+### Записка 04. Геометрическая целостность общей инцидентности
+
+Введены общие коэффициенты всех столбцов, кроме одного, определённого из уравнений прохождения через пару. Для одной и двух строк сразу доказана целостность тензорного квадрата над полем полной матрицы. После любого алгебраического расширения поля матрицы тензорное произведение с полем инцидентности является полем. Использована теорема Бертини из записки 61.
+
+[CurveIndexJetBertini](Septic/CurveIndexJetBertini.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

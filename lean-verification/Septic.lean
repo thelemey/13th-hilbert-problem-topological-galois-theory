@@ -3693,3 +3693,13 @@ import Septic.CurveIndexJetFiber
 import Septic.CurveIndexJetFinite
 import Septic.CurveIndexJetDual
 import Septic.CurveIndexJetRank
+import Septic.CurveIndexJetSpecialize
+import Septic.CurveIndexJetGeneric
+import Septic.CurveIndexJetSpace
+import Septic.CurveIndexJetBasis
+import Septic.CurveIndexJetMultiply
+import Septic.CurveIndexJetRatio
+import Septic.CurveIndexJetElementary
+import Septic.CurveIndexJetVieta
+import Septic.CurveIndexJetImage
+import Septic.CurveIndexJetBertini
