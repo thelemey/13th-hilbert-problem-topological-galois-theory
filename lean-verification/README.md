@@ -9435,6 +9435,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexJetSeparator](Septic/CurveIndexJetSeparator.lean), [CurveIndexJetFirst](Septic/CurveIndexJetFirst.lean), [CurveIndexJetSum](Septic/CurveIndexJetSum.lean).
 
+### Записка 04. Инвариантные первые струи, слои системы и ранг
+
+На свободной части карты w = 1 построены инвариантные формы одной степени с произвольными первыми струями. Система не имеет базисных точек. Равенство её проективных значений влечёт принадлежность пар одной орбите, поэтому каждый слой в карте имеет не более |G| точек. Для любой независимой системы касательных векторов получены уравнения, обращающиеся в нуль на паре и дающие на этих векторах единичную матрицу производных.
+
+[CurveIndexJetValues](Septic/CurveIndexJetValues.lean), [CurveIndexJetOrbit](Septic/CurveIndexJetOrbit.lean), [CurveIndexJetSystem](Septic/CurveIndexJetSystem.lean), [CurveIndexJetFiber](Septic/CurveIndexJetFiber.lean), [CurveIndexJetFinite](Septic/CurveIndexJetFinite.lean), [CurveIndexJetDual](Septic/CurveIndexJetDual.lean), [CurveIndexJetRank](Septic/CurveIndexJetRank.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

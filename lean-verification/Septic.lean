@@ -3698,3 +3698,10 @@ import Septic.CurveIndexLinearSeptic
 import Septic.CurveIndexJetSeparator
 import Septic.CurveIndexJetFirst
 import Septic.CurveIndexJetSum
+import Septic.CurveIndexJetValues
+import Septic.CurveIndexJetOrbit
+import Septic.CurveIndexJetSystem
+import Septic.CurveIndexJetFiber
+import Septic.CurveIndexJetFinite
+import Septic.CurveIndexJetDual
+import Septic.CurveIndexJetRank
