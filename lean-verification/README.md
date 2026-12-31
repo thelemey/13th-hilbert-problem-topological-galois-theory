@@ -9441,6 +9441,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexMultiplierLine](Septic/CurveIndexMultiplierLine.lean), [CurveIndexMultiplierNorm](Septic/CurveIndexMultiplierNorm.lean), [CurveIndexMultiplierGcd](Septic/CurveIndexMultiplierGcd.lean), [CurveIndexMultiplierLift](Septic/CurveIndexMultiplierLift.lean), [CurveIndexMultiplierPrime](Septic/CurveIndexMultiplierPrime.lean), [CurveIndexMultiplierSix](Septic/CurveIndexMultiplierSix.lean).
 
+### Записка 04. Сравнение двух линеаризаций на общей прямой
+
+На тензорном произведении поля функций с пространством представления проверен закон действия на общей прямой эквивариантной карты. Если действие на её m-й степени отличается от честного действия скалярами из исходного поля констант, то m-я степень множителя есть кограница.
+
+[CurveIndexMultiplierMap](Septic/CurveIndexMultiplierMap.lean), [CurveIndexMultiplierCompare](Septic/CurveIndexMultiplierCompare.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

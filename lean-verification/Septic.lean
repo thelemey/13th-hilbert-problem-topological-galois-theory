@@ -3716,3 +3716,5 @@ import Septic.CurveIndexMultiplierGcd
 import Septic.CurveIndexMultiplierLift
 import Septic.CurveIndexMultiplierPrime
 import Septic.CurveIndexMultiplierSix
+import Septic.CurveIndexMultiplierMap
+import Septic.CurveIndexMultiplierCompare

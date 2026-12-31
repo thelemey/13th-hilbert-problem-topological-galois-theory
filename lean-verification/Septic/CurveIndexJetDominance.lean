@@ -24,7 +24,7 @@ theorem jet_dominance [IsAlgClosed k]
     {α β γ : E} (hz : RootLabels α β γ (x ∘ s))
     (D : IntermediateField k E) (hi : AlgebraicIndependent D ![α,β,γ]) (hd : d ≤ 2)
     {M : Type} [Field M] [Algebra E M]
-    [Algebra D M] [IsScalarTower D E M] {A : Fin d × Fin n → M} {b : Fin n}
+    [alg : Algebra D M] [tower : IsScalarTower D E M] {A : Fin d × Fin n → M} {b : Fin n}
     (hu : Through A (fun i => jetEval (u i) x a)) (hb : jetEval (u b) x a ≠ 0)
     (ho : AlgebraicIndependent E (offColumn A b)) :
     AlgebraicIndependent D A := by
@@ -37,7 +37,8 @@ theorem jet_dominance [IsAlgClosed k]
     (fun _ hd => hs.elementary hw hx hp hn hb hm h hd)
   let t (j : Fin 3) : T := ⟨![α,β,γ] j,he j⟩
   have ht : AlgebraicIndependent D t := AlgebraicIndependent.of_comp T.val hi
-  refine through_independent hu hb (le_trans ?_ ht.cardinalMk_le_trdeg) ho
+  refine @through_independent D E M (Fin n) (Fin d) _ _ _ _ _ alg tower _ _
+    A b v hu hb (le_trans ?_ ht.cardinalMk_le_trdeg) ho
   rw [mk_fin,mk_fin]
   exact_mod_cast (show d ≤ 3 by omega)
 
