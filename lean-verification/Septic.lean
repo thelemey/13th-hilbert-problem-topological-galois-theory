@@ -38,6 +38,8 @@ import Septic.SurfaceAffine
 import Septic.SurfaceMobius
 import Septic.SurfaceJet
 import Septic.SurfaceNoLine
+import Septic.SurfaceIsotropic
+import Septic.SurfacePlucker
 import Septic.PencilRanks
 import Septic.LinearDirections
 import Septic.QuinticFactor
