@@ -40,6 +40,10 @@ import Septic.SurfaceJet
 import Septic.SurfaceNoLine
 import Septic.SurfaceTrace
 import Septic.SurfacePlane
+import Septic.SurfaceInterpolate
+import Septic.SurfaceSpan
+import Septic.SurfaceExample
+import Septic.SurfaceNoLinePlane
 import Septic.SurfaceIsotropic
 import Septic.SurfacePlucker
 import Septic.PencilRanks
