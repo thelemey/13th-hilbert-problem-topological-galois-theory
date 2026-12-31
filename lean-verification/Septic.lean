@@ -3738,3 +3738,10 @@ import Septic.CurveIndexMultiplierFactorial
 import Septic.CurveIndexMultiplierConjugate
 import Septic.CurveIndexMultiplierDegree
 import Septic.CurveIndexMultiplierSeven
+import Septic.CurveIndexScaleKummer
+import Septic.CurveIndexLiftProducts
+import Septic.CurveIndexLiftCoset
+import Septic.CurveIndexLiftIndex
+import Septic.CurveIndexLiftWords
+import Septic.CurveIndexLiftRange
+import Septic.CurveIndexLiftPair
