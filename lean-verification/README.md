@@ -9489,6 +9489,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexScaleKummer](Septic/CurveIndexScaleKummer.lean), [CurveIndexLiftProducts](Septic/CurveIndexLiftProducts.lean), [CurveIndexLiftCoset](Septic/CurveIndexLiftCoset.lean), [CurveIndexLiftIndex](Septic/CurveIndexLiftIndex.lean), [CurveIndexLiftWords](Septic/CurveIndexLiftWords.lean), [CurveIndexLiftRange](Septic/CurveIndexLiftRange.lean), [CurveIndexLiftPair](Septic/CurveIndexLiftPair.lean).
 
+### Записка 04. Лемма 3. Две пары перестановок
+
+Для A₇ достаточно коммутирования линейных представителей (02)(13) и (01)(23), а также (012) и (456) при нумерации от 0. Для проверки двойки выбирается масштаб отражения T, затем поворота R с условием (TR)² = 1. Из коммутирования T с R² следует R⁴ = 1. Для тройки достаточно нормировать два коммутирующих оператора. Индексы подгрупп равны 315 и 280, их НОД с 6 равен единице. Условия на коммутаторы пока требуют обоснования для карты с X₀.
+
+[CurveIndexLiftRescale](Septic/CurveIndexLiftRescale.lean), [CurveIndexLiftReflection](Septic/CurveIndexLiftReflection.lean), [CurveIndexLiftRotation](Septic/CurveIndexLiftRotation.lean), [CurveIndexLiftDetect](Septic/CurveIndexLiftDetect.lean), [CurveIndexLiftPermutations](Septic/CurveIndexLiftPermutations.lean), [CurveIndexLiftCriterion](Septic/CurveIndexLiftCriterion.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
