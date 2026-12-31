@@ -3683,3 +3683,6 @@ import Septic.CurveIndexLinearSmall
 import Septic.CurveIndexLinearChoose
 import Septic.CurveIndexLinearStep
 import Septic.CurveIndexLinearSeptic
+import Septic.CurveIndexJetSeparator
+import Septic.CurveIndexJetFirst
+import Septic.CurveIndexJetSum

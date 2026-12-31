@@ -28,7 +28,7 @@ theorem septic_linear [Algebra ℚ k] (hk : ℵ₀ ≤ Algebra.trdeg ℚ k)
     (subset_adjoin k _ (Set.mem_range_self i))⟩
   have hq : AlgebraicIndependent k q := AlgebraicIndependent.of_comp K.val hi
   let t (i : Fin (d+1)) : Fin 3 := ⟨i.val,by omega⟩
-  have hi' : Function.Injective t := fun _ _ h => Fin.ext (congrArg Fin.val h)
+  have hi' : Function.Injective t := fun _ _ h => Fin.ext (congrArg (fun z : Fin 3 => z.val) h)
   exact ⟨α,hα,linear_step α hk hf hp hr hδ hb (hq.comp t hi')⟩
 
 theorem complex_linear {R : A7 →* Matrix I I ℂ} {P : Ideal (MvPolynomial I ℂ)}

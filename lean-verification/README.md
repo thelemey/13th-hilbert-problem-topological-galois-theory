@@ -9399,6 +9399,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexLinearStep](Septic/CurveIndexLinearStep.lean), [CurveIndexLinearSeptic](Septic/CurveIndexLinearSeptic.lean).
 
+### Записка 04. Интерполяция первых струй в доказательстве леммы 4
+
+На карте w = 1 задана однородная форма степени 2n + 1 + m с произвольным значением и всеми производными вдоль карты в выделенной точке. Значения и первые производные в n остальных точках равны нулю. Формула суммирования по группе даёт инвариантную систему с сохранением степени.
+
+[CurveIndexJetSeparator](Septic/CurveIndexJetSeparator.lean), [CurveIndexJetFirst](Septic/CurveIndexJetFirst.lean), [CurveIndexJetSum](Septic/CurveIndexJetSum.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
