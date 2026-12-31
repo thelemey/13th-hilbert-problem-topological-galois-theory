@@ -3745,3 +3745,9 @@ import Septic.CurveIndexLiftIndex
 import Septic.CurveIndexLiftWords
 import Septic.CurveIndexLiftRange
 import Septic.CurveIndexLiftPair
+import Septic.CurveIndexLiftRescale
+import Septic.CurveIndexLiftReflection
+import Septic.CurveIndexLiftRotation
+import Septic.CurveIndexLiftDetect
+import Septic.CurveIndexLiftPermutations
+import Septic.CurveIndexLiftCriterion
