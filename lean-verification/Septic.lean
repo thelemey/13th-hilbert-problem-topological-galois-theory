@@ -3751,3 +3751,9 @@ import Septic.CurveIndexLiftRotation
 import Septic.CurveIndexLiftDetect
 import Septic.CurveIndexLiftPermutations
 import Septic.CurveIndexLiftCriterion
+import Septic.CurveIndexResidueProduct
+import Septic.CurveIndexResiduePlace
+import Septic.CurveIndexResidueNonzero
+import Septic.CurveIndexResidueFixed
+import Septic.CurveIndexResidueCommute
+import Septic.CurveIndexResidueLine
