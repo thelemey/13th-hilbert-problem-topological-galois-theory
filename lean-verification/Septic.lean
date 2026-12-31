@@ -44,6 +44,8 @@ import Septic.SurfaceInterpolate
 import Septic.SurfaceSpan
 import Septic.SurfaceExample
 import Septic.SurfaceNoLinePlane
+import Septic.SurfaceLead
+import Septic.SurfaceNewton
 import Septic.SurfaceIsotropic
 import Septic.SurfacePlucker
 import Septic.PencilRanks
