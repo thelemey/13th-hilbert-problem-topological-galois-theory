@@ -44,7 +44,7 @@ jobs:
           lean --version
           python3 - <<'PY' > "$RUNNER_TEMP/needed"
           from pathlib import Path
-          stack = ["Septic.CurveIndexLinearSeptic","Septic.CurveIndexJetSum"]
+          stack = ["Septic.CurveIndexJetRank"]
           seen = set()
           while stack:
               name = stack.pop()
@@ -72,7 +72,7 @@ jobs:
       - name: Build new modules
         run: |
           set -o pipefail
-          lake build Septic.CurveIndexLinearSeptic Septic.CurveIndexJetSum 2>&1 | grep -v 'LEAN_PATH'
+          lake build Septic.CurveIndexJetRank 2>&1 | grep -v 'LEAN_PATH'
       - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
         if: success() || failure()
         with:
@@ -84,7 +84,7 @@ jobs:
       - name: Audit the new declarations
         run: |
           {
-            printf 'import Septic.%s\n' CurveIndexLinearForms CurveIndexLinearImage CurveIndexLinearExpansion CurveIndexLinearLength CurveIndexLinearRootOrbit CurveIndexLinearRootCone CurveIndexLinearRootLength CurveIndexLinearTwist CurveIndexLinearRecover CurveIndexLinearAction CurveIndexLinearTransport CurveIndexLinearMotion CurveIndexLinearTarget CurveIndexLinearSection CurveIndexLinearDefinition CurveIndexLinearModel CurveIndexLinearSmall CurveIndexLinearChoose CurveIndexLinearStep CurveIndexLinearSeptic CurveIndexJetSeparator CurveIndexJetFirst CurveIndexJetSum
+            printf 'import Septic.%s\n' CurveIndexJetValues CurveIndexJetOrbit CurveIndexJetSystem CurveIndexJetFiber CurveIndexJetFinite CurveIndexJetDual CurveIndexJetRank
             tail -n +2 Audit.lean
           } > "$RUNNER_TEMP/NewAudit.lean"
           lake env lean "$RUNNER_TEMP/NewAudit.lean"
