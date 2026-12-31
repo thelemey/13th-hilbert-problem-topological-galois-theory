@@ -3776,3 +3776,9 @@ import Septic.CurveIndexArcTetra
 import Septic.CurveIndexArcTripleHead
 import Septic.CurveIndexArcResidual
 import Septic.CurveIndexArcPairs
+import Septic.CurveIndexArcRigid
+import Septic.CurveIndexArcNoPoly
+import Septic.CurveIndexArcNoRat
+import Septic.CurveIndexArcThreeCycle
+import Septic.CurveIndexArcSimpleRoots
+import Septic.CurveIndexArcCycleData

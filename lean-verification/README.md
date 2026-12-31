@@ -9525,6 +9525,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexArcPerm](Septic/CurveIndexArcPerm.lean), [CurveIndexArcTetra](Septic/CurveIndexArcTetra.lean), [CurveIndexArcTripleHead](Septic/CurveIndexArcTripleHead.lean), [CurveIndexArcResidual](Septic/CurveIndexArcResidual.lean), [CurveIndexArcPairs](Septic/CurveIndexArcPairs.lean).
 
+### Записка 04. Лемма 3. Циклическая перестановка в поле вычетов
+
+При слиянии трёх меток в 1 и общем четвёртом значении t оставшиеся корни удовлетворяют (Q(z)−Q(t))/(z−t) = 0, где Q(z) = z⁴+3z³+6z²+10z. Над B(t) для любого поля B характеристики нуль рациональный корень обязан быть полиномом по целой замкнутости B[t]. Сравнение степеней делает его аффинным. После замены координаты 4z+3 у четвертичного многочлена нет нетривиальных аффинных симметрий, а тождественная подстановка не даёт корня. Неприводимость кубики даёт элемент порядка 3 в группе Галуа и циклическую нумерацию трёх простых корней в алгебраическом замыкании.
+
+[CurveIndexArcRigid](Septic/CurveIndexArcRigid.lean), [CurveIndexArcNoPoly](Septic/CurveIndexArcNoPoly.lean), [CurveIndexArcNoRat](Septic/CurveIndexArcNoRat.lean), [CurveIndexArcThreeCycle](Septic/CurveIndexArcThreeCycle.lean), [CurveIndexArcSimpleRoots](Septic/CurveIndexArcSimpleRoots.lean), [CurveIndexArcCycleData](Septic/CurveIndexArcCycleData.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
