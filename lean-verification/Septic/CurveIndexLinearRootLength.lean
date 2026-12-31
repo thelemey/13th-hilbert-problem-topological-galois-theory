@@ -25,15 +25,15 @@ theorem cut_stable (ha : A = algebraMap C₀ M ∘ v) (hx : x ∈ cutPoints P W 
     (σ : M ≃ₐ[E] M) : σ ∘ x ∈ cutPoints P W q A := by
   constructor
   · intro p hp
-    exact (comp_aeval_apply x (σ.restrictScalars C₀) p).symm.trans
+    exact (comp_aeval_apply x (σ.restrictScalars C₀).toAlgHom p).symm.trans
       (by rw [show aeval x p = 0 from (mem_zeroLocus_iff.mp hx.1) p hp,map_zero])
-  have he : (σ.restrictScalars k).toAlgHom ∘ A = A := by
-    funext l
-    rw [ha,Function.comp_apply,Function.comp_apply,IsScalarTower.algebraMap_apply C₀ E M]
+  have he (l) : σ (A l) = A l := by
+    rw [ha,Function.comp_apply,IsScalarTower.algebraMap_apply C₀ E M]
     exact σ.commutes _
-  have hh := hx.2.map (σ.restrictScalars k).toAlgHom
-  rw [he] at hh
-  exact hh
+  have hu (p : MvPolynomial I k) : σ (aeval x p) = aeval (σ ∘ x) p :=
+    comp_aeval_apply x (σ.restrictScalars k).toAlgHom p
+  intro i
+  simpa only [map_sum,map_mul,he,hu,map_zero] using congrArg σ (hx.2 i)
 
 theorem resolved_degree [CharZero M] [IsAlgClosed C₀] [IsAlgClosed F] [IsAlgClosed M]
     (hp : P.IsPrime) (hd : BoundedCoordinates (d+1) (vanishingIdeal F (zeroLocus M P)))

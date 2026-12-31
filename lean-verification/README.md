@@ -9387,6 +9387,18 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexLinearTwist](Septic/CurveIndexLinearTwist.lean), [CurveIndexLinearRecover](Septic/CurveIndexLinearRecover.lean), [CurveIndexLinearAction](Septic/CurveIndexLinearAction.lean), [CurveIndexLinearTransport](Septic/CurveIndexLinearTransport.lean), [CurveIndexLinearMotion](Septic/CurveIndexLinearMotion.lean), [CurveIndexLinearTarget](Septic/CurveIndexLinearTarget.lean), [CurveIndexLinearSection](Septic/CurveIndexLinearSection.lean).
 
+### Записка 04. Одновременный выбор уравнений над исходными константами
+
+В одно конечное множество включены коэффициенты уравнений цели, соотношений размерности, матрицы и параметры базы. Построено малое поле определения, над которым коэффициенты выбранных сечений остаются независимыми. Отсюда получено поле точки с требуемым действием и точной степенью над исходным полем.
+
+[CurveIndexLinearDefinition](Septic/CurveIndexLinearDefinition.lean), [CurveIndexLinearModel](Septic/CurveIndexLinearModel.lean), [CurveIndexLinearSmall](Septic/CurveIndexLinearSmall.lean), [CurveIndexLinearChoose](Septic/CurveIndexLinearChoose.lean).
+
+### Записка 04. Лемма 4 для произвольной линейно вложенной кривой или поверхности
+
+Доказана полевая формулировка леммы 4. В complex_linear входом служат простой идеал аффинного конуса, оценка его размерности, устойчивость при линейном действии и степень δ в смысле числа точек общего проективного сечения. Нормирующая форма фиксирует единственного представителя точки. Получены расширение степени δ, тривиальное пересечение с полем корней над базой, точное действие A₇ на композите и равенство идеала соотношений исходному. Последнее даёт доминантность уже на конусе. В linear_step допускается любая конечная группа, если в базе достаточно независимых параметров. Доказательство использует сопряжённость точек сечения и обходится без гладкости. Оно не проверяет отдельно рассуждения о первых струях и теореме Бертини в исходном доказательстве.
+
+[CurveIndexLinearStep](Septic/CurveIndexLinearStep.lean), [CurveIndexLinearSeptic](Septic/CurveIndexLinearSeptic.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
