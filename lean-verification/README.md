@@ -9495,6 +9495,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexLiftRescale](Septic/CurveIndexLiftRescale.lean), [CurveIndexLiftReflection](Septic/CurveIndexLiftReflection.lean), [CurveIndexLiftRotation](Septic/CurveIndexLiftRotation.lean), [CurveIndexLiftDetect](Septic/CurveIndexLiftDetect.lean), [CurveIndexLiftPermutations](Septic/CurveIndexLiftPermutations.lean), [CurveIndexLiftCriterion](Septic/CurveIndexLiftCriterion.lean).
 
+### Записка 04. Лемма 3. Инерция и вычет скаляра
+
+Пусть x и y коммутируют, сохраняют место, а x тривиально действует на поле вычетов. Для эквивариантной рациональной карты скаляр u(g) на общей прямой имеет ненулевой вычет при g = x, y. Это следует из произведения по циклу g, даже если исходные координаты карты все обращаются в нуль. Вычет u(x) имеет степень в поле констант и поэтому сам постоянен. Сравнение уравнений для xy и yx даёт c(x,y) = c(y,x) и коммутирование на всём представлении. Требуется построить подходящие места поля разложения.
+
+[CurveIndexResidueProduct](Septic/CurveIndexResidueProduct.lean), [CurveIndexResiduePlace](Septic/CurveIndexResiduePlace.lean), [CurveIndexResidueNonzero](Septic/CurveIndexResidueNonzero.lean), [CurveIndexResidueFixed](Septic/CurveIndexResidueFixed.lean), [CurveIndexResidueCommute](Septic/CurveIndexResidueCommute.lean), [CurveIndexResidueLine](Septic/CurveIndexResidueLine.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
