@@ -9483,6 +9483,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexMultiplierPrimitive](Septic/CurveIndexMultiplierPrimitive.lean), [CurveIndexMultiplierRatio](Septic/CurveIndexMultiplierRatio.lean), [CurveIndexMultiplierTransport](Septic/CurveIndexMultiplierTransport.lean), [CurveIndexMultiplierUnits](Septic/CurveIndexMultiplierUnits.lean), [CurveIndexMultiplierFactorial](Septic/CurveIndexMultiplierFactorial.lean), [CurveIndexMultiplierConjugate](Septic/CurveIndexMultiplierConjugate.lean), [CurveIndexMultiplierDegree](Septic/CurveIndexMultiplierDegree.lean), [CurveIndexMultiplierSeven](Septic/CurveIndexMultiplierSeven.lean).
 
+### Записка 04. Лемма 3. Перенос с подгруппы
+
+Если на подгруппе заданы согласованные линейные представители, произведение коэффициентов по смежным классам снимает исходный множитель в степени, равной индексу подгруппы. Подгруппа здесь произвольна. Для двух образующих с соотношением yx = xᵈy проверен критерий через независимость слов xⁱyʲ и такую же таблицу умножения у представителей. Отдельно проверено, что расширение одним ненулевым седьмым корнем над полем, содержащим алгебраически замкнутое поле характеристики нуль, галуа́во и имеет степень 1 или 7.
+
+[CurveIndexScaleKummer](Septic/CurveIndexScaleKummer.lean), [CurveIndexLiftProducts](Septic/CurveIndexLiftProducts.lean), [CurveIndexLiftCoset](Septic/CurveIndexLiftCoset.lean), [CurveIndexLiftIndex](Septic/CurveIndexLiftIndex.lean), [CurveIndexLiftWords](Septic/CurveIndexLiftWords.lean), [CurveIndexLiftRange](Septic/CurveIndexLiftRange.lean), [CurveIndexLiftPair](Septic/CurveIndexLiftPair.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
