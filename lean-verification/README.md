@@ -9519,6 +9519,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexArcLiftTail](Septic/CurveIndexArcLiftTail.lean), [CurveIndexArcNormalize](Septic/CurveIndexArcNormalize.lean), [CurveIndexArcBlocks](Septic/CurveIndexArcBlocks.lean), [CurveIndexArcComplete](Septic/CurveIndexArcComplete.lean).
 
+### Записка 04. Лемма 3. Явные дуги для двух силовских подгрупп
+
+При слиянии четырёх корней берутся три знаковых характера с переменными X, uX², vX. При слиянии трёх используются две нетривиальные моды цикла с переменными X, uX² и независимое четвёртое значение v. Теоремы `tetra_arc` и `triple_arc` дают именно две пары перестановок критерия, при условии существования соответствующих действий на остаточных данных. Проверена простота корней кубики в первом центре. Остаются построение полей коэффициентов и доказательство вложимости исходного поля.
+
+[CurveIndexArcPerm](Septic/CurveIndexArcPerm.lean), [CurveIndexArcTetra](Septic/CurveIndexArcTetra.lean), [CurveIndexArcTripleHead](Septic/CurveIndexArcTripleHead.lean), [CurveIndexArcResidual](Septic/CurveIndexArcResidual.lean), [CurveIndexArcPairs](Septic/CurveIndexArcPairs.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
