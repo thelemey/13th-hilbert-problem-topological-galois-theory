@@ -9399,6 +9399,42 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexLinearNormalize](Septic/CurveIndexLinearNormalize.lean), [CurveIndexLinearNormalizeCut](Septic/CurveIndexLinearNormalizeCut.lean), [CurveIndexLinearExchange](Septic/CurveIndexLinearExchange.lean), [CurveIndexLinearDegree](Septic/CurveIndexLinearDegree.lean), [CurveIndexLinearBlock](Septic/CurveIndexLinearBlock.lean).
 
+### Записка 04. Число решений и размерность образа в лемме 4
+
+Для системы с координатами 1, Wz и q, где W обратима над полем определения корней, проверены две величины. Образ имеет размерность не меньше r + 1 при r независимых параметрах базы. Для конуса размерности r = d + 1 число точек сечения совпадает с геометрической степенью проективной цели.
+
+[CurveIndexLinearForms](Septic/CurveIndexLinearForms.lean), [CurveIndexLinearImage](Septic/CurveIndexLinearImage.lean), [CurveIndexLinearExpansion](Septic/CurveIndexLinearExpansion.lean), [CurveIndexLinearLength](Septic/CurveIndexLinearLength.lean).
+
+### Записка 04. Степень и доминантность над исходной базой в лемме 4
+
+Все точки общего сечения сопряжены над исходным полем корней. Получены равенство степени поля одной точки числу решений и полное описание идеала её соотношений над полем констант. Аргумент применим к произвольной неприводимой аффинной цели при наличии требуемых независимых инвариантов.
+
+[CurveIndexLinearRootOrbit](Septic/CurveIndexLinearRootOrbit.lean), [CurveIndexLinearRootCone](Septic/CurveIndexLinearRootCone.lean), [CurveIndexLinearRootLength](Septic/CurveIndexLinearRootLength.lean).
+
+### Записка 04. Действие на поле точки общей линейной цели
+
+Для каждого элемента группы автоморфизм поля корней продолжается так, что координаты Vx остаются неподвижными. Эти продолжения согласованы на поле точки, поскольку координаты Vx порождают его над полем корней. Получено действие на самой точке с обратной матрицей при переходе к функциям. Доказаны одновременно эквивариантность, точная степень и равенство идеала соотношений исходному простому идеалу.
+
+[CurveIndexLinearTwist](Septic/CurveIndexLinearTwist.lean), [CurveIndexLinearRecover](Septic/CurveIndexLinearRecover.lean), [CurveIndexLinearAction](Septic/CurveIndexLinearAction.lean), [CurveIndexLinearTransport](Septic/CurveIndexLinearTransport.lean), [CurveIndexLinearMotion](Septic/CurveIndexLinearMotion.lean), [CurveIndexLinearTarget](Septic/CurveIndexLinearTarget.lean), [CurveIndexLinearSection](Septic/CurveIndexLinearSection.lean).
+
+### Записка 04. Одновременный выбор уравнений над исходными константами
+
+В одно конечное множество включены коэффициенты уравнений цели, соотношений размерности, матрицы и параметры базы. Построено малое поле определения, над которым коэффициенты выбранных сечений остаются независимыми. Отсюда получено поле точки с требуемым действием и точной степенью над исходным полем.
+
+[CurveIndexLinearDefinition](Septic/CurveIndexLinearDefinition.lean), [CurveIndexLinearModel](Septic/CurveIndexLinearModel.lean), [CurveIndexLinearSmall](Septic/CurveIndexLinearSmall.lean), [CurveIndexLinearChoose](Septic/CurveIndexLinearChoose.lean).
+
+### Записка 04. Лемма 4 для произвольной линейно вложенной кривой или поверхности
+
+Доказана полевая формулировка леммы 4. В complex_linear входом служат простой идеал аффинного конуса, оценка его размерности, устойчивость при линейном действии и степень δ в смысле числа точек общего проективного сечения. Нормирующая форма фиксирует единственного представителя точки. Получены расширение степени δ, тривиальное пересечение с полем корней над базой, точное действие A₇ на композите и равенство идеала соотношений исходному. Последнее даёт доминантность уже на конусе. В linear_step допускается любая конечная группа, если в базе достаточно независимых параметров. Доказательство использует сопряжённость точек сечения и обходится без гладкости. Оно не проверяет отдельно рассуждения о первых струях и теореме Бертини в исходном доказательстве.
+
+[CurveIndexLinearStep](Septic/CurveIndexLinearStep.lean), [CurveIndexLinearSeptic](Septic/CurveIndexLinearSeptic.lean).
+
+### Записка 04. Интерполяция первых струй в доказательстве леммы 4
+
+На карте w = 1 задана однородная форма степени 2n + 1 + m с произвольным значением и всеми производными вдоль карты в выделенной точке. Значения и первые производные в n остальных точках равны нулю. Формула суммирования по группе даёт инвариантную систему с сохранением степени.
+
+[CurveIndexJetSeparator](Septic/CurveIndexJetSeparator.lean), [CurveIndexJetFirst](Septic/CurveIndexJetFirst.lean), [CurveIndexJetSum](Septic/CurveIndexJetSum.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
