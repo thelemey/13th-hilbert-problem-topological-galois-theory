@@ -3718,3 +3718,11 @@ import Septic.CurveIndexMultiplierPrime
 import Septic.CurveIndexMultiplierSix
 import Septic.CurveIndexMultiplierMap
 import Septic.CurveIndexMultiplierCompare
+import Septic.CurveIndexMultiplierPrimitive
+import Septic.CurveIndexMultiplierRatio
+import Septic.CurveIndexMultiplierTransport
+import Septic.CurveIndexMultiplierUnits
+import Septic.CurveIndexMultiplierFactorial
+import Septic.CurveIndexMultiplierConjugate
+import Septic.CurveIndexMultiplierDegree
+import Septic.CurveIndexMultiplierSeven

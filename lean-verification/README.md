@@ -9447,6 +9447,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexMultiplierMap](Septic/CurveIndexMultiplierMap.lean), [CurveIndexMultiplierCompare](Septic/CurveIndexMultiplierCompare.lean).
 
+### Записка 04. Вариант леммы 3 через норму вдоль семилистного накрытия
+
+Доказана линеаризуемость при наличии совместимого расширения Галуа степени, делящей 7, над полем дробей факториального кольца с постоянными единицами. Достаточно, чтобы поле исходной карты вкладывалось в верхнее поле. Норма переносит множитель в степени покрытия. После очистки знаменателей примитивный набор координат однозначен с точностью до единицы, и сравнение даёт кограницу. Для применения к X₀ остаётся реализовать данные над конусом B и обосновать факториальность его координатного кольца.
+
+[CurveIndexMultiplierPrimitive](Septic/CurveIndexMultiplierPrimitive.lean), [CurveIndexMultiplierRatio](Septic/CurveIndexMultiplierRatio.lean), [CurveIndexMultiplierTransport](Septic/CurveIndexMultiplierTransport.lean), [CurveIndexMultiplierUnits](Septic/CurveIndexMultiplierUnits.lean), [CurveIndexMultiplierFactorial](Septic/CurveIndexMultiplierFactorial.lean), [CurveIndexMultiplierConjugate](Septic/CurveIndexMultiplierConjugate.lean), [CurveIndexMultiplierDegree](Septic/CurveIndexMultiplierDegree.lean), [CurveIndexMultiplierSeven](Septic/CurveIndexMultiplierSeven.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

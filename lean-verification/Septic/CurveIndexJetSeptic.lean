@@ -18,7 +18,8 @@ theorem septic_bertini [IsAlgClosed k] [CharZero E]
       (A : Fin d × Fin n → M) (b : Fin n),
       Through A (fun i => jetEval (u i) (jetLabels z) a) ∧ AlgebraicIndependent k A ∧
       AlgebraicIndependent E (offColumn A b) ∧ adjoin E (Set.range (offColumn A b)) = ⊤ ∧
-      (∀ (D : IntermediateField k E) [Algebra D M] [IsScalarTower D E M],
+      (∀ (D : IntermediateField k E) [Algebra D M],
+        (∀ z, algebraMap D M z = algebraMap E M (algebraMap D E z)) →
         AlgebraicIndependent D ![α,β,γ] → AlgebraicIndependent D A) ∧
       ∀ (L : Type) [Field L] [Algebra (adjoin k (Set.range A)) L]
         [Algebra.IsAlgebraic (adjoin k (Set.range A)) L],
@@ -29,7 +30,7 @@ theorem septic_bertini [IsAlgClosed k] [CharZero E]
   obtain ⟨M,_,_,_,_,A,b,hb,hu,hA,ho,hm,_,hl⟩ :=
     jet_complete hs hw hx (label_action_free hz.inj) ha label_action_perm hz hi hd
   refine ⟨n,u,hs,M,_,_,_,inferInstance,A,b,hu,hA,ho,hm,?_,hl⟩
-  intro D _ _ hD
-  exact jet_dominance hs hw hx (label_action_free hz.inj) ha label_action_perm hz D hD hd hu hb ho
+  intro D _ he hD
+  exact jet_dominance hs hw hx (label_action_free hz.inj) ha label_action_perm hz D hD hd he hu hb ho
 
 end Septic.CurveIndex
