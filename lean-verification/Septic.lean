@@ -3710,3 +3710,9 @@ import Septic.CurveIndexJetComplete
 import Septic.CurveIndexJetDominance
 import Septic.CurveIndexJetLabel
 import Septic.CurveIndexJetSeptic
+import Septic.CurveIndexMultiplierLine
+import Septic.CurveIndexMultiplierNorm
+import Septic.CurveIndexMultiplierGcd
+import Septic.CurveIndexMultiplierLift
+import Septic.CurveIndexMultiplierPrime
+import Septic.CurveIndexMultiplierSix

@@ -3,7 +3,7 @@ import Septic.CurveIndexJetMatrix
 
 /-! Записка 04. §7, лемма 4. Полная система. Совместное доказательство доминирования над параметрами и геометрической целостности. -/
 namespace Septic.CurveIndex
-set_option maxHeartbeats 1400000
+set_option maxHeartbeats 2800000
 set_option synthInstance.maxHeartbeats 180000
 open Finset MvPolynomial
 open scoped Classical
@@ -17,6 +17,33 @@ open IntermediateField
 variable {D : IntermediateField k E} {t : E}
 open Motions Cardinal
 open scoped TensorProduct
+
+theorem rows_of_image [IsAlgClosed k] [CharZero E] {v : Fin n → E}
+    (h : ∃ b, v b ≠ 0 ∧ 3 ≤ Algebra.trdeg k (adjoin k (Set.range (fun j => v j / v b))))
+    (hd : d ≤ 2) :
+    ∃ (M : Type) (_ : Field M) (_ : Algebra E M) (_ : Algebra k M) (_ : IsScalarTower k E M)
+      (A : Fin d × Fin n → M) (b : Fin n), v b ≠ 0 ∧ Through A v ∧
+      AlgebraicIndependent k A ∧ AlgebraicIndependent E (offColumn A b) ∧
+      adjoin E (Set.range (offColumn A b)) = ⊤ ∧ IsDomain (M ⊗[adjoin k (Set.range A)] M) ∧
+      ∀ (L : Type) [Field L] [Algebra (adjoin k (Set.range A)) L]
+        [Algebra.IsAlgebraic (adjoin k (Set.range A)) L],
+        IsField (M ⊗[adjoin k (Set.range A)] L) := by
+  obtain ⟨b,hb,hr⟩ := h
+  have he : #(Fin d) + 1 ≤ Algebra.trdeg k (adjoin k (Set.range (fun j => v j / v b))) := by
+    refine le_trans ?_ hr
+    rw [mk_fin]
+    exact_mod_cast (show d+1 ≤ 3 by omega)
+  have hl : #(Fin d) ≤ Algebra.trdeg k (adjoin k (Set.range (fun j => v j / v b))) := by
+    refine le_trans ?_ hr
+    rw [mk_fin]
+    exact_mod_cast (show d ≤ 3 by omega)
+  obtain ⟨M,_,_,_,_,A,hu,hA,ho,hm⟩ := generic_rows (k:=k) (v:=v) (I:=Fin d) hb hl
+  letI : CharZero M := charZero_of_injective_algebraMap (algebraMap E M).injective
+  letI : IsDomain (E ⊗[k] E) := left_tensor_domain k E E
+  have hi := hu.domain_of_rank (F:=k) hb he ho hm
+  have hc := hu.bertini_of_rank (F:=k) hb he ho hm
+  exact ⟨M,_,_,_,inferInstance,A,b,hb,hu,hA,ho,hm,hi,fun L _ _ _ =>
+    regular_tensor_field hc L⟩
 
 theorem jet_complete [IsAlgClosed k] [CharZero E]
     (hs : JetSpans π R (m+6) u) (hw : ∀ g, π g w = w)
@@ -33,15 +60,6 @@ theorem jet_complete [IsAlgClosed k] [CharZero E]
         [Algebra.IsAlgebraic (adjoin k (Set.range A)) L],
         IsField (M ⊗[adjoin k (Set.range A)] L) := by
   intro v
-  obtain ⟨b,hb,hr⟩ := jet_image hs hw hx hf ha h hz hi
-  have he : #(Fin d) + 1 ≤ Algebra.trdeg k (adjoin k (Set.range (fun j => v j / v b))) := by
-    refine le_trans ?_ hr
-    rw [mk_fin]
-    exact_mod_cast (show d+1 ≤ 3 by omega)
-  obtain ⟨M,_,_,_,_,A,hu,hA,ho,hm⟩ := generic_rows (I:=Fin d) hb (le_trans (le_add_self) he)
-  letI : CharZero M := charZero_of_injective_algebraMap (algebraMap E M).injective
-  letI : IsDomain (E ⊗[k] E) := left_tensor_domain k E E
-  exact ⟨M,_,_,_,inferInstance,A,b,hb,hu,hA,ho,hm,hu.domain_of_rank hb he ho hm,fun L _ _ _ =>
-    regular_tensor_field (hu.bertini_of_rank hb he ho hm) L⟩
+  exact rows_of_image (k:=k) (v:=v) (jet_image hs hw hx hf ha h hz hi) hd
 
 end Septic.CurveIndex

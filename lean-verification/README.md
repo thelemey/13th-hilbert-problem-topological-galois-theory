@@ -9435,6 +9435,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexJetLabel](Septic/CurveIndexJetLabel.lean), [CurveIndexJetSeptic](Septic/CurveIndexJetSeptic.lean).
 
+### Записка 04. Лемма 3. Множитель проективного действия A₇
+
+Для любой конечной группы циклическая подгруппа фиксирует собственную прямую. Произведение скаляров на её переводах, индексированных смежными классами, даёт явную коцепь, снимающую множитель в степени, равной индексу подгруппы. Для A₇ индексы 840, 630, 504 и 360 дают НОД 6. Так получена нужная оценка экспоненты без обращения к таблице множителей Шура. Проверены эквивалентность линеаризуемости и тривиальности множителя, переход к НОД и следствие при второй степени 49. Остаётся обосновать обнуление в степени 49 для карты с X₀.
+
+[CurveIndexMultiplierLine](Septic/CurveIndexMultiplierLine.lean), [CurveIndexMultiplierNorm](Septic/CurveIndexMultiplierNorm.lean), [CurveIndexMultiplierGcd](Septic/CurveIndexMultiplierGcd.lean), [CurveIndexMultiplierLift](Septic/CurveIndexMultiplierLift.lean), [CurveIndexMultiplierPrime](Septic/CurveIndexMultiplierPrime.lean), [CurveIndexMultiplierSix](Septic/CurveIndexMultiplierSix.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
