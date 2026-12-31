@@ -9507,6 +9507,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexResidueSeries](Septic/CurveIndexResidueSeries.lean), [CurveIndexResidueTransport](Septic/CurveIndexResidueTransport.lean), [CurveIndexResidueSubstitute](Septic/CurveIndexResidueSubstitute.lean), [CurveIndexResidueTest](Septic/CurveIndexResidueTest.lean).
 
+### Записка 04. Лемма 3. Дополнение четырёх корней до семи
+
+Для произвольной четвёрки с элементарными симметрическими функциями e₁, e₂, e₃ три оставшихся значения задаёт кубика с коэффициентами e₁, e₁² − e₂, e₁³ − 2e₁e₂ + e₃. Для трёх различных корней этой кубики все семь значений имеют нулевые степенные суммы порядков 1, 2 и 3. Проверены инвариантность кубики, существование и единственность подъёма её простого корня в формальные ряды. Для нормировки произведения доказан аналогичный результат о седьмом корне единицы кольца рядов.
+
+[CurveIndexArcCubic](Septic/CurveIndexArcCubic.lean), [CurveIndexArcUnique](Septic/CurveIndexArcUnique.lean), [CurveIndexArcSeventh](Septic/CurveIndexArcSeventh.lean), [CurveIndexArcTail](Septic/CurveIndexArcTail.lean), [CurveIndexArcTailPerm](Septic/CurveIndexArcTailPerm.lean), [CurveIndexArcTailMoments](Septic/CurveIndexArcTailMoments.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

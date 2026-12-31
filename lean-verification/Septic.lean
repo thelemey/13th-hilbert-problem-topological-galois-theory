@@ -3761,3 +3761,9 @@ import Septic.CurveIndexResidueSeries
 import Septic.CurveIndexResidueTransport
 import Septic.CurveIndexResidueSubstitute
 import Septic.CurveIndexResidueTest
+import Septic.CurveIndexArcCubic
+import Septic.CurveIndexArcUnique
+import Septic.CurveIndexArcSeventh
+import Septic.CurveIndexArcTail
+import Septic.CurveIndexArcTailPerm
+import Septic.CurveIndexArcTailMoments
