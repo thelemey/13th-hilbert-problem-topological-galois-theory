@@ -9513,6 +9513,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexArcCubic](Septic/CurveIndexArcCubic.lean), [CurveIndexArcUnique](Septic/CurveIndexArcUnique.lean), [CurveIndexArcSeventh](Septic/CurveIndexArcSeventh.lean), [CurveIndexArcTail](Septic/CurveIndexArcTail.lean), [CurveIndexArcTailPerm](Septic/CurveIndexArcTailPerm.lean), [CurveIndexArcTailMoments](Septic/CurveIndexArcTailMoments.lean).
 
+### Записка 04. Лемма 3. Одновременный подъём двух блоков
+
+Теорема `TailData.complete` дополняет четыре формальных ряда тремя корнями кубики при условии простоты в центре. Нормирующий седьмой корень d имеет предписанный ненулевой свободный член. У полученной семёрки y три первые степенные суммы равны нулю, произведение равно −1. Равенства d yᵢ = qᵢ для первых четырёх меток позволяют восстановить параметры. Все согласованные перестановки обоих блоков, фиксирующие выбранное значение d в центре, сохраняются при подъёме.
+
+[CurveIndexArcLiftTail](Septic/CurveIndexArcLiftTail.lean), [CurveIndexArcNormalize](Septic/CurveIndexArcNormalize.lean), [CurveIndexArcBlocks](Septic/CurveIndexArcBlocks.lean), [CurveIndexArcComplete](Septic/CurveIndexArcComplete.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.

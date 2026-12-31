@@ -3767,3 +3767,7 @@ import Septic.CurveIndexArcSeventh
 import Septic.CurveIndexArcTail
 import Septic.CurveIndexArcTailPerm
 import Septic.CurveIndexArcTailMoments
+import Septic.CurveIndexArcLiftTail
+import Septic.CurveIndexArcNormalize
+import Septic.CurveIndexArcBlocks
+import Septic.CurveIndexArcComplete
