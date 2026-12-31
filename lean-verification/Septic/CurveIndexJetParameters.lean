@@ -26,7 +26,11 @@ theorem solved_independent (hu : Through A v) (hb : v b ≠ 0)
   have he : (fun i => aeval (algebraMap k E ∘ c) (solvedColumn I v b i)) =
       (fun j => v j / v b) ∘ s := by
     funext i
-    simp [solvedColumn,c,apply_ite (algebraMap k E),ite_mul,t]
+    rw [solvedColumn,map_neg,map_sum,sum_eq_single (t i)]
+    · simp [c,t]
+    · intro l _ hl
+      simp [c,hl]
+    · simp
   have hi := independent_at (solvedColumn I v b) c (by rw [he];exact hs) ha
   rwa [← show (fun i => A (i,b)) =
     (fun i => aeval (offColumn A b) (solvedColumn I v b i)) from funext ((solved_iff hb).mp hu)] at hi

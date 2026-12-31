@@ -31,7 +31,7 @@ theorem jet_coefficients {z : Label → E} {α β γ : E} (hz : RootLabels α β
       rw [Multiset.map_map]
       rfl
     rw [hm,hh]
-    have h₁ : (-1 : E) ^ (7-l) ∈ D := D.pow_mem (D.neg_mem D.one_mem) (7-l)
+    have h₁ : (-1 : E) ^ (7-l) ∈ D := D.toSubfield.pow_mem (D.neg_mem D.one_mem) (7-l)
     exact D.mul_mem h₁ (h (7-l) (by omega))
   have ha := he 3 (by decide) (by decide)
   have hb := he 2 (by decide) (by decide)

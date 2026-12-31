@@ -9429,6 +9429,12 @@ $$q_d(X,V(X),W(X))=h(X) Q_d(X)$$
 
 [CurveIndexJetColumn](Septic/CurveIndexJetColumn.lean), [CurveIndexJetParameters](Septic/CurveIndexJetParameters.lean), [CurveIndexJetMatrix](Septic/CurveIndexJetMatrix.lean), [CurveIndexJetComplete](Septic/CurveIndexJetComplete.lean), [CurveIndexJetDominance](Septic/CurveIndexJetDominance.lean).
 
+### Записка 04. Бертини на общей семёрке корней
+
+Для семи различных корней и любой ненулевой точки линейной цели построены полная система над константами, её общая матрица и поле инцидентности с геометрически целым общим слоем. Над каждым подполем, над которым три параметра Гамильтона независимы, сохраняется независимость всех элементов матрицы.
+
+[CurveIndexJetLabel](Septic/CurveIndexJetLabel.lean), [CurveIndexJetSeptic](Septic/CurveIndexJetSeptic.lean).
+
 ## Два ядра в поле образующего
 
 Для [первого ядра](Septic/ThetaKernel.lean) и [второго ядра](Septic/SquareKernel.lean) область определения $J_y$ равна $\operatorname{Der}_k(E,E)$. Проверка идёт в самом поле образующего $A$. Чтобы получить направление над $E$, пересекаем устойчивое поле двойных отношений с $E$. Дифференцирование, убивающее пересечение, после продолжения убивает и все двойные отношения. Единственность коэффициентов квадратичного поля скоростей даёт их спуск в $E$.
